@@ -137,22 +137,44 @@ collections:
     options:
     - label: Còn giao dịch
       value: available
+    - label: Đã nhận cọc
+      value: reserved
     - label: Đã bán / Đã cho thuê
       value: closed
     - label: Tạm ngừng
       value: paused
     default: available
+    hint: 'Tin đã nhận cọc ẩn khỏi danh sách đang giao dịch, vẫn giữ URL chi tiết.'
+  - &priceConfirmedV2
+    label: Ngày xác nhận giá với chủ
+    name: priceConfirmedAt
+    widget: datetime
+    required: false
+    default: ''
+    date_format: DD/MM/YYYY
+    time_format: false
+    format: YYYY-MM-DD
+    hint: Chỉ nhập ngày thực sự xác nhận giá với chủ.
+  - &statusConfirmedV2
+    label: Ngày xác nhận tình trạng giao dịch
+    name: listingConfirmedAt
+    widget: datetime
+    required: false
+    default: ''
+    date_format: DD/MM/YYYY
+    time_format: false
+    format: YYYY-MM-DD
+    hint: Chỉ nhập ngày thực sự kiểm tra tình trạng với chủ.
   - label: Giá bán hoặc cho thuê
     name: price
     widget: string
   - &id023
     label: Giá để lọc (triệu đồng)
     name: priceValue
-    widget: number
-    value_type: float
-    min: 0
+    widget: string
     required: false
-    hint: 'Nhập số, không kèm đơn vị. Bán: 3,5 tỷ = 3500. Thuê tháng: 15 triệu = 15. Thuê ngày: 800 nghìn/đêm = 0.8.'
+    pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số không âm, dùng dấu phẩy hoặc dấu chấm thập phân.']
+    hint: 'Bán 3,5 tỷ = 3500; thuê tháng 15 triệu = 15; thuê ngày 800 nghìn = 0,8 hoặc 0.8. Không nhập dấu phân cách hàng nghìn.'
   - &id021
     label: Diện tích (m²)
     name: area
@@ -160,11 +182,10 @@ collections:
   - &id022
     label: Diện tích để lọc (m²)
     name: areaValue
-    widget: number
-    value_type: float
-    min: 0
+    widget: string
     required: false
-    hint: Nhập số, ví dụ 75.5. Thanh trượt trang chủ hiển thị khoảng 25–125 m².
+    pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số không âm, ví dụ 59,8 hoặc 59.8.']
+    hint: Nhập diện tích bằng số, ví dụ 59,8 hoặc 59.8, không kèm đơn vị.
   - label: Loại hình căn hộ
     name: apartmentType
     widget: select
@@ -988,6 +1009,8 @@ collections:
       value: cho-thue
     default: ban
   - *id018
+  - *priceConfirmedV2
+  - *statusConfirmedV2
   - label: Quận / Khu vực
     name: district
     widget: select
@@ -1141,6 +1164,24 @@ collections:
   - *id013
   - *id014
 
+  - label: Ghim bài kinh nghiệm theo danh mục
+    name: sidebarCategories
+    widget: select
+    multiple: true
+    required: false
+    options:
+    - { label: Căn hộ, value: can-ho }
+    - { label: Nhà đất thổ cư, value: nha-dat-tho-cu }
+    - { label: Cho thuê, value: cho-thue }
+    - { label: Dự án, value: du-an }
+    hint: 'Chuẩn bị dữ liệu cho sidebar tháng 12; chưa hiển thị ở sidebar công khai.'
+  - label: Thứ tự ghim bài kinh nghiệm
+    name: sidebarPinOrder
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+    hint: Số nhỏ ưu tiên trước trong từng danh mục.
   - label: Nội dung Markdown truyền thống
     name: body
     widget: markdown-gfm

@@ -5,6 +5,12 @@ import { glob } from 'astro/loaders';
 // Các trường không bắt buộc có thể để trống trong Decap CMS.
 const optionalText = z.string().nullish();
 const optionalNumber = z.coerce.number().nullish();
+const optionalDecimal = z.preprocess(value => {
+  if (typeof value !== 'string') return value;
+  const trimmed = value.trim();
+  return trimmed === '' ? null : trimmed.replace(',', '.');
+}, z.coerce.number().finite().min(0).nullish());
+const confirmedDate = z.preprocess(value => value === '' ? null : value, z.coerce.date().nullish());
 const optionalDate = z.coerce.date().nullish();
 
 const seoFields = {
@@ -45,11 +51,14 @@ const propertyFields = {
   ]).nullish(),
   productCode: optionalText,
   transaction: z.enum(['ban', 'cho-thue', 'cho-thue-ngay']).default('ban'),
-  listingStatus: z.enum(['available', 'closed', 'paused']).default('available'),
+  listingStatus: z.enum(['available', 'reserved', 'closed', 'paused']).default('available'),
+  priceConfirmedAt: confirmedDate,
+  listingConfirmedAt: confirmedDate,
+  highlightTags: z.array(z.union([z.string(), z.object({ label: optionalText })])).nullish(),
   price: optionalText,
   area: optionalText,
-  priceValue: optionalNumber,
-  areaValue: optionalNumber,
+  priceValue: optionalDecimal,
+  areaValue: optionalDecimal,
   bedrooms: optionalNumber,
   district: optionalText,
   ward: optionalText,
@@ -75,6 +84,7 @@ const canHo = defineCollection({
     address: z.string(),
     image: z.string(),
     bathrooms: optionalNumber,
+    apartmentType: optionalText,
     balconyDirection: optionalText,
     interior: optionalText,
   }),
@@ -227,6 +237,8 @@ const baiViet = defineCollection({
     category: optionalText,
     project: optionalText,
     relatedProjects: z.array(z.string()).nullish(),
+    sidebarCategories: z.array(z.enum(['can-ho', 'nha-dat-tho-cu', 'cho-thue', 'du-an'])).nullish(),
+    sidebarPinOrder: optionalNumber,
     contentMode: z.enum(['markdown', 'builder']).default('markdown'),
     contentBlocks: z.array(z.object({
       type: z.enum(['heading', 'text', 'two_columns', 'image', 'highlight']),

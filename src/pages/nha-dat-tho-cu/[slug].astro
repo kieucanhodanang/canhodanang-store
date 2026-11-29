@@ -36,7 +36,7 @@ const seoTitle = data.seoTitle || data.title;
 const seoDescription = data.seoDescription?.trim() || data.description || `Thông tin ${data.title}. Liên hệ 0869 437 415 để được tư vấn.`;
 const isRent = data.transaction === 'cho-thue' || data.transaction === 'cho-thue-ngay';
 const isAvailable = data.listingStatus === 'available';
-const statusLabel = isAvailable ? (isRent ? 'Đang cho thuê' : 'Đang bán') : data.listingStatus === 'paused' ? 'Tạm ngừng giao dịch' : (isRent ? 'Đã cho thuê' : 'Đã bán');
+const statusLabel = isAvailable ? (isRent ? 'Đang cho thuê' : 'Đang bán') : data.listingStatus === 'reserved' ? 'Đã nhận cọc' : data.listingStatus === 'paused' ? 'Tạm ngừng giao dịch' : (isRent ? 'Đã cho thuê' : 'Đã bán');
 // Phan loai theo du an da chon trong CMS, khong theo folder luu noi dung.
 const categoryHref = project ? `/du-an/${project.id}/` : (isRent ? '/cho-thue/' : '/nha-dat-tho-cu/');
 const categoryLabel = project?.data.title || (isRent ? 'Cho thuê' : 'Nhà đất thổ cư');
@@ -75,7 +75,7 @@ const propertySchema = {
       '@type': 'Offer',
       price,
       priceCurrency: 'VND',
-      availability: isAvailable ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
+      availability: isAvailable ? 'https://schema.org/InStock' : data.listingStatus === 'closed' ? 'https://schema.org/SoldOut' : 'https://schema.org/OutOfStock',
       url: pageUrl,
     },
   } : {}),

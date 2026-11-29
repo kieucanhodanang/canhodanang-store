@@ -108,9 +108,11 @@ const isAvailable = data.listingStatus === 'available';
 const isRent = data.transaction === 'cho-thue' || data.transaction === 'cho-thue-ngay';
 const statusLabel = isAvailable
   ? (isRent ? 'Đang cho thuê' : 'Đang bán')
-  : data.listingStatus === 'paused'
-    ? 'Tạm ngừng giao dịch'
-    : (isRent ? 'Đã cho thuê' : 'Đã bán');
+  : data.listingStatus === 'reserved'
+    ? 'Đã nhận cọc'
+    : data.listingStatus === 'paused'
+      ? 'Tạm ngừng giao dịch'
+      : (isRent ? 'Đã cho thuê' : 'Đã bán');
 const typeLabel = data.transaction === 'cho-thue-ngay'
   ? 'Cho thuê theo ngày'
   : isRent ? 'Cho thuê dài hạn' : 'Bán căn hộ';
@@ -202,7 +204,7 @@ const offerSchema = salePrice !== undefined ? {
   priceCurrency: 'VND',
   availability: data.listingStatus === 'available'
     ? 'https://schema.org/InStock'
-    : 'https://schema.org/SoldOut',
+    : data.listingStatus === 'closed' ? 'https://schema.org/SoldOut' : 'https://schema.org/OutOfStock',
   itemOffered: { '@id': `${pageUrl}#apartment` },
 } : undefined;
 const breadcrumbSchema = {
