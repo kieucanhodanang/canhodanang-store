@@ -807,3 +807,11 @@ footer a:hover {
   .quick-filters[aria-label="Bộ lọc nhanh căn hộ"] label:nth-child(5){order:4!important}
   .quick-filters[aria-label="Bộ lọc nhanh căn hộ"] label:nth-child(6){order:3!important}
 }
+
+/* Bảng Markdown GFM: giữ nguyên cấu trúc HTML, chỉ cuộn ngang bên trong bảng. */
+.markdown-table-scroll{max-width:100%;min-width:0;overflow-x:auto;margin:12px 0 18px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.markdown-table-scroll:focus-visible{outline:2px solid #176347;outline-offset:2px}
+.markdown-table-scroll table{border-collapse:collapse;width:100%;min-width:340px;font-size:14px;line-height:1.6}
+.markdown-table-scroll th,.markdown-table-scroll td{border:1px solid #d6e0e7;padding:9px 10px;vertical-align:top}
+.markdown-table-scroll th{background:#eef4f7;color:#153d61;font-weight:700;text-align:left}
+.markdown-table-scroll tbody tr:nth-child(even) td{background:#f8fafb}

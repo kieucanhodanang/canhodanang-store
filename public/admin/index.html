@@ -33,6 +33,17 @@
 <body>
   <a class="pin-management-link" href="/admin/quan-ly-ghim.html" title="Xem các nội dung đang ghim trên trang chủ">📌 Quản lý ghim trang chủ</a>
   <a class="pin-management-link seo-management-link" href="/admin/quan-ly-seo.html">Quản lý SEO</a>
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@3/dist/decap-cms.js"></script>
+  <script src="/admin/markdown-widget.js"></script>
+  <script>
+    if (window.CMS) {
+      if (!CMS.getWidget('markdown-gfm')) {
+        var oldMarkdown = CMS.getWidget('markdown');
+        CMS.registerWidget('markdown-gfm', 'markdown', oldMarkdown && oldMarkdown.preview);
+      }
+      CMS.init();
+    }
+  </script>
 </body>
 </html>
