@@ -14,8 +14,8 @@ const groupName=(name:string)=>isRegion?'region-'+name:name;
 const linked=areaLinks.filter(area=>area.count>0);
 ---
 <aside class:list={['listing-sidebar',{'region-mode':isRegion,'rental-mode':rent}]} aria-label={`Bộ lọc và danh mục ${label}`}>
-  <div class="mobile-listing-filter" role="group" aria-label={`Lọc nhanh ${label} trên điện thoại`}>
-    <div class="mobile-filter-heading"><strong>Bộ lọc {label}</strong><button type="button" class="mobile-clear-filter">Xóa lọc</button></div>
+  <div class="mobile-listing-filter" data-mobile-collapse role="group" aria-label={`Lọc nhanh ${label} trên điện thoại`}>
+    <div class="mobile-filter-heading"><strong>Bộ lọc {label}</strong><span class="mobile-filter-actions"><button type="button" data-mobile-toggle aria-expanded="true">Thu gọn</button><button type="button" class="mobile-clear-filter">Xóa lọc</button></span></div>
     <div class="mobile-filter-choices">
       {groups.map(group=><label><span>{group.title}</span><select data-mobile-filter={group.name} aria-label={group.title}>{group.options.map(([value,name])=><option value={value}>{name}</option>)}</select></label>)}
       {apt&&<label><span>Dự án</span><select data-mobile-filter="project" aria-label="Lọc theo dự án"><option value="">Tất cả dự án</option>{projects.map(project=><option value={project.id}>{project.name}</option>)}</select></label>}
@@ -55,14 +55,14 @@ const linked=areaLinks.filter(area=>area.count>0);
   .mobile-listing-filter,.filter-box .mobile-only-group{display:none}
   @media(max-width:760px){
     .listing-sidebar:not(.region-mode):not(.rental-mode){display:none}
-    .listing-sidebar.region-mode,.listing-sidebar.rental-mode{position:sticky;top:calc(var(--mobile-listing-top,72px) + 4px);z-index:950;max-height:none;overflow:visible;order:-1;width:100%;align-self:stretch;padding:0}
+    .listing-sidebar.region-mode,.listing-sidebar.rental-mode{position:static;max-height:none;overflow:visible;order:-1;width:100%;align-self:stretch;padding:0}
     .listing-sidebar.region-mode .filter-box,.listing-sidebar.rental-mode .filter-box,.listing-sidebar.region-mode .area-links-box,.listing-sidebar.rental-mode .area-links-box{display:none!important}
-    .mobile-listing-filter{display:block;background:#fff;border:1px solid #dbe5ed;border-radius:12px;padding:11px;box-shadow:0 6px 18px #102c4920}
+    .mobile-listing-filter{display:block;background:#fff;border:1px solid #dbe5ed;border-radius:12px;padding:8px;box-shadow:0 6px 18px #102c4920}
     .mobile-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;color:#173a58;font-size:15px}
     .mobile-clear-filter{border:0;background:transparent;color:#80591f;font-size:13px;font-weight:700;padding:5px;cursor:pointer}
-    .mobile-filter-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}
+    .mobile-filter-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
     .mobile-filter-choices label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:13px;font-weight:700;color:#173a58}
-    .mobile-filter-choices select{width:100%;min-width:0;height:52px;min-height:52px;border-radius:9px;padding:0 8px;border:1px solid #cbd7e3;background:#fff;color:#1d3950;font-size:16px;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+    .mobile-filter-choices select{width:100%;min-width:0;height:40px;min-height:40px;border-radius:9px;padding:0 8px;border:1px solid #cbd7e3;background:#fff;color:#1d3950;font-size:16px;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
     .mobile-filter-choices select:focus-visible{outline:2px solid #2675ad;outline-offset:2px}
   }
 </style>

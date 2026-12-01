@@ -20,7 +20,7 @@ const areaLinks=rentalAreas.map(area=>({...area,count:apartments.filter(item=>no
 const pageSize = 12;
 const pagination = paginateListings(apartments, 1, pageSize);
 const totalPages = pagination.totalPages;
-const description = 'Tìm căn hộ và nhà đất cho thuê Đà Nẵng theo giá thuê, diện tích, số phòng ngủ và vị trí. Danh sách cập nhật từ CMS.';
+const description = 'Tìm căn hộ và nhà đất cho thuê Đà Nẵng theo giá thuê, diện tích, số phòng ngủ và vị trí.';
 const plain = (value: unknown) => typeof value === 'string' ? value.replace(/<[^>]*>/g, '').trim() : '';
 const formatArea = (value: string | null | undefined, fallback?: number | null) => {
   const raw = plain(value) || (fallback != null ? String(fallback) : '');
@@ -271,4 +271,6 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
   .listing-sort-row select{min-height:40px;border:1px solid #ccd8e3;border-radius:8px;padding:0 10px;background:#fff;color:#19334d;font-size:16px;max-width:100%}
   @media(max-width:600px){.section-heading>div:first-child{display:none}.section-heading{display:block}.listing-sort-row{width:100%;justify-content:space-between;gap:12px;flex-wrap:nowrap}.listing-sort-row label{gap:12px;white-space:nowrap}.listing-sort-row select{min-width:0;max-width:calc(100vw - 170px)}}
   @media(max-width:600px){.listing-container{width:min(100% - 28px,1200px)}.listing-hero{padding:30px 0 45px}.breadcrumb{margin-bottom:25px}.listing-section{padding:38px 0 50px}.listing-grid{grid-template-columns:1fr;gap:18px}.listing-image{height:210px}.section-heading{align-items:start}.contact-inner{flex-direction:column;align-items:start}.contact-inner>a{width:100%;text-align:center}}
+
+  .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
 </style>

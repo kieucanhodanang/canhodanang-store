@@ -297,7 +297,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
   <section class="results-section" id="tim-kiem" hidden aria-label="Kết quả tìm kiếm bất động sản">
     <div class="wrap">
       <div class="results-heading"><div><span class="eyebrow">TÌM KIẾM BẤT ĐỘNG SẢN</span><h2>Kết quả tìm kiếm</h2></div><span id="result-count" aria-live="polite"></span></div>
-      <div class="home-quick-filters" aria-label="Bộ lọc nhanh">
+      <div class="home-quick-filters" aria-label="Bộ lọc nhanh" data-mobile-collapse><div class="mobile-collapse-heading"><strong>Bộ lọc tìm kiếm</strong><button type="button" data-mobile-toggle aria-expanded="true">Thu gọn</button></div>
         <label>Từ khóa<input id="quick-keyword" type="search" placeholder="Tên dự án, khu vực..." /></label>
         <label>Dự án<select id="quick-project"><option value="">Tất cả dự án</option>{projects.map(item => <option value={item.id}>{item.data.title}</option>)}</select></label>
         <label>Phòng ngủ<select id="quick-bedrooms"><option value="">Tất cả</option><option value="0">Studio</option><option value="1">1 phòng</option><option value="2">2 phòng</option><option value="3">3 phòng</option><option value="4">4+ phòng</option></select></label>
@@ -342,7 +342,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
                   </span>
                   <span class="sidebar-project-info"><strong>{item.title}</strong><small>{item.place}</small></span>
                 </a>
-              )) : <p class="sidebar-empty">Dự án sẽ được cập nhật từ CMS.</p>}
+              )) : <p class="sidebar-empty">Đang cập nhật dự án.</p>}
             </div>
             <a class="sidebar-more" href="/du-an/">Xem tất cả dự án →</a>
           </section>
@@ -355,7 +355,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
           </section>
         </aside>
       </div>
-      <p class="results-note">Kết quả được cập nhật từ các tin đăng công khai và còn giao dịch trong CMS sau mỗi lần xuất bản website. Giá và diện tích cần được nhập ở trường số để lọc bằng thanh trượt.</p>
+
     </div>
   </section>
   <script is:inline>
@@ -456,7 +456,9 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
             remaining = '';
           }
         }
-        const tokens = remaining.split(/\s+/).filter(Boolean);
+        // Bỏ cụm ý định giao dịch ở đầu câu; giữ tên đường, dự án và khu vực.
+        remaining = remaining.replace(/^(?:\s*(?:muon|tim|mua|ban|cho thue|thue)\b)+\s*/,'').trim();
+        const tokens = remaining.replace(/[,;]+/g,' ').split(/\s+/).filter(Boolean);
         return { tokens, priceRange, requestedBedrooms };
       };
       const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -482,6 +484,10 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
       };
       const setMode = (next) => {
         mode = next;
+        const hint = ({'can-ho':'Tìm tên dự án, khu vực, căn hộ...','cho-thue':'Thuê căn hộ, nhà Sơn Trà...','nha-dat-tho-cu':'Nhà 3 tỷ Sơn Trà, Hải Châu...'})[mode];
+        keyword.placeholder=hint;
+        document.getElementById('quick-keyword').placeholder=hint;
+        filterKeyword.placeholder=hint;
         const max = priceLimit();
         priceMin.max = priceMax.max = String(max);
         priceMin.step = priceMax.step = mode === 'cho-thue' ? '1' : '0.1';
@@ -514,7 +520,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
           if (project.value && item.project !== project.value) return false;
           if (bedrooms.value && (item.bedrooms === null || (bedrooms.value === '4' ? item.bedrooms < 4 : item.bedrooms !== Number(bedrooms.value)))) return false;
           if (direction.value && normalize(item.direction) !== normalize(direction.value)) return false;
-          const p = mode === 'cho-thue' ? item.rent : item.price;
+          const p = mode === 'cho-thue' ? (item.transaction === 'cho-thue' ? item.rent : null) : item.price;
           if (search.priceRange && (p === null || p < search.priceRange[0] || p > search.priceRange[1])) return false;
           if (priceTouched && (p === null || p < minP || (maxP < priceLimit() && p > maxP))) return false;
           if (areaTouched && (item.area === null || item.area < minA || (maxA < 125 && item.area > maxA))) return false;
@@ -545,7 +551,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
          pagination.replaceChildren();
          if (!matched.length) {
            const empty = document.createElement('div'); empty.className = 'results-empty';
-           empty.textContent = 'Chưa có dữ liệu phù hợp với bộ lọc này trong CMS. Anh/chị có thể thử bộ lọc khác hoặc liên hệ 0869 437 415 để được tư vấn.';
+           empty.textContent = 'Chưa tìm thấy bất động sản phù hợp với bộ lọc này. Anh/chị có thể thử bộ lọc khác hoặc liên hệ 0869 437 415 để được tư vấn.';
            list.append(empty); return;
          }
          const totalPages = Math.ceil(matched.length / pageSize);
@@ -616,7 +622,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         section.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
       });
       form?.querySelectorAll('input[name="search-type"]').forEach(r=>r.addEventListener('change',()=>{
-        if (!section.hidden) { setMode(r.value); render(); }
+        setMode(r.value); if (!section.hidden) { render(); }
       }));
       sortSelect?.addEventListener('change', () => render());
       [filterKeyword,project,bedrooms,direction].forEach(el=>el?.addEventListener('input',()=>{syncQuick();render();}));
@@ -830,7 +836,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         <div>
           <span class="eyebrow">KHÁM PHÁ NHÀ ĐẤT THEO KHU VỰC</span>
           <h2>Nhà Đất Thổ Cư Theo Khu Vực Đà Nẵng</h2>
-          <p>Tìm nhà phố và đất thổ cư tại Sơn Trà, Hải Châu và Thanh Khê. Số lượng tin đang bán được cập nhật từ CMS.</p>
+          <p>Tìm nhà phố và đất thổ cư tại Sơn Trà, Hải Châu và Thanh Khê.</p>
         </div>
         <a class="textlink" href="/nha-dat-tho-cu/">Xem tất cả nhà đất →</a>
       </div>
@@ -861,7 +867,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         <div>
           <span class="eyebrow">THỊ TRƯỜNG CHO THUÊ</span>
           <h2>Bất Động Sản Cho Thuê Tại Đà Nẵng</h2>
-          <p>Khám phá căn hộ Đà Nẵng cho thuê theo tháng hoặc ngắn ngày cùng nhà phố cho thuê tại các khu vực trung tâm và ven biển. Thông tin sản phẩm được cập nhật từ CMS.</p>
+          <p>Khám phá căn hộ Đà Nẵng cho thuê theo tháng hoặc ngắn ngày cùng nhà phố cho thuê tại các khu vực trung tâm và ven biển.</p>
         </div>
         <a class="textlink" href="/cho-thue/">Xem tất cả bất động sản cho thuê →</a>
       </div>
@@ -1327,6 +1333,29 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
   #can-ho-ban .home-listing-facts .home-listing-price,#can-ho-thue .home-listing-facts .home-listing-price{font-size:17px}
   #can-ho-ban .home-listing-facts,#can-ho-thue .home-listing-facts{flex-wrap:wrap;overflow:visible;gap:8px}
   @media(max-width:600px){#can-ho-ban .home-listing-fact,#can-ho-thue .home-listing-fact{font-size:14px}}
+    .home-listing-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;min-height:2.9em;max-height:2.9em}
+    @media(max-width:767px){
+      .home-quick-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
+      .home-listing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .home-listing-card{display:flex;flex-direction:column;min-width:0;min-height:0}
+      .home-listing-card:nth-child(n+4){display:flex}
+      .home-listing-card:nth-child(n+5){display:none}
+      .home-listing-photo,#can-ho-ban .home-listing-photo,#can-ho-thue .home-listing-photo{width:100%;min-width:0;aspect-ratio:16/10}
+      .home-listing-body,#can-ho-ban .home-listing-body,#can-ho-thue .home-listing-body{padding:8px}
+      .home-listing-title,#can-ho-ban .home-listing-title,#can-ho-thue .home-listing-title{font-size:13px;margin:6px 0}
+      #can-ho-ban .home-listing-fact,#can-ho-thue .home-listing-fact{font-size:11px}
+      #can-ho-ban .home-listing-facts .home-listing-price,#can-ho-thue .home-listing-facts .home-listing-price{font-size:14px}
+      .home-listing-price{font-size:15px}
+      .home-listing-actions{flex-direction:column;align-items:flex-start;gap:4px}
+      .home-listing-posted-date{margin-left:0;text-align:left;white-space:normal}
+      .search-results-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .search-results-list :global(.result-card){display:flex;flex-direction:column}
+      .results-section .search-results-list :global(.result-photo){width:100%;flex:none;aspect-ratio:16/10;height:auto}
+      .search-results-list :global(.result-card-main){padding:8px}
+      .search-results-list :global(.result-card h3){font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .search-results-list :global(.result-card-bottom){flex-wrap:wrap;gap:4px}
+      .search-results-list :global(.results-empty){grid-column:1/-1}
+    }
 </style>
 
   <style is:global>

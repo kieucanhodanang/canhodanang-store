@@ -53,8 +53,8 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
           <label class="search-input"><span aria-hidden="true">⌕</span><input id="search-keyword" type="search" placeholder="Tìm tên dự án, khu vực, căn hộ..." aria-label="Từ khóa tìm kiếm căn hộ" autocomplete="off" /></label>
           <button type="submit">Tìm kiếm</button>
         </form>
-        <div class="quick-filters" aria-label="Bộ lọc nhanh căn hộ">
-          <div class="mobile-quick-heading"><strong>Bộ lọc</strong><button type="button" class="quick-clear-mobile">Xóa lọc</button></div>
+        <div class="quick-filters" data-mobile-collapse aria-label="Bộ lọc nhanh căn hộ">
+          <div class="mobile-quick-heading"><strong>Bộ lọc</strong><span class="mobile-filter-actions"><button type="button" data-mobile-toggle aria-expanded="true">Thu gọn</button><button type="button" class="quick-clear-mobile">Xóa lọc</button></span></div>
           <label class="desktop-only-filter">Khu vực
             <select id="quick-district"><option value="">Tất cả khu vực</option><option value="son tra">Sơn Trà</option><option value="hai chau">Hải Châu</option><option value="thanh khe">Thanh Khê</option><option value="ngu hanh son">Ngũ Hành Sơn</option></select>
           </label>
@@ -245,7 +245,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
       count.textContent=`${filtered.length} căn hộ`;
       summary.textContent=filtered.length?`Hiển thị ${start+1}–${Math.min(start+(mobile?mobileLimit:size),filtered.length)} / ${filtered.length} căn hộ`:'Không có căn hộ phù hợp';
       empty.hidden=filtered.length!==0;
-      if (!filtered.length) empty.textContent = 'Không tìm thấy căn hộ phù hợp. Hãy bấm Xóa lọc để thử lại, hoặc kiểm tra thông tin dự án/phường đã được nhập trong CMS.';
+      if (!filtered.length) empty.textContent = 'Không tìm thấy căn hộ phù hợp. Hãy bấm Xóa lọc hoặc thử từ khóa khác.';
       if(scroll)grid.scrollIntoView({behavior:'smooth',block:'start'});
     };
     const apply = (resetPage=true) => {
@@ -373,12 +373,14 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
 
   .mobile-quick-heading{display:none}
   @media(max-width:760px){
-    .quick-filters{position:sticky;top:calc(var(--mobile-listing-top,72px) + 4px);z-index:950;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px;padding:11px;margin-top:10px;background:#fff;box-shadow:0 6px 18px #102c4920}
+    .quick-filters{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:8px;margin-top:10px;background:#fff;box-shadow:0 6px 18px #102c4920}
     .quick-filters .desktop-only-filter{display:none!important}
     .quick-filters label{gap:4px;min-width:0;font-size:13px}
-    .quick-filters select{height:52px;min-height:52px;font-size:16px;text-overflow:ellipsis;white-space:nowrap;padding-inline:8px}
+    .quick-filters select{height:40px;min-height:40px;font-size:16px;text-overflow:ellipsis;white-space:nowrap;padding-inline:8px}
     .mobile-quick-heading{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;color:#173a58;font-weight:700;font-size:15px}
     .quick-clear-mobile{background:transparent;color:#80591f;font-weight:700;font-size:13px;border:0;padding:5px}
   }
   @media(max-width:380px){.quick-filters{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+  .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
 </style>
