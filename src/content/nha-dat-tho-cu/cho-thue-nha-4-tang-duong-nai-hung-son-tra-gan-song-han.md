@@ -8,13 +8,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Nại Hưng
 price: 25 triệu/tháng
 priceValue: 25
 area: 90 m²
 areaValue: 90
-ward: Nại Hiên Đông
+ward: "Sơn Trà"
 frontage: "5"
 roadWidth: 5.5
 interior: Đầy đủ nội thất ở ngay
@@ -42,6 +42,7 @@ date: 2026-11-20T11:23:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Nại Hiên Đông"
 ---
 Cho thuê nhà nguyên căn 4 tầng đường Nại Hưng, phường Sơn Trà, Đà Nẵng. Căn nhà sở hữu vị trí đẹp, cách sông Hàn khoảng 100m, gần cầu Thuận Phước và trục đường Trần Hưng Đạo. Với diện tích đất 90m², nội thất đầy đủ, hệ thống PCCC và giấy phép hoàn chỉnh, bất động sản phù hợp để ở, kinh doanh, làm văn phòng hoặc khai thác dịch vụ lưu trú.
 

@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Hồ Sỹ Phấn
 price: 11 triệu/tháng
 priceValue: 11
 area: "120"
 areaValue: 120
-ward: Nại Hiên Đông
+ward: "Sơn Trà"
 frontage: "5"
 roadWidth: 5.5
 interior: Đầy đủ nội thất
@@ -45,6 +45,7 @@ highlightTags:
   - Sân Ô Tô
   - Rộng Rãi
 featuredOrder: 1
+oldWard: "Nại Hiên Đông"
 ---
 Cho thuê nhà sân vườn đường Hồ Sĩ Phấn, phường Sơn Trà, Đà Nẵng, diện tích 120m² với 2 phòng ngủ, 1 WC và đầy đủ nội thất. Ngôi nhà sở hữu không gian sinh hoạt rộng rãi, sân đậu ô tô riêng, nằm gần biển Mân Thái và các tuyến giao thông quan trọng của khu vực Sơn Trà.
 

@@ -33,13 +33,13 @@ transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: 2026-11-29
 listingConfirmedAt: ""
-district: Sơn Trà
+district: "Sơn Trà"
 address: Đông Du
 price: 12,5 triệu/tháng
 priceValue: 12,5
 area: "60"
 areaValue: "60"
-ward: An Hải
+ward: "An Hải"
 frontage: 4,5 m
 roadWidth: 3.75
 interior: Đầy đủ nội thất
@@ -66,6 +66,7 @@ date: 2026-11-29T18:49:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "An Hải"
 ---
 Cho thuê nhà nguyên căn 2 tầng mặt tiền đường Đông Du, khu vực An Hải Bắc, Sơn Trà. Nhà nằm ngay gần dự án Sun Symphony Residence, chỉ vài bước chân ra đường Trần Hưng Đạo và bờ sông Hàn.
 

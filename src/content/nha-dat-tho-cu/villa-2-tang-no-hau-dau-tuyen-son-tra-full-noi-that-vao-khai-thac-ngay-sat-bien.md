@@ -2,7 +2,7 @@
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Đặng Nhữ Lâm, Sơn Trà
 price: 8,5
 priceValue: 8500
@@ -47,6 +47,8 @@ seoTitle: "Bán Villa 2 Tầng Đặng Nhữ Lâm Sơn Trà – Nở Hậu, Gầ
 title: "Bán Villa 2 Tầng Nở Hậu Kiệt Đặng Nhữ Lâm, Sơn Trà – Full Nội Thất"
 areaValue: 106.8
 description: "Villa 2 tầng kiệt Đặng Nhữ Lâm, Sơn Trà, diện tích 106,8m², đất nở hậu, đầy đủ nội thất, kết nối Lê Đức Thọ và Ngô Quyền."
+ward: "Sơn Trà"
+oldWard: "Thọ Quang"
 ---
 Sở hữu vị trí thuận lợi ngay khu vực đầu tuyến Sơn Trà, căn villa 2 tầng tại K02 Đặng Nhữ Lâm là lựa chọn đáng chú ý dành cho khách hàng tìm kiếm bất động sản vừa để ở, vừa có thể khai thác kinh doanh hoặc cho thuê tại Đà Nẵng.
 

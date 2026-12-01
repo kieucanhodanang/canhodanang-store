@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Trần Hưng Đạo
 price: 3,99 Tỷ
 priceValue: 3990
 area: "133"
 areaValue: 133
-ward: An Hải
+ward: "An Hải"
 frontage: 8 m
 roadWidth: 3
 interior: Đầy đủ nội thất
@@ -61,6 +61,7 @@ faq:
     answer: "Có, vị trí gần cầu Sông Hàn."
   - question: "Nhà đang khai thác cho thuê không?"
     answer: "Theo thông tin sản phẩm, một phần nhà đang cho thuê."
+oldWard: "An Hải"
 ---
 Nhà kiệt thông Trần Hưng Đạo, Sơn Trà, diện tích đất 133m², ngang rộng 8m, cách khu vực ô tô khoảng 30m, gần cầu Sông Hàn. Bất động sản chia thành hai phần độc lập về công năng: một bên gia đình đang ở với 3PN, 2WC; một bên 2 tầng đang khai thác cho thuê. Phù hợp khách mua vừa ở vừa có dòng tiền hoặc đầu tư lâu dài.
 

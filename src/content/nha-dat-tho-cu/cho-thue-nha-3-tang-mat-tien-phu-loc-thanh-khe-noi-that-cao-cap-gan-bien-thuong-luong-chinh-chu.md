@@ -48,13 +48,13 @@ transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: 2026-12-01
 listingConfirmedAt: ""
-district: Thanh Khê
+district: "Thanh Khê"
 address: Phú Lộc
 price: 25 triệu/tháng
 priceValue: "25"
 area: "80"
 areaValue: "80"
-ward: Thanh Khê
+ward: "Thanh Khê"
 frontage: 5 m
 roadWidth: 5.5
 interior: Đầy đủ nội thất cao cấp
@@ -89,6 +89,7 @@ highlightTags:
   - Mặt Tiền
   - 3 Phòng Ngủ Master
   - Nội Thất Cao Cấp
+oldWard: "Thanh Khê Tây"
 ---
 Cho thuê nhà nguyên căn 3 tầng mặt tiền đường Phú Lộc, khu vực Thanh Khê, Đà Nẵng. Căn nhà sở hữu kiến trúc hiện đại, 3 phòng ngủ master cao cấp, 4 phòng vệ sinh cùng hệ thống nội thất được thiết kế đồng bộ và tinh tế.
 

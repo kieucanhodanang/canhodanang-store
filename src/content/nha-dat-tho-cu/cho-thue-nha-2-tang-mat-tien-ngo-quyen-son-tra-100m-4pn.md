@@ -7,7 +7,7 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Ngô Quyền
 price: 15 triệu/tháng
 priceValue: 15
@@ -46,6 +46,8 @@ featured: true
 highlightTags:
   - Mặt tiền
 featuredOrder: 1
+ward: "An Hải"
+oldWard: "An Hải"
 ---
 Cho thuê nhà 2 tầng mặt tiền đường Ngô Quyền, khu vực Sơn Trà, Đà Nẵng, diện tích đất 100m² với chiều ngang 5m và chiều sâu 20m. Bất động sản có 4 phòng ngủ, 4 phòng vệ sinh, không gian sinh hoạt rộng rãi và sẵn bàn ghế phục vụ kinh doanh quán cà phê.
 

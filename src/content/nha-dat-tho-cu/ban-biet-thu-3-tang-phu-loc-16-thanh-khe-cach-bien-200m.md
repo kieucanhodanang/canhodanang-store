@@ -8,13 +8,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Thanh Khê
+district: "Thanh Khê"
 address: Phú Lộc 16
 price: 9,5 Tỷ
 priceValue: 9500
 area: "80"
 areaValue: 80
-ward: Hòa Minh
+ward: "Thanh Khê"
 frontage: "5"
 roadWidth: 5.5
 interior: Đầy đủ nội thất cao cấp
@@ -52,6 +52,7 @@ faq:
     answer: "80m², ngang 5m."
   - question: "Có bao nhiêu phòng ngủ?"
     answer: "Nhà 3 tầng, 3 phòng ngủ và 4WC."
+oldWard: "Thanh Khê Tây"
 ---
 Biệt thự 3 tầng tại đường Phú Lộc 16, phường Thanh Khê, diện tích 80m² (5 × 16m), thiết kế 3 phòng ngủ, 4WC, full nội thất cao cấp. Cách biển Nguyễn Tất Thành khoảng 200m, đường 5,5m có lề 3m, gần chợ và Hồ Quý Ly. Phù hợp an cư, nghỉ dưỡng hoặc khai thác cho thuê gần biển.
 

@@ -36,13 +36,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Bùi Dương Lịch
 price: 4,2 Tỷ
 priceValue: 4200
 area: "58"
 areaValue: 58
-ward: Nại Hiên Đông
+ward: "Sơn Trà"
 frontage: "7"
 roadWidth: 7.5
 interior: Đầy đủ nội thất
@@ -64,6 +64,7 @@ date: 2026-11-28T12:34:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Nại Hiên Đông"
 ---
 Bán shophouse mặt tiền Bùi Dương Lịch, Sơn Trà, Đà Nẵng, sở hữu chiều ngang 7m, đường rộng 7,5m, vỉa hè 5m, thuận lợi kết hợp sinh hoạt gia đình và kinh doanh. Bất động sản nằm dưới chân chung cư Sun Home, gần đường Trần Hưng Đạo ven sông Hàn và dự án Sun Symphony Residence, có sổ sở hữu lâu dài, hiện đang khai thác dòng tiền cho thuê 11 triệu đồng/tháng.
 

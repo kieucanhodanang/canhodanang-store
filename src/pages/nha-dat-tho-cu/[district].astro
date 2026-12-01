@@ -1,5 +1,6 @@
 ---
 import ListingMeta from '../../components/ListingMeta.astro';
+import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -58,7 +59,6 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
           <div class="property-grid" id="property-grid">
             {properties.map((entry, index) => {
               const data = entry.data;
-              const location = [data.ward, data.district].filter(Boolean).join(' · ') || data.address;
               return (
                 <article class="property-card" data-page={Math.floor(index / 12) + 1} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date ? new Date(data.date).getTime() || 0 : 0} hidden={index >= 12}>
                   <a href={`/nha-dat-tho-cu/${entry.id}/`} class="image-link" aria-label={`Xem ${data.title}`}>
@@ -67,7 +67,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
                   </a>
                   <div class="card-content">
                     <h2><a href={`/nha-dat-tho-cu/${entry.id}/`}>{data.title}</a></h2>
-                    {location && <p class="location">📍 {location}</p>}
+                    {(data.ward || data.oldWard || data.district) && <p class="location">📍 <ListingLocation data={data} kind="nha-dat-tho-cu" /></p>}
                     <ListingMeta {...data} kind={'nha-dat-tho-cu'} area={data.area || data.areaValue} />
                     <div class="card-footer">
                       <strong class="price">{formatListingPrice(data.price, 'ban', data.priceValue)}</strong>

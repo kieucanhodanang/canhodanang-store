@@ -43,13 +43,13 @@ transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: 2026-11-30
 listingConfirmedAt: ""
-district: Hải Châu
+district: "Thanh Khê"
 address: Hải Phòng
 price: 18 triệu/tháng
 priceValue: "18"
 area: "50"
 areaValue: "50"
-ward: Thanh Khê
+ward: "Thanh Khê"
 frontage: 3,5 m
 roadWidth: 3
 interior: Đầy đủ nội thất
@@ -85,6 +85,7 @@ featured: false
 highlightTags:
   - Sân Vườn
   - Homestay Đẹp
+oldWard: "Tân Chính"
 ---
 Cho thuê nhà nguyên căn thiết kế phong cách homestay tại kiệt đường Hải Phòng, khu vực Thanh Khê, Đà Nẵng. Căn nhà nổi bật với không gian sân vườn xanh mát, thiết kế thông tầng, nội thất hiện đại và 3 phòng ngủ có WC riêng.
 

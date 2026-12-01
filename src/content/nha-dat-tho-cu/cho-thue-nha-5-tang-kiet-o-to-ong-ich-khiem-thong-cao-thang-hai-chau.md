@@ -8,7 +8,7 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Hải Châu
+district: "Hải Châu"
 address: Ông Ích Khiêm, Cao Thắng
 price: 22 triệu/tháng
 priceValue: 22
@@ -51,6 +51,8 @@ highlightTags:
   - Riêng Tư
   - Hiện Đại
 featuredOrder: 3
+ward: "Hải Châu"
+oldWard: "Thanh Bình"
 ---
 Nằm trong khu vực trung tâm phường Hải Châu, Đà Nẵng, căn nhà 5 tầng tại kiệt ô tô đường Ông Ích Khiêm sở hữu lợi thế giao thông thông sang Cao Thắng, thuận tiện kết nối các tiện ích đô thị. Với thiết kế 5 phòng ngủ, 5 phòng vệ sinh và không gian có giếng trời, căn nhà phù hợp cho gia đình đông thành viên, khách nước ngoài hoặc nhóm khách có nhu cầu thuê nhà nguyên căn dài hạn.
 

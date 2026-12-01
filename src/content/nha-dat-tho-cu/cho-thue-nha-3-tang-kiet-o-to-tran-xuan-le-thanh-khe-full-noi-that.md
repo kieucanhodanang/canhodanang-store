@@ -8,13 +8,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Thanh Khê
+district: "Thanh Khê"
 address: đường Trần Xuân Lê
 price: 15 triệu/tháng
 priceValue: 15
 area: "50"
 areaValue: 50
-ward: Thanh Khê Đông
+ward: "Thanh Khê"
 roadWidth: 3
 interior: Đầy đủ nội thất
 floors: 3
@@ -45,6 +45,7 @@ date: 2026-11-21T11:53:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Thanh Khê Đông"
 ---
 Cho thuê nhà nguyên căn 3 tầng tại đường Trần Xuân Lê, phường Thanh Khê, Đà Nẵng. Vị trí gần Hà Huy Tập, Huỳnh Ngọc Huệ và các trục giao thông lớn của thành phố. Nhà mới xây, hướng Đông Nam, diện tích sử dụng 142m², đầy đủ nội thất, có 3 phòng ngủ cùng 2 sân thượng rộng, phù hợp cho gia đình sinh sống lâu dài.
 

@@ -32,13 +32,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Giáp Hải
 price: 25 triệu/tháng
 priceValue: 25
 area: "70"
 areaValue: 70
-ward: Mân Thái
+ward: "Sơn Trà"
 frontage: "5"
 roadWidth: 5.5
 interior: Đầy đủ nội thất
@@ -65,6 +65,7 @@ date: 2026-11-26T18:21:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Mân Thái"
 ---
 Cho thuê nhà nguyên căn mặt tiền đường Giáp Hải, Sơn Trà, Đà Nẵng, diện tích 70m², thiết kế 4 tầng lệch với 6 phòng ngủ khép kín, trang bị đầy đủ nội thất gỗ cao cấp.
 

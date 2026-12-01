@@ -40,13 +40,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Giáp Hải
 price: 11,6 Tỷ
 priceValue: 11600
 area: "70"
 areaValue: 70
-ward: Mân Thái
+ward: "Sơn Trà"
 frontage: "5"
 roadWidth: 5.5
 interior: Đầy đủ nội thất
@@ -74,6 +74,7 @@ date: 2026-11-26T17:39:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Mân Thái"
 ---
 Căn nhà mặt tiền đường Giáp Hải, Sơn Trà, Đà Nẵng sở hữu diện tích đất 70m², kết cấu 4 tầng lệch với 6 phòng ngủ khép kín. Điểm nổi bật nằm ở hệ thống nội thất gỗ cao cấp, kết cấu móng 7 tầng cùng vị trí song song trục đường Chu Huy Mân, gần cảng du lịch Vũng Thùng.
 

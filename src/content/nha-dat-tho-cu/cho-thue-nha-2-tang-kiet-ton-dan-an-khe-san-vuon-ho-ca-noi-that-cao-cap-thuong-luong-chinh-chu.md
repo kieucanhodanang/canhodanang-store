@@ -46,13 +46,13 @@ transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: 2026-11-30
 listingConfirmedAt: ""
-district: Cẩm Lệ
+district: "Thanh Khê"
 address: Tôn Đản
 price: 20 triệu/tháng
 priceValue: "20"
 area: "80"
 areaValue: "80"
-ward: An Khê
+ward: "An Khê"
 frontage: 5 m
 roadWidth: 4
 interior: Đầy đủ nội thất cao cấp
@@ -92,6 +92,7 @@ highlightTags:
   - Nhận Khách Nước Ngoài
   - Sân Vườn Hồ Cá
 featuredOrder: 1
+oldWard: "An Khê"
 ---
 Cho thuê nhà nguyên căn 2 tầng tại kiệt rộng đường Tôn Đản, phường An Khê, khu vực Cẩm Lệ cũ, Đà Nẵng. Căn nhà sở hữu diện tích đất 80m², ngang 5m, thiết kế hiện đại kết hợp những đường nét kiến trúc mái vòm, nội thất gỗ cao cấp và không gian sân vườn xanh mát.
 

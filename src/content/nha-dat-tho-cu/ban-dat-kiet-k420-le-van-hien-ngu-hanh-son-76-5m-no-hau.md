@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
-district: Ngũ Hành Sơn
+district: "Ngũ Hành Sơn"
 address: Lê Văn Hiến
 price: 3,3 Tỷ
 priceValue: 3300
 area: 76,5
 areaValue: 76
-ward: Khuê Mỹ
+ward: "Ngũ Hành Sơn"
 frontage: 3,56 m
 roadWidth: 3
 legal: Sổ hồng lâu dài
@@ -47,6 +47,7 @@ faq:
     answer: "Hướng Đông Nam."
   - question: "Đất có nở hậu không?"
     answer: "Có, lô đất có hình dáng nở hậu."
+oldWard: "Khuê Mỹ"
 ---
 Bán đất kiệt K420 Lê Văn Hiến, khu vực Khuê Mỹ, phường Ngũ Hành Sơn, Đà Nẵng. Lô đất có diện tích 76,5m², ngang 3,56m, chiều sâu khoảng 22m, đặc biệt sở hữu thế đất nở hậu và hướng Đông Nam.
 

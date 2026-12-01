@@ -17,8 +17,8 @@ apartmentType: 2PN
 bedrooms: 2
 bathrooms: 2
 areaSlug: son-tra
-district: Sơn Trà
-ward: An Hải
+district: "Sơn Trà"
+ward: "An Hải"
 address: Ngô Quyền - Trần Hưng Đạo
 legal: Sở hữu lâu dài
 direction: Bắc
@@ -48,6 +48,7 @@ status: published
 showOnHome: true
 featured: true
 featuredOrder: 1
+oldWard: "An Hải"
 ---
 Căn hộ S4.2011 thuộc tầng 20 tòa Hudson Place, dự án Capital Square Đà Nẵng, sở hữu diện tích thông thủy 72m² cùng thiết kế 2 phòng ngủ phù hợp cho nhu cầu an cư và đầu tư. Ban công hướng Bắc, tầm nhìn chéo sông Hàn kết hợp cảnh quan nội khu là những lợi thế đáng chú ý của sản phẩm trong quần thể căn hộ trung tâm Sơn Trà.
 

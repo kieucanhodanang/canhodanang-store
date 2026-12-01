@@ -11,7 +11,7 @@ productCode: VU1-169
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Liên Chiểu
+district: "Liên Chiểu"
 address: Hải Vân Bay
 price: 5,58 Tỷ
 priceValue: 5580
@@ -63,6 +63,8 @@ faq:
     answer: "4 tầng."
   - question: "Gần tiện ích nào?"
     answer: "Theo thông tin sản phẩm, vị trí gần Vinmec và khu căn hộ cao tầng."
+ward: "Hải Vân"
+oldWard: "Hòa Hiệp"
 ---
 VU1-169 là sản phẩm nhà liền kề 4 tầng thuộc tiểu khu Vân Uyển, phân khu Bạch Vân tại Vinhomes Hải Vân Bay Đà Nẵng. Sở hữu diện tích đất 70m², tổng diện tích xây dựng 212,9m², hướng Đông Bắc và mặt đường Vân Uyển rộng 13m, sản phẩm có lợi thế về không gian sử dụng, vị trí gần góc và khả năng kết hợp giữa an cư với kinh doanh.
 

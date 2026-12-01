@@ -42,13 +42,13 @@ transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: 2026-11-30
 listingConfirmedAt: ""
-district: Hải Châu
+district: "Hải Châu"
 address: Hoàng Diệu
 price: 13 triệu/tháng
 priceValue: "13"
 area: "50"
 areaValue: "50"
-ward: Hòa Cường
+ward: "Hòa Cường"
 frontage: 7,5
 roadWidth: 4
 interior: Đầy đủ nội thất
@@ -77,6 +77,7 @@ featured: false
 highlightTags:
   - Trung Tâm TP
   - Kiệt Ô Tô Thông
+oldWard: "Hòa Cường"
 ---
 Cho thuê nhà nguyên căn 3 tầng tại kiệt 266 đường Hoàng Diệu, phường Hòa Cường, khu vực Hải Châu cũ, Đà Nẵng. Căn nhà có lợi thế chiều ngang rộng 7,5m, kiệt ô tô 4m và đầy đủ nội thất, phù hợp với nhu cầu thuê nhà dài hạn tại trung tâm thành phố.
 

@@ -6,13 +6,13 @@ pinOnProject: false
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Lê Tấn Trung
 price: 3,3 Tỷ
 priceValue: 3300
 area: "60"
 areaValue: 60
-ward: Mân Thái
+ward: "Sơn Trà"
 frontage: 7,5 m
 roadWidth: 3
 legal: Sổ hồng lâu dài
@@ -47,6 +47,7 @@ faq:
   - question: "Có gần chợ không?"
     answer: "Gần chợ Chiều và trường học."
 seoTitle: "Bán Đất Kiệt Lê Tấn Trung Sơn Trà – 60m², Ngang 7,5m"
+oldWard: "Thọ Quang"
 ---
 Nằm trong khu dân cư phía sau đường Lê Tấn Trung, phường Sơn Trà, Đà Nẵng, lô đất có diện tích 60m² với chiều ngang rộng 7,5m, chiều sâu 8m. Vị trí cách biển Mân Thái và khu vực chèo SUP du lịch khoảng 300m, thuận tiện tiếp cận các tiện ích sinh hoạt, trường học và hoạt động du lịch ven biển.
 

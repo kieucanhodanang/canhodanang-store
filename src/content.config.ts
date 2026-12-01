@@ -71,6 +71,7 @@ const propertyFields = {
   bedrooms: optionalNumber,
   district: optionalText,
   ward: optionalText,
+  oldWard: optionalText,
   address: optionalText,
   legal: optionalText,
   direction: optionalText,

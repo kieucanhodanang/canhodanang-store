@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Hoa Lư
 price: 7,5 Tỷ
 priceValue: 7500
 area: "72"
 areaValue: 72
-ward: An Hải
+ward: "Sơn Trà"
 frontage: "4"
 roadWidth: 5.5
 interior: Đầy đủ nội thất
@@ -60,6 +60,7 @@ faq:
     answer: "Nhà 2 tầng, 3 phòng ngủ."
   - question: "Nhà có gần Trần Thánh Tông không?"
     answer: "Có, vị trí gần đường Trần Thánh Tông."
+oldWard: "Nại Hiên Đông"
 ---
 Nhà mặt tiền đường Hoa Lư, phường Sơn Trà, diện tích 72m² (4 × 18m), kết cấu 2 tầng, 3 phòng ngủ, đầy đủ nội thất hiện đại. Vị trí gần đường Trần Thánh Tông, khu dân cư hiện hữu, thuận tiện ở lâu dài, kinh doanh hoặc khai thác cho thuê.
 

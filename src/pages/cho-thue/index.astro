@@ -1,5 +1,6 @@
 ---
 import ListingMeta from '../../components/ListingMeta.astro';
+import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -58,7 +59,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
                 const image = imageFor(d);
                 const href = listingUrl(item.rentalType, item.id, d.transaction);
                 return (
-                  <article class="listing-card" data-listing-index={index} data-price={d.priceValue ?? ''} data-monthly-price={d.transaction === 'cho-thue' ? d.priceValue ?? '' : ''} data-district={normalizeArea(d.district || d.ward)} data-link-address={d.address || ''} data-link-ward={d.ward || ''} data-link-district={d.district || ''} data-link-transaction={d.transaction || ''} data-bedrooms={d.bedrooms ?? ''} data-rental-type={item.rentalType} data-area={d.areaValue ?? ''} data-date={d.date ? new Date(d.date).getTime() || 0 : 0} hidden={index >= pageSize}>
+                  <article class="listing-card" data-listing-index={index} data-price={d.priceValue ?? ''} data-monthly-price={d.transaction === 'cho-thue' ? d.priceValue ?? '' : ''} data-district={normalizeArea(d.district || d.ward)} data-link-address={d.address || ''} data-link-ward={d.ward || ''} data-link-old-ward={d.oldWard || ''} data-link-district={d.district || ''} data-link-transaction={d.transaction || ''} data-bedrooms={d.bedrooms ?? ''} data-rental-type={item.rentalType} data-area={d.areaValue ?? ''} data-date={d.date ? new Date(d.date).getTime() || 0 : 0} hidden={index >= pageSize}>
                     <a class="listing-image" href={href} aria-label={`Xem ${d.title}`}>
                       {image ? <img src={image} alt={d.imageAlt || `Căn hộ ${d.title}`} loading="lazy" /> : <div class="image-placeholder" aria-hidden="true">BẤT ĐỘNG SẢN ĐÀ NẴNG</div>}
                       {d.featured && <span class="pin-label">Nổi bật</span>}
@@ -67,7 +68,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
                       <h3><a href={href}>{d.title}</a></h3>
                       <strong class="price">{formatListingPrice(plain(d.price), d.transaction || 'cho-thue', d.priceValue)}</strong>
                       <ListingMeta {...d} kind={item.rentalType} area={d.area || d.areaValue} />
-                      {d.address && <p class="address">{d.address}</p>}
+                      {(d.ward || d.oldWard || d.district) && <p class="address"><ListingLocation data={d} kind={item.rentalType} /></p>}
                       <a class="detail-link" href={href}>Xem chi tiết <span aria-hidden="true">→</span></a>
                     </div>
                   </article>
@@ -110,12 +111,12 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
 
     // Liên kết từ chi tiết: lọc đúng trường, không trộn phường hiện hành và khu vực cũ.
     const linkParams=new URLSearchParams(location.search);
-    const linkKeys=['duong','phuong-hien-tai','khu-vuc','loai','ky-han'];
+    const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han'];
     const linkNorm=VALUE=>String(VALUE||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(duong|phuong|xa|quan|huyen)\s+/,'');
     const linkMatches=CARD=>{
-      const addr=linkNorm(linkParams.get('duong')),ward=linkNorm(linkParams.get('phuong-hien-tai')),district=linkNorm(linkParams.get('khu-vuc'));
+      const addr=linkNorm(linkParams.get('duong')),ward=linkNorm(linkParams.get('phuong-hien-tai')),oldWard=linkNorm(linkParams.get('phuong-cu')),district=linkNorm(linkParams.get('khu-vuc'));
       const actual=linkNorm(CARD.dataset.linkAddress);
-      return (!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
+      return (!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!oldWard||linkNorm(CARD.dataset.linkOldWard)===oldWard)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
       &&(!linkParams.get('loai')||CARD.dataset.rentalType===linkParams.get('loai'))&&(!linkParams.get('ky-han')||CARD.dataset.linkTransaction===linkParams.get('ky-han'));
     };
     const linkBadge=document.createElement('div');
@@ -124,7 +125,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
     linkClear.type='button';linkClear.textContent='Xóa lọc liên kết';linkClear.style.cssText='border:0;background:transparent;color:#80591f;font-weight:700;cursor:pointer;padding:4px';
     linkBadge.append(linkText,linkClear);grid.before(linkBadge);
     const showLinkBadge=()=>{
-      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã'],['khu-vuc','Khu vực'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
+      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã hiện hành'],['phuong-cu','Phường / xã cũ'],['khu-vuc','Quận / khu vực cũ'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
       const vals=labels.flatMap(([k,label])=>{const v=linkParams.get(k);return v?[label+': '+(new Map([['can-ho','Căn hộ'],['nha-dat-tho-cu','Nhà đất'],['cho-thue','Thuê tháng'],['cho-thue-ngay','Thuê ngày']]).get(v)||v)]:[];});
       linkText.textContent=vals.join(' · ');linkBadge.hidden=vals.length===0;linkBadge.style.display=vals.length?'flex':'none';
     };

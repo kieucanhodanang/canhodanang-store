@@ -14,7 +14,7 @@ export function relatedListings<T extends Listing>(current:Listing, entries:read
  const score=(x:Data)=>Number(same(d.project,x.project))*100+Number(same(d.address,x.address))*45+Number(same(d.ward,x.ward))*25+Number(same(d.district,x.district))*12+Number(same(d.apartmentType,x.apartmentType))*8+near(d.priceValue,x.priceValue)*8+near(d.areaValue,x.areaValue)*5+Number(d.bedrooms!=null&&d.bedrooms===x.bedrooms)*3;
  return sortFeaturedFirst(candidates).sort((a,b)=>score(b.data)-score(a.data)).slice(0,limit);
 }
-export function locationFilterUrl(kind:string,transaction:string|undefined|null,field:'duong'|'phuong-hien-tai'|'khu-vuc',value:string):string {
+export function locationFilterUrl(kind:string,transaction:string|undefined|null,field:'duong'|'phuong-hien-tai'|'phuong-cu'|'khu-vuc',value:string):string {
  const rent=transaction==='cho-thue'||transaction==='cho-thue-ngay';
  const params=new URLSearchParams({[field]:value});
  if(rent){params.set('loai',kind);params.set('ky-han',transaction);}

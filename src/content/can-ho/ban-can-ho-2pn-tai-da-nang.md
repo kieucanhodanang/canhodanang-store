@@ -12,8 +12,8 @@ areaValue: 92
 bedrooms: 3
 bathrooms: 2
 areaSlug: son-tra
-district: Sơn Trà
-ward: An Hải
+district: "Sơn Trà"
+ward: "An Hải"
 address: Trần Hưng Đạo, Ngô Quyền, Nguyễn Công Trữ
 legal: Sở Hữu Lâu Dài
 direction: Nam
@@ -35,6 +35,7 @@ updatedAt: 2026-11-08T11:29:00
 status: published
 showOnHome: true
 featured: true
+oldWard: "An Hải"
 ---
 Căn hộ S4.1101 thuộc phân khu Hudson Place, dự án Capital Square Đà Nẵng, là lựa chọn đáng chú ý dành cho khách hàng tìm kiếm căn hộ 3 phòng ngủ tại khu vực ven sông Hàn.
 

@@ -8,13 +8,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Trương Định, Ngô Quyền
 price: 5,9 Tỷ
 priceValue: 5900
 area: "71"
 areaValue: 71
-ward: Mân Thái
+ward: "Sơn Trà"
 frontage: 5,82 m
 roadWidth: 3
 interior: "Đầy đủ nội thất "
@@ -57,6 +57,7 @@ faq:
     answer: "71m², ngang 5,82m."
   - question: "Nhà có gần biển không?"
     answer: "Gần khu vực biển Mân Thái."
+oldWard: "Mân Thái"
 ---
 Bán nhà 2 tầng kiệt Trương Định thông Ngô Quyền và Trần Duy Chiến, Sơn Trà. Diện tích 71m², ngang rộng 5,82m, ô tô vào tận nơi. Nhà kiên cố, có 2 phòng ngủ, phòng làm việc, gần bãi tắm Mân Thái, phù hợp an cư hoặc cho thuê.
 

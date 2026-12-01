@@ -32,13 +32,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Hải Châu
+district: "Hải Châu"
 address: Hoàng Tích Trí
 price: 30 triệu/tháng
 priceValue: 30
 area: "60"
 areaValue: 60
-ward: Hải Châu
+ward: "Hải Châu"
 frontage: "5"
 roadWidth: 5.5
 interior: Đầy đủ, Sang trọng
@@ -65,6 +65,7 @@ date: 2026-11-28T15:06:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Thuận Phước"
 ---
 Cho thuê nhà nguyên căn mặt tiền đường Hoàng Tích Trí, Hải Châu, Đà Nẵng, sở hữu vị trí đắc địa gần sông Hàn và đường 3 Tháng 2. Căn nhà được thiết kế hiện đại, đầy đủ nội thất, phù hợp với gia đình, chuyên gia và khách nước ngoài đang sinh sống, làm việc tại Đà Nẵng.
 

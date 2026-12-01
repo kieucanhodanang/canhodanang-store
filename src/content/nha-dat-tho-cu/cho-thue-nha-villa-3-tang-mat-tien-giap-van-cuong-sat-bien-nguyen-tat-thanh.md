@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Thanh Khê
+district: "Liên Chiểu"
 address: Giáp Văn Cương
 price: 14 triệu/tháng
 priceValue: 14
 area: "75"
 areaValue: 75
-ward: Hòa Khánh
+ward: "Hòa Khánh"
 roadWidth: 5.5
 interior: Đầy đủ nội thất
 floors: 3
@@ -50,6 +50,7 @@ highlightTags:
   - Nhà Mới
   - Hiện Đại
 featuredOrder: 2
+oldWard: "Hòa Minh"
 ---
 Tọa lạc trên đường Giáp Văn Cương, phường Hòa Khánh, Đà Nẵng, căn nhà 3 tầng sở hữu vị trí gần biển Nguyễn Tất Thành, mặt tiền đường rộng 5,5m, thuận tiện di chuyển và sinh hoạt. Nhà được trang bị đầy đủ nội thất hiện đại, không gian rộng thoáng, đặc biệt có sân thượng lớn với tầm nhìn hướng biển.
 

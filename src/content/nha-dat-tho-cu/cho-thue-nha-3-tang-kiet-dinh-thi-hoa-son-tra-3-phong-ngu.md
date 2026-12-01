@@ -8,13 +8,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: kiệt Đinh Thị Hòa
 price: 13 triệu/tháng
 priceValue: 13
 area: "60"
 areaValue: 60
-ward: An Hải
+ward: "An Hải"
 frontage: "5"
 roadWidth: 3
 interior: Đầy đủ nội thất ở ngay
@@ -41,6 +41,7 @@ date: 2026-11-22T08:20:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "An Hải"
 ---
 Cho thuê nhà nguyên căn tại kiệt Đinh Thị Hòa, khu vực Sơn Trà, Đà Nẵng. Ngôi nhà có diện tích đất 60m², mặt ngang rộng 5m, kết cấu 3 tầng với 3 phòng ngủ và 3 nhà vệ sinh, phù hợp cho gia đình hoặc nhóm khách thuê có nhu cầu sinh sống lâu dài.
 

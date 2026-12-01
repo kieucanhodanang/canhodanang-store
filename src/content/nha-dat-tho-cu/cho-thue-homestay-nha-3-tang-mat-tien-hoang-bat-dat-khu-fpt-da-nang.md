@@ -8,13 +8,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Ngũ Hành Sơn
+district: "Ngũ Hành Sơn"
 address: Hoàng Bật Đạt
 price: 15 triệu/tháng
 priceValue: 15
 area: "60"
 areaValue: 60
-ward: FPT Hòa Hải
+ward: "Ngũ Hành Sơn"
 frontage: 4,5m
 roadWidth: 5.5
 interior: Đầy đủ nội thất ở ngay
@@ -47,6 +47,7 @@ date: 2026-11-20T18:37:00
 status: published
 showOnHome: true
 featured: true
+oldWard: "Hòa Hải"
 ---
 Cho thuê nhà nguyên căn 3 tầng mặt tiền đường Hoàng Bật Đạt, khu đô thị FPT, Hòa Hải, Ngũ Hành Sơn, Đà Nẵng. Căn nhà nổi bật với thiết kế hiện đại, nội thất được chăm chút tỉ mỉ, sân thượng đẹp và không gian sống thoáng đãng. Phù hợp để ở lâu dài hoặc kinh doanh homestay.
 

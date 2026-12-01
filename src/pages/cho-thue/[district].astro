@@ -1,5 +1,6 @@
 ---
 import ListingMeta from '../../components/ListingMeta.astro';
+import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -59,7 +60,6 @@ const description = `Cho thuê căn hộ, nhà đất tại ${area.name}, Đà N
           <div class="property-grid" id="property-grid">
             {properties.map((entry, index) => {
               const data = entry.data;
-              const location = [data.ward, data.district].filter(Boolean).join(' · ') || data.address;
               return (
                 <article class="property-card" data-page={Math.floor(index / 12) + 1} data-price={data.priceValue ?? ''} data-monthly-price={data.transaction === 'cho-thue' ? data.priceValue ?? '' : ''} data-bedrooms={data.bedrooms ?? ''} data-rental-type={entry.rentalType} data-area={data.areaValue ?? ''} data-date={data.date ? new Date(data.date).getTime() || 0 : 0} hidden={index >= 12}>
                   <a href={listingUrl(entry.rentalType, entry.id, data.transaction)} class="image-link" aria-label={`Xem ${data.title}`}>
@@ -68,7 +68,7 @@ const description = `Cho thuê căn hộ, nhà đất tại ${area.name}, Đà N
                   </a>
                   <div class="card-content">
                     <h2><a href={listingUrl(entry.rentalType, entry.id, data.transaction)}>{data.title}</a></h2>
-                    {location && <p class="location">📍 {location}</p>}
+                    {(data.ward || data.oldWard || data.district) && <p class="location">📍 <ListingLocation data={data} kind={entry.rentalType} /></p>}
                     <ListingMeta {...data} kind={entry.rentalType} area={data.area || data.areaValue} />
                     <div class="card-footer">
                       <strong class="price">{formatListingPrice(data.price, data.transaction || 'cho-thue', data.priceValue)}</strong>

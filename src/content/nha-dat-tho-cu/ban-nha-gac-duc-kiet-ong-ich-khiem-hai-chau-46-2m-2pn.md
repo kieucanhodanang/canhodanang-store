@@ -7,7 +7,7 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Hải Châu
+district: "Hải Châu"
 address: Ông Ích Khiêm
 price: 3,25 Tỷ
 priceValue: 3250
@@ -57,6 +57,8 @@ faq:
     answer: "2 phòng ngủ."
   - question: "Pháp lý thế nào?"
     answer: "Thông tin sản phẩm ghi nhận sổ chính chủ."
+ward: "Hải Châu"
+oldWard: "Thanh Bình"
 ---
 Nhà gác đúc nằm trong kiệt đường Ông Ích Khiêm, khu vực Hải Châu, Đà Nẵng, có diện tích đất 46,2m², chiều ngang 4,4m và chiều sâu khoảng 10,4m. Bất động sản được bố trí 2 phòng ngủ, không gian sinh hoạt gọn gàng, trang bị một số thiết bị cơ bản phục vụ nhu cầu ở thực.
 

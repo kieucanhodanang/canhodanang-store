@@ -290,7 +290,7 @@ collections:
       value: ngu-hanh-son
     - label: Hải Châu
       value: hai-chau
-  - label: Quận / Khu vực
+  - label: Quận / Khu vực cũ
     name: district
     widget: select
     options: &id030
@@ -312,10 +312,16 @@ collections:
       value: Khu vực khác
     required: false
   - &id020
-    label: Phường / Xã
+    label: Phường / Xã hiện hành
     name: ward
     widget: string
     required: false
+  - &oldWardField
+    label: Phường / Xã cũ
+    name: oldWard
+    widget: string
+    required: false
+    hint: 'Nhập tên địa phương cũ để khách vẫn tìm kiếm được; không nhập kèm tên quận.'
   - label: Địa chỉ bất động sản
     name: address
     widget: string
@@ -1073,7 +1079,7 @@ collections:
   - *id018
   - *priceConfirmedV2
   - *statusConfirmedV2
-  - label: Quận / Khu vực
+  - label: Quận / Khu vực cũ
     name: district
     widget: select
     options: *id030
@@ -1090,6 +1096,7 @@ collections:
     widget: string
   - *id022
   - *id020
+  - *oldWardField
   - label: Mặt tiền (m)
     name: frontage
     widget: string

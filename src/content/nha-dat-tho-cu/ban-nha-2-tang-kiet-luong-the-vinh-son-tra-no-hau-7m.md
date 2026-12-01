@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Lương Thế Vinh, An Hải
 price: 4,98 Tỷ
 priceValue: 4980
 area: "42"
 areaValue: 42
-ward: Sơn Trà
+ward: "An Hải"
 frontage: 5,25m
 roadWidth: 3
 interior: Đầy đủ nội thất
@@ -49,6 +49,7 @@ faq:
     answer: "Ngang trước 5,25m, nở hậu 7m."
   - question: "Pháp lý thế nào?"
     answer: "Thông tin sản phẩm ghi nhận sổ chính chủ."
+oldWard: "An Hải"
 ---
 Nhà 2 tầng nằm trong kiệt đường Lương Thế Vinh, khu vực Sơn Trà, Đà Nẵng, sở hữu diện tích đất 42m² với chiều ngang 5,25m và chiều sâu khoảng 8m. Bất động sản có giá chào bán 4,98 tỷ đồng, phù hợp với người mua tìm kiếm nhà riêng tại khu vực phía Đông sông Hàn, thuận tiện kết nối các tuyến đường trung tâm và khu du lịch biển.
 

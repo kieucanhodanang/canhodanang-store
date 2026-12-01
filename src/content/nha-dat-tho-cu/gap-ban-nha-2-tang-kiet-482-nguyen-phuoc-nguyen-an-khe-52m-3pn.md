@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Thanh Khê
+district: "Thanh Khê"
 address: Nguyễn Phước Nguyên
 price: 3,99 Tỷ
 priceValue: 3990
 area: "52"
 areaValue: 52
-ward: An Khê
+ward: "An Khê"
 frontage: 3,5m
 roadWidth: 3
 interior: Đầy đủ nội thất
@@ -67,6 +67,7 @@ faq:
     answer: "3 phòng ngủ và 2WC."
   - question: "Nhà có gần Trường Chinh không?"
     answer: "Có, kiệt gần khu vực đường Trường Chinh."
+oldWard: "An Khê"
 ---
 Căn nhà 2 tầng xây mới tại kiệt 482 Nguyễn Phước Nguyên, phường An Khê, Đà Nẵng, nổi bật với thiết kế hiện đại, nội thất được hoàn thiện đồng bộ và không gian sinh hoạt sáng thoáng. Diện tích đất 52m², bố trí 3 phòng ngủ, 2 phòng vệ sinh, phù hợp gia đình muốn sở hữu nhà riêng để ổn định cuộc sống lâu dài.
 

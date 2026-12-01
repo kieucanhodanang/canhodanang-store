@@ -8,7 +8,7 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Hải Châu
+district: "Hải Châu"
 address: Thanh Long
 price: 15 triệu/tháng
 priceValue: 15
@@ -49,6 +49,8 @@ highlightTags:
   - Mặt Tiền
   - Nội Thất Đẹp
   - Giá Tốt
+ward: "Hải Châu"
+oldWard: "Thanh Bình"
 ---
 Tọa lạc trên đường Thanh Long, phường Hải Châu, Đà Nẵng, căn nhà 3 tầng sở hữu vị trí mặt tiền thuận tiện, gần biển Nguyễn Tất Thành, khu đô thị Đa Phước và khu vực sông Hàn. Với 4 phòng ngủ, 3 phòng vệ sinh cùng hệ thống nội thất đầy đủ, căn nhà mang đến không gian sinh hoạt tiện nghi cho gia đình muốn thuê nhà nguyên căn tại trung tâm thành phố.
 

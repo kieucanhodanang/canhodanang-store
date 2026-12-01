@@ -15,8 +15,8 @@ areaValue: 92
 bedrooms: 3
 bathrooms: 2
 areaSlug: son-tra
-district: Sơn Trà
-ward: An Hải
+district: "Sơn Trà"
+ward: "An Hải"
 address: Trần Hưng Đạo, Ngô Quyền
 legal: Sở Hữu Lâu Dài
 direction: Nam
@@ -34,6 +34,7 @@ date: 2026-11-08T14:22:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "An Hải"
 ---
 Căn góc S4.1108 thuộc phân khu Hudson Place, dự án Capital Square Đà Nẵng, sở hữu thiết kế 3 phòng ngủ với diện tích 91,4m², ban công hướng Nam và lợi thế tầm nhìn hướng sông Hàn, cầu Rồng, khu vực pháo hoa DIFF cùng biển Đà Nẵng.
 

@@ -14,8 +14,8 @@ areaValue: 64
 bedrooms: 1
 bathrooms: 1
 areaSlug: ngu-hanh-son
-district: Ngũ Hành Sơn
-ward: Hòa Xuân
+district: "Ngũ Hành Sơn"
+ward: "Ngũ Hành Sơn"
 address: KĐT sinh thái Sun Riverpolis, Phường Ngũ Hành Sơn
 legal: Sở Hữu Lâu Dài
 interior: Liền tường
@@ -31,6 +31,7 @@ date: 2026-11-08T17:29:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Hòa Quý"
 ---
 Cơ hội sở hữu căn hộ có sân vườn riêng tại dự án FourS Tower Đà Nẵng với mức giá thanh toán sớm chỉ 2,688 tỷ đồng.
 

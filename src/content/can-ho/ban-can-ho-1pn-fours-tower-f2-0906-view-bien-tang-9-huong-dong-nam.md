@@ -15,7 +15,7 @@ apartmentType: 1PN+
 bedrooms: 1
 bathrooms: 1
 areaSlug: ngu-hanh-son
-district: Ngũ Hành Sơn
+district: "Ngũ Hành Sơn"
 address: KĐT sinh thái Sun Riverpolis, Phường Ngũ Hành Sơn
 legal: Sở Hữu Lâu Dài
 direction: Đông Nam
@@ -35,6 +35,8 @@ date: 2026-11-11T13:21:00
 status: published
 showOnHome: true
 featured: false
+ward: "Ngũ Hành Sơn"
+oldWard: "Hòa Quý"
 ---
 Cơ hội sở hữu căn hộ **1 phòng ngủ mở rộng (1PN+) tại FourS Tower Đà Nẵng**, thuộc khu đô thị sinh thái Sun Riverpolis do Sun Property – thành viên Sun Group phát triển.
 

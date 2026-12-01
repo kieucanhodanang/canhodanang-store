@@ -36,6 +36,7 @@ const searchableListings = listingCollections.flatMap((entries, index) =>
         projectName: projectNames.get(project) || '',
         district: d.district || '',
         ward: d.ward || '',
+        oldWard: d.oldWard || '',
         address: d.address || '',
         url: listingUrl(type, item.id, transaction),
         type,

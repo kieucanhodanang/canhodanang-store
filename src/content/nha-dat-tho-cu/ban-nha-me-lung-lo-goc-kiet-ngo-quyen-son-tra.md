@@ -8,13 +8,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Ngô Quyền
 price: 4,85 Tỷ
 priceValue: 4850
 area: "57,5 "
 areaValue: 58
-ward: An Hải
+ward: "An Hải"
 frontage: 4,5
 roadWidth: 2.5
 interior: Đầy đủ nội thất
@@ -56,6 +56,7 @@ faq:
     answer: "57,5m², 2 phòng ngủ và 2WC."
   - question: "Kiệt thông đường nào?"
     answer: "Thông đường Trần Hưng Đạo theo thông tin sản phẩm."
+oldWard: "An Hải"
 ---
 Nhà mê lửng 1,5 tầng nằm trong kiệt đường Ngô Quyền, khu vực Sơn Trà, Đà Nẵng, sở hữu diện tích đất 57,5m², thiết kế lô góc với không gian thoáng sáng và đầy đủ nội thất. Bất động sản có 2 phòng ngủ, 2 phòng vệ sinh, phù hợp nhu cầu an cư hoặc đầu tư khai thác cho thuê.
 

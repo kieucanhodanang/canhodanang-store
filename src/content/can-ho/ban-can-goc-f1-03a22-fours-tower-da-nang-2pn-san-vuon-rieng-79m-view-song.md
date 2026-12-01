@@ -15,8 +15,8 @@ areaValue: 79
 bedrooms: 2
 bathrooms: 2
 areaSlug: ngu-hanh-son
-district: Ngũ Hành Sơn
-ward: Hòa Xuân
+district: "Ngũ Hành Sơn"
+ward: "Ngũ Hành Sơn"
 address: KĐT sinh thái Sun Riverpolis, Phường Ngũ Hành Sơn
 legal: Sở Hữu Lâu Dài
 interior: Liền tường
@@ -32,6 +32,7 @@ date: 2026-11-08T16:20:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Hòa Quý"
 ---
 Sở hữu không gian sống xanh giữa lòng đô thị với căn góc F1.03A22 thuộc tòa F1, dự án FourS Tower Đà Nẵng. Căn hộ nằm tại tầng 3, thiết kế 2 phòng ngủ, 2 WC, đặc biệt có sân vườn riêng với tổng diện tích căn hộ và sân vườn lên đến 79m².
 

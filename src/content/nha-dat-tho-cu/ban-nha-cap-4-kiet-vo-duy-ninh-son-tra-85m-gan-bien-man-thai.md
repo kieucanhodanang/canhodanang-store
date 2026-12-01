@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Võ Duy Ninh
 price: 4,5 Tỷ
 priceValue: 4500
 area: "85"
 areaValue: 85
-ward: Thọ Quang
+ward: "Sơn Trà"
 frontage: 4,2 m
 roadWidth: 3.5
 interior: Nội thất cơ bản
@@ -51,6 +51,7 @@ faq:
     answer: "Khoảng 50m."
   - question: "Nhà có gần biển không?"
     answer: "Gần khu vực biển Mân Thái."
+oldWard: "Thọ Quang"
 ---
 Nhà cấp 4 kiệt Võ Duy Ninh, phường Sơn Trà, diện tích đất 85m² (ngang 4,2m, dài 20,1m), full thổ cư, sổ đỏ và hoàn công đầy đủ. Cách mặt tiền đường chính khoảng 50m, gần biển Mân Thái, chợ Chiều, chợ Mai và các tiện ích dân sinh. Phù hợp xây nhà mới, an cư hoặc đầu tư khai thác cho thuê gần biển.
 

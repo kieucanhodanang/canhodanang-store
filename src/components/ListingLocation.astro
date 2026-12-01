@@ -1,0 +1,19 @@
+---
+import { locationFilterUrl } from '../utils/relatedListings';
+interface Props {
+  data: { ward?: string | null; oldWard?: string | null; district?: string | null; transaction?: string | null };
+  kind: string;
+}
+const { data, kind } = Astro.props;
+const clean = (value: unknown) => String(value ?? '').trim().replace(/^(?:phường|xã|quận|huyện)\s+/i, '');
+const ward = clean(data.ward);
+const oldWard = clean(data.oldWard);
+const district = clean(data.district);
+const wardLabel = /^xã\s/i.test(String(data.ward ?? '')) ? 'Xã' : 'Phường';
+const url = (field: 'phuong-hien-tai'|'phuong-cu'|'khu-vuc', value: string) => locationFilterUrl(kind, data.transaction, field, value);
+---
+{ward && <a href={url('phuong-hien-tai', ward)} title={wardLabel + ' ' + ward + ' hiện hành'}>{wardLabel} {ward}</a>}{ward && (oldWard || district) ? ' (' : ''}{oldWard && <a href={url('phuong-cu', oldWard)} title={'Phường / xã cũ: ' + oldWard}>{oldWard}</a>}{oldWard && district ? ', ' : ''}{district && <a href={url('khu-vuc', district)} title={'Quận / khu vực cũ: ' + district}>{district}</a>}{ward && (oldWard || district) ? ')' : ''}
+<style>
+  a { color: inherit; font: inherit; text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+</style>

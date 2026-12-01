@@ -46,13 +46,13 @@ transaction: ban
 listingStatus: available
 priceConfirmedAt: 2026-11-30
 listingConfirmedAt: ""
-district: Sơn Trà
+district: "Sơn Trà"
 address: Lương Thế Vinh
 price: 10,6 Tỷ
 priceValue: "10600"
 area: 158,9
 areaValue: "158.9"
-ward: An Hải
+ward: "An Hải"
 frontage: 5,7 m
 roadWidth: 3
 interior: " Đầy đủ nội thất"
@@ -77,6 +77,7 @@ date: 2026-11-30T16:46:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "An Hải"
 ---
 Bán nhà kiệt ô tô thông đường Lương Thế Vinh, khu vực Sơn Trà, Đà Nẵng. Bất động sản sở hữu diện tích đất rộng 158,9m², ngang 5,7m, có nhà ở chính cùng hai phòng trọ cấp 4 phía sau, phù hợp với nhu cầu an cư kết hợp khai thác dòng tiền.
 

@@ -7,11 +7,11 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Hải Châu
+district: "Hải Châu"
 address: Hòa Cường
 price: 8,5 Tỷ
 priceValue: 8500
-ward: Hòa Cường
+ward: "Hòa Cường"
 frontage: 5 m
 roadWidth: 5.5
 interior: Đầy đủ nội thất
@@ -50,6 +50,7 @@ faq:
     answer: "Nhà 3 tầng, 3 phòng ngủ và 4WC."
 area: "88"
 areaValue: 88
+oldWard: "Bình Thuận"
 ---
 ## Nhà Mặt Tiền 3 Tầng Tại Hòa Cường – Vị Trí Thuận Lợi Để Ở Và Kinh Doanh
 

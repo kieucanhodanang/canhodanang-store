@@ -7,13 +7,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Lương Thế Vinh, An Hải
 price: 7,79 Tỷ
 priceValue: 7790
 area: 68m²
 areaValue: 68
-ward: An Hải
+ward: "An Hải"
 frontage: 4,5m
 roadWidth: 5
 interior: Đầy đủ nội thất
@@ -72,6 +72,7 @@ faq:
     answer: "Có jacuzzi và đầy đủ nội thất."
   - question: "Ô tô có vào được không?"
     answer: "Theo thông tin sản phẩm, ô tô có thể vào kiệt."
+oldWard: "An Hải"
 ---
 Nhà 2 tầng phong cách villa mini nằm trong kiệt đường Lương Thế Vinh, khu vực Sơn Trà, Đà Nẵng. Bất động sản sở hữu diện tích đất 68m², thiết kế lô góc hai mặt thoáng, đường ô tô 7 chỗ có thể tiếp cận. Không gian sống được hoàn thiện đầy đủ nội thất, nổi bật với bồn tắm jacuzzi và thiết kế tận dụng ánh sáng tự nhiên.
 

@@ -7,11 +7,11 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Ngũ Hành Sơn
+district: "Ngũ Hành Sơn"
 address: K20
 price: 6,2 Tỷ
 priceValue: 6200
-ward: Ngũ Hành Sơn
+ward: "Ngũ Hành Sơn"
 frontage: 5,7 m
 roadWidth: 5
 interior: Đầy đủ nội thất
@@ -61,6 +61,7 @@ faq:
     answer: "Nhà 2 tầng, 3 phòng ngủ."
 area: "130,4"
 areaValue: 130.4
+oldWard: "Khuê Mỹ"
 ---
 Sở hữu diện tích đất rộng 130,4m², ngang 5,7m và chiều sâu 22,8m, căn nhà 2 tầng tại kiệt ô tô K20, phường Ngũ Hành Sơn, Đà Nẵng là lựa chọn đáng chú ý dành cho khách hàng tìm kiếm nhà ở có sân rộng, công năng đầy đủ và vị trí thuận tiện ngay sau Bệnh viện Phụ sản – Nhi Đà Nẵng.
 

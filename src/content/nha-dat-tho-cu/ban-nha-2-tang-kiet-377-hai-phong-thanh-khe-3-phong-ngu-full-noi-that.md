@@ -40,13 +40,13 @@ transaction: ban
 listingStatus: available
 priceConfirmedAt: 2026-11-30
 listingConfirmedAt: ""
-district: Hải Châu
+district: "Thanh Khê"
 address: Hải Phòng
 price: 3,35 Tỷ
 priceValue: "3350"
 area: "43"
 areaValue: "43"
-ward: Thanh Khê
+ward: "Thanh Khê"
 frontage: 3,7
 roadWidth: 3
 interior: Đầy đủ nội thất
@@ -75,6 +75,7 @@ date: 2026-11-30T14:53:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Tân Chính"
 ---
 Bán nhà 2 tầng kiệt 377 đường Hải Phòng, khu vực trung tâm Thanh Khê, Đà Nẵng. Căn nhà vừa được sơn sửa, thiết kế nội thất hiện đại, sở hữu công năng 3 phòng ngủ, 2 WC và có phòng ngủ ngay tầng trệt.
 

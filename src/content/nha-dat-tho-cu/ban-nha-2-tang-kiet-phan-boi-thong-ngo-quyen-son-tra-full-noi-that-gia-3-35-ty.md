@@ -4,13 +4,13 @@ description: Bán nhà 2 tầng kiệt Phan Bôi thông Ngô Quyền, Sơn Trà,
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Sơn Trà
+district: "Sơn Trà"
 address: Phan Bôi, Ngô Quyền
 price: 3,35 Tỷ
 priceValue: 3350
 area: "36"
 areaValue: 36
-ward: An Hải
+ward: "An Hải"
 frontage: "8"
 roadWidth: 2
 interior: Đầy đủ
@@ -47,6 +47,7 @@ faq:
     answer: "Sổ hồng chính chủ theo thông tin sản phẩm."
 seoTitle: "Bán Nhà 2 Tầng Kiệt Phan Bôi Sơn Trà – 36m², 2PN"
 title: "Bán Nhà 2 Tầng Kiệt Phan Bôi Thông Ngô Quyền, Sơn Trà – Full Nội Thất"
+oldWard: "An Hải"
 ---
 Cơ hội sở hữu căn nhà 2 tầng mới đẹp tại kiệt Phan Bôi, thông ra đường Ngô Quyền, ngay trung tâm quận Sơn Trà, Đà Nẵng. Vị trí thuận tiện di chuyển đến trung tâm thành phố, bãi biển Mỹ Khê và các địa điểm du lịch nổi tiếng. Nhà đã hoàn thiện đầy đủ nội thất, khách mua có thể vào ở ngay hoặc khai thác cho thuê.
 

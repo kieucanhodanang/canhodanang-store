@@ -2,6 +2,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ListingMeta from '../components/ListingMeta.astro';
+import ListingLocation from '../components/ListingLocation.astro';
 import { formatListingPrice } from '../utils/formatListingPrice';
 import { listingUrl } from '../utils/listingUrl';
 import homepage from '../data/homepage.json';
@@ -84,6 +85,7 @@ const searchableListings = listingCollections.flatMap((entries, index) =>
         projectName: projectNames.get(project) || '',
         district: d.district || '',
         ward: d.ward || '',
+        oldWard: d.oldWard || '',
         address: d.address || '',
         url: listingUrl(type, item.id, transaction),
         type,
@@ -245,6 +247,10 @@ const homeCards = (items, type) => items.map(item => ({
   frontage: 'frontage' in item.data ? item.data.frontage : '',
   propertyType: 'propertyType' in item.data ? item.data.propertyType : '',
   place: type === 'can-ho' ? shortAddress(item.data.address, item.data.district) : (item.data.district || item.data.address || 'Đà Nẵng'),
+  ward: item.data.ward,
+  oldWard: item.data.oldWard,
+  district: item.data.district,
+  transaction: item.data.transaction,
   projectName: cleanProjectName(projectNames.get(item.data.project || '') || ''),
   href: listingUrl(type, item.id, item.data.transaction),
   pinned: Boolean(item.data.featured),
@@ -549,7 +555,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
           if (mode === 'cho-thue' && !['cho-thue','cho-thue-ngay'].includes(item.transaction)) return false;
           if (mode === 'nha-dat-tho-cu' && (item.type === 'can-ho' || item.transaction !== 'ban')) return false;
           if (mode === 'can-ho' && (item.type !== 'can-ho' || item.transaction !== 'ban')) return false;
-          const searchableText = normalize([item.title,item.description,item.projectName,item.district,item.ward,item.address,
+          const searchableText = normalize([item.title,item.description,item.projectName,item.district,item.ward,item.oldWard,item.address,
             item.type === 'can-ho' ? 'can ho chung cu' : 'nha dat tho cu',
             item.bedrooms === null ? '' : `${item.bedrooms} phong ngu ${item.bedrooms} pn`].join(' '));
           if (search.tokens.some(token => !searchableText.includes(token))) return false;
@@ -613,13 +619,14 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
               ? `<span class="result-highlight-tags">${badgeLabels.map(tag => `<span class="result-highlight-tag">${escapeHTML(tag)}</span>`).join('')}</span>`
               : '';
             const image = item.image ? `<img class="result-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy" />` : `<span class="result-image result-image-empty" aria-hidden="true">⌂</span>`;
-           const parts = String(item.address || '').split(',').map(v=>v.trim()).filter(Boolean);
-           const street = parts.find(v=>/(?:^|\s)(?:đường|phố|đại lộ|đ\.|street)\s+[\p{L}\d]/iu)
-             || parts.find(v=>/^(?:\d+[\w/-]*\s+)[\p{L}\s]+$/u.test(v) && !/tower|block|tòa|tháp|chung cư/i.test(v)) || '';
-           const district = item.district || parts.find(v=>/^(quận|huyện|q\.)\s/i.test(v)) || '';
-           const place = [...new Set([street || item.address, item.district].filter(Boolean))].join(', ') || item.ward || 'Đà Nẵng';
+            const cleanPlace = value => String(value || '').trim().replace(/^(?:phường|xã|quận|huyện)\s+/i,'');
+            const wardName = cleanPlace(item.ward), oldWardName = cleanPlace(item.oldWard), districtName = cleanPlace(item.district);
+            const wardPrefix = /^xã\s/i.test(String(item.ward || '')) ? 'Xã' : 'Phường';
+            const locationLink = (field,value,label,tooltip) => { const params=new URLSearchParams({[field]:value}); const rent=item.transaction==='cho-thue'||item.transaction==='cho-thue-ngay'; if(rent){params.set('loai',item.type);params.set('ky-han',item.transaction);} const href=(rent?'/cho-thue/':item.type==='can-ho'?'/can-ho/':'/nha-dat-tho-cu/')+'?'+params.toString(); return `<a style="color:inherit;font:inherit;text-decoration:none" href="${escapeHTML(href)}" title="${escapeHTML(tooltip)}">${escapeHTML(label)}</a>`; };
+            const legacy = [oldWardName && locationLink('phuong-cu',oldWardName,oldWardName,'Phường / xã cũ: '+oldWardName),districtName && locationLink('khu-vuc',districtName,districtName,'Quận / khu vực cũ: '+districtName)].filter(Boolean).join(', ');
+            const place = wardName ? locationLink('phuong-hien-tai',wardName,wardPrefix+' '+wardName,wardPrefix+' hiện hành: '+wardName)+(legacy?' ('+legacy+')':'') : legacy;
            const projectLine = item.type === 'can-ho' && item.projectName ? `<strong class="result-project">${escapeHTML(String(item.projectName).replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim())}</strong>` : '';
-           const locationLine = place ? `<span class="result-place">${projectLine ? ", " : ""}${escapeHTML(place)}</span>` : '';
+            const locationLine = place ? `<span class="result-place">${projectLine ? ', ' : ''}${place}</span>` : '';
            // Ngày đăng thực tế từ CMS, không dùng ngày hiện tại khi thiếu dữ liệu.
            const publishedDate = Number(item.publishedAt) > 0 && Number.isFinite(Number(item.publishedAt))
              ? new Date(Number(item.publishedAt)) : null;
@@ -763,8 +770,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
             <div class="cardbody home-listing-body">
               <div class="home-listing-address">
                 {item.projectName && <strong class="home-listing-project">{item.projectName}</strong>}
-                {item.projectName && item.place && <span class="address-comma">, </span>}
-                {item.place && <span class="location">{item.place}</span>}
+                {item.projectName && (item.ward || item.oldWard || item.district) && <span class="address-comma">, </span>}
+                {(item.ward || item.oldWard || item.district) && <span class="location"><ListingLocation data={item} kind={item.kind} /></span>}
               </div>
               <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
               <div class="home-listing-facts">
@@ -855,7 +862,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
               )}
             </a>
             <div class="cardbody home-listing-body">
-              <span class="location">⌖ {item.place}</span>
+              <span class="location">⌖ <ListingLocation data={item} kind={item.kind} /></span>
               <h3><a href={item.href}>{item.title}</a></h3>
               <strong class="home-listing-price">{item.price}</strong>
               <ListingMeta {...item} />
@@ -929,8 +936,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
             <div class="cardbody home-listing-body">
               <div class="home-listing-address">
                 {item.projectName && <strong class="home-listing-project">{item.projectName}</strong>}
-                {item.projectName && item.place && <span class="address-comma">, </span>}
-                {item.place && <span class="location">{item.place}</span>}
+                {item.projectName && (item.ward || item.oldWard || item.district) && <span class="address-comma">, </span>}
+                {(item.ward || item.oldWard || item.district) && <span class="location"><ListingLocation data={item} kind={item.kind} /></span>}
               </div>
               <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
               <div class="home-listing-facts">

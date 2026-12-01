@@ -34,13 +34,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Hải Châu
+district: "Hải Châu"
 address: Núi Thành
 price: 13 triệu/tháng
 priceValue: 13
 area: "50"
 areaValue: 50
-ward: Hòa Cường
+ward: "Hòa Cường"
 frontage: 4,5
 roadWidth: 7.5
 interior: Đầy đủ nội thất
@@ -68,6 +68,7 @@ date: 2026-11-28T13:25:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Hòa Cường"
 ---
 Cho thuê nhà 2 tầng kiệt Núi Thành, Hải Châu, Đà Nẵng, diện tích 50m², chiều ngang 4,5m, thiết kế hiện đại với 2 phòng ngủ và 2 phòng vệ sinh. Căn nhà được trang bị đầy đủ nội thất, sở hữu không gian thông tầng đẹp mắt, phù hợp với gia đình nhỏ, người đi làm và khách nước ngoài.
 

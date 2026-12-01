@@ -34,13 +34,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: Ngũ Hành Sơn
+district: "Ngũ Hành Sơn"
 address: Mỹ Đa Tây 6
 price: 19 triệu/tháng
 priceValue: 19
 area: "100"
 areaValue: 100
-ward: Ngũ Hành Sơn
+ward: "Ngũ Hành Sơn"
 frontage: "5"
 roadWidth: 7.5
 interior: Đầy đủ nội thất
@@ -66,6 +66,7 @@ date: 2026-11-28T13:47:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Khuê Mỹ"
 ---
 Cho thuê nhà mặt tiền 3 tầng đường Mỹ Đa Tây 6, khu đô thị Nam Việt Á, Ngũ Hành Sơn, Đà Nẵng. Căn nhà có diện tích 100m², ngang 5m, đường rộng 7,5m, vỉa hè 4m, cách sông Hàn chỉ 100m. Công năng gồm 3 phòng ngủ, 3 phòng vệ sinh, sân trước, ban công và nội thất cơ bản. Nhà hiện đang trống, có thể dọn vào ở ngay, giá thuê có thể thương lượng trực tiếp với chủ nhà.
 

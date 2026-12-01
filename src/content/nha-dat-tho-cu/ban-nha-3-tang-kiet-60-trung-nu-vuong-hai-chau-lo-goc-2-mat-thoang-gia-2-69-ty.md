@@ -4,13 +4,13 @@ description: Bán nhà 3 tầng kiệt 60 Trưng Nữ Vương, Hải Châu, Đà
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Hải Châu
+district: "Hải Châu"
 address: K60 Trưng Nữ Vương, Hải Châu
 price: 2,69 Tỷ
 priceValue: 2690
 area: "41"
 areaValue: 41
-ward: Hải Châu
+ward: "Hải Châu"
 roadWidth: "3"
 interior: Đầy đủ
 legal: Sổ hồng chính chủ
@@ -45,6 +45,7 @@ faq:
     answer: "Nhà đã có đầy đủ nội thất theo thông tin sản phẩm."
 seoTitle: "Bán Nhà 3 Tầng Kiệt Trưng Nữ Vương Hải Châu – Lô Góc"
 title: "Bán Nhà 3 Tầng Kiệt 60 Trưng Nữ Vương, Hải Châu – Lô Góc 2 Mặt Thoáng"
+oldWard: "Bình Hiên"
 ---
 Cơ hội sở hữu nhà 3 tầng tại kiệt 60 Trưng Nữ Vương, quận Hải Châu, Đà Nẵng với mức giá chỉ **2,69 tỷ đồng**. Ngôi nhà nằm ở vị trí lô góc, có 2 mặt thoáng, kết cấu kiên cố, đầy đủ nội thất và có thể vào ở ngay.
 

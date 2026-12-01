@@ -35,13 +35,13 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: Thanh Khê
+district: "Thanh Khê"
 address: Trần Cao Vân
 price: 4,45 Tỷ
 priceValue: 4450
 area: "59.8"
 areaValue: 59.8
-ward: Thanh Khê
+ward: "Thanh Khê"
 frontage: 7,55 m
 roadWidth: 10.5
 interior: Đầy đủ, cao cấp
@@ -65,6 +65,7 @@ date: 2026-11-28T14:48:00
 status: published
 showOnHome: true
 featured: false
+oldWard: "Xuân Hà"
 ---
 Căn nhà 2 tầng đường Trần Cao Vân, khu vực Thanh Khê, Đà Nẵng sở hữu chiều ngang ấn tượng 7,55m, không gian sống hiện đại cùng lợi thế vị trí gần biển Nguyễn Tất Thành. Đây là lựa chọn đáng cân nhắc dành cho khách hàng đang tìm mua nhà gần biển Đà Nẵng trong phân khúc từ 4–5 tỷ đồng.
 
