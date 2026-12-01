@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PropertyDetail from '../../components/PropertyDetail.astro';
+import RelatedProperties from '../../components/RelatedProperties.astro';
+import { relatedListings } from '../../utils/relatedListings';
 import { listingUrl } from '../../utils/listingUrl';
 import { getCollection, render } from 'astro:content';
 
@@ -18,6 +20,8 @@ const project = data.project
   ? (await getCollection('du-an')).find(item => item.id === data.project && item.data.status === 'published')
   : undefined;
 const activeLand = (await getCollection('nha-dat-tho-cu')).filter(item => item.data.status === 'published' && item.data.listingStatus === 'available' && item.data.transaction === 'ban' && !item.data.project);
+const relatedLand = relatedListings(entry, await getCollection('nha-dat-tho-cu'));
+const relatedNews = data.project ? (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && (item.data.project === data.project || (item.data.relatedProjects ?? []).includes(data.project))).sort((a,b)=>Number(b.data.date??0)-Number(a.data.date??0)).slice(0,3) : [];
 const allowedWards = [
   { name: 'Sơn Trà', slug: 'Son Tra' },
   { name: 'Hải Châu', slug: 'Hai Chau' },
@@ -115,6 +119,7 @@ const jsonLd = JSON.stringify([propertySchema, breadcrumbSchema]).replace(/</g, 
             <Content />
           </PropertyDetail>
           {project && <aside class="linked-project"><h2>Sản phẩm thuộc dự án</h2><a href={categoryHref}>{project.data.title} →</a><p>{project.data.location}</p></aside>}
+          <RelatedProperties kind="nha-dat-tho-cu" items={relatedLand} district={data.district} transaction={data.transaction} news={relatedNews} />
         </main>
         <aside class="property-sidebar" aria-label="Tư vấn và nhà đất theo phường">
           <section class="consultant-card">

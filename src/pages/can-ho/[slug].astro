@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import PropertyDetail from '../../components/PropertyDetail.astro';
+import RelatedProperties from '../../components/RelatedProperties.astro';
+import { relatedListings } from '../../utils/relatedListings';
 import { listingUrl } from '../../utils/listingUrl';
 import { getCollection, render } from 'astro:content';
 import { sortFeaturedFirst } from '../../utils/listingSort';
@@ -122,24 +124,8 @@ const linkedProject = !region && data.project
   : undefined;
 const projectName = linkedProject?.data.title || (data.project || '');
 const normalizeRelatedDistrict = (value: unknown) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
-const apartmentCandidates = !region && entry
-  ? (await getCollection('can-ho')).filter(item =>
-      item.id !== entry.id
-      && item.data.status !== 'draft'
-      && item.data.listingStatus === 'available'
-      && item.data.transaction === data.transaction
-      && (
-        (Boolean(data.project) && item.data.project === data.project)
-        || (Boolean(data.district) && normalizeRelatedDistrict(item.data.district) === normalizeRelatedDistrict(data.district))
-      )
-    )
-  : [];
-const relatedApartments = sortFeaturedFirst(apartmentCandidates)
-  .sort((a, b) =>
-    Number(Boolean(data.project && b.data.project === data.project))
-    - Number(Boolean(data.project && a.data.project === data.project))
-  )
-  .slice(0, 6);
+const relatedApartments = !region && entry ? relatedListings(entry, await getCollection('can-ho')) : [];
+const relatedNews = data.project ? (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && (item.data.project === data.project || (item.data.relatedProjects ?? []).includes(data.project))).sort((a,b)=>Number(b.data.date??0)-Number(a.data.date??0)).slice(0,3) : [];
 
 const saleApartmentsForSidebar = !region ? (await getCollection('can-ho')).filter(item =>
   item.data.status === 'published' && item.data.listingStatus === 'available' && item.data.transaction === 'ban'
@@ -322,24 +308,7 @@ const schema = {
           </PropertyDetail>
 
       {linkedProject && <aside class="linked-project"><h2>Dự án liên quan</h2><a href={`/du-an/${linkedProject.id}/`}>{linkedProject.data.title} →</a><p>{linkedProject.data.location}</p></aside>}
-      {relatedApartments.length > 0 && <section class="similar-apartments" aria-label="Căn hộ tương tự">
-        <h2>Căn hộ tương tự</h2>
-        <div class="similar-grid">{relatedApartments.map(item => <article class="similar-card">
-          <a class="similar-image" href={listingUrl('can-ho', item.id, item.data.transaction)}>
-            {item.data.image && <img src={item.data.image} alt={item.data.imageAlt || item.data.title} loading="lazy" decoding="async" />}
-          </a>
-          <div class="similar-info">
-            <p class="similar-location">{[item.data.ward, item.data.district].filter(Boolean).join(' · ')}</p>
-            <h3><a href={listingUrl('can-ho', item.id, item.data.transaction)}>{item.data.title}</a></h3>
-            <div class="similar-facts">
-              <strong>{formatListingPrice(item.data.price, item.data.transaction, item.data.priceValue)}</strong>
-              {formatRegionArea(item.data.area, item.data.areaValue) && <span>{formatRegionArea(item.data.area, item.data.areaValue)}</span>}
-              {item.data.bedrooms != null && <span>{item.data.bedrooms} PN</span>}
-            </div>
-            <a class="similar-detail" href={listingUrl('can-ho', item.id, item.data.transaction)}>Xem chi tiết →</a>
-          </div>
-        </article>)}</div>
-      </section>}
+      <RelatedProperties kind="can-ho" items={relatedApartments} district={data.district} transaction={data.transaction} news={relatedNews} />
       <p class="back-link"><a href={isRent ? "/cho-thue/" : "/can-ho/"}>{isRent ? "← Xem tất cả bất động sản cho thuê" : "← Xem các căn hộ khác"}</a></p>
         </div>
         <aside class="property-sidebar" aria-label="Tư vấn và danh mục căn hộ">

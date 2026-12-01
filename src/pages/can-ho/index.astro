@@ -91,7 +91,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
                 const image = imageFor(d);
                 const href = `/can-ho/${item.id}/`;
                 return (
-                  <article class="listing-card" data-listing-index={index} data-keywords={[d.title,d.description,d.project,d.project ? projectNames.get(d.project) : '',d.district,d.ward,d.address,d.price,d.priceValue != null ? `${d.priceValue} triệu` : ''].filter(Boolean).join(' ').toLocaleLowerCase('vi')} data-district={(d.district || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim()} data-price={d.priceValue ?? ''} data-area={d.areaValue ?? ''} data-project={d.project || ''} data-bedrooms={d.bedrooms ?? ''} data-date={d.date ? new Date(d.date).getTime() || 0 : 0} hidden={index >= pageSize}>
+                  <article class="listing-card" data-listing-index={index} data-keywords={[d.title,d.description,d.project,d.project ? projectNames.get(d.project) : '',d.district,d.ward,d.address,d.price,d.priceValue != null ? `${d.priceValue} triệu` : ''].filter(Boolean).join(' ').toLocaleLowerCase('vi')} data-district={(d.district || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim()} data-link-address={d.address || ''} data-link-ward={d.ward || ''} data-link-district={d.district || ''} data-price={d.priceValue ?? ''} data-area={d.areaValue ?? ''} data-project={d.project || ''} data-bedrooms={d.bedrooms ?? ''} data-date={d.date ? new Date(d.date).getTime() || 0 : 0} hidden={index >= pageSize}>
                     <a class="listing-image" href={href} aria-label={`Xem căn hộ ${d.title}`}>
                       {image ? <img src={image} alt={d.imageAlt || `Căn hộ ${d.title}`} loading="lazy" /> : <div class="image-placeholder" aria-hidden="true">CĂN HỘ ĐÀ NẴNG</div>}
                       {d.featured && <span class="pin-label">Nổi bật</span>}
@@ -142,6 +142,31 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
     const count = document.getElementById('result-count');
     const sort = document.getElementById('sort-listings');
     const originalOrder = new Map(cards.map((card,index) => [card,index]));
+
+    // Liên kết từ chi tiết: lọc đúng trường, không trộn phường hiện hành và khu vực cũ.
+    const linkParams=new URLSearchParams(location.search);
+    const linkKeys=['duong','phuong-hien-tai','khu-vuc','loai','ky-han'];
+    const linkNorm=VALUE=>String(VALUE||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(duong|phuong|xa|quan|huyen)\s+/,'');
+    const linkMatches=CARD=>{
+      const addr=linkNorm(linkParams.get('duong')),ward=linkNorm(linkParams.get('phuong-hien-tai')),district=linkNorm(linkParams.get('khu-vuc'));
+      const actual=linkNorm(CARD.dataset.linkAddress);
+      return (!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
+      ;
+    };
+    const linkBadge=document.createElement('div');
+    linkBadge.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;border:1px solid #dce6ef;border-radius:8px;background:#f2f6fa;color:#173b60;font-size:14px';
+    const linkText=document.createElement('span'),linkClear=document.createElement('button');
+    linkClear.type='button';linkClear.textContent='Xóa lọc liên kết';linkClear.style.cssText='border:0;background:transparent;color:#80591f;font-weight:700;cursor:pointer;padding:4px';
+    linkBadge.append(linkText,linkClear);grid.before(linkBadge);
+    const showLinkBadge=()=>{
+      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã'],['khu-vuc','Khu vực'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
+      const vals=labels.flatMap(([k,label])=>{const v=linkParams.get(k);return v?[label+': '+(new Map([['can-ho','Căn hộ'],['nha-dat-tho-cu','Nhà đất'],['cho-thue','Thuê tháng'],['cho-thue-ngay','Thuê ngày']]).get(v)||v)]:[];});
+      linkText.textContent=vals.join(' · ');linkBadge.hidden=vals.length===0;linkBadge.style.display=vals.length?'flex':'none';
+    };
+    const clearLinkFilters=()=>{const url=new URL(location.href);linkKeys.forEach(k=>{linkParams.delete(k);url.searchParams.delete(k);});history.replaceState(null,'',url);showLinkBadge();};
+    linkClear.addEventListener('click',()=>{clearLinkFilters();apply();});
+    showLinkBadge();
+
     const cardNumber = (card,key) => { const v=card.dataset[key];return v === undefined || v === '' ? null : Number(v); };
 
     const empty = document.getElementById('empty-filter');
@@ -225,7 +250,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
     };
     const apply = (resetPage=true) => {
       const q=norm(keyword.value),district=chosen('district'),price=chosen('price'),area=chosen('area'),bedrooms=chosen('bedrooms'),proj=project.value;
-      filtered=cards.filter(card => matchesKeyword(card,q) && (!district||clean(card.dataset.district).includes(district)) && within(card.dataset.price,price) && within(card.dataset.area,area) && (!bedrooms || (bedrooms === '4+' ? Number(card.dataset.bedrooms) >= 4 : card.dataset.bedrooms === bedrooms)) && (!proj||card.dataset.project===proj));
+      filtered=cards.filter(card => linkMatches(card) && matchesKeyword(card,q) && (!district||clean(card.dataset.district).includes(district)) && within(card.dataset.price,price) && within(card.dataset.area,area) && (!bedrooms || (bedrooms === '4+' ? Number(card.dataset.bedrooms) >= 4 : card.dataset.bedrooms === bedrooms)) && (!proj||card.dataset.project===proj));
       const sortMode = sort?.value || 'default';
       filtered.sort((left,right) => {
         if (sortMode === 'newest') return (cardNumber(right,'date') || 0)-(cardNumber(left,'date') || 0) || originalOrder.get(left)-originalOrder.get(right);
@@ -268,7 +293,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
     document.querySelector('.quick-clear-mobile')?.addEventListener('click',()=>document.getElementById('reset-filters')?.click());
     loadMore?.addEventListener('click',()=>{mobileLimit+=20;render();});
     matchMedia('(max-width:760px)').addEventListener('change',()=>{mobileLimit=20;render();});
-    document.getElementById('reset-filters').addEventListener('click',()=>{form.reset();filterBox.querySelectorAll('input[type=radio][value=""]').forEach(x=>x.checked=true);project.value='';updateProjectOptions();syncQuickFromSidebar();apply();});
+    document.getElementById('reset-filters').addEventListener('click',()=>{clearLinkFilters();form.reset();filterBox.querySelectorAll('input[type=radio][value=""]').forEach(x=>x.checked=true);project.value='';updateProjectOptions();syncQuickFromSidebar();apply();});
     pagination.querySelector('[data-action="prev"]').addEventListener('click',()=>go(page-1));
     pagination.querySelector('[data-action="next"]').addEventListener('click',()=>go(page+1));
     addEventListener('popstate',()=>{page=readPage();render();});

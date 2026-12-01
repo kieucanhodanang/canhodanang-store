@@ -67,7 +67,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
               const wardOrDistrict = String(data.ward || data.district || '').trim();
               const location = [street, wardOrDistrict && !street.toLocaleLowerCase('vi').includes(wardOrDistrict.toLocaleLowerCase('vi')) ? wardOrDistrict : ''].filter(Boolean).join(', ');
               return (
-                <article class="property-card" data-keywords={[data.title,data.description,data.address,data.district,data.ward].filter(Boolean).join(' ')} data-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
+                <article class="property-card" data-keywords={[data.title,data.description,data.address,data.district,data.ward].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
                   <a href={`/nha-dat-tho-cu/${entry.id}/`} class="image-link" aria-label={`Xem ${data.title}`}>
                     <img src={data.image} alt={data.imageAlt || data.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
                     {data.featured && <span class="featured-tag">Nổi bật</span>}
@@ -118,6 +118,31 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
     const sort = document.querySelector<HTMLSelectElement>('#sort-listings');
     const grid = document.querySelector<HTMLElement>('#property-grid');
     const originalOrder = new Map(cards.map((card,index) => [card,index]));
+
+    // Liên kết từ chi tiết: lọc đúng trường, không trộn phường hiện hành và khu vực cũ.
+    const linkParams=new URLSearchParams(location.search);
+    const linkKeys=['duong','phuong-hien-tai','khu-vuc','loai','ky-han'];
+    const linkNorm=(VALUE:unknown)=>String(VALUE||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(duong|phuong|xa|quan|huyen)\s+/,'');
+    const linkMatches=(CARD:HTMLElement)=>{
+      const addr=linkNorm(linkParams.get('duong')),ward=linkNorm(linkParams.get('phuong-hien-tai')),district=linkNorm(linkParams.get('khu-vuc'));
+      const actual=linkNorm(CARD.dataset.linkAddress);
+      return (!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
+      ;
+    };
+    const linkBadge=document.createElement('div');
+    linkBadge.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;border:1px solid #dce6ef;border-radius:8px;background:#f2f6fa;color:#173b60;font-size:14px';
+    const linkText=document.createElement('span'),linkClear=document.createElement('button');
+    linkClear.type='button';linkClear.textContent='Xóa lọc liên kết';linkClear.style.cssText='border:0;background:transparent;color:#80591f;font-weight:700;cursor:pointer;padding:4px';
+    linkBadge.append(linkText,linkClear);grid?.before(linkBadge);
+    const showLinkBadge=()=>{
+      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã'],['khu-vuc','Khu vực'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
+      const vals=labels.flatMap(([k,label])=>{const v=linkParams.get(k);return v?[label+': '+(new Map([['can-ho','Căn hộ'],['nha-dat-tho-cu','Nhà đất'],['cho-thue','Thuê tháng'],['cho-thue-ngay','Thuê ngày']]).get(v)||v)]:[];});
+      linkText.textContent=vals.join(' · ');linkBadge.hidden=vals.length===0;linkBadge.style.display=vals.length?'flex':'none';
+    };
+    const clearLinkFilters=()=>{const url=new URL(location.href);linkKeys.forEach(k=>{linkParams.delete(k);url.searchParams.delete(k);});history.replaceState(null,'',url);showLinkBadge();};
+    linkClear.addEventListener('click',()=>{clearLinkFilters();render();});
+    showLinkBadge();
+
     const numeric = (card: HTMLElement,key: string) => { const v=card.dataset[key as keyof DOMStringMap];return v === undefined || v === '' ? null : Number(v); };
     const pagination = document.querySelector<HTMLElement>('#pagination');
     const previous = pagination?.querySelector<HTMLButtonElement>('[data-action="previous"]');
@@ -149,6 +174,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
       const selectedBedrooms = selected('bedrooms') || bedrooms?.value || '';
       const selectedFloors = selected('floors') || floors?.value || '';
       const matches = cards.filter(card => {
+        if (!linkMatches(card)) return false;
         const searchable = normalize(card.dataset.keywords || '');
         if (tokens.some(token => !searchable.includes(token))) return false;
         if (selectedArea && !normalize([card.dataset.district,card.dataset.ward].join(' ')).includes(selectedArea)) return false;
@@ -197,6 +223,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
       render();
     }));
     document.querySelector('#clear-search')?.addEventListener('click', () => {
+      clearLinkFilters();
       if (keyword) keyword.value = '';
       if (area) area.value = '';
       if (price) price.value = '';
