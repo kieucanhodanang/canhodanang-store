@@ -70,6 +70,12 @@ const regionGuides: Record<string, { intro: string; highlights: string[]; advice
   }
 };
 const regionGuide = region ? regionGuides[region.slug] : undefined;
+const regionHeadings: Record<string, string> = {
+  'son-tra': 'Kết nối ven biển và trung tâm từ Sơn Trà',
+  'hai-chau': 'Sinh hoạt và di chuyển tại trung tâm Hải Châu',
+  'thanh-khe': 'Tìm căn hộ gần khu dân cư Thanh Khê',
+  'ngu-hanh-son': 'Lựa chọn dự án phía nam và ven biển Ngũ Hành Sơn',
+};
 const regionProjects = region ? await getCollection('du-an') : [];
 const regionProjectNames = new Map(regionProjects.map(project => [project.id, project.data.title]));
 const areaSlugs=[{name:'Sơn Trà',slug:'son-tra'},{name:'Hải Châu',slug:'hai-chau'},{name:'Thanh Khê',slug:'thanh-khe'},{name:'Ngũ Hành Sơn',slug:'ngu-hanh-son'}];
@@ -277,7 +283,7 @@ const schema = {
         )}
         {regionGuide && (
           <section class="region-seo-content" aria-label={`Hướng dẫn tìm căn hộ ${region.name}`}>
-            <h2>{({'son-tra':'Kết nối ven biển và trung tâm từ Sơn Trà','hai-chau':'Sinh hoạt và di chuyển tại trung tâm Hải Châu','thanh-khe':'Tìm căn hộ gần khu dân cư Thanh Khê','ngu-hanh-son':'Lựa chọn dự án phía nam và ven biển Ngũ Hành Sơn'} as Record<string,string>)[region.slug]}</h2>
+            <h2>{regionHeadings[region.slug]}</h2>
             <p>{regionGuide.intro}</p>
             <h2>Những điều cần kiểm tra trước khi giao dịch</h2>
             <ul>{regionGuide.highlights.map((highlight) => <li>{highlight}</li>)}</ul>
