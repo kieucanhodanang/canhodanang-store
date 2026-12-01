@@ -1,0 +1,82 @@
+---
+interface History { date?: Date | null; price?: string | null; value?: number | null; note?: string | null }
+interface Market { area?: string | null; month?: string | null; kind?: 'house' | 'land' | 'apartment' | null; group?: string | null; min?: number | null; max?: number | null; samples?: number | null; source?: string | null; sourceUrl?: string | null; note?: string | null }
+interface Props { history?: History[] | null; market?: Market[] | null; transaction: string; currentPrice: string; currentValue?: number | null; confirmedAt?: Date | null }
+const {history, market, transaction, currentPrice, currentValue, confirmedAt} = Astro.props;
+const positive = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0;
+const day = (d?: Date | null) => d instanceof Date && Number.isFinite(d.getTime()) ? d.toISOString().slice(0,10) : '';
+const fmtDay = (s: string) => s.split('-').reverse().join('/');
+const fmtMonth = (s: string) => s.slice(5)+'/'+s.slice(0,4);
+const fmt = (n: number) => new Intl.NumberFormat('vi-VN',{maximumFractionDigits: 3}).format(n);
+const suffix = transaction === 'ban' ? '' : transaction === 'cho-thue-ngay' ? '/ngày' : '/tháng';
+const money = (n: number) => transaction === 'ban' && n >= 1000 ? fmt(n/1000)+' tỷ' : fmt(n)+' triệu'+suffix;
+const marketUnit = transaction === 'ban' ? 'triệu/m²' : 'triệu'+suffix;
+const kindLabels = {house:'Nhà', land:'Đất', apartment:'Căn hộ'};
+const historyRows = (history ?? []).flatMap(h => {
+  const date=day(h.date);
+  return date && positive(h.value) ? [{date,value:h.value,price:h.price?.trim() || money(h.value),note:h.note?.trim() || '',current:false}] : [];
+}).sort((a,b)=>a.date.localeCompare(b.date));
+const currentDate=day(confirmedAt);
+const first=historyRows[0];
+const currentIsComparable=!!first && positive(currentValue) && (!currentDate || currentDate>=first.date);
+const change=currentIsComparable ? Number(currentValue)-first.value : null;
+const historyChart=historyRows.slice();
+if(first && currentDate && positive(currentValue) && currentDate>=historyRows[historyRows.length-1].date && !historyRows.some(h=>h.date===currentDate&&h.value===currentValue)) historyChart.push({date:currentDate,value:currentValue,price:currentPrice,note:'Giá hiện tại đã xác nhận',current:true});
+const marketRows=(market??[]).flatMap(m=>{
+  const area=m.area?.trim(),month=m.month?.trim(),group=m.group?.trim(),source=m.source?.trim(),kind=m.kind;
+  if(!area||!month||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!group||!source||!kind||!positive(m.min)||!positive(m.max)||m.max<m.min||!positive(m.samples)||!Number.isInteger(m.samples))return [];
+  let sourceUrl='';try{const url=new URL(m.sourceUrl||'');if(url.protocol==='https:')sourceUrl=url.href;}catch{}
+  return [{area,month,group,kind,min:m.min,max:m.max,samples:m.samples,source,sourceUrl,note:m.note?.trim()||''}];
+}).sort((a,b)=>b.month.localeCompare(a.month)||a.area.localeCompare(b.area,'vi')||a.kind.localeCompare(b.kind)||a.group.localeCompare(b.group,'vi'));
+const grouped=new Map<string,typeof marketRows>();
+for(const r of marketRows){const key=JSON.stringify([r.area.toLocaleLowerCase('vi'),r.kind,r.group.toLocaleLowerCase('vi')]);const list=grouped.get(key)||[];list.push(r);grouped.set(key,list);}
+const trendGroups=[...grouped.values()].map(rows=>{
+  // Do not average conflicting observations from the same month: show all in table,
+  // and omit ambiguous months from the chart.
+  const counts=new Map<string,number>();for(const r of rows)counts.set(r.month,(counts.get(r.month)||0)+1);
+  return rows.filter(r=>counts.get(r.month)===1).sort((a,b)=>a.month.localeCompare(b.month));
+}).filter(rows=>rows.length>=2);
+const W=680,H=180,L=66,R=20,T=20,B=38;
+const scale=(values:number[])=>{
+  const min=Math.min(...values),max=Math.max(...values),pad=Math.max((max-min)*.15,max*.035,.001);
+  const lo=Math.max(0,min-pad),hi=max+pad;
+  return {y:(n:number)=>T+(hi-n)/(hi-lo)*(H-T-B),ticks:[lo,(lo+hi)/2,hi]};
+};
+const historyScale=historyChart.length>=2?scale(historyChart.map(r=>r.value)):null;
+const historyX=(i:number)=>L+i*(W-L-R)/Math.max(1,historyChart.length-1);
+const monthIndex=(s:string)=>Number(s.slice(0,4))*12+Number(s.slice(5));
+---
+{historyRows.length>0 && <section class="price-data">
+  <h2>Lịch sử điều chỉnh giá</h2>
+  <p class="muted">Các mức giá chào đã ghi nhận; không phải giá giao dịch thực tế.</p>
+  <div class="price-summary"><div><span>Giá hiện tại</span><strong>{currentPrice}</strong>{currentDate&&<small>Xác nhận: {fmtDay(currentDate)}</small>}</div>{change!==null&&<div><span>So với mốc đầu tiên</span><strong class:list={[change<0?'decrease':change>0?'increase':'']}>{change<0?'Giảm ':change>0?'Tăng ':'Không đổi '}{money(Math.abs(change))}</strong><small>{change!==0?fmt(Math.abs(change)/first.value*100)+'%':''}</small></div>}</div>
+  {historyScale&&<figure class="price-chart"><svg viewBox={ '0 0 '+W+' '+H } role="img" aria-label="Biểu đồ các mốc giá chào đã ghi nhận">
+    {historyScale.ticks.map(v=><g><line x1={L} x2={W-R} y1={historyScale.y(v)} y2={historyScale.y(v)} stroke="#dbe4eb"/><text x={L-7} y={historyScale.y(v)+4} text-anchor="end">{fmt(v)}</text></g>)}
+    <polyline points={historyChart.map((r,i)=>historyX(i)+','+historyScale.y(r.value)).join(' ')} fill="none" stroke="#185d8c" stroke-width="2.5"/>
+    {historyChart.map((r,i)=><circle cx={historyX(i)} cy={historyScale.y(r.value)} r="4.5" fill="#185d8c"><title>{fmtDay(r.date)}: {money(r.value)}</title></circle>)}
+    <text x={L} y={H-10}>{fmtDay(historyChart[0].date)}</text><text x={W-R} y={H-10} text-anchor="end">{fmtDay(historyChart[historyChart.length-1].date)}</text>
+  </svg><figcaption>Đơn vị: triệu đồng{suffix}. Trục ngang theo thứ tự mốc ghi nhận, không phải khoảng cách ngày thực tế.</figcaption></figure>}
+  <div class="table-scroll"><table><thead><tr><th>Ngày ghi nhận</th><th>Giá chào</th><th>Thay đổi so với mốc trước</th><th>Ghi chú</th></tr></thead><tbody>
+    {historyRows.map((r,i)=><tr><td>{fmtDay(r.date)}</td><td>{r.price}</td><td>{i===0?'—':r.value===historyRows[i-1].value?'Không đổi':(r.value<historyRows[i-1].value?'−':'+')+money(Math.abs(r.value-historyRows[i-1].value))}</td><td>{r.note||'—'}</td></tr>)}
+  </tbody></table></div>
+</section>}
+{marketRows.length>0 && <section class="price-data">
+  <h2>Dữ liệu giá thị trường tham khảo</h2>
+  <p class="muted">Giá chào khảo sát, không phải giá giao dịch. {transaction==='ban'?'Giá nhà tính trên m² đất, gồm giá trị công trình; giá đất tính trên m² đất; căn hộ tính trên m² căn hộ.':'Đơn vị theo kỳ hạn thuê của tin hiện tại.'}</p>
+  <div class="table-scroll"><table><thead><tr><th>Tháng / khu vực</th><th>Loại / nhóm</th><th>Khoảng giá ({marketUnit})</th><th>Số mẫu</th><th>Nguồn khảo sát</th></tr></thead><tbody>
+    {marketRows.map(r=><tr><td>{fmtMonth(r.month)}<br/>{r.area}</td><td>{kindLabels[r.kind]} · {r.group}</td><td><strong>{fmt(r.min)}–{fmt(r.max)}</strong></td><td>{r.samples}</td><td>{r.sourceUrl?<a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.source}</a>:r.source}{r.note&&<p class="note">{r.note}</p>}</td></tr>)}
+  </tbody></table></div>
+  {trendGroups.map(rows=>{
+    const chartScale=scale(rows.flatMap(r=>[r.min,r.max]));
+    const start=monthIndex(rows[0].month),end=monthIndex(rows[rows.length-1].month);
+    const x=(m:string)=>L+(monthIndex(m)-start)*(W-L-R)/Math.max(1,end-start);
+    return <figure class="price-chart"><h3>{rows[0].area} – {kindLabels[rows[0].kind]} – {rows[0].group}</h3><svg viewBox={'0 0 '+W+' '+H} role="img" aria-label={'Khoảng giá khảo sát theo tháng '+rows[0].group}>
+      {chartScale.ticks.map(v=><g><line x1={L} x2={W-R} y1={chartScale.y(v)} y2={chartScale.y(v)} stroke="#dbe4eb"/><text x={L-7} y={chartScale.y(v)+4} text-anchor="end">{fmt(v)}</text></g>)}
+      {rows.map(r=><g><line x1={x(r.month)} x2={x(r.month)} y1={chartScale.y(r.min)} y2={chartScale.y(r.max)} stroke="#185d8c" stroke-width="5" stroke-linecap="round"/><circle cx={x(r.month)} cy={chartScale.y(r.min)} r="3" fill="#185d8c"/><circle cx={x(r.month)} cy={chartScale.y(r.max)} r="3" fill="#185d8c"/><title>{fmtMonth(r.month)}: {fmt(r.min)}–{fmt(r.max)} {marketUnit}</title></g>)}
+      <text x={L} y={H-10}>{fmtMonth(rows[0].month)}</text><text x={W-R} y={H-10} text-anchor="end">{fmtMonth(rows[rows.length-1].month)}</text>
+    </svg><figcaption>Khoảng giá thấp–cao ({marketUnit}); chỉ vẽ tháng có số liệu, không nội suy hay tính trung bình giả định.</figcaption></figure>;
+  })}
+</section>}
+<style>
+.price-data{margin:22px 0;background:#fff;border:1px solid #e0e7ef;border-radius:14px;padding:20px;overflow-wrap:anywhere}.price-data h2{font-size:22px;margin:0 0 10px}.muted,figcaption{font-size:13px;color:#586c7c;line-height:1.6}.price-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.price-summary div{display:grid;gap:5px;padding:12px;background:#f4f7fa;border-radius:9px}.price-summary span,.price-summary small{font-size:13px;color:#586c7c}.price-summary strong{font-size:20px;color:#a82424}.price-summary .decrease{color:#176347}.price-summary .increase{color:#a82424}.price-chart{margin:16px 0}.price-chart h3{font-size:16px;margin:0 0 8px}.price-chart svg{width:100%;height:auto;display:block}.price-chart text{font-size:11px;fill:#536879}.table-scroll{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #e0e7ef;padding:10px}th{background:#eff4f8}td a{color:#185d8c}.note{margin:5px 0 0;color:#586c7c;font-size:12px;white-space:pre-line}@media(max-width:640px){.price-data{padding:14px}.price-data h2{font-size:19px}.price-summary strong{font-size:17px}}
+</style>

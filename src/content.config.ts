@@ -52,6 +52,15 @@ const propertyFields = {
   productCode: optionalText,
   transaction: z.enum(['ban', 'cho-thue', 'cho-thue-ngay']).default('ban'),
   listingStatus: z.enum(['available', 'reserved', 'closed', 'paused']).default('available'),
+  suitableAudience: optionalText,
+  priceHistory: z.array(z.object({
+    date: confirmedDate, price: optionalText, value: optionalDecimal, note: optionalText,
+  })).nullish(),
+  marketPrices: z.array(z.object({
+    area: optionalText, month: optionalText, kind: z.enum(['house','land','apartment']).nullish(),
+    group: optionalText, min: optionalDecimal, max: optionalDecimal, samples: optionalDecimal,
+    source: optionalText, sourceUrl: optionalText, note: optionalText,
+  })).nullish(),
   priceConfirmedAt: confirmedDate,
   listingConfirmedAt: confirmedDate,
   highlightTags: z.array(z.union([z.string(), z.object({ label: optionalText })])).nullish(),

@@ -22,6 +22,13 @@ collections:
   format: frontmatter
   slug: '{{slug}}'
   identifier_field: title
+  view_filters: &listingTransactionFilters
+  - { label: Mua bán, field: transaction, pattern: '^ban$' }
+  - { label: Cho thuê, field: transaction, pattern: '^cho-thue(-ngay)?$' }
+  - { label: Cho thuê dài hạn, field: transaction, pattern: '^cho-thue$' }
+  - { label: Cho thuê theo ngày, field: transaction, pattern: '^cho-thue-ngay$' }
+  view_groups: &listingTransactionGroups
+  - { label: Hình thức giao dịch, field: transaction }
   fields:
   - label: Từ khóa SEO chính
     name: focusKeyword
@@ -42,6 +49,50 @@ collections:
     fields:
     - { label: Câu hỏi, name: question, widget: string }
     - { label: Câu trả lời, name: answer, widget: text }
+  - &suitableAudienceV3
+    label: Ai phù hợp với bất động sản này?
+    name: suitableAudience
+    widget: text
+    required: false
+    hint: 'Hiển thị riêng sau FAQ. Nếu bài cũ có mục này trong Nội dung chi tiết, chuyển sang đây để tránh lặp.'
+  - &priceHistoryV3
+    label: Lịch sử điều chỉnh giá chào
+    name: priceHistory
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.date}} — {{fields.price}}'
+    hint: 'Nhập giá chào đã ghi nhận, cùng kỳ hạn với tin hiện tại. Giá hiện tại được lấy theo ngày xác nhận giá với chủ nếu có.'
+    fields:
+    - { label: Ngày ghi nhận, name: date, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD }
+    - { label: Giá chào, name: price, widget: string }
+    - { label: Giá trị (triệu đồng), name: value, widget: string, pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số theo triệu đồng.'] }
+    - { label: Ghi chú công khai, name: note, widget: text, required: false }
+  - &marketPricesV3
+    label: Dữ liệu giá thị trường tham khảo
+    name: marketPrices
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.month}} — {{fields.area}} — {{fields.group}}'
+    hint: 'Mỗi dòng là một nhóm khảo sát trong một tháng. Chỉ nhập giá chào có nguồn. Bán tính triệu/m², thuê tính triệu/tháng hoặc triệu/ngày theo giao dịch của tin.'
+    fields:
+    - { label: Khu vực hoặc dự án, name: area, widget: string }
+    - { label: Tháng khảo sát (YYYY-MM), name: month, widget: string, pattern: ['^[0-9]{4}-(0[1-9]|1[0-2])$', 'Ví dụ 2026-12.'] }
+    - label: Loại bất động sản khảo sát
+      name: kind
+      widget: select
+      options:
+      - { label: Nhà, value: house }
+      - { label: Đất, value: land }
+      - { label: Căn hộ, value: apartment }
+    - { label: Nhóm so sánh, name: group, widget: string, hint: 'Ví dụ Mặt tiền, Kiệt ô tô, Kiệt 3m, 2PN.' }
+    - { label: Giá thấp nhất (triệu đồng theo đơn vị so sánh), name: min, widget: string, pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số dương.'] }
+    - { label: Giá cao nhất (triệu đồng theo đơn vị so sánh), name: max, widget: string, pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số dương, không thấp hơn giá tối thiểu.'] }
+    - { label: Số mẫu độc lập, name: samples, widget: number, value_type: int, min: 1 }
+    - { label: Nguồn khảo sát, name: source, widget: string }
+    - { label: URL nguồn HTTPS, name: sourceUrl, widget: string, required: false, pattern: ['^https://[^ ]+$', 'Dùng URL HTTPS.'] }
+    - { label: Phương pháp và ghi chú công khai, name: note, widget: text, required: false }
   - label: Video nội dung (URL HTTPS)
     name: contentVideoUrl
     widget: string
@@ -908,6 +959,8 @@ collections:
   format: frontmatter
   slug: '{{slug}}'
   identifier_field: title
+  view_filters: *listingTransactionFilters
+  view_groups: *listingTransactionGroups
   fields:
   - label: Từ khóa SEO chính
     name: focusKeyword
@@ -928,6 +981,9 @@ collections:
     fields:
     - { label: Câu hỏi, name: question, widget: string }
     - { label: Câu trả lời, name: answer, widget: text }
+  - *suitableAudienceV3
+  - *priceHistoryV3
+  - *marketPricesV3
   - label: Video nội dung (URL HTTPS)
     name: contentVideoUrl
     widget: string
@@ -1020,7 +1076,7 @@ collections:
   - label: Địa chỉ
     name: address
     widget: string
-  - label: Giá bán
+  - label: Giá bán hoặc cho thuê
     name: price
     widget: string
   - *id023
