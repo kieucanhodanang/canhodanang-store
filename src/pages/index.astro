@@ -385,16 +385,27 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
       const panel = document.getElementById('home-search-filter');
       const anchor = document.getElementById('home-filter-anchor');
       const dock = document.getElementById('home-filter-dock');
+      const stickySidebar = dock.closest('.results-sidebar');
       const sidebar = document.getElementById('search-sidebar-content');
       const desktop = matchMedia('(min-width:768px)');
       const moveFilter = () => {
         if(section.hidden)return;
-        const shouldDock=desktop.matches&&anchor.getBoundingClientRect().bottom<=90;
+        const header = document.querySelector('.site-gold-header');
+        const top = Math.max(12, (header?.getBoundingClientRect().bottom || 0) + 12);
+        const shouldDock=desktop.matches&&anchor.getBoundingClientRect().bottom<=top;
         if(shouldDock&&panel.parentElement!==dock){
-          anchor.style.minHeight=panel.offsetHeight+'px';dock.append(panel);panel.classList.add('is-docked');
+          anchor.style.minHeight=anchor.getBoundingClientRect().height+'px';
+          dock.append(panel);
+          panel.classList.add('is-docked');
+          stickySidebar.classList.add('has-docked-filter');
         }else if(!shouldDock&&panel.parentElement!==anchor){
-          anchor.append(panel);panel.classList.remove('is-docked');anchor.style.minHeight='';
+          stickySidebar.classList.remove('has-docked-filter');
+          stickySidebar.scrollTop=0;
+          anchor.append(panel);
+          panel.classList.remove('is-docked');
+          anchor.style.minHeight='';
         }
+        stickySidebar.style.setProperty('--search-sidebar-top',top+'px');
       };
       window.addEventListener('scroll',moveFilter,{passive:true});
       window.addEventListener('resize',moveFilter,{passive:true});
@@ -1401,11 +1412,23 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
     .single-home-filter [hidden]{display:none!important}
     .single-home-filter .filter-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
     .single-home-filter .range-grid{gap:20px;margin-top:15px}
-    .single-home-filter.is-docked{margin:0;padding:12px;position:sticky;top:90px}
+    .single-home-filter.is-docked{margin:0;padding:12px;position:static}
     .single-home-filter.is-docked .filter-grid,.single-home-filter.is-docked .range-grid{grid-template-columns:minmax(0,1fr);gap:10px}
     #home-filter-dock:empty{display:none}
     #search-sidebar-content{display:grid;gap:16px;min-width:0}
-    #home-filter-dock{position:sticky;top:85px;z-index:5;max-height:calc(100vh - 100px);overflow:auto}
+    #home-filter-dock{position:static;min-width:0;overflow:visible}
+    @media(min-width:768px){
+      .results-sidebar.has-docked-filter{
+        position:sticky;top:var(--search-sidebar-top,96px);align-self:start;
+        max-height:calc(100vh - var(--search-sidebar-top,96px) - 12px);
+        max-height:calc(100dvh - var(--search-sidebar-top,96px) - 12px);
+        overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+        display:flex;flex-direction:column;gap:18px;padding:1px 4px 1px 1px;
+        box-sizing:border-box;min-width:0;
+      }
+      .results-sidebar.has-docked-filter>#home-filter-dock,
+      .results-sidebar.has-docked-filter>#search-sidebar-content{flex:none;min-width:0}
+    }
     #search-sidebar-content .sidebar-panel{background:#fff;border:1px solid #dce5ee;border-radius:13px;padding:16px}
     #search-sidebar-content .sidebar-panel h3{font-size:17px;margin:0 0 12px;color:#173d5e}
     #search-sidebar-content .sidebar-projects,#search-sidebar-content .sidebar-regions{display:grid;gap:10px}
