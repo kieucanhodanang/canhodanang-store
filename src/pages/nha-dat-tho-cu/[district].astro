@@ -60,7 +60,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
             {properties.map((entry, index) => {
               const data = entry.data;
               return (
-                <article class="property-card" data-page={Math.floor(index / 12) + 1} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date ? new Date(data.date).getTime() || 0 : 0} hidden={index >= 12}>
+                <article class="property-card" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-page={Math.floor(index / 12) + 1} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date ? new Date(data.date).getTime() || 0 : 0} hidden={index >= 12}>
                   <a href={`/nha-dat-tho-cu/${entry.id}/`} class="image-link" aria-label={`Xem ${data.title}`}>
                     <img src={data.image} alt={data.imageAlt || data.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
                     {data.featured && <span class="featured-tag">Nổi bật</span>}
@@ -94,7 +94,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
       ) : (
         <div class="empty-state"><h2>Đang cập nhật nhà đất</h2><p>Hiện chưa có bất động sản đang bán tại {area.name}. Anh/chị vui lòng quay lại sau hoặc liên hệ để được tư vấn.</p><a href="tel:0869437415">Gọi 0869 437 415</a></div>
       )}
-      </div><ListingFilterSidebar kind="house" isRegion areaLinks={areaLinks} activeSlug={area.slug} /></div>
+      </div><ListingFilterSidebar listings={properties} kind="house" isRegion areaLinks={areaLinks} activeSlug={area.slug} /></div>
     </div>
   </main>
   <script>
@@ -128,11 +128,11 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
         if(status)status.textContent=`Trang ${page} / ${pages}`;
         if(count)count.textContent=`Có ${selected.length} bất động sản phù hợp`;
         if(empty)empty.hidden=selected.length!==0;
-        if(scroll)document.querySelector('.heading')?.scrollIntoView({behavior:'smooth',block:'start'});
+        if(scroll)grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
       };
       const apply=()=>{
         const price=choice('price'),area=choice('area'),beds=choice('bedrooms'),floors=choice('floors');
-        selected=cards.filter(card=>range(card.dataset.price,price)&&range(card.dataset.area,area)&&(!beds||(beds==='4+'?Number(card.dataset.bedrooms)>=4:card.dataset.bedrooms===beds))&&(!floors||(card.dataset.floors!==''&&(floors==='4+'?Number(card.dataset.floors)>=4:Number(card.dataset.floors)===Number(floors)))));
+        selected=cards.filter(card=>card.dataset.unifiedMatch!=='0'&&range(card.dataset.price,price)&&range(card.dataset.area,area)&&(!beds||(beds==='4+'?Number(card.dataset.bedrooms)>=4:card.dataset.bedrooms===beds))&&(!floors||(card.dataset.floors!==''&&(floors==='4+'?Number(card.dataset.floors)>=4:Number(card.dataset.floors)===Number(floors)))));
         const mode=sort?.value||'default';
         selected.sort((a,b)=>{
           if(mode==='newest')return (number(b,'date')||0)-(number(a,'date')||0)||order.get(a)!-order.get(b)!;
@@ -145,6 +145,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
         });
         selected.forEach(card=>grid.appendChild(card));page=1;mobileLimit=20;pages=Math.max(1,Math.ceil(selected.length/12));show();
       };
+      document.addEventListener('listing-filter-change',apply);
       filters?.addEventListener('change',apply);sort?.addEventListener('change',apply);
       document.querySelector('#region-reset-filters')?.addEventListener('click',()=>{filters?.querySelectorAll<HTMLInputElement>('input[type="radio"][value=""]').forEach(input=>{input.checked=true;});apply();});
       more?.addEventListener('click',()=>{mobileLimit+=20;show();});
@@ -204,5 +205,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
     @media(max-width:600px){.container{padding:0 14px}.property-grid{grid-template-columns:1fr;gap:15px}.card-content{padding:15px}.listing-page{padding-top:20px}.pagination{gap:10px}.pagination button{padding:9px 12px}}
   
   .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
+  .result-toolbar .result-count{display:block}
+  .result-toolbar{justify-content:space-between;flex-wrap:wrap}
 </style>
 </Base>

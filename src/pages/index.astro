@@ -132,17 +132,17 @@ const khuVuc = [
 
 const normalizeLandDistrict = (value: unknown) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase().replace(/^(quan|huyen)\s+/, '').trim();
 const normalizeApartmentArea = (value: unknown) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase().replace(/^(quan|phuong|huyen)\s+/, '').trim();
-const apartmentAreaCounts = (name: string) => searchableListings.filter(item => item.type === 'can-ho' && item.transaction === 'ban' && [item.ward, item.district].some(value => normalizeApartmentArea(value) === normalizeApartmentArea(name))).length;
-const apartmentAreas = khuVuc.map(item => ({ ...item, count: apartmentAreaCounts(item.title.replace(/^Căn hộ\s+/, '')) }));
+const apartmentAreaCounts = (name: string) => searchableListings.filter(item => item.type === 'can-ho' && item.transaction === 'ban' && normalizeApartmentArea(item.district) === normalizeApartmentArea(name)).length;
+const apartmentAreas = khuVuc.map(item => ({ ...item, count: apartmentAreaCounts(item.title.replace(/^Căn hộ\s+/, '')) })).filter(item=>item.count>0);
 const landDistrictAreas = [
   { name: 'Sơn Trà', description: 'Nhà phố và đất thổ cư khu vực ven biển, gần trung tâm.', image: homepage.landAreaImages?.sonTra || '' },
   { name: 'Hải Châu', description: 'Nhà đất tại khu vực trung tâm, thuận tiện kinh doanh và sinh sống.', image: homepage.landAreaImages?.haiChau || '' },
   { name: 'Thanh Khê', description: 'Khám phá nhà riêng và đất thổ cư khu vực Thanh Khê.', image: homepage.landAreaImages?.thanhKhe || '' },
 ].map(area => ({
   ...area,
-  count: searchableListings.filter(item => item.type === 'nha-dat-tho-cu' && item.transaction === 'ban' && normalizeLandDistrict(item.district) === normalizeLandDistrict(area.name)).length,
+  count: searchableListings.filter(item => item.type === 'nha-dat-tho-cu' && item.transaction === 'ban' && !item.project && normalizeLandDistrict(item.district) === normalizeLandDistrict(area.name)).length,
   href: '/nha-dat-tho-cu/' + ({ 'Sơn Trà': 'son-tra', 'Hải Châu': 'hai-chau', 'Thanh Khê': 'thanh-khe' }[area.name] || '') + '/',
-}));
+})).filter(area=>area.count>0);
 const rentalDistrictAreas = [
   { name: 'Sơn Trà', slug: 'son-tra', image: homepage.rentalAreaImages?.sonTra || '' },
   { name: 'Hải Châu', slug: 'hai-chau', image: homepage.rentalAreaImages?.haiChau || '' },
@@ -152,7 +152,7 @@ const rentalDistrictAreas = [
   href: `/cho-thue/${area.slug}/`,
   count: searchableListings.filter(item => ['cho-thue','cho-thue-ngay'].includes(item.transaction)
     && normalizeLandDistrict(item.district) === normalizeLandDistrict(area.name)).length,
-}));
+})).filter(area=>area.count>0);
 // Chọn tối đa 6 dự án công khai, được bật hiển thị trang chủ.
 // Dự án được ghim nổi bật ưu tiên trước; featuredOrder nhỏ lên trước.
 const duAn = projects
@@ -382,6 +382,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         return pending;
       };
       const section = document.getElementById('tim-kiem');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const form = document.getElementById('hero-property-search');
       const keyword = document.getElementById('hero-keyword');
       const filterKeyword = document.getElementById('filter-keyword');
@@ -477,7 +478,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
       };
       const renderSidebar=(relevant,matched)=>{
         const rank=(a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(a.featuredOrder??999999)-(b.featuredOrder??999999)||(b.publishedAt||0)-(a.publishedAt||0);
-        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.priceText||item.place||'')+'</small></span></a>';
+        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong><small'+(item.priceText?' class="sidebar-listing-price"':'')+'>'+escapeHTML(item.priceText||item.place||'')+'</small></span></a>';
         let selected=[],heading='',link='',label='';
         if(mode==='can-ho'){
           const ps=JSON.parse(section.dataset.searchProjects||'[]');
@@ -625,7 +626,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
             const cleanPlace = value => String(value || '').trim().replace(/^(?:phường|xã|quận|huyện)\s+/i,'');
             const wardName = cleanPlace(item.ward), oldWardName = cleanPlace(item.oldWard), districtName = cleanPlace(item.district);
             const wardPrefix = /^xã\s/i.test(String(item.ward || '')) ? 'Xã' : 'Phường';
-            const locationLink = (field,value,label,tooltip) => { const params=new URLSearchParams({[field]:value}); const rent=item.transaction==='cho-thue'||item.transaction==='cho-thue-ngay'; if(rent){params.set('loai',item.type);params.set('ky-han',item.transaction);} const href=(rent?'/cho-thue/':item.type==='can-ho'?'/can-ho/':'/nha-dat-tho-cu/')+'?'+params.toString(); return `<a style="color:inherit;font:inherit;text-decoration:none" href="${escapeHTML(href)}" title="${escapeHTML(tooltip)}">${escapeHTML(label)}</a>`; };
+            const locationLink = (field,value,label,tooltip) => { const params=new URLSearchParams({[field]:value}); const rent=item.transaction==='cho-thue'||item.transaction==='cho-thue-ngay'; if(rent){params.set('loai',item.type);params.set('ky-han',item.transaction);} const base=rent?'/cho-thue/':item.type==='can-ho'?'/can-ho/':'/nha-dat-tho-cu/'; const slug=({'son tra':'son-tra','hai chau':'hai-chau','thanh khe':'thanh-khe','ngu hanh son':'ngu-hanh-son'})[normalize(value)]; if(field==='khu-vuc'&&slug)params.delete(field); const href=base+(field==='khu-vuc'&&slug?slug+'/':'')+(params.toString()?'?'+params.toString():''); return `<a style="color:inherit;font:inherit;text-decoration:none" href="${escapeHTML(href)}" title="${escapeHTML(tooltip)}">${escapeHTML(label)}</a>`; };
             const legacy = [oldWardName && locationLink('phuong-cu',oldWardName,oldWardName,'Phường / xã cũ: '+oldWardName),districtName && locationLink('khu-vuc',districtName,districtName,'Quận / khu vực cũ: '+districtName)].filter(Boolean).join(', ');
             const place = wardName ? locationLink('phuong-hien-tai',wardName,wardPrefix+' '+wardName,wardPrefix+' hiện hành: '+wardName)+(legacy?' ('+legacy+')':'') : legacy;
            const projectLine = item.type === 'can-ho' && item.projectName ? `<strong class="result-project">${escapeHTML(String(item.projectName).replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim())}</strong>` : '';
@@ -652,7 +653,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
              button.addEventListener('click', () => {
                currentPage = page;
                render(false);
-               section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+               requestAnimationFrame(() => list.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' }));
              });
              pagination.append(button);
            };
@@ -1448,6 +1449,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
     #search-sidebar-content .sidebar-project-info{display:grid;gap:4px;min-width:0}
     #search-sidebar-content .sidebar-project-info strong{font-size:13px;line-height:1.4}
     #search-sidebar-content .sidebar-project-info small{font-size:12px;color:#526274}
+    #search-sidebar-content .sidebar-project-info .sidebar-listing-price{color:#c42626;font-weight:800}
     #search-sidebar-content .sidebar-more,#search-sidebar-content .sidebar-regions a{display:flex;justify-content:space-between;color:#1b5c8d;text-decoration:none;font-size:13px;margin-top:6px}
     @media(max-width:767px){
       .single-home-filter{padding:10px}

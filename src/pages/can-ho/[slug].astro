@@ -1,5 +1,6 @@
 ---
 import ListingMeta from '../../components/ListingMeta.astro';
+import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -88,19 +89,19 @@ const formatRegionArea = (area?: string, areaValue?: number) => {
 };
 const regionSeoMetadata: Record<string, { title: string; description: string }> = {
   'son-tra': {
-    title: 'Căn Hộ Sơn Trà Đà Nẵng | Mua Bán & Cho Thuê',
-    description: 'Tìm căn hộ Sơn Trà, Đà Nẵng để mua hoặc thuê. Tham khảo vị trí gần biển, thông tin diện tích, phòng ngủ và tình trạng giao dịch từng căn.'
+    title: 'Căn Hộ Sơn Trà Đà Nẵng | Căn Hộ Đang Bán',
+    description: 'Tìm căn hộ Sơn Trà, Đà Nẵng đang bán. Tham khảo vị trí gần biển, thông tin diện tích, phòng ngủ và tình trạng giao dịch từng căn.'
   },
   'ngu-hanh-son': {
-    title: 'Căn Hộ Ngũ Hành Sơn Đà Nẵng | Bán & Cho Thuê',
-    description: 'Khám phá căn hộ Ngũ Hành Sơn, Đà Nẵng đang bán và cho thuê. Xem vị trí dự án, diện tích, mức giá chào và thông tin căn hộ chi tiết.'
+    title: 'Căn Hộ Ngũ Hành Sơn Đà Nẵng | Căn Hộ Đang Bán',
+    description: 'Khám phá căn hộ Ngũ Hành Sơn, Đà Nẵng đang bán. Xem vị trí dự án, diện tích, mức giá chào và thông tin căn hộ chi tiết.'
   },
   'hai-chau': {
-    title: 'Căn Hộ Hải Châu Đà Nẵng | Mua Bán & Cho Thuê',
-    description: 'Tìm mua hoặc thuê căn hộ Hải Châu, trung tâm Đà Nẵng. Tham khảo thông tin vị trí, giá chào, diện tích và số phòng ngủ theo từng tin đăng.'
+    title: 'Căn Hộ Hải Châu Đà Nẵng | Căn Hộ Đang Bán',
+    description: 'Tìm mua căn hộ Hải Châu, trung tâm Đà Nẵng. Tham khảo thông tin vị trí, giá chào, diện tích và số phòng ngủ theo từng tin đăng.'
   },
   'thanh-khe': {
-    title: 'Căn Hộ Thanh Khê Đà Nẵng | Mua Bán & Cho Thuê',
+    title: 'Căn Hộ Thanh Khê Đà Nẵng | Căn Hộ Đang Bán',
     description: 'Khám phá căn hộ Thanh Khê, Đà Nẵng đang bán và cho thuê. Xem khu vực, mức giá, diện tích, phòng ngủ và thông tin từng căn hộ.'
   }
 };
@@ -225,7 +226,7 @@ const schema = {
           <a href="/">Trang chủ</a><span>/</span><a href="/can-ho/">Căn hộ</a><span>/</span><span aria-current="page">{region.name}</span>
         </nav>
         <h1>Căn Hộ {region.name} Đà Nẵng</h1>
-        <p class="region-lead">Khám phá căn hộ đang bán và cho thuê tại khu vực {region.name}, Đà Nẵng. Danh sách cập nhật từ hệ thống quản trị.</p>
+        <p class="region-lead">Khám phá căn hộ đang bán tại khu vực {region.name}, Đà Nẵng theo dự án, diện tích và giá chào bán.</p>
         <div class="region-listing-layout"><div class="region-listing-primary">
         <div class="region-toolbar">
           <p class="region-count" id="region-result-count">{regionApartments.length} căn hộ đang giao dịch</p>
@@ -235,7 +236,7 @@ const schema = {
           <>
             <div class="region-grid">
               {regionApartments.map((item, index) => (
-                <article class="region-card" data-region-card data-page={Math.floor(index / 12) + 1} data-region-price={item.data.priceValue ?? ''} data-region-area={item.data.areaValue ?? ''} data-region-bedrooms={item.data.bedrooms ?? ''} data-region-project={item.data.project || ''} data-region-date={item.data.date ? new Date(item.data.date).getTime() || 0 : 0} hidden={index >= 12}>
+                <article class="region-card" data-category-card data-category-ward={item.data.ward || ''} data-category-district={item.data.district || ''} data-category-old-ward={item.data.oldWard || ''} data-category-keywords={[item.data.title,item.data.description,item.data.address,item.data.ward,item.data.oldWard,item.data.district,regionProjectNames.get(item.data.project || '')].filter(Boolean).join(' ')} data-category-price={item.data.priceValue ?? ''} data-category-area={item.data.areaValue ?? ''} data-category-beds={item.data.bedrooms ?? ''} data-category-project={item.data.project || ''} data-category-direction={item.data.direction || ''} data-category-type={item.data.apartmentType || ''} data-category-term={item.data.transaction || 'ban'}  data-region-card data-page={Math.floor(index / 12) + 1} data-region-price={item.data.priceValue ?? ''} data-region-area={item.data.areaValue ?? ''} data-region-bedrooms={item.data.bedrooms ?? ''} data-region-project={item.data.project || ''} data-region-date={item.data.date ? new Date(item.data.date).getTime() || 0 : 0} hidden={index >= 12}>
                   <a class="region-image" href={listingUrl('can-ho', item.id, item.data.transaction)}>
                     {item.data.image && <img src={item.data.image} alt={item.data.imageAlt || item.data.title} loading="lazy" />}
                     {item.data.featured && <span class="region-pin">Nổi bật</span>}
@@ -243,8 +244,8 @@ const schema = {
                   <div class="region-info">
                     <div class="region-address">
                       {item.data.project && regionProjectNames.has(item.data.project) && <strong>{regionProjectNames.get(item.data.project)}</strong>}
-                      {item.data.project && regionProjectNames.has(item.data.project) && (item.data.ward || item.data.address) && <span>, </span>}
-                      <span>{[item.data.address, item.data.ward].filter(Boolean).join(', ')}</span>
+                      {item.data.project && regionProjectNames.has(item.data.project) && (item.data.ward || item.data.oldWard || item.data.district) && <span>, </span>}
+                      <span><ListingLocation data={item.data} kind="can-ho" /></span>
                     </div>
                     <h2><a href={listingUrl('can-ho', item.id, item.data.transaction)}>{item.data.title}</a></h2>
                     <div class="region-facts">
@@ -284,7 +285,7 @@ const schema = {
           </section>
         )}
         <p class="back-link"><a href="/can-ho/">← Xem tất cả căn hộ Đà Nẵng</a></p>
-        </div><ListingFilterSidebar kind="apartment" isRegion areaLinks={areaLinks} activeSlug={region.slug} projects={regionProjectOptions} /></div>
+        </div><ListingFilterSidebar listings={regionApartments} kind="apartment" isRegion areaLinks={areaLinks} activeSlug={region.slug} projects={regionProjectOptions} /></div>
       </div>
     </section>
   ) : (
@@ -358,7 +359,7 @@ const schema = {
       };
       const apply=()=>{
         const price=choice('price'),area=choice('area'),beds=choice('bedrooms');
-        selected=cards.filter(card=>range(card.dataset.regionPrice,price)&&range(card.dataset.regionArea,area)&&(!beds||(beds==='4+'?Number(card.dataset.regionBedrooms)>=4:card.dataset.regionBedrooms===beds))&&(!project?.value||card.dataset.regionProject===project.value));
+        selected=cards.filter(card=>card.dataset.unifiedMatch!=='0'&&range(card.dataset.regionPrice,price)&&range(card.dataset.regionArea,area)&&(!beds||(beds==='4+'?Number(card.dataset.regionBedrooms)>=4:card.dataset.regionBedrooms===beds))&&(!project?.value||card.dataset.regionProject===project.value));
         const mode=sort?.value||'default';
         selected.sort((a,b)=>{
           if(mode==='newest')return (number(b,'regionDate')||0)-(number(a,'regionDate')||0)||order.get(a)-order.get(b);
@@ -371,12 +372,13 @@ const schema = {
         });
         selected.forEach(card=>grid.appendChild(card));page=1;mobileLimit=20;pages=Math.max(1,Math.ceil(selected.length/12));show();
       };
+      document.addEventListener('listing-filter-change',apply);
       filters?.addEventListener('change',apply);sort?.addEventListener('change',apply);
       document.getElementById('region-reset-filters')?.addEventListener('click',()=>{filters?.querySelectorAll('input[type="radio"][value=""]').forEach(input=>{input.checked=true;});if(project)project.value='';apply();});
       more?.addEventListener('click',()=>{mobileLimit+=20;show();});
       matchMedia('(max-width:760px)').addEventListener('change',()=>{mobileLimit=20;show();});
-      prev?.addEventListener('click',()=>{if(page>1){page--;show();grid.scrollIntoView({behavior:'smooth',block:'start'});}});
-      next?.addEventListener('click',()=>{if(page<pages){page++;show();grid.scrollIntoView({behavior:'smooth',block:'start'});}});
+      prev?.addEventListener('click',()=>{if(page>1){page--;show();grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}});
+      next?.addEventListener('click',()=>{if(page<pages){page++;show();grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}});
       apply();
     })();
   </script>
@@ -465,5 +467,7 @@ const schema = {
     }
   
   .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
+  .region-toolbar .region-count{display:block}
+  .region-toolbar{justify-content:space-between;flex-wrap:wrap}
 </style>
 </Base>

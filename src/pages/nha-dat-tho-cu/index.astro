@@ -38,7 +38,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Nhà đất thổ cư</span></nav>
       <header class="heading">
         <h1>Nhà đất thổ cư Đà Nẵng</h1>
-        <p>Thông tin nhà đất đang bán, cập nhật từ hệ thống quản lý bất động sản.</p>
+        <p>Tìm nhà phố, nhà trong kiệt và đất thổ cư đang bán theo đường, phường, diện tích và mức giá tại Đà Nẵng.</p>
       </header>
       <form class="apartment-search" id="property-search" role="search">
         <label class="search-input"><span aria-hidden="true">⌕</span><input id="search-keyword" type="search" placeholder="Tìm nhà đất, đường, khu vực..." aria-label="Từ khóa tìm kiếm nhà đất" autocomplete="off" /></label>
@@ -65,7 +65,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
             {properties.map((entry, index) => {
               const data = entry.data;
               return (
-                <article class="property-card" data-keywords={[data.title,data.description,data.address,data.district,data.ward,data.oldWard].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-old-ward={data.oldWard || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
+                <article class="property-card" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-keywords={[data.title,data.description,data.address,data.district,data.ward,data.oldWard].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-old-ward={data.oldWard || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
                   <a href={`/nha-dat-tho-cu/${entry.id}/`} class="image-link" aria-label={`Xem ${data.title}`}>
                     <img src={data.image} alt={data.imageAlt || data.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
                     {data.featured && <span class="featured-tag">Nổi bật</span>}
@@ -95,7 +95,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
         <div class="empty-state"><h2>Đang cập nhật nhà đất</h2><p>Hiện chưa có bất động sản đang bán phù hợp. Anh/chị vui lòng quay lại sau hoặc liên hệ để được tư vấn.</p><a href="tel:0869437415">Gọi 0869 437 415</a></div>
       )}
       </div>
-      <ListingFilterSidebar kind="house" areaLinks={areaLinks} /></div>
+      <ListingFilterSidebar listings={properties} kind="house" areaLinks={areaLinks} /></div>
     </div>
   </main>
   <script>
@@ -169,7 +169,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
       const selectedBedrooms = selected('bedrooms') || bedrooms?.value || '';
       const selectedFloors = selected('floors') || floors?.value || '';
       const matches = cards.filter(card => {
-        if (!linkMatches(card)) return false;
+        if (card.dataset.unifiedMatch === '0' || !linkMatches(card)) return false;
         const searchable = normalize(card.dataset.keywords || '');
         if (tokens.some(token => !searchable.includes(token))) return false;
         if (selectedArea && !normalize([card.dataset.district,card.dataset.ward].join(' ')).includes(selectedArea)) return false;
@@ -204,6 +204,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
       if (previous) previous.disabled = current === 1;
       if (next) next.disabled = current === pages;
     };
+    document.addEventListener('listing-filter-change',()=>render());
     sort?.addEventListener('change', () => render());
     form?.addEventListener('submit', event => { event.preventDefault(); keyword?.blur(); render(); });
     const syncRadio=(name:string,value:string)=>sidebar?.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach(input=>{input.checked=input.value===value;});
@@ -230,7 +231,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
       render();
     });
     document.querySelector('#reset-filters')?.addEventListener('click', () => document.querySelector<HTMLButtonElement>('#clear-search')?.click());
-    const go = (delta: number) => { current += delta; render(false); document.querySelector('.heading')?.scrollIntoView({behavior:'smooth',block:'start'}); };
+    const go = (delta: number) => { current += delta; render(false); grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}); };
     loadMore?.addEventListener('click',()=>{mobileLimit+=20;render(false);});
     document.querySelector('.quick-clear-mobile')?.addEventListener('click',()=>document.getElementById('clear-search')?.click());
     matchMedia('(max-width:760px)').addEventListener('change',()=>render());

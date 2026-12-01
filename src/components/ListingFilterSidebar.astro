@@ -1,8 +1,12 @@
 ---
+import CategorySearchFilter from './CategorySearchFilter.astro';
+import { getCollection } from 'astro:content';
+import { listingUrl } from '../utils/listingUrl';
+import { formatListingPrice } from '../utils/formatListingPrice';
 interface AreaLink {name:string;slug:string;count:number}
 interface Project {id:string;name:string}
-interface Props {kind:'house'|'apartment'|'rental';areaLinks:AreaLink[];activeSlug?:string;isRegion?:boolean;projects?:Project[]}
-const {kind,areaLinks,activeSlug='',isRegion=false,projects=[]}=Astro.props;
+interface Props {kind:'house'|'apartment'|'rental';areaLinks:AreaLink[];activeSlug?:string;isRegion?:boolean;projects?:Project[]; listings?:any[]}
+const {kind,areaLinks,activeSlug='',isRegion=false,projects=[],listings=[]}=Astro.props;
 const apt=kind==='apartment',rent=kind==='rental',label=rent?'cho thuê':apt?'căn hộ':'nhà đất',base=rent?'/cho-thue/':apt?'/can-ho/':'/nha-dat-tho-cu/';
 const areas=[{name:'Sơn Trà',slug:'son-tra',key:apt||rent?'son tra':'Sơn Trà'},{name:'Hải Châu',slug:'hai-chau',key:apt||rent?'hai chau':'Hải Châu'},{name:'Thanh Khê',slug:'thanh-khe',key:apt||rent?'thanh khe':'Thanh Khê'},{name:'Ngũ Hành Sơn',slug:'ngu-hanh-son',key:apt||rent?'ngu hanh son':'Ngũ Hành Sơn'}];
 const prices=rent?[['','Tất cả mức giá'],['0-10','Dưới 10 triệu/tháng'],['10-15','10 – 15 triệu/tháng'],['15-20','15 – 20 triệu/tháng'],['20-30','20 – 30 triệu/tháng'],['30+','Trên 30 triệu/tháng']]:apt?[['','Tất cả mức giá'],['0-1000','Dưới 1 tỷ'],['1000-2000','1 – 2 tỷ'],['2000-3000','2 – 3 tỷ'],['3000-5000','3 – 5 tỷ'],['5000-7000','5 – 7 tỷ'],['7000+','Trên 7 tỷ']]:[['','Tất cả mức giá'],['0-3000','Dưới 3 tỷ'],['3000-5000','3 – 5 tỷ'],['5000-7000','5 – 7 tỷ'],['7000-10000','7 – 10 tỷ'],['10000+','Trên 10 tỷ']];
@@ -12,8 +16,22 @@ const floors=[['','Tất cả số tầng'],['1','1 tầng'],['1.5','1,5 tầng'
 const groups=[{name:'price',title:'Khoảng giá',options:prices},{name:'area',title:'Diện tích',options:sizes},{name:'bedrooms',title:'Phòng ngủ',options:beds},...(!apt&&!rent?[{name:'floors',title:'Số tầng',options:floors}]:[])];
 const groupName=(name:string)=>isRegion?'region-'+name:name;
 const linked=areaLinks.filter(area=>area.count>0);
+const wardCounts=new Map<string,number>();
+for(const item of listings){const w=String(item.data.ward||'').trim();if(w)wardCounts.set(w,(wardCounts.get(w)||0)+1);}
+const wards=[...wardCounts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'vi'));
+const recommended=listings.filter(item=>item.data.featured).slice(0,4);
+const recommendedItems=recommended.length?recommended:listings.slice(0,4);
+const itemKind=(item:any)=>rent?item.rentalType:apt?'can-ho':'nha-dat-tho-cu';
+const normalize=(v:unknown)=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const newsPattern=rent?/cho thue|luu tru|hop dong thue/:apt?/can ho|chung cu|nha o xa hoi/:/nha dat|dinh gia|so do|quy hoach|phap ly/;
+const activeArea=areaLinks.find(area=>area.slug===activeSlug)?.name;
+const relatedNews=(await getCollection('bai-viet')).filter(item=>{
+  const text=normalize(item.data.title+' '+(item.data.category||''));
+  return item.data.status==='published'&&newsPattern.test(text)&&(!isRegion||!activeArea||text.includes(normalize(activeArea)));
+}).sort((a,b)=>new Date(b.data.date).getTime()-new Date(a.data.date).getTime()).slice(0,3);
 ---
 <aside class:list={['listing-sidebar',{'region-mode':isRegion,'rental-mode':rent}]} aria-label={`Bộ lọc và danh mục ${label}`}>
+  <div data-category-dock><CategorySearchFilter kind={kind} isRegion={isRegion} listings={listings} projects={projects} /></div>
   <div class="mobile-listing-filter" data-mobile-collapse role="group" aria-label={`Lọc nhanh ${label} trên điện thoại`}>
     <div class="mobile-filter-heading"><strong>Bộ lọc {label}</strong><span class="mobile-filter-actions"><button type="button" data-mobile-toggle aria-expanded="true">Thu gọn</button><button type="button" class="mobile-clear-filter">Xóa lọc</button></span></div>
     <div class="mobile-filter-choices">
@@ -28,12 +46,23 @@ const linked=areaLinks.filter(area=>area.count>0);
     {groups.map(group=><fieldset class={group.name==='floors' ? 'mobile-only-group' : undefined}><legend>{group.title}</legend>{group.options.map(([value,text])=><label><input type="radio" name={groupName(group.name)} value={value} checked={value===''}/> {text}</label>)}</fieldset>)}
     {apt&&<div class="project-filter"><label for={isRegion?'region-project-select':'project-select'}>Dự án</label><select id={isRegion?'region-project-select':'project-select'}><option value="">Tất cả dự án</option>{projects.map(project=><option value={project.id}>{project.name}</option>)}</select></div>}
   </section>
+  {recommendedItems.length>0 && <section class="area-links-box category-recommendations"><h2>{recommended.length?'Sản phẩm nổi bật':'Sản phẩm mới'}</h2><div class="category-recommended-list">{recommendedItems.map(item=><a href={listingUrl(itemKind(item),item.id,item.data.transaction)} class="category-recommended-card">{item.data.image&&<img src={item.data.image} alt="" loading="lazy" decoding="async"/>}<span><strong>{item.data.title}</strong><small class="category-sidebar-price">{formatListingPrice(item.data.price,item.data.transaction,item.data.priceValue)}</small></span></a>)}</div></section>}
+  {wards.length>0 && <nav class="area-links-box category-ward-links" aria-label={`${label} theo phường`}><h2>{apt?'Căn hộ':rent?'Cho thuê':'Nhà đất'} theo phường</h2><ul>{wards.map(([ward,count])=><li><a href={base+'?phuong-hien-tai='+encodeURIComponent(ward)}><span>{ward}</span><small>{count} {apt?'căn':'tin'} →</small></a></li>)}</ul></nav>}
   <nav class="area-links-box" aria-label={rent?'Cho thuê theo khu vực':apt?'Căn hộ theo khu vực':'Nhà đất theo khu vực'}>
     <h2>{rent?'Cho thuê':apt?'Căn hộ':'Nhà đất'} theo khu vực</h2>
     {linked.length?<ul>{linked.map(area=><li><a href={`${base}${area.slug}/`} aria-current={activeSlug===area.slug?'page':undefined}><span>{area.name}</span><small>{area.count} {apt?'căn':'tin'}</small></a></li>)}</ul>:<p>Đang cập nhật danh sách theo khu vực.</p>}
   </nav>
+  {relatedNews.length>0 && <nav class="area-links-box category-news" aria-label="Bài viết liên quan"><h2>Kiến thức &amp; tin tức</h2><ul>{relatedNews.map(item=><li><a href={`/tin-tuc/${item.id}/`}>{item.data.title}</a></li>)}</ul></nav>}
 </aside>
 <style>
+  [data-category-dock]:empty{display:none}
+  .category-recommended-list{display:grid;gap:10px}
+  .category-news a{font-weight:500;line-height:1.5}
+  .category-recommended-card{display:flex!important;justify-content:flex-start!important;align-items:center;gap:9px!important;padding:0!important;min-width:0}
+  .category-recommended-card img{width:68px;height:56px;flex:none;object-fit:cover;border-radius:7px}
+  .category-recommended-card span{display:grid;gap:4px;min-width:0}
+  .category-recommended-card strong{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .category-recommended-card .category-sidebar-price{color:#c42626;font-weight:800;white-space:normal}
   .listing-sidebar{min-width:0;align-self:start;position:sticky;top:85px;max-height:calc(100vh - 103px);max-height:calc(100dvh - 103px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;gap:14px;padding-bottom:1px}
   .filter-box,.area-links-box{background:#fff;border:1px solid #e1e7ed;border-radius:13px;padding:19px}
   .filter-top{display:flex;justify-content:space-between;align-items:center;gap:9px}
@@ -53,6 +82,10 @@ const linked=areaLinks.filter(area=>area.count>0);
   .area-links-box small{white-space:nowrap;font-size:12px;font-weight:500;color:#698094}
   .area-links-box p{color:#60758a;font-size:13px}
   .mobile-listing-filter,.filter-box .mobile-only-group{display:none}
+  .listing-sidebar[data-unified-ready]>.filter-box,.listing-sidebar[data-unified-ready]>.mobile-listing-filter{display:none!important}
+  .listing-sidebar[data-unified-ready]{top:var(--category-sidebar-top,85px);max-height:calc(100dvh - var(--category-sidebar-top,85px) - 12px);overflow-x:hidden;display:flex;flex-direction:column}
+  .listing-sidebar[data-unified-ready]>*{flex:none;min-width:0}
+  @media(max-width:760px){.listing-sidebar[data-unified-ready]{display:flex!important;position:static;order:1;max-height:none;overflow:visible;width:100%;align-self:stretch}}
   @media(max-width:760px){
     .listing-sidebar:not(.region-mode):not(.rental-mode){display:none}
     .listing-sidebar.region-mode,.listing-sidebar.rental-mode{position:static;max-height:none;overflow:visible;order:-1;width:100%;align-self:stretch;padding:0}
