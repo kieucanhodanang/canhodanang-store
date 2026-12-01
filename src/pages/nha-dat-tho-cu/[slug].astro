@@ -44,10 +44,11 @@ const backLabel = project ? `← Xem sản phẩm tại ${project.data.title}` :
 
 // Dữ liệu có cấu trúc: không suy đoán nhà hay đất nếu loại hình chưa rõ.
 const propertyType = (data.propertyType || '').toLowerCase();
-const isLand = /đất|dat nen|đất nền|lô đất/.test(propertyType);
+const isLand = /đất|dat[-\s]+(?:nen|tho[-\s]+cu)|lo[-\s]+dat/.test(propertyType);
 const isHouse = /nhà|nha-rieng|nha-pho|biet-thu|shophouse/.test(propertyType)
   || /^(biet-thu-|shophouse$)/.test(data.projectPropertyType || '');
-const schemaType = isLand ? 'Landform' : isHouse ? 'House' : 'Place';
+// Thửa đất là địa điểm, không phải địa hình tự nhiên (Landform).
+const schemaType = !isLand && isHouse ? 'House' : 'Place';
 const area = data.areaValue != null && Number(data.areaValue) > 0 ? Number(data.areaValue) : null;
 const price = data.priceValue != null && Number(data.priceValue) > 0 ? Number(data.priceValue) * 1_000_000 : null;
 const propertySchema = {
@@ -67,9 +68,12 @@ const propertySchema = {
       addressCountry: 'VN',
     },
   } : {}),
-  ...(area ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Diện tích đất', value: area, unitCode: 'MTK' }] } : {}),
-  ...(isHouse && data.bedrooms != null ? { numberOfBedrooms: data.bedrooms } : {}),
-  ...(isHouse && data.bathrooms != null ? { numberOfBathroomsTotal: data.bathrooms } : {}),
+  ...((area || isLand) ? { additionalProperty: [
+    ...(isLand ? [{ '@type': 'PropertyValue', name: 'Loại hình', value: propertyType === 'dat-tho-cu' ? 'Đất thổ cư' : data.propertyType }] : []),
+    ...(area ? [{ '@type': 'PropertyValue', name: 'Diện tích đất', value: area, unitCode: 'MTK' }] : []),
+  ] } : {}),
+  ...(!isLand && isHouse && data.bedrooms != null ? { numberOfBedrooms: data.bedrooms } : {}),
+  ...(!isLand && isHouse && data.bathrooms != null ? { numberOfBathroomsTotal: data.bathrooms } : {}),
   ...(price && !isRent ? {
     offers: {
       '@type': 'Offer',

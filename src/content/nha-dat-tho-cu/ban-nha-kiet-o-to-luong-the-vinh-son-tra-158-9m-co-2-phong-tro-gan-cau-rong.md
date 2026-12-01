@@ -51,7 +51,7 @@ address: Lương Thế Vinh
 price: 10,6 Tỷ
 priceValue: "10600"
 area: 158,9
-areaValue: "159"
+areaValue: "158.9"
 ward: An Hải
 frontage: 5,7 m
 roadWidth: 3
