@@ -35,12 +35,12 @@ const schema = {
         <nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Tin tức</span></nav>
         <p class="eyebrow">THÔNG TIN BẤT ĐỘNG SẢN</p>
         <h1>Tin Tức Bất Động Sản Đà Nẵng</h1>
-        <p>Cập nhật thông tin dự án, căn hộ, nhà đất và thị trường bất động sản Đà Nẵng.</p>
+        <p class="category-intro">Theo dõi thị trường bất động sản Đà Nẵng, tiến độ các dự án căn hộ, chính sách và kinh nghiệm mua bán nhà đất. Các bài viết tập trung vào đánh giá vị trí, mặt bằng, ngân sách, hồ sơ pháp lý và phương án khai thác cho thuê. Đối chiếu thông tin với <a href="/du-an/">trang dự án</a>, <a href="/can-ho/">căn hộ đang bán</a> và <a href="/nha-dat-tho-cu/">tin nhà đất</a>. Lưu ý thời điểm cập nhật và kiểm chứng chính sách trước khi giao dịch.</p>
       </div>
     </section>
     <section class="listing" aria-label="Danh sách bài viết">
       <div class="container">
-        <div class="heading"><h2>Bài viết mới nhất</h2><span>{articles.length} bài viết</span></div>
+        <div class="heading"><div><h2>Bài viết mới nhất</h2><p class="category-section-description">Đọc thông tin theo ngày cập nhật để theo dõi diễn biến dự án, kiến thức giao dịch và các vấn đề cần kiểm chứng khi mua bán.</p></div><span>{articles.length} bài viết</span></div>
         {articles.length ? (
           <>
             <div class="grid">
@@ -112,5 +112,8 @@ const schema = {
     .contact{background:#102c49;color:#fff;padding:34px 0}.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.contact h2{font-size:23px;margin:0 0 8px}.contact p{margin:0;color:#d4e2ee}.contact a{background:#c99b56;color:#fff;padding:14px 22px;border-radius:9px;text-decoration:none;font-weight:800;white-space:nowrap}
     @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.container{width:calc(100% - 28px)}.hero{padding:30px 0 45px}.listing{padding:36px 0 48px}.grid{grid-template-columns:1fr;gap:18px}.cover-link{height:210px}.contact-inner{flex-direction:column;align-items:start}.contact a{width:100%;text-align:center}.pagination{gap:8px}.pagination button{padding:9px 11px}}
-  </style>
+    .category-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
+  .category-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .category-section-description{font-size:14px;line-height:1.7;color:#63788a;margin:7px 0 0;max-width:none}
+</style>
 </Base>

@@ -38,7 +38,7 @@ const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà 
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Nhà đất thổ cư</span></nav>
       <header class="heading">
         <h1>Mua Bán Nhà Đất Thổ Cư Đà Nẵng</h1>
-        <p>Tìm nhà phố, nhà trong kiệt và đất thổ cư đang bán theo đường, phường, diện tích và mức giá tại Đà Nẵng.</p>
+        <p class="category-intro">Danh mục mua bán nhà đất Đà Nẵng tập hợp nhà phố, nhà trong kiệt, nhà mặt tiền, biệt thự và đất thổ cư đang giới thiệu. Tìm theo mức giá, diện tích, số tầng, phòng ngủ và tên đường tại <a href="/nha-dat-tho-cu/son-tra/">Sơn Trà</a>, <a href="/nha-dat-tho-cu/hai-chau/">Hải Châu</a>, <a href="/nha-dat-tho-cu/thanh-khe/">Thanh Khê</a> hoặc <a href="/nha-dat-tho-cu/ngu-hanh-son/">Ngũ Hành Sơn</a>. Khi so sánh, hãy xem chiều ngang, độ rộng lối đi, hiện trạng công trình, giấy chứng nhận và quy hoạch. Giá trên tin là giá chào, không phải giá giao dịch đã xác nhận.</p>
       </header>
       <form class="apartment-search" id="property-search" role="search">
         <label class="search-input"><span aria-hidden="true">⌕</span><input id="search-keyword" type="search" placeholder="Tìm nhà đất, đường, khu vực..." aria-label="Từ khóa tìm kiếm nhà đất" autocomplete="off" /></label>
@@ -325,5 +325,7 @@ const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà 
   @media(max-width:380px){.quick-filters{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
   .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
+  .category-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
+  .category-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 </style>
 </Base>

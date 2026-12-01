@@ -30,14 +30,14 @@ const imageFor = (data) => {
         <nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span>Dự án</span></nav>
         <p class="eyebrow">KHÁM PHÁ BẤT ĐỘNG SẢN ĐÀ NẴNG</p>
         <h1>Dự Án Bất Động Sản Đà Nẵng</h1>
-        <p>Khám phá thông tin các dự án căn hộ, biệt thự và shophouse tại Đà Nẵng. Chọn dự án để xem thông tin chi tiết và sản phẩm liên quan.</p>
+        <p class="category-intro">Tìm hiểu các dự án bất động sản Đà Nẵng theo loại hình căn hộ, biệt thự, nhà liền kề và shophouse. Tham khảo <a href="/du-an/capital-square/">Capital Square</a> bên sông Hàn, <a href="/du-an/fours-tower-da-nang/">FourS Tower</a> tại Sun Riverpolis, hoặc <a href="/du-an/vinhomes-hai-van-bay/">Vinhomes Hải Vân Bay</a> tại Làng Vân. Mỗi trang dự án tập trung vào vị trí, mặt bằng, tiện ích, tiến độ và pháp lý theo tài liệu hiện có. Xem thêm <a href="/can-ho/">căn hộ đang bán</a> để đối chiếu sản phẩm và giá chào.</p>
       </div>
     </section>
 
     <section class="project-section" aria-label="Danh sách dự án">
       <div class="project-container">
         <div class="section-heading">
-          <div><p class="eyebrow">DANH SÁCH DỰ ÁN</p><h2>Các dự án đang giới thiệu</h2></div>
+          <div><p class="eyebrow">DANH SÁCH DỰ ÁN</p><h2>Các dự án đang giới thiệu</h2><p class="category-section-description">Mở từng dự án để xem thông tin mặt bằng, vị trí và những sản phẩm liên quan; đối chiếu tiến độ và hồ sơ trước khi giao dịch.</p></div>
           <span class="count"><span id="project-count">{projects.length} dự án</span> <a id="project-clear-location" href="/du-an/" hidden>Xóa lọc địa chỉ</a></span>
         </div>
         {projects.length ? (
@@ -158,4 +158,7 @@ const imageFor = (data) => {
   .contact-inner>a{display:inline-block;background:#c99b56;color:#fff;padding:14px 22px;border-radius:9px;font-weight:800;text-decoration:none;white-space:nowrap}
   @media(max-width:900px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.project-container{width:min(100% - 28px,1200px)}.project-hero{padding:30px 0 45px}.breadcrumb{margin-bottom:25px}.project-section{padding:38px 0 50px}.project-grid{grid-template-columns:1fr;gap:18px}.project-image{height:210px}.section-heading{align-items:start}.contact-inner{flex-direction:column;align-items:start}.contact-inner>a{width:100%;text-align:center}.project-pagination{gap:9px}.project-pagination button{padding:9px 11px}}
+  .category-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
+  .category-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .category-section-description{font-size:14px;line-height:1.7;color:#63788a;margin:7px 0 0;max-width:none}
 </style>

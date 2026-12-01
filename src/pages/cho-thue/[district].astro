@@ -3,6 +3,8 @@ import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
+import RegionMarketGuide from '../../components/RegionMarketGuide.astro';
+import { regionLeads } from '../../data/regionGuides';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import { getCollection } from 'astro:content';
 import { listingUrl } from '../../utils/listingUrl';
@@ -33,7 +35,7 @@ const properties = sortFeaturedFirst(
 const { totalItems, totalPages } = paginateListings(properties, 1, 12);
 const rentalAreas=[{name:'Sơn Trà',slug:'son-tra'},{name:'Hải Châu',slug:'hai-chau'},{name:'Thanh Khê',slug:'thanh-khe'},{name:'Ngũ Hành Sơn',slug:'ngu-hanh-son'}];
 const allRentals=[...apartments,...land].filter(entry=>entry.data.status!=='draft'&&entry.data.listingStatus==='available'&&['cho-thue','cho-thue-ngay'].includes(entry.data.transaction));
-const areaLinks=rentalAreas.map(item=>({...item,count:allRentals.filter(entry=>normalizeDistrict(entry.data.district||entry.data.ward)===normalizeDistrict(item.name)).length}));
+const areaLinks=rentalAreas.map(item=>({...item,count:allRentals.filter(entry=>normalizeDistrict(entry.data.district)===normalizeDistrict(item.name)).length}));
 const formatPostedDate = (value: unknown) => {
   if (!value) return '';
   const date = value instanceof Date ? value : new Date(String(value));
@@ -51,7 +53,7 @@ const description = `Cho thuê căn hộ, nhà đất tại ${area.name}, Đà N
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/cho-thue/">Cho thuê</a><span aria-hidden="true">/</span><span aria-current="page">{area.name}</span></nav>
       <header class="heading">
         <h1>Cho thuê căn hộ và nhà đất {area.name}, Đà Nẵng</h1>
-        <p>Danh sách căn hộ và nhà đất cho thuê tại {area.name}, cập nhật từ hệ thống quản lý bất động sản.</p>
+        <p class="region-intro">{regionLeads[area.slug].rental} Xem thêm <a href="/cho-thue/">bất động sản cho thuê Đà Nẵng</a> để so sánh khu vực khác.</p>
       </header>
       <div class="region-listing-layout"><div class="region-listing-primary">
       {totalItems > 0 ? (
@@ -95,6 +97,7 @@ const description = `Cho thuê căn hộ, nhà đất tại ${area.name}, Đà N
       ) : (
         <div class="empty-state"><h2>Đang cập nhật bất động sản cho thuê</h2><p>Hiện chưa có bất động sản cho thuê tại {area.name}. Anh/chị vui lòng quay lại sau hoặc liên hệ để được tư vấn.</p><a href="tel:0869437415">Gọi 0869 437 415</a></div>
       )}
+      <RegionMarketGuide kind="rental" area={area} listings={properties} />
       </div><ListingFilterSidebar listings={properties} kind="rental" isRegion areaLinks={areaLinks} activeSlug={area.slug} /></div>
     </div>
   </main>
@@ -220,5 +223,7 @@ const description = `Cho thuê căn hộ, nhà đất tại ${area.name}, Đà N
   .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
   .result-toolbar .result-count{display:block}
   .result-toolbar{justify-content:space-between;flex-wrap:wrap}
+  .region-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
+  .region-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 </style>
 </Base>

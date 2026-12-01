@@ -1,0 +1,92 @@
+---
+interface Props {
+  kind: 'apartment' | 'house' | 'rental';
+  area: { slug: string; name: string };
+  listings: { data: { priceValue?: number | null; transaction?: string | null; ward?: string | null; areaValue?: number | null }; rentalType?: string }[];
+}
+const { kind, area, listings } = Astro.props;
+const label = kind === 'apartment' ? 'căn hộ' : kind === 'house' ? 'nhà đất' : 'bất động sản cho thuê';
+const base = kind === 'apartment' ? '/can-ho/' : kind === 'house' ? '/nha-dat-tho-cu/' : '/cho-thue/';
+const wardCounts = new Map<string, number>();
+for (const item of listings) {
+  const ward = item.data.ward?.trim();
+  if (ward) wardCounts.set(ward, (wardCounts.get(ward) || 0) + 1);
+}
+const wards = [...wardCounts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], 'vi'));
+const numeric = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
+const fmt = (v: number) => v.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
+const priceLabel = (v: number) => kind === 'rental' ? fmt(v) + ' triệu' : v >= 1000 ? fmt(v / 1000) + ' tỷ' : fmt(v) + ' triệu';
+const groups = kind === 'rental' ? [
+  { name: 'Giá thuê tháng', term: 'cho-thue', suffix: '/tháng' },
+  { name: 'Giá thuê ngày', term: 'cho-thue-ngay', suffix: '/ngày' },
+] : [{ name: 'Giá chào bán', term: 'ban', suffix: '' }];
+const ranges = groups.map(group => {
+  const values = listings.filter(item => item.data.transaction === group.term).map(item => item.data.priceValue).filter(numeric);
+  const lo = Math.min(...values), hi = Math.max(...values);
+  return { ...group, count: values.length, value: values.length ? (lo === hi ? priceLabel(lo) : priceLabel(lo) + ' – ' + priceLabel(hi)) + group.suffix : '' };
+}).filter(group => group.count > 0);
+const sizes = listings.map(item => item.data.areaValue).filter(numeric);
+const areaRange = sizes.length ? (Math.min(...sizes) === Math.max(...sizes) ? fmt(sizes[0]) : fmt(Math.min(...sizes)) + ' – ' + fmt(Math.max(...sizes))) + ' m²' : '';
+const contextual: Record<string, Record<Props['kind'], { heading: string; question: string; answer: string }>> = {
+  'son-tra': {
+    apartment: { heading: 'Căn hộ Sơn Trà: ưu tiên kết nối biển hay sông Hàn?', question: 'Mua căn hộ Sơn Trà nên chọn hướng biển hay hướng sông?', answer: 'Hãy đối chiếu hướng nhìn thực tế, tầng, ánh nắng, khoảng cách di chuyển và mức giá của từng căn. Hướng nhìn đẹp không thay thế việc kiểm tra mặt bằng, phí vận hành và hồ sơ giao dịch.' },
+    house: { heading: 'Nhà đất Sơn Trà gần biển và ven sông: kiểm tra gì?', question: 'Mua nhà kiệt Sơn Trà cần xem lối đi như thế nào?', answer: 'Đo chiều rộng kiệt tại đoạn hẹp nhất, kiểm tra khả năng quay xe, lối đi chung và ranh giới trên giấy tờ. Nhà gần biển cũng cần xem hiện trạng chống ẩm, thoát nước và chi phí bảo trì.' },
+    rental: { heading: 'Thuê nhà Sơn Trà: cân nhắc vị trí biển và cầu qua sông Hàn', question: 'Thuê nhà Sơn Trà gần biển cần lưu ý chi phí gì?', answer: 'Ngoài tiền thuê và cọc, hãy xác nhận phí điện nước, internet, bảo trì nội thất, chỗ để xe và điều kiện sử dụng nhà. Khảo sát đường đi vào giờ thực tế để tránh chọn vị trí chỉ vì gần biển trên bản đồ.' }
+  },
+  'hai-chau': {
+    apartment: { heading: 'Căn hộ Hải Châu: cân nhắc tiện ích trung tâm và vận hành', question: 'Mua căn hộ trung tâm Hải Châu cần kiểm tra chỗ đỗ xe không?', answer: 'Có. Hãy hỏi số lượng chỗ đỗ, chi phí gửi xe, lối ra vào giờ cao điểm và quy định tòa nhà. Đồng thời so sánh độ ồn, diện tích sử dụng và phí quản lý giữa những căn tương đương.' },
+    house: { heading: 'Nhà đất Hải Châu: ở lâu dài hay kết hợp kinh doanh?', question: 'Mua nhà mặt tiền Hải Châu để kinh doanh cần kiểm tra gì?', answer: 'Kiểm tra quy hoạch, mục đích sử dụng đất, lối tiếp cận, chỗ đỗ xe, công năng và điều kiện kinh doanh phù hợp. Giá chào không phản ánh chắc chắn dòng tiền; cần đánh giá chi phí cải tạo và nhu cầu thực tế.' },
+    rental: { heading: 'Thuê nhà Hải Châu: thời gian đi lại và công năng sử dụng', question: 'Thuê nhà Hải Châu vừa ở vừa kinh doanh có cần thỏa thuận không?', answer: 'Cần làm rõ với bên cho thuê về mục đích sử dụng, sửa chữa, biển hiệu, bàn giao và điều kiện chấm dứt hợp đồng. Đồng thời kiểm tra quy định liên quan đến hoạt động dự kiến tại địa chỉ đó.' }
+  },
+  'thanh-khe': {
+    apartment: { heading: 'Căn hộ Thanh Khê: kết nối khu dân cư và tuyến Nguyễn Tất Thành', question: 'Nếu ít căn hộ Thanh Khê đang bán thì nên tìm như thế nào?', answer: 'Mở rộng phạm vi sang các khu vực lân cận và so sánh thời gian di chuyển, ngân sách, công năng thay vì chỉ dựa vào địa danh. Danh sách trên trang phản ánh tin hiện có, không phải toàn bộ nguồn cung thị trường.' },
+    house: { heading: 'Nhà đất Thanh Khê: chiều ngang, lối kiệt và hiện trạng xây dựng', question: 'Mua nhà cũ Thanh Khê cần dự trù khoản chi phí nào?', answer: 'Ngoài giá mua, nên dự trù khảo sát kết cấu, chống thấm, điện nước, cải tạo và các khoản chi phí giao dịch. Kiểm tra lối đi, thoát nước, ranh giới và giấy chứng nhận trước khi chốt ngân sách.' },
+    rental: { heading: 'Thuê nhà Thanh Khê: ưu tiên khu dân cư và nhu cầu gia đình', question: 'Thuê nhà trong kiệt Thanh Khê cần khảo sát điều gì?', answer: 'Kiểm tra lối đi, chỗ để xe, thoát nước, ánh sáng, tiếng ồn và khoảng cách đến nơi làm việc hoặc trường học. Đối chiếu hiện trạng với biên bản bàn giao để xác định trách nhiệm sửa chữa.' }
+  },
+  'ngu-hanh-son': {
+    apartment: { heading: 'Căn hộ Ngũ Hành Sơn: dự án ven biển và khu đô thị phía nam', question: 'Chọn căn hộ Ngũ Hành Sơn để ở hay đầu tư cần tiêu chí nào?', answer: 'Với nhu cầu ở, ưu tiên công năng, kết nối và chi phí sinh hoạt. Với mục tiêu khai thác, cần kiểm tra quy định vận hành, chi phí hoàn thiện, nhu cầu thuê và thời gian trống phòng; không giả định mức sinh lời cố định.' },
+    house: { heading: 'Nhà đất Ngũ Hành Sơn: vị trí, đường tiếp cận và quy hoạch', question: 'Mua đất Ngũ Hành Sơn cần kiểm tra khả năng xây dựng thế nào?', answer: 'Đối chiếu mục đích sử dụng, ranh giới, quy hoạch, chỉ giới và quy định xây dựng áp dụng cho từng thửa. Không suy ra mật độ xây dựng hoặc khả năng tách thửa chỉ từ diện tích trên tin đăng.' },
+    rental: { heading: 'Thuê nhà Ngũ Hành Sơn: kết nối ven biển và khu đô thị phía nam', question: 'Thuê nhà Ngũ Hành Sơn để lưu trú hoặc khai thác cần hỏi gì?', answer: 'Xác nhận kỳ hạn thuê, mục đích sử dụng được chủ nhà đồng ý, quy định quản lý và các điều kiện pháp lý tương ứng. So sánh giá cùng kỳ hạn, tiện ích, nội thất và chi phí vận hành.' }
+  }
+};
+const guide = contextual[area.slug]?.[kind];
+const wardText = wards.map(([ward,count]) => ward + ' (' + count + ' tin)').join(', ');
+const faq = [
+  { question: 'Hiện có bao nhiêu ' + label + ' tại khu vực ' + area.name + '?', answer: listings.length ? 'Website đang hiển thị ' + listings.length + ' tin còn giao dịch trong danh mục này' + (wards.length ? ', tập trung theo phường hiện hành: ' + wardText : '') + '. Đây là số tin trên website, không phải thống kê toàn thị trường.' : 'Hiện chưa có tin còn giao dịch phù hợp trong danh mục này. Có thể xem danh mục toàn Đà Nẵng để tìm thêm lựa chọn.' },
+  { question: (kind === 'rental' ? 'Giá thuê' : 'Giá chào bán') + ' tại ' + area.name + ' trên website là bao nhiêu?', answer: ranges.length ? ranges.map(r => r.name + ': ' + r.value + ' (' + r.count + ' tin có giá số)').join('; ') + '. Đây là khoảng giá từ tin đăng có dữ liệu số, không phải giá giao dịch, giá trung bình thị trường hoặc báo giá còn hiệu lực.' : 'Chưa đủ dữ liệu giá dạng số để công bố khoảng giá trong danh mục. Hãy xem từng tin và xác nhận giá trực tiếp.' },
+  ...(guide ? [{ question: guide.question, answer: guide.answer }] : []),
+  { question: 'Tìm theo quận ' + area.name + ' cũ hay phường mới?', answer: 'Trang này tập hợp tin theo quận cũ để thuận tiện tìm kiếm. Địa chỉ từng sản phẩm và bộ lọc theo phường hiện hành giúp xác định phạm vi cụ thể. Cần đối chiếu địa chỉ thực tế và giấy tờ khi giao dịch.' }
+];
+---
+<section class="region-market-guide" aria-label={`Thông tin và câu hỏi thường gặp về ${label} ${area.name}`}>
+  <h2>{guide?.heading || `Tham khảo ${label} tại ${area.name}`}</h2>
+  {guide && <p>{guide.answer}</p>}
+  <h3>Thống kê tin đăng tại khu vực {area.name} cũ</h3>
+  <dl class="market-stats">
+    <div><dt>Tin còn giao dịch</dt><dd>{listings.length} tin</dd></div>
+    {ranges.map(group => <div><dt>{group.name}</dt><dd>{group.value}</dd><small>{group.count} tin có giá số</small></div>)}
+    {areaRange && <div><dt>Diện tích ghi nhận</dt><dd>{areaRange}</dd><small>{sizes.length} tin có diện tích số</small></div>}
+  </dl>
+  <p class="market-note">Dữ liệu được tính từ tin đang công khai và còn giao dịch trên website khi xuất bản, không đại diện toàn thị trường. Giá có thể thay đổi; giá thuê ngày và tháng không gộp chung.</p>
+  {wards.length > 0 && <p>Phường hiện hành có tin: {wards.map(([ward,count], i) => <><a href={base+'?phuong-hien-tai='+encodeURIComponent(ward)}>{ward} ({count} tin)</a>{i<wards.length-1?' · ':''}</>)}</p>}
+  <h2>Câu hỏi thường gặp về {label} {area.name}</h2>
+  <div class="market-faq">{faq.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
+  <p class="market-related">Xem thêm: <a href={base}>Tất cả {label} Đà Nẵng</a> · <a href={'/du-an/'}>Thông tin dự án</a> · <a href={'/tin-tuc/'}>Kiến thức bất động sản</a>.</p>
+</section>
+<style>
+.region-market-guide{margin:30px 0 0;border:1px solid #dce5ee;border-radius:14px;padding:clamp(16px,2.5vw,24px);background:#fff;color:#193a56;min-width:0}
+.region-market-guide h2{font-size:clamp(20px,2.3vw,26px);line-height:1.35;margin:0 0 12px;letter-spacing:normal}
+.region-market-guide h2:not(:first-child){margin-top:24px}
+.region-market-guide h3{font-size:17px;line-height:1.5;margin:20px 0 10px}
+.region-market-guide p{font-size:14px;color:#50687b;line-height:1.8;margin:8px 0 12px;overflow-wrap:break-word}
+.region-market-guide a{color:#1b5c8d;text-decoration:underline;text-underline-offset:2px}
+.market-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:12px 0}
+.market-stats>div{border:1px solid #e0e8ef;background:#f6f9fb;border-radius:9px;padding:11px;min-width:0}
+.market-stats dt,.market-stats small{font-size:12px;color:#50687b}
+.market-stats dd{font-weight:750;font-size:17px;margin:5px 0 0;color:#173a58}
+.region-market-guide .market-note{font-size:12px}
+.market-faq details{border-top:1px solid #dce5ee;padding:12px 0}
+.market-faq summary{font-size:15px;font-weight:700;cursor:pointer;line-height:1.5}
+.market-faq details p{margin:9px 0 0}
+.market-related{margin-top:15px!important}
+</style>

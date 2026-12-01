@@ -107,7 +107,7 @@ const khuVuc = [
   {
     title: 'Căn hộ Sơn Trà',
     place: 'Sơn Trà, Đà Nẵng',
-    summary: 'Tìm hiểu căn hộ tại khu vực Sơn Trà, gần biển và các tiện ích đô thị.',
+    summary: 'So sánh căn hộ gần biển, ven sông Hàn và các dự án kết nối trung tâm; chú ý hướng nhìn, tầng và phí quản lý.',
     href: '/can-ho/son-tra/',
     style: '',
     image: homepage.areaImages?.sonTra || ''
@@ -115,7 +115,7 @@ const khuVuc = [
   {
     title: 'Căn hộ Ngũ Hành Sơn',
     place: 'Ngũ Hành Sơn, Đà Nẵng',
-    summary: 'Khám phá căn hộ tại Ngũ Hành Sơn, vị trí và những tiêu chí cần lưu ý.',
+    summary: 'Tìm căn hộ dọc trục ven biển và khu đô thị phía nam; đối chiếu mặt bằng, bàn giao và kết nối nơi làm việc.',
     href: '/can-ho/ngu-hanh-son/',
     style: 'two',
     image: homepage.areaImages?.nguHanhSon || ''
@@ -123,7 +123,7 @@ const khuVuc = [
   {
     title: 'Căn hộ Hải Châu',
     place: 'Hải Châu, Đà Nẵng',
-    summary: 'Tìm hiểu căn hộ tại khu vực trung tâm thành phố Đà Nẵng.',
+    summary: 'Ưu tiên kết nối nơi làm việc và tiện ích trung tâm; kiểm tra chỗ đỗ xe, phí vận hành và pháp lý.',
     href: '/can-ho/hai-chau/',
     style: 'three',
     image: homepage.areaImages?.haiChau || ''
@@ -135,9 +135,9 @@ const normalizeApartmentArea = (value: unknown) => String(value || '').normalize
 const apartmentAreaCounts = (name: string) => searchableListings.filter(item => item.type === 'can-ho' && item.transaction === 'ban' && normalizeApartmentArea(item.district) === normalizeApartmentArea(name)).length;
 const apartmentAreas = khuVuc.map(item => ({ ...item, count: apartmentAreaCounts(item.title.replace(/^Căn hộ\s+/, '')) })).filter(item=>item.count>0);
 const landDistrictAreas = [
-  { name: 'Sơn Trà', description: 'Nhà phố và đất thổ cư khu vực ven biển, gần trung tâm.', image: homepage.landAreaImages?.sonTra || '' },
-  { name: 'Hải Châu', description: 'Nhà đất tại khu vực trung tâm, thuận tiện kinh doanh và sinh sống.', image: homepage.landAreaImages?.haiChau || '' },
-  { name: 'Thanh Khê', description: 'Khám phá nhà riêng và đất thổ cư khu vực Thanh Khê.', image: homepage.landAreaImages?.thanhKhe || '' },
+  { name: 'Sơn Trà', description: 'Khảo sát nhà kiệt, nhà phố và đất gần biển hoặc sông Hàn; so sánh chiều ngang và lối đi.', image: homepage.landAreaImages?.sonTra || '' },
+  { name: 'Hải Châu', description: 'Xem nhà ở và nhà mặt tiền tại trung tâm; đánh giá công năng kinh doanh, chỗ đỗ xe và quy hoạch.', image: homepage.landAreaImages?.haiChau || '' },
+  { name: 'Thanh Khê', description: 'Tìm nhà trong khu dân cư kết nối Nguyễn Tất Thành; lưu ý độ rộng kiệt, diện tích và hiện trạng.', image: homepage.landAreaImages?.thanhKhe || '' },
 ].map(area => ({
   ...area,
   count: searchableListings.filter(item => item.type === 'nha-dat-tho-cu' && item.transaction === 'ban' && !item.project && normalizeLandDistrict(item.district) === normalizeLandDistrict(area.name)).length,
@@ -706,11 +706,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
 
           <h2>Dự Án Bất Động Sản Đà Nẵng Nổi Bật</h2>
 
-          <p>
-            Tìm hiểu các dự án căn hộ và
-            những dự án bất động sản đáng quan tâm
-            tại Đà Nẵng.
-          </p>
+          <p>Tìm hiểu các dự án căn hộ, biệt thự và shophouse từ khu vực ven biển Sơn Trà, Ngũ Hành Sơn đến trung tâm Hải Châu và đô thị nghỉ dưỡng Hải Vân Bay. So sánh vị trí, mặt bằng, tiện ích, tiến độ, pháp lý và các sản phẩm đang giới thiệu trước khi lựa chọn.</p>
         </div>
 
         <a class="textlink" href="/du-an/">
@@ -754,7 +750,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         <div>
           <span class="eyebrow">MUA BÁN CĂN HỘ</span>
           <h2>Căn Hộ Đà Nẵng Đang Bán</h2>
-          <p>Tìm mua căn hộ Đà Nẵng theo dự án, vị trí, diện tích, số phòng ngủ và ngân sách; tham khảo các lựa chọn ven biển và trung tâm từ tin đăng thực tế.</p>
+          <p>Tham khảo căn hộ Đà Nẵng đang bán theo ngân sách, dự án, diện tích, số phòng ngủ và hướng nhìn. So sánh căn hộ 1PN+, 2PN, 3PN, căn góc, căn sân vườn và Dual Key nếu có tin phù hợp; kiểm tra mặt bằng, hồ sơ pháp lý, phí quản lý và chi phí sở hữu trước khi giao dịch.</p>
         </div>
         <a class="textlink" href="/can-ho/">Xem danh mục căn hộ →</a>
       </div>
@@ -806,9 +802,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
 
           <h2>Căn Hộ Đà Nẵng Theo Quận Cũ</h2>
 
-          <p>
-            Khám phá căn hộ Đà Nẵng gần biển tại Sơn Trà, Ngũ Hành Sơn, các lựa chọn view biển và căn hộ trung tâm; so sánh vị trí, giao thông và tiện ích trước khi mua.
-          </p>
+          <p>Sơn Trà đáng cân nhắc khi ưu tiên kết nối biển và sông Hàn; Ngũ Hành Sơn hướng đến các dự án ven biển và khu đô thị phía nam; Hải Châu phù hợp nhu cầu tiếp cận tiện ích trung tâm. Tìm theo quận cũ quen thuộc và kiểm tra phường hiện hành trên từng tin đăng.</p>
         </div>
       </div>
 
@@ -848,7 +842,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         <div>
           <span class="eyebrow">DANH MỤC MỞ RỘNG</span>
           <h2>Nhà Đất Thổ Cư Đà Nẵng</h2>
-          <p>Khám phá nhà trong kiệt, nhà phố, nhà mặt tiền và đất thổ cư tại Hải Châu, Sơn Trà, Ngũ Hành Sơn, Thanh Khê cùng các khu vực khác của Đà Nẵng.</p>
+          <p>Tìm nhà trong kiệt, nhà phố mặt tiền, biệt thự và đất thổ cư tại các khu dân cư Đà Nẵng. Lọc theo ngân sách, diện tích, số tầng và tên đường. Khi khảo sát, hãy kiểm tra chiều ngang, lối đi, hiện trạng công trình, giấy chứng nhận và quy hoạch; giá trên tin là giá chào bán.</p>
         </div>
         <a class="textlink" href="/nha-dat-tho-cu/">Xem tất cả nhà đất →</a>
       </div>
@@ -889,7 +883,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         <div>
           <span class="eyebrow">KHÁM PHÁ NHÀ ĐẤT THEO KHU VỰC</span>
           <h2>Nhà Đất Thổ Cư Theo Quận Cũ Tại Đà Nẵng</h2>
-          <p>Tìm nhà phố và đất thổ cư tại Sơn Trà, Hải Châu và Thanh Khê.</p>
+          <p>Nhà đất Sơn Trà đáng khảo sát nếu muốn gần biển hoặc sông Hàn; Hải Châu thuận tiện tiếp cận tiện ích trung tâm; Thanh Khê có các khu dân cư kết nối trục Nguyễn Tất Thành. Chọn quận cũ để xem tin đang bán và đối chiếu địa chỉ phường hiện hành trước khi xem nhà.</p>
         </div>
         <a class="textlink" href="/nha-dat-tho-cu/">Xem tất cả nhà đất →</a>
       </div>
@@ -920,7 +914,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         <div>
           <span class="eyebrow">THỊ TRƯỜNG CHO THUÊ</span>
           <h2>Bất Động Sản Cho Thuê Tại Đà Nẵng</h2>
-          <p>Khám phá căn hộ Đà Nẵng cho thuê theo tháng hoặc ngắn ngày cùng nhà phố cho thuê tại các khu vực trung tâm và ven biển.</p>
+          <p>Tìm nhà nguyên căn, căn hộ và bất động sản cho thuê theo tháng hoặc ngày nếu có tin phù hợp. So sánh số phòng ngủ, nội thất, giá thuê và kỳ hạn. Với nhu cầu ở kết hợp làm việc hoặc kinh doanh, nên kiểm tra công năng, tiền cọc, chi phí điện nước và điều khoản hợp đồng.</p>
         </div>
         <a class="textlink" href="/cho-thue/">Xem tất cả bất động sản cho thuê →</a>
       </div>
@@ -967,7 +961,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         <div>
           <span class="eyebrow">CĂN HỘ & NHÀ ĐẤT CHO THUÊ</span>
           <h2>Bất Động Sản Cho Thuê Theo Quận Cũ Tại Đà Nẵng</h2>
-          <p>Khám phá căn hộ và nhà đất cho thuê tại Sơn Trà, Hải Châu, Thanh Khê; tìm hiểu vị trí và sản phẩm đang có trước khi liên hệ.</p>
+          <p>Khảo sát nhà thuê Sơn Trà nếu cần gần biển hoặc cầu qua sông Hàn, Hải Châu nếu ưu tiên đi làm ở trung tâm, Thanh Khê nếu cần kết nối khu dân cư phía tây. So sánh ngân sách, diện tích, vị trí thực tế, nội thất và điều kiện thuê của từng tin.</p>
         </div>
         <a class="textlink" href="/cho-thue/">Xem tất cả cho thuê →</a>
       </div>
@@ -981,7 +975,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
             <div class="cardbody">
               <span class="location">⌖ {area.name}, Đà Nẵng</span>
               <h3><a href={area.href}>Cho Thuê {area.name}</a></h3>
-              <p>Căn hộ và nhà đất cho thuê tại khu vực {area.name}, Đà Nẵng.</p>
+              <p>{area.name==='Sơn Trà'?'Tìm nhà thuê gần biển, sông Hàn hoặc cầu kết nối trung tâm; kiểm tra nội thất và điều kiện thuê.':area.name==='Hải Châu'?'Khảo sát nhà thuê thuận tiện đi làm ở trung tâm; chú ý chỗ để xe và chi phí sinh hoạt.':'Tìm nhà thuê tại khu dân cư Thanh Khê, kết nối phía tây và ven biển Nguyễn Tất Thành; so sánh diện tích và kỳ hạn.'}</p>
               <a class="textlink" href={area.href}>Xem bất động sản cho thuê →</a>
             </div>
           </article>
@@ -1005,11 +999,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
             Biệt Thự & Shophouse Vinhomes Hải Vân Bay
           </h2>
 
-          <p>
-            Khám phá thông tin về Vinhomes Hải Vân Bay,
-            các loại hình biệt thự, shophouse,
-            vị trí và quy hoạch dự án.
-          </p>
+          <p>Khám phá biệt thự, nhà liền kề và shophouse Vinhomes Hải Vân Bay tại Làng Vân, phường Hải Vân. So sánh vị trí phân khu, mặt bằng, mặt tiền đường, công năng và điều kiện giao dịch; xem thông tin chi tiết tại trang dự án và từng sản phẩm đang giới thiệu.</p>
         </div>
 
         <a class="textlink"
@@ -1069,11 +1059,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
             Tin Tức Thị Trường Bất Động Sản Đà Nẵng
           </h2>
 
-          <p>
-            Thông tin thị trường căn hộ,
-            cập nhật dự án, pháp lý
-            và kinh nghiệm mua bán bất động sản.
-          </p>
+          <p>Theo dõi tiến độ dự án, thị trường, chính sách và kiến thức mua bán nhà đất Đà Nẵng. Tìm hiểu cách định giá, kiểm tra hồ sơ, đánh giá vị trí, mặt bằng và phương án khai thác cho thuê; đối chiếu thời điểm cập nhật và nguồn thông tin trước khi quyết định.</p>
         </div>
 
         <a class="textlink" href="/tin-tuc/">

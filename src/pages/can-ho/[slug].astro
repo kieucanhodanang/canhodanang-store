@@ -3,6 +3,8 @@ import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
+import RegionMarketGuide from '../../components/RegionMarketGuide.astro';
+import { regionLeads } from '../../data/regionGuides';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import PropertyDetail from '../../components/PropertyDetail.astro';
 import RelatedProperties from '../../components/RelatedProperties.astro';
@@ -226,7 +228,7 @@ const schema = {
           <a href="/">Trang chủ</a><span>/</span><a href="/can-ho/">Căn hộ</a><span>/</span><span aria-current="page">{region.name}</span>
         </nav>
         <h1>Căn Hộ {region.name} Đà Nẵng</h1>
-        <p class="region-lead">Khám phá căn hộ đang bán tại khu vực {region.name}, Đà Nẵng theo dự án, diện tích và giá chào bán.</p>
+        <p class="region-lead region-intro">{regionLeads[region.slug].apartment} Xem thêm <a href="/can-ho/">căn hộ Đà Nẵng</a> và <a href="/du-an/">thông tin dự án</a> để so sánh.</p>
         <div class="region-listing-layout"><div class="region-listing-primary">
         <div class="region-toolbar">
           <p class="region-count" id="region-result-count">{regionApartments.length} căn hộ đang giao dịch</p>
@@ -275,7 +277,7 @@ const schema = {
         )}
         {regionGuide && (
           <section class="region-seo-content" aria-label={`Hướng dẫn tìm căn hộ ${region.name}`}>
-            <h2>Tìm hiểu căn hộ tại {region.name}, Đà Nẵng</h2>
+            <h2>{({'son-tra':'Kết nối ven biển và trung tâm từ Sơn Trà','hai-chau':'Sinh hoạt và di chuyển tại trung tâm Hải Châu','thanh-khe':'Tìm căn hộ gần khu dân cư Thanh Khê','ngu-hanh-son':'Lựa chọn dự án phía nam và ven biển Ngũ Hành Sơn'} as Record<string,string>)[region.slug]}</h2>
             <p>{regionGuide.intro}</p>
             <h2>Những điều cần kiểm tra trước khi giao dịch</h2>
             <ul>{regionGuide.highlights.map((highlight) => <li>{highlight}</li>)}</ul>
@@ -284,6 +286,7 @@ const schema = {
             <p>Tham khảo thêm <a href="/can-ho/">danh sách căn hộ Đà Nẵng</a> hoặc liên hệ <a href="tel:0869437415">0869 437 415</a> để được tư vấn thông tin từng căn hộ.</p>
           </section>
         )}
+        <RegionMarketGuide kind="apartment" area={region} listings={regionApartments} />
         <p class="back-link"><a href="/can-ho/">← Xem tất cả căn hộ Đà Nẵng</a></p>
         </div><ListingFilterSidebar listings={regionApartments} kind="apartment" isRegion areaLinks={areaLinks} activeSlug={region.slug} projects={regionProjectOptions} /></div>
       </div>
@@ -469,5 +472,7 @@ const schema = {
   .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
   .region-toolbar .region-count{display:block}
   .region-toolbar{justify-content:space-between;flex-wrap:wrap}
+  .region-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
+  .region-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 </style>
 </Base>

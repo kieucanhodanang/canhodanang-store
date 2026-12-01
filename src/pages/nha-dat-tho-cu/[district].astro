@@ -3,6 +3,8 @@ import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
+import RegionMarketGuide from '../../components/RegionMarketGuide.astro';
+import { regionLeads } from '../../data/regionGuides';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import { getCollection } from 'astro:content';
 import { sortFeaturedFirst, paginateListings } from '../../utils/listingSort';
@@ -32,7 +34,7 @@ const properties = sortFeaturedFirst(
 );
 const { totalItems, totalPages } = paginateListings(properties, 1, 12);
 const sourceListings=(await getCollection('nha-dat-tho-cu')).filter(item=>item.data.status!=='draft'&&item.data.listingStatus==='available'&&item.data.transaction==='ban'&&!item.data.project);
-const areaLinks=areaSlugs.map(area=>({...area,count:sourceListings.filter(item=>normalizeDistrict(item.data.district||item.data.ward)===normalizeDistrict(area.name)).length}));
+const areaLinks=areaSlugs.map(area=>({...area,count:sourceListings.filter(item=>normalizeDistrict(item.data.district)===normalizeDistrict(area.name)).length}));
 const formatPostedDate = (value: unknown) => {
   if (!value) return '';
   const date = value instanceof Date ? value : new Date(String(value));
@@ -50,7 +52,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/nha-dat-tho-cu/">Nhà đất thổ cư</a><span aria-hidden="true">/</span><span aria-current="page">{area.name}</span></nav>
       <header class="heading">
         <h1>Nhà đất thổ cư {area.name}, Đà Nẵng</h1>
-        <p>Thông tin nhà đất đang bán tại {area.name}, cập nhật từ hệ thống quản lý bất động sản.</p>
+        <p class="region-intro">{regionLeads[area.slug].house} Xem thêm <a href="/nha-dat-tho-cu/">nhà đất Đà Nẵng</a> để mở rộng phạm vi tìm kiếm.</p>
       </header>
       <div class="region-listing-layout"><div class="region-listing-primary">
       {totalItems > 0 ? (
@@ -94,6 +96,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
       ) : (
         <div class="empty-state"><h2>Đang cập nhật nhà đất</h2><p>Hiện chưa có bất động sản đang bán tại {area.name}. Anh/chị vui lòng quay lại sau hoặc liên hệ để được tư vấn.</p><a href="tel:0869437415">Gọi 0869 437 415</a></div>
       )}
+      <RegionMarketGuide kind="house" area={area} listings={properties} />
       </div><ListingFilterSidebar listings={properties} kind="house" isRegion areaLinks={areaLinks} activeSlug={area.slug} /></div>
     </div>
   </main>
@@ -207,5 +210,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
   .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
   .result-toolbar .result-count{display:block}
   .result-toolbar{justify-content:space-between;flex-wrap:wrap}
+  .region-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
+  .region-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 </style>
 </Base>
