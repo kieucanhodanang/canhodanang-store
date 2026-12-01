@@ -1,4 +1,5 @@
 ---
+import ListingMeta from '../../components/ListingMeta.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -75,10 +76,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
                   <div class="card-content">
                     <h2><a href={`/nha-dat-tho-cu/${entry.id}/`}>{data.title}</a></h2>
                     {location && <p class="location">📍 {location}</p>}
-                    <div class="facts">
-                      {(data.area || data.areaValue != null) && <span>Diện tích: <strong>{formatArea(data.area, data.areaValue)}</strong></span>}
-                      {data.bedrooms != null && <span><strong>{data.bedrooms} phòng ngủ</strong></span>}
-                    </div>
+                    <ListingMeta {...data} kind={'nha-dat-tho-cu'} area={data.area || data.areaValue} />
                     <div class="card-footer">
                       <strong class="price">{formatListingPrice(data.price, 'ban', data.priceValue)}</strong>
                       <div class="card-action-row"><a class="detail-link" href={`/nha-dat-tho-cu/${entry.id}/`}>Xem chi tiết</a>{formatPostedDate(data.date) && <time class="posted-date" datetime={data.date instanceof Date ? data.date.toISOString().slice(0,10) : String(data.date).slice(0,10)}>Ngày đăng: {formatPostedDate(data.date)}</time>}</div>

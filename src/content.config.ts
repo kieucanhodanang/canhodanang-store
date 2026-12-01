@@ -94,6 +94,7 @@ const canHo = defineCollection({
     image: z.string(),
     bathrooms: optionalNumber,
     apartmentType: optionalText,
+    apartmentFloor: optionalText,
     balconyDirection: optionalText,
     interior: optionalText,
   }),

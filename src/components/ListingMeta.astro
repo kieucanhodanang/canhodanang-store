@@ -1,0 +1,19 @@
+---
+interface Props {kind:string;area?:string|number|null;bedrooms?:number|null;floors?:number|null;apartmentFloor?:string|null;frontage?:string|number|null;propertyType?:string|null;class?:string}
+const {kind,area,bedrooms,floors,apartmentFloor,frontage,propertyType,class:className}=Astro.props;
+const fmt=(v:unknown)=>String(v??'').trim();
+const a=fmt(area).replace(/\s*(?:m²|m2|㎡)$/i,'').trim();
+const land=kind!=='can-ho'&&propertyType==='dat-tho-cu';
+const fields=[
+  {icon:'area',label:a?a.replace('.',',')+' m²':'',title:'Diện tích'},
+  {icon:'bed',label:!land&&bedrooms!=null?(bedrooms===0?'Studio':bedrooms+' PN'):'',title:'Phòng ngủ'},
+  {icon:'floor',label:!land?(kind==='can-ho'?(fmt(apartmentFloor)?'Tầng '+fmt(apartmentFloor):''):(floors!=null?String(floors).replace('.',',')+' tầng':'')):'',title:kind==='can-ho'?'Tầng căn hộ':'Số tầng'},
+  {icon:'width',label:land&&fmt(frontage)?'Ngang '+fmt(frontage).replace(/\s*m$/i,'').replace('.',',')+' m':'',title:'Mặt tiền'},
+].filter(f=>f.label);
+---
+{fields.length>0 && <div class:list={['listing-meta-icons',className]}>{fields.map(f=><span class="listing-meta-item" title={f.title}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+{f.icon==='area' && <><rect x="5" y="5" width="14" height="14"/><path d="M2 6v12M22 6v12M6 2h12M6 22h12"/></>}
+{f.icon==='bed' && <><path d="M3 19V6m18 13v-7H3m0 4h18M8 12V8h4a3 3 0 0 1 3 3v1"/></>}
+{f.icon==='floor' && <><path d="M5 21V3h14v18M3 21h18M8 7h8M8 11h8M8 15h8"/></>}
+{f.icon==='width' && <><path d="M3 8h18v8H3zM7 8v4m5-4v3m5-3v4"/></>}
+</svg><strong>{f.label}</strong></span>)}</div>}

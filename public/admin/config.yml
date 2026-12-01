@@ -265,6 +265,11 @@ collections:
     required: false
     value_type: int
     min: 0
+  - label: Tầng căn hộ
+    name: apartmentFloor
+    widget: string
+    required: false
+    hint: 'Ví dụ 03, 18, 12A, 20–21 (Duplex). Không tự suy đoán từ mã căn.'
   - &id027
     label: Số phòng vệ sinh
     name: bathrooms

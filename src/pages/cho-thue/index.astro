@@ -1,4 +1,5 @@
 ---
+import ListingMeta from '../../components/ListingMeta.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -65,10 +66,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
                     <div class="listing-body">
                       <h3><a href={href}>{d.title}</a></h3>
                       <strong class="price">{formatListingPrice(plain(d.price), d.transaction || 'cho-thue', d.priceValue)}</strong>
-                      <div class="facts">
-                        <span>Diện tích: {formatArea(d.area, d.areaValue)}</span>
-                        {d.bedrooms != null && <span>{d.bedrooms} phòng ngủ</span>}
-                      </div>
+                      <ListingMeta {...d} kind={item.rentalType} area={d.area || d.areaValue} />
                       {d.address && <p class="address">{d.address}</p>}
                       <a class="detail-link" href={href}>Xem chi tiết <span aria-hidden="true">→</span></a>
                     </div>

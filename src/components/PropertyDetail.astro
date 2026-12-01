@@ -28,6 +28,7 @@ interface Property {
   bedrooms?: number | null;
   bathrooms?: number | null;
   floors?: number | null;
+  apartmentFloor?: string | null;
   frontage?: string | null;
   roadWidth?: string | null;
   balconyDirection?: string | null;
@@ -134,6 +135,7 @@ const details = [
   { icon: 'area', label: areaLabel, value: formattedArea },
   { icon: 'bed', label: 'Số phòng ngủ', value: property.bedrooms != null ? `${property.bedrooms} phòng` : null },
   { icon: 'bath', label: 'Số phòng tắm, vệ sinh', value: property.bathrooms != null ? `${property.bathrooms} phòng` : null },
+  { icon: 'floors', label: 'Tầng căn hộ', value: kind === 'can-ho' && property.apartmentFloor?.trim() ? property.apartmentFloor.trim() : null },
   { icon: 'floors', label: 'Số tầng', value: kind !== 'can-ho' && property.floors != null ? `${String(property.floors).replace('.', ',')} tầng` : null },
   { icon: 'compass', label: kind === 'can-ho' ? 'Hướng căn hộ' : 'Hướng nhà', value: property.direction },
   { icon: 'compass', label: 'Hướng ban công', value: property.balconyDirection },

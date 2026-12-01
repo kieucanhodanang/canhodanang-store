@@ -1,4 +1,5 @@
 ---
+import ListingMeta from '../../components/ListingMeta.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -67,10 +68,7 @@ const description = `Mua bán nhà đất thổ cư ${area.name}, Đà Nẵng. X
                   <div class="card-content">
                     <h2><a href={`/nha-dat-tho-cu/${entry.id}/`}>{data.title}</a></h2>
                     {location && <p class="location">📍 {location}</p>}
-                    <div class="facts">
-                      {(data.area || data.areaValue != null) && <span>Diện tích: <strong>{formatCardArea(data.area, data.areaValue)}</strong></span>}
-                      {data.bedrooms != null && <span><strong>{data.bedrooms} phòng ngủ</strong></span>}
-                    </div>
+                    <ListingMeta {...data} kind={'nha-dat-tho-cu'} area={data.area || data.areaValue} />
                     <div class="card-footer">
                       <strong class="price">{formatListingPrice(data.price, 'ban', data.priceValue)}</strong>
                       <div class="card-action-row">

@@ -1,4 +1,5 @@
 ---
+import ListingMeta from '../../components/ListingMeta.astro';
 import Base from '../../layouts/Base.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -248,8 +249,7 @@ const schema = {
                     <h2><a href={listingUrl('can-ho', item.id, item.data.transaction)}>{item.data.title}</a></h2>
                     <div class="region-facts">
                       <strong class="region-price">{formatListingPrice(item.data.price, item.data.transaction, item.data.priceValue)}</strong>
-                      {formatRegionArea(item.data.area, item.data.areaValue) && <span class="region-fact">{formatRegionArea(item.data.area, item.data.areaValue)}</span>}
-                      {item.data.bedrooms != null && <span class="region-fact">{item.data.bedrooms} PN</span>}
+                      <ListingMeta {...item.data} kind="can-ho" area={item.data.area || item.data.areaValue} />
                     </div>
                     <div class="region-action-row">
                       <a class="region-detail" href={listingUrl('can-ho', item.id, item.data.transaction)}>Xem chi tiết →</a>

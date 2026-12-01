@@ -238,6 +238,11 @@ const homeCards = (items, type) => items.map(item => ({
   price: formatListingPrice(item.data.price, item.data.transaction || 'ban', item.data.priceValue),
   area: formatHomeArea(item.data.area || item.data.areaValue || ''),
   bedrooms: item.data.bedrooms,
+  kind:type,
+  floors: 'floors' in item.data ? item.data.floors : null,
+  apartmentFloor: 'apartmentFloor' in item.data ? item.data.apartmentFloor : '',
+  frontage: 'frontage' in item.data ? item.data.frontage : '',
+  propertyType: 'propertyType' in item.data ? item.data.propertyType : '',
   place: type === 'can-ho' ? shortAddress(item.data.address, item.data.district) : (item.data.district || item.data.address || 'Đà Nẵng'),
   projectName: cleanProjectName(projectNames.get(item.data.project || '') || ''),
   href: listingUrl(type, item.id, item.data.transaction),
@@ -294,15 +299,25 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
     </div>
   </section>
 
-  <section class="results-section" id="tim-kiem" hidden aria-label="Kết quả tìm kiếm bất động sản">
+  <section class="results-section" id="tim-kiem" data-search-projects={JSON.stringify(duAn.map(p=>({title:p.title,place:p.place,url:p.href,image:p.image?optimizedCardSrc(p.image):''})))} hidden aria-label="Kết quả tìm kiếm bất động sản">
     <div class="wrap">
       <div class="results-heading"><div><span class="eyebrow">TÌM KIẾM BẤT ĐỘNG SẢN</span><h2>Kết quả tìm kiếm</h2></div><span id="result-count" aria-live="polite"></span></div>
-      <div class="home-quick-filters" aria-label="Bộ lọc nhanh" data-mobile-collapse><div class="mobile-collapse-heading"><strong>Bộ lọc tìm kiếm</strong><button type="button" data-mobile-toggle aria-expanded="true">Thu gọn</button></div>
-        <label>Từ khóa<input id="quick-keyword" type="search" placeholder="Tên dự án, khu vực..." /></label>
-        <label>Dự án<select id="quick-project"><option value="">Tất cả dự án</option>{projects.map(item => <option value={item.id}>{item.data.title}</option>)}</select></label>
-        <label>Phòng ngủ<select id="quick-bedrooms"><option value="">Tất cả</option><option value="0">Studio</option><option value="1">1 phòng</option><option value="2">2 phòng</option><option value="3">3 phòng</option><option value="4">4+ phòng</option></select></label>
-        <label>Hướng<select id="quick-direction"><option value="">Tất cả hướng</option>{['Đông','Tây','Nam','Bắc','Đông Nam','Đông Bắc','Tây Nam','Tây Bắc'].map(v => <option value={v}>{v}</option>)}</select></label>
-      </div>
+      <div id="home-filter-anchor"><div class="filter-panel single-home-filter" id="home-search-filter" data-mobile-collapse><div class="mobile-collapse-heading"><strong>Bộ lọc tìm kiếm</strong><button type="button" data-mobile-toggle aria-expanded="true">Thu gọn</button></div><div class="single-filter-fields">
+        <div class="filter-grid">
+          <label class="filter-field filter-keyword">Từ khóa<input id="filter-keyword" type="search" placeholder="Tên dự án, khu vực..." /></label>
+          <label class="filter-field" id="filter-project-field">Dự án<select id="filter-project"><option value="">Tất cả dự án</option>{projects.map(item => <option value={item.id}>{item.data.title}</option>)}</select></label>
+          <label class="filter-field" id="filter-kind-field" hidden>Loại hình<select id="filter-kind"><option value="">Tất cả</option></select></label>
+          <label class="filter-field">Phường / xã<select id="filter-ward"><option value="">Tất cả phường</option></select></label>
+          <label class="filter-field" id="filter-term-field" hidden>Kỳ hạn<select id="filter-term"><option value="">Tất cả kỳ hạn</option><option value="cho-thue">Theo tháng</option><option value="cho-thue-ngay">Theo ngày</option></select></label>
+          <label class="filter-field">Phòng ngủ<select id="filter-bedrooms"><option value="">Tất cả</option><option value="0">Studio</option><option value="1">1 phòng</option><option value="2">2 phòng</option><option value="3">3 phòng</option><option value="4">4+ phòng</option></select></label>
+          <label class="filter-field">Hướng<select id="filter-direction"><option value="">Tất cả hướng</option>{['Đông','Tây','Nam','Bắc','Đông Nam','Đông Bắc','Tây Nam','Tây Bắc'].map(v => <option value={v}>{v}</option>)}</select></label>
+        </div>
+        <div class="range-grid">
+          <div class="range-field"><div class="range-header"><strong>Khoảng giá</strong><output id="price-output">0 – 20 tỷ</output></div><div class="dual-range" id="price-range"><div class="range-track"><div class="range-fill"></div></div><input id="price-min" aria-label="Giá từ" type="range" min="0" max="20" step="0.1" value="0" /><input id="price-max" aria-label="Giá đến" type="range" min="0" max="20" step="0.1" value="20" /></div><div class="range-limits"><span id="price-low-label">0 tỷ</span><span id="price-high-label">20 tỷ+</span></div></div>
+          <div class="range-field"><div class="range-header"><strong>Diện tích</strong><output id="area-output">25 – 125 m²</output></div><div class="dual-range" id="area-range"><div class="range-track"><div class="range-fill"></div></div><input id="area-min" aria-label="Diện tích từ" type="range" min="25" max="125" step="1" value="25" /><input id="area-max" aria-label="Diện tích đến" type="range" min="25" max="125" step="1" value="125" /></div><div class="range-limits"><span>25 m²</span><span>125 m²+</span></div></div>
+        </div>
+        <div class="filter-actions"><button id="clear-filters" type="button">Xóa bộ lọc</button><span id="search-type-label">Đang tìm: Căn hộ</span></div>
+      </div></div></div>
       <div class="results-layout">
         <div class="results-primary">
           <div class="results-sortbar">
@@ -318,41 +333,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
           <nav class="results-pagination" id="results-pagination" aria-label="Phân trang kết quả tìm kiếm"></nav>
         </div>
         <aside class="results-sidebar" aria-label="Khám phá thêm bất động sản">
-      <div class="filter-panel">
-        <div class="filter-grid">
-          <label class="filter-field filter-keyword">Từ khóa<input id="filter-keyword" type="search" placeholder="Tên dự án, khu vực..." /></label>
-          <label class="filter-field">Dự án<select id="filter-project"><option value="">Tất cả dự án</option>{projects.map(item => <option value={item.id}>{item.data.title}</option>)}</select></label>
-          <label class="filter-field">Phòng ngủ<select id="filter-bedrooms"><option value="">Tất cả</option><option value="0">Studio</option><option value="1">1 phòng</option><option value="2">2 phòng</option><option value="3">3 phòng</option><option value="4">4+ phòng</option></select></label>
-          <label class="filter-field">Hướng<select id="filter-direction"><option value="">Tất cả hướng</option>{['Đông','Tây','Nam','Bắc','Đông Nam','Đông Bắc','Tây Nam','Tây Bắc'].map(v => <option value={v}>{v}</option>)}</select></label>
-        </div>
-        <div class="range-grid">
-          <div class="range-field"><div class="range-header"><strong>Khoảng giá</strong><output id="price-output">0 – 20 tỷ</output></div><div class="dual-range" id="price-range"><div class="range-track"><div class="range-fill"></div></div><input id="price-min" aria-label="Giá từ" type="range" min="0" max="20" step="0.1" value="0" /><input id="price-max" aria-label="Giá đến" type="range" min="0" max="20" step="0.1" value="20" /></div><div class="range-limits"><span id="price-low-label">0 tỷ</span><span id="price-high-label">20 tỷ+</span></div></div>
-          <div class="range-field"><div class="range-header"><strong>Diện tích</strong><output id="area-output">25 – 125 m²</output></div><div class="dual-range" id="area-range"><div class="range-track"><div class="range-fill"></div></div><input id="area-min" aria-label="Diện tích từ" type="range" min="25" max="125" step="1" value="25" /><input id="area-max" aria-label="Diện tích đến" type="range" min="25" max="125" step="1" value="125" /></div><div class="range-limits"><span>25 m²</span><span>125 m²+</span></div></div>
-        </div>
-        <div class="filter-actions"><button id="clear-filters" type="button">Xóa bộ lọc</button><span id="search-type-label">Đang tìm: Căn hộ</span></div>
-      </div>
-
-          <section class="sidebar-panel">
-            <h3>Dự án được quan tâm</h3>
-            <div class="sidebar-projects">
-              {duAn.length ? duAn.map(item => (
-                <a class="sidebar-project" href={item.href}>
-                  <span class="sidebar-project-photo">
-                    {item.image ? <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 90vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" /> : <span aria-hidden="true">⌂</span>}
-                  </span>
-                  <span class="sidebar-project-info"><strong>{item.title}</strong><small>{item.place}</small></span>
-                </a>
-              )) : <p class="sidebar-empty">Đang cập nhật dự án.</p>}
-            </div>
-            <a class="sidebar-more" href="/du-an/">Xem tất cả dự án →</a>
-          </section>
-          <section class="sidebar-panel">
-            <h3>Căn hộ theo khu vực</h3>
-            <div class="sidebar-regions">
-              {khuVuc.map(item => <a href={item.href}><span>{item.title}</span><span aria-hidden="true">→</span></a>)}
-            </div>
-            <a class="sidebar-more" href="/can-ho/">Xem tất cả căn hộ →</a>
-          </section>
+          <div id="home-filter-dock"></div><div id="search-sidebar-content"></div>
         </aside>
       </div>
 
@@ -397,24 +378,25 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
       const project = document.getElementById('filter-project');
       const bedrooms = document.getElementById('filter-bedrooms');
       const direction = document.getElementById('filter-direction');
-      const quickFields = {
-        keyword: document.getElementById('quick-keyword'),
-        project: document.getElementById('quick-project'),
-        bedrooms: document.getElementById('quick-bedrooms'),
-        direction: document.getElementById('quick-direction')
+      const ward = document.getElementById('filter-ward');
+      const kind = document.getElementById('filter-kind');
+      const term = document.getElementById('filter-term');
+      const panel = document.getElementById('home-search-filter');
+      const anchor = document.getElementById('home-filter-anchor');
+      const dock = document.getElementById('home-filter-dock');
+      const sidebar = document.getElementById('search-sidebar-content');
+      const desktop = matchMedia('(min-width:768px)');
+      const moveFilter = () => {
+        if(section.hidden)return;
+        const shouldDock=desktop.matches&&anchor.getBoundingClientRect().bottom<=90;
+        if(shouldDock&&panel.parentElement!==dock){
+          anchor.style.minHeight=panel.offsetHeight+'px';dock.append(panel);panel.classList.add('is-docked');
+        }else if(!shouldDock&&panel.parentElement!==anchor){
+          anchor.append(panel);panel.classList.remove('is-docked');anchor.style.minHeight='';
+        }
       };
-      const syncQuick = () => {
-        quickFields.keyword.value = filterKeyword.value;
-        quickFields.project.value = project.value;
-        quickFields.bedrooms.value = bedrooms.value;
-        quickFields.direction.value = direction.value;
-      };
-      Object.entries(quickFields).forEach(([name, el]) => {
-        el.addEventListener('input', () => {
-          ({keyword:filterKeyword,project,bedrooms,direction})[name].value = el.value;
-          render();
-        });
-      });
+      window.addEventListener('scroll',moveFilter,{passive:true});
+      window.addEventListener('resize',moveFilter,{passive:true});
       const priceMin = document.getElementById('price-min');
       const priceMax = document.getElementById('price-max');
       const areaMin = document.getElementById('area-min');
@@ -462,9 +444,38 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         return { tokens, priceRange, requestedBedrooms };
       };
       const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-      const format = (n) => Number(n.toFixed(1)).toLocaleString('vi-VN');
-      const priceLimit = () => mode === 'cho-thue' ? 50 : 20;
-      const priceUnit = () => mode === 'cho-thue' ? 'triệu/tháng' : 'tỷ';
+      const format = n => Number(n).toLocaleString('vi-VN',{maximumFractionDigits:3});
+      const metaIcons={"area":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\"/><path d=\"M2 6v12M22 6v12M6 2h12M6 22h12\"/>","bed":"<path d=\"M3 19V6m18 13v-7H3m0 4h18M8 12V8h4a3 3 0 0 1 3 3v1\"/>","floor":"<path d=\"M5 21V3h14v18M3 21h18M8 7h8M8 11h8M8 15h8\"/>","width":"<path d=\"M3 8h18v8H3zM7 8v4m5-4v3m5-3v4\"/>"};
+      const metaItem=(icon,label,title)=>label?'<span class="listing-meta-item" title="'+title+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">'+metaIcons[icon]+'</svg><strong>'+escapeHTML(label)+'</strong></span>':'';
+      const resultMeta=item=>{
+        const land=item.type!=='can-ho'&&item.propertyType==='dat-tho-cu';
+        const a=item.area!=null?format(item.area)+' m²':String(item.areaText||'').trim();
+        return metaItem('area',a&&!/m²|m2|㎡/i.test(a)?a+' m²':a,'Diện tích')+
+          (!land&&item.bedrooms!=null?metaItem('bed',item.bedrooms===0?'Studio':item.bedrooms+' PN','Phòng ngủ'):'')+
+          (!land?(item.type==='can-ho'?(item.apartmentFloor?metaItem('floor','Tầng '+item.apartmentFloor,'Tầng căn hộ'):''):(item.floors!=null?metaItem('floor',format(item.floors)+' tầng','Số tầng'):'')):(item.frontage?metaItem('width','Ngang '+String(item.frontage).replace(/\s*m$/i,'')+' m','Mặt tiền'):''));
+      };
+      const renderSidebar=(relevant,matched)=>{
+        const rank=(a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(a.featuredOrder??999999)-(b.featuredOrder??999999)||(b.publishedAt||0)-(a.publishedAt||0);
+        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.priceText||item.place||'')+'</small></span></a>';
+        let selected=[],heading='',link='',label='';
+        if(mode==='can-ho'){
+          const ps=JSON.parse(section.dataset.searchProjects||'[]');
+          const projectIds=new Set(matched.map(x=>x.project).filter(Boolean));
+          selected=ps.sort((a,b)=>Number(projectIds.has(b.url.split('/').filter(Boolean).pop()))-Number(projectIds.has(a.url.split('/').filter(Boolean).pop()))).slice(0,4);
+          heading='Dự án được quan tâm';link='/du-an/';label='Xem tất cả dự án';
+        }else{
+          selected=matched.filter(i=>i.featured&&i.showOnHome!==false).sort(rank).slice(0,4);
+          if(!selected.length)selected=matched.slice().sort(rank).slice(0,3);
+          heading=mode==='cho-thue'?'Cho thuê nổi bật':'Nhà đất nổi bật';link=mode==='cho-thue'?'/cho-thue/':'/nha-dat-tho-cu/';label='Xem tất cả';
+          if(!selected.some(i=>i.featured))heading=mode==='cho-thue'?'Cho thuê phù hợp':'Nhà đất phù hợp';
+        }
+        const counts=new Map();for(const i of relevant){const w=String(i.ward||'').trim();if(w)counts.set(w,(counts.get(w)||0)+1);}
+        const locations=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'vi')).slice(0,6);
+        const dest=mode==='can-ho'?'/can-ho/':mode==='cho-thue'?'/cho-thue/':'/nha-dat-tho-cu/';
+        sidebar.innerHTML=(selected.length?'<section class="sidebar-panel"><h3>'+heading+'</h3><div class="sidebar-projects">'+selected.map(card).join('')+'</div><a class="sidebar-more" href="'+link+'">'+label+' →</a></section>':'')+(locations.length?'<section class="sidebar-panel"><h3>'+(mode==='can-ho'?'Căn hộ theo phường':mode==='cho-thue'?'Cho thuê theo phường':'Nhà đất theo phường')+'</h3><div class="sidebar-regions">'+locations.map(([w,n])=>'<a href="'+dest+'?phuong-hien-tai='+encodeURIComponent(w)+'"><span>'+escapeHTML(w)+'</span><span>'+n+' →</span></a>').join('')+'</div></section>':'');
+      };
+      const priceLimit = () => mode === 'cho-thue' ? (term.value==='cho-thue-ngay'?10:50) : 20;
+      const priceUnit = () => mode === 'cho-thue' ? (term.value==='cho-thue-ngay'?'triệu/ngày':'triệu/tháng') : 'tỷ';
       const updateRange = (minInput,maxInput,container,output,formatter) => {
         let lo = Number(minInput.value), hi = Number(maxInput.value);
         if (lo > hi) { if (document.activeElement === minInput) lo = hi; else hi = lo; }
@@ -483,14 +494,23 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         updateRange(areaMin,areaMax,document.getElementById('area-range'),document.getElementById('area-output'),(a,b)=>`${a} – ${b} m²`);
       };
       const setMode = (next) => {
+        const changed=mode!==next;
         mode = next;
+        if(changed){project.value='';kind.value='';ward.value='';term.value='';}
+        document.getElementById('filter-project-field').hidden=mode!=='can-ho';
+        document.getElementById('filter-kind-field').hidden=mode==='can-ho';
+        document.getElementById('filter-term-field').hidden=mode!=='cho-thue';
+        const oldKind=kind.value;
+        kind.replaceChildren(new Option('Tất cả',''));
+        const kindOptions=mode==='cho-thue'?[['can-ho','Căn hộ'],['nha-dat-tho-cu','Nhà đất']]:[['nha-rieng','Nhà riêng'],['dat-tho-cu','Đất thổ cư']];
+        kindOptions.forEach(([v,t])=>kind.add(new Option(t,v)));
+        if(kindOptions.some(([v])=>v===oldKind))kind.value=oldKind;
         const hint = ({'can-ho':'Tìm tên dự án, khu vực, căn hộ...','cho-thue':'Thuê căn hộ, nhà Sơn Trà...','nha-dat-tho-cu':'Nhà 3 tỷ Sơn Trà, Hải Châu...'})[mode];
         keyword.placeholder=hint;
-        document.getElementById('quick-keyword').placeholder=hint;
         filterKeyword.placeholder=hint;
         const max = priceLimit();
         priceMin.max = priceMax.max = String(max);
-        priceMin.step = priceMax.step = mode === 'cho-thue' ? '1' : '0.1';
+        priceMin.step = priceMax.step = mode === 'cho-thue' && term.value!=='cho-thue-ngay' ? '1' : '0.1';
         priceMin.value = '0'; priceMax.value = String(max);
         priceTouched = false;
         document.getElementById('price-high-label').textContent = `${max} ${priceUnit()}+`;
@@ -505,6 +525,11 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
           loadItems().then(() => render(false)).catch(() => { count.textContent = 'Không tải được dữ liệu. Vui lòng thử tìm kiếm lại.'; });
           return;
         }
+        const relevant=items.filter(item=>mode==='cho-thue'?item.transaction!=='ban':item.transaction==='ban'&&item.type===mode);
+        const previousWard=ward.value;
+        const wards=[...new Set(relevant.map(i=>String(i.ward||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
+        ward.replaceChildren(new Option('Tất cả phường',''),...wards.map(v=>new Option(v,v)));
+        if(wards.includes(previousWard))ward.value=previousWard;
         const search = parseSearch(filterKeyword.value);
         const minP = Number(priceMin.value), maxP = Number(priceMax.value);
         const minA = Number(areaMin.value), maxA = Number(areaMax.value);
@@ -517,16 +542,20 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
             item.bedrooms === null ? '' : `${item.bedrooms} phong ngu ${item.bedrooms} pn`].join(' '));
           if (search.tokens.some(token => !searchableText.includes(token))) return false;
           if (search.requestedBedrooms !== null && item.bedrooms !== search.requestedBedrooms) return false;
-          if (project.value && item.project !== project.value) return false;
+          if (mode==='can-ho' && project.value && item.project !== project.value) return false;
+          if (ward.value && normalize(item.ward)!==normalize(ward.value)) return false;
+          if (mode==='cho-thue' && kind.value && item.type!==kind.value) return false;
+          if (mode==='nha-dat-tho-cu' && kind.value && item.propertyType!==kind.value) return false;
+          if (mode==='cho-thue' && term.value && item.transaction!==term.value) return false;
           if (bedrooms.value && (item.bedrooms === null || (bedrooms.value === '4' ? item.bedrooms < 4 : item.bedrooms !== Number(bedrooms.value)))) return false;
           if (direction.value && normalize(item.direction) !== normalize(direction.value)) return false;
-          const p = mode === 'cho-thue' ? (item.transaction === 'cho-thue' ? item.rent : null) : item.price;
+          const p = mode === 'cho-thue' ? (item.transaction === (term.value==='cho-thue-ngay'?'cho-thue-ngay':'cho-thue') ? item.rent : null) : item.price;
           if (search.priceRange && (p === null || p < search.priceRange[0] || p > search.priceRange[1])) return false;
           if (priceTouched && (p === null || p < minP || (maxP < priceLimit() && p > maxP))) return false;
           if (areaTouched && (item.area === null || item.area < minA || (maxA < 125 && item.area > maxA))) return false;
           return true;
         });
-        const priceForSort = (item) => mode === 'cho-thue' ? item.rent : item.price;
+        const priceForSort = (item) => mode === 'cho-thue' ? (item.transaction===(term.value==='cho-thue-ngay'?'cho-thue-ngay':'cho-thue')?item.rent:null) : item.price;
         const newestFirst = (a, b) => (b.publishedAt || 0) - (a.publishedAt || 0)
           || Number(Boolean(b.featured)) - Number(Boolean(a.featured))
           || (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER)
@@ -546,6 +575,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
           }
           return newestFirst(a, b);
         });
+        renderSidebar(relevant,matched);
         count.textContent = `${matched.length} kết quả`;
          list.replaceChildren();
          pagination.replaceChildren();
@@ -559,10 +589,10 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
          const pageItems = matched.slice((currentPage - 1) * pageSize, currentPage * pageSize);
          pageItems.forEach(item => {
            const card = document.createElement('article'); card.className = 'result-card';
-           const details = [item.area !== null ? `${format(item.area)} m²` : formatHomeArea(item.areaText), item.bedrooms !== null ? `${item.bedrooms} phòng ngủ` : '', item.direction ? `Hướng ${item.direction}` : ''].filter(Boolean).join(' · ');
+           const details = resultMeta(item);
            // Giá nhập dạng văn bản trong CMS được ưu tiên để không ghi nhầm đơn vị thuê ngày/tháng.
            const priceValue = mode === 'cho-thue' ? item.rent : item.price;
-           const shownPrice = item.priceText || (priceValue === null ? 'Liên hệ báo giá' : `${format(priceValue)} ${priceUnit()}`);
+           const shownPrice = item.priceText || (priceValue === null ? 'Liên hệ báo giá' : `${format(priceValue)} ${mode==='cho-thue'?(item.transaction==='cho-thue-ngay'?'triệu/ngày':'triệu/tháng'):'tỷ'}`);
            const typeLabel = item.type === 'can-ho' ? 'Căn hộ' : 'Nhà đất';
            const badgeLabels = item.featured
               ? (Array.isArray(item.highlightTags) && item.highlightTags.length ? item.highlightTags.slice(0, 3) : ['Nổi bật'])
@@ -575,7 +605,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
            const street = parts.find(v=>/(?:^|\s)(?:đường|phố|đại lộ|đ\.|street)\s+[\p{L}\d]/iu)
              || parts.find(v=>/^(?:\d+[\w/-]*\s+)[\p{L}\s]+$/u.test(v) && !/tower|block|tòa|tháp|chung cư/i.test(v)) || '';
            const district = item.district || parts.find(v=>/^(quận|huyện|q\.)\s/i.test(v)) || '';
-           const place = item.type === 'can-ho' ? [street,district].filter(Boolean).join(', ') : ([item.district,item.ward].filter(Boolean).join(' · ') || item.address || 'Đà Nẵng');
+           const place = [...new Set([street || item.address, item.district].filter(Boolean))].join(', ') || item.ward || 'Đà Nẵng';
            const projectLine = item.type === 'can-ho' && item.projectName ? `<strong class="result-project">${escapeHTML(String(item.projectName).replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim())}</strong>` : '';
            const locationLine = place ? `<span class="result-place">${projectLine ? ", " : ""}${escapeHTML(place)}</span>` : '';
            // Ngày đăng thực tế từ CMS, không dùng ngày hiện tại khi thiếu dữ liệu.
@@ -587,7 +617,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
            const dateBadge = publishedLabel
              ? `<time class="result-posted-date" datetime="${publishedDate.toISOString().slice(0, 10)}">Đăng: ${escapeHTML(publishedLabel)}</time>`
              : '';
-           card.innerHTML = `<a class="result-photo" href="${escapeHTML(item.url)}" aria-label="Xem ${escapeHTML(item.title)}">${image}${badgeHTML}</a><div class="result-card-main"><div class="result-card-top"><span class="result-tag">${typeLabel} · ${item.transaction === 'ban' ? 'Đang bán' : 'Cho thuê'}</span>${dateBadge}</div><h3><a href="${escapeHTML(item.url)}">${escapeHTML(item.title)}</a></h3><div class="result-project-location">${projectLine}${locationLine}</div><div class="result-meta">${escapeHTML(details || 'Xem thông tin chi tiết')}</div><div class="result-card-bottom"><strong class="result-price">${escapeHTML(shownPrice)}</strong><a class="result-detail-link" href="${escapeHTML(item.url)}">Xem chi tiết →</a></div></div>`;
+           card.innerHTML = `<a class="result-photo" href="${escapeHTML(item.url)}" aria-label="Xem ${escapeHTML(item.title)}">${image}${badgeHTML}</a><div class="result-card-main"><div class="result-card-top"><span class="result-tag">${typeLabel} · ${item.transaction === 'ban' ? 'Đang bán' : 'Cho thuê'}</span></div><h3><a href="${escapeHTML(item.url)}">${escapeHTML(item.title)}</a></h3><div class="result-project-location">${projectLine}${locationLine}</div><div class="result-meta listing-meta-icons">${details}</div><div class="result-card-bottom"><strong class="result-price">${escapeHTML(shownPrice)}</strong><div class="result-actions"><a class="result-detail-link" href="${escapeHTML(item.url)}">Xem chi tiết →</a>${dateBadge}</div></div></div>`;
            list.append(card);
          });
          if (totalPages > 1) {
@@ -615,8 +645,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         event.preventDefault();
         setMode(form.querySelector('input[name="search-type"]:checked')?.value || 'can-ho');
         filterKeyword.value = keyword.value;
-        syncQuick();
         section.hidden = false;
+        moveFilter();
         keyword.blur();
         render();
         section.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
@@ -625,15 +655,16 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         setMode(r.value); if (!section.hidden) { render(); }
       }));
       sortSelect?.addEventListener('change', () => render());
-      [filterKeyword,project,bedrooms,direction].forEach(el=>el?.addEventListener('input',()=>{syncQuick();render();}));
+      [filterKeyword,project,bedrooms,direction,ward,kind].forEach(el=>el?.addEventListener('input',()=>{render();}));
+      term.addEventListener('change',()=>{setMode(mode);render();});
       [priceMin,priceMax].forEach(el=>el?.addEventListener('input',()=>{priceTouched=true;syncRanges();render();}));
       [areaMin,areaMax].forEach(el=>el?.addEventListener('input',()=>{areaTouched=true;syncRanges();render();}));
       document.getElementById('clear-filters')?.addEventListener('click',()=>{
-        filterKeyword.value='';keyword.value='';project.value='';bedrooms.value='';direction.value='';
+        filterKeyword.value='';keyword.value='';project.value='';bedrooms.value='';direction.value='';ward.value='';kind.value='';term.value='';
         areaMin.value='25';areaMax.value='125';areaTouched=false;
-        setMode(mode);syncQuick();render();
+        setMode(mode);render();
       });
-      setMode(mode);syncQuick();
+      setMode(mode);
       const warmSearch = () => { loadItems().catch(() => {}); };
       form?.addEventListener('focusin', warmSearch, {once:true});
       window.addEventListener('load', () => { if ('requestIdleCallback' in window) requestIdleCallback(warmSearch, {timeout:3000}); else setTimeout(warmSearch, 1200); }, {once:true});
@@ -726,8 +757,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
               <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
               <div class="home-listing-facts">
                 <strong class="home-listing-price">{item.price}</strong>
-                {item.area && <span class="home-listing-fact">{item.area}</span>}
-                {item.bedrooms != null && <span class="home-listing-fact">{item.bedrooms} PN</span>}
+                <ListingMeta {...item} />
               </div>
               <div class="home-listing-actions">
                 <a class="textlink" href={item.href}>Xem chi tiết →</a>
@@ -816,7 +846,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
               <span class="location">⌖ {item.place}</span>
               <h3><a href={item.href}>{item.title}</a></h3>
               <strong class="home-listing-price">{item.price}</strong>
-              <p class="home-listing-meta">{[item.area, item.bedrooms != null ? `${item.bedrooms} phòng ngủ` : ''].filter(Boolean).join(' · ')}</p>
+              <ListingMeta {...item} />
               <div class="home-listing-actions">
                 <a class="textlink" href={item.href}>Xem chi tiết →</a>
                 {item.postedDate && <time class="home-listing-posted-date" datetime={item.postedDate.iso}>Ngày đăng: {item.postedDate.text}</time>}
@@ -893,8 +923,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
               <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
               <div class="home-listing-facts">
                 <strong class="home-listing-price">{item.price}</strong>
-                {item.area && <span class="home-listing-fact">{item.area}</span>}
-                {item.bedrooms != null && <span class="home-listing-fact">{item.bedrooms} PN</span>}
+                <ListingMeta {...item} />
               </div>
               <div class="home-listing-actions">
                 <a class="textlink" href={item.href}>Xem chi tiết →</a>
@@ -988,8 +1017,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
                 <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
                 <div class="home-listing-facts">
                   <strong class="home-listing-price">{item.price}</strong>
-                  {item.area && <span class="home-listing-fact">{item.area}</span>}
-                  {item.floors != null && <span class="home-listing-fact">{item.floors} tầng</span>}
+                  <ListingMeta {...item} />
                 </div>
                 <div class="home-listing-actions">
                   <a class="textlink" href={item.href}>Xem chi tiết →</a>
@@ -1366,6 +1394,51 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
     .land-area-tag{position:absolute;left:14px;bottom:14px;padding:7px 11px;background:#102f4de8;color:#fff;font-size:12px;font-weight:700;border-radius:6px}
     .land-area-card .cardbody{min-height:195px;display:flex;flex-direction:column}
     .land-area-card .cardbody .textlink{margin-top:auto}
-  </style>
+  
+    #home-filter-anchor{min-width:0}
+    .single-home-filter{margin:0 0 16px;padding:15px;min-width:0}
+    .single-home-filter [hidden]{display:none!important}
+    .single-home-filter .filter-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .single-home-filter .range-grid{gap:20px;margin-top:15px}
+    .single-home-filter.is-docked{margin:0;padding:12px;position:sticky;top:90px}
+    .single-home-filter.is-docked .filter-grid,.single-home-filter.is-docked .range-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+    #home-filter-dock:empty{display:none}
+    #search-sidebar-content{display:grid;gap:16px;min-width:0}
+    #home-filter-dock{position:sticky;top:85px;z-index:5;max-height:calc(100vh - 100px);overflow:auto}
+    #search-sidebar-content .sidebar-panel{background:#fff;border:1px solid #dce5ee;border-radius:13px;padding:16px}
+    #search-sidebar-content .sidebar-panel h3{font-size:17px;margin:0 0 12px;color:#173d5e}
+    #search-sidebar-content .sidebar-projects,#search-sidebar-content .sidebar-regions{display:grid;gap:10px}
+    #search-sidebar-content .sidebar-project{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;min-width:0}
+    #search-sidebar-content .sidebar-project-photo{width:68px;height:56px;flex:none;border-radius:7px;overflow:hidden;background:#e6edf4}
+    #search-sidebar-content .sidebar-project-photo img{width:100%;height:100%;object-fit:cover}
+    #search-sidebar-content .sidebar-project-info{display:grid;gap:4px;min-width:0}
+    #search-sidebar-content .sidebar-project-info strong{font-size:13px;line-height:1.4}
+    #search-sidebar-content .sidebar-project-info small{font-size:12px;color:#526274}
+    #search-sidebar-content .sidebar-more,#search-sidebar-content .sidebar-regions a{display:flex;justify-content:space-between;color:#1b5c8d;text-decoration:none;font-size:13px;margin-top:6px}
+    @media(max-width:767px){
+      .single-home-filter{padding:10px}
+      .single-home-filter .filter-grid,.single-home-filter .range-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .single-home-filter .filter-field input,.single-home-filter .filter-field select{height:40px;min-width:0;max-width:100%}
+      .single-home-filter .range-grid{grid-template-columns:minmax(0,1fr)}
+      .single-home-filter.is-mobile-collapsed .single-filter-fields{display:none}
+      .results-layout{min-width:0}
+    }
+
+    #home-filter-dock .filter-panel{display:block}
+    #home-filter-dock .filter-grid .filter-field{min-width:0}
+    .single-home-filter .filter-field input,.single-home-filter .filter-field select{box-sizing:border-box}
+    .single-home-filter .filter-actions{flex-wrap:wrap}
+    .result-actions{display:flex;align-items:flex-end;gap:4px;flex-direction:column;min-width:0}
+    .result-actions .result-posted-date{white-space:normal}
+    .search-results-list .result-meta.listing-meta-icons{font-size:15px!important}
+    .home-listing-card .home-listing-body h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em}
+    @media(max-width:767px){
+      .search-results-list .result-meta.listing-meta-icons{font-size:13px!important}
+      .search-results-list .result-card-bottom{flex-direction:column;align-items:flex-start}
+      .result-actions{align-items:flex-start}
+      .search-results-list .result-card-top{flex-wrap:wrap}
+      .results-sidebar{min-width:0}
+    }
+</style>
 </Base>
 

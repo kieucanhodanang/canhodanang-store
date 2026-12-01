@@ -48,6 +48,11 @@ const searchableListings = listingCollections.flatMap((entries, index) =>
         area: numeric(d.areaValue),
         areaText: d.area || '',
         bedrooms: numeric(d.bedrooms),
+        floors: 'floors' in d ? numeric(d.floors) : null,
+        apartmentFloor: 'apartmentFloor' in d ? d.apartmentFloor || '' : '',
+        frontage: 'frontage' in d ? d.frontage || '' : '',
+        showOnHome: d.showOnHome !== false,
+        apartmentType: 'apartmentType' in d ? d.apartmentType || '' : '',
         direction: d.direction || '',
         image: typeof d.image === 'string' && d.image.startsWith('/') ? optimizedCardSrc(d.image) : '',
       };
