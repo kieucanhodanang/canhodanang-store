@@ -13,6 +13,11 @@ for (const item of listings) {
   if (ward) wardCounts.set(ward, (wardCounts.get(ward) || 0) + 1);
 }
 const wards = [...wardCounts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], 'vi'));
+const wardLinks = wards.map(([ward, count], index) => ({
+  href: base + '?phuong-hien-tai=' + encodeURIComponent(ward),
+  label: ward + ' (' + count + ' tin)',
+  separator: index === wards.length - 1 ? '' : ' · ',
+}));
 const numeric = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
 const fmt = (v: number) => v.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
 const priceLabel = (v: number) => kind === 'rental' ? fmt(v) + ' triệu' : v >= 1000 ? fmt(v / 1000) + ' tỷ' : fmt(v) + ' triệu';
@@ -68,7 +73,11 @@ const faq = [
     {areaRange && <div><dt>Diện tích ghi nhận</dt><dd>{areaRange}</dd><small>{sizes.length} tin có diện tích số</small></div>}
   </dl>
   <p class="market-note">Dữ liệu được tính từ tin đang công khai và còn giao dịch trên website khi xuất bản, không đại diện toàn thị trường. Giá có thể thay đổi; giá thuê ngày và tháng không gộp chung.</p>
-  {wards.length > 0 && <p>Phường hiện hành có tin: {wards.map(([ward,count], i) => <><a href={base+'?phuong-hien-tai='+encodeURIComponent(ward)}>{ward} ({count} tin)</a>{i<wards.length-1?' · ':''}</>)}</p>}
+  {wardLinks.length > 0 && (
+    <p>Phường hiện hành có tin: {wardLinks.map(item => (
+      <span><a href={item.href}>{item.label}</a>{item.separator}</span>
+    ))}</p>
+  )}
   <h2>Câu hỏi thường gặp về {label} {area.name}</h2>
   <div class="market-faq">{faq.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
   <p class="market-related">Xem thêm: <a href={base}>Tất cả {label} Đà Nẵng</a> · <a href={'/du-an/'}>Thông tin dự án</a> · <a href={'/tin-tuc/'}>Kiến thức bất động sản</a>.</p>
