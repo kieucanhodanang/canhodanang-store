@@ -85,8 +85,8 @@ const priceMax=rent?50:20;
   };
   const resetRange=g=>{const a=g.querySelector('[data-edge="min"]'),b=g.querySelector('[data-edge="max"]');if(g.dataset.range==='price'&&panel.dataset.kind==='rental')a.max=b.max=value('term')==='cho-thue-ngay'?'10':'50';a.value=a.min;b.value=b.max;sync(g);};
   const pass=(raw,range)=>{if(range.lo===0&&range.hi===range.max)return true;if(raw===''||raw==null||!Number.isFinite(+raw))return false;return +raw>=range.lo&&(range.hi===range.max||+raw<=range.hi);};
-  const query=new URLSearchParams(location.search);
-  if(panel.dataset.region==='1')for(const [key,name] of [['loai','type'],['ky-han','term'],['phuong-hien-tai','ward']]){const el=field(name),v=query.get(key);if(el&&v&&[...el.options].some(o=>o.value===v))el.value=v;}
+  let query=new URLSearchParams(location.search);
+  for(const [key,name] of [['loai','type'],['ky-han','term'],['phuong-hien-tai','ward']]){const el=field(name),v=query.get(key);if(el&&v&&[...el.options].some(o=>o.value===v))el.value=v;}
   const matchPlace=(a,b)=>norm(a).replace(/^(phuong|xa|quan|huyen) /,'')===norm(b).replace(/^(phuong|xa|quan|huyen) /,'');
   const apply=()=>{
    const pr=sync(groups[0]),ar=sync(groups[1]);const term=value('term');
@@ -107,12 +107,21 @@ const priceMax=rent?50:20;
    document.dispatchEvent(new Event('listing-filter-change'));
   };
   panel.querySelectorAll('[data-field]').forEach(el=>el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>{
-    if(panel.dataset.region==='1'){const key={type:'loai',term:'ky-han',ward:'phuong-hien-tai'}[el.dataset.field];if(key&&query.has(key)){const url=new URL(location.href);if(el.value){query.set(key,el.value);url.searchParams.set(key,el.value);}else{query.delete(key);url.searchParams.delete(key);}history.replaceState(null,'',url);}}
+    {query=new URLSearchParams(location.search);const key={type:'loai',term:'ky-han',ward:'phuong-hien-tai'}[el.dataset.field];if(key&&query.has(key)){const url=new URL(location.href);if(el.value){query.set(key,el.value);url.searchParams.set(key,el.value);}else{query.delete(key);url.searchParams.delete(key);}history.replaceState(null,'',url);}}
     if(el.dataset.field==='term')resetRange(groups[0]);apply();
   }));
   groups.forEach(g=>g.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{sync(g,el.dataset.edge);apply();})));
+  document.addEventListener('listing-link-cleared',event=>{
+    const previous=event.detail||{};
+    query=new URLSearchParams(location.search);
+    for(const [key,name] of [['loai','type'],['ky-han','term'],['phuong-hien-tai','ward']]){
+      const el=field(name);if(el&&previous[key]&&el.value===previous[key]){el.value='';if(name==='term')resetRange(groups[0]);}
+    }
+    apply();
+  });
   panel.querySelector('[data-category-reset]').addEventListener('click',()=>{
     panel.querySelectorAll('[data-field]').forEach(el=>el.value='');groups.forEach(resetRange);
+    query=new URLSearchParams(location.search);
     for(const k of ['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han','phuong','district','page'])query.delete(k);
     const url=new URL(location.href);for(const k of ['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han','phuong','district','page'])url.searchParams.delete(k);history.replaceState(null,'',url);
     aside.querySelector('#region-reset-filters,#reset-filters')?.click();apply();

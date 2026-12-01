@@ -110,7 +110,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
     const originalOrder=new Map(cards.map((card,index)=>[card,index]));
 
     // Liên kết từ chi tiết: lọc đúng trường, không trộn phường hiện hành và khu vực cũ.
-    const linkParams=new URLSearchParams(location.search);
+    let linkParams=new URLSearchParams(location.search);
     const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han'];
     const linkNorm=VALUE=>String(VALUE||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(duong|phuong|xa|quan|huyen)\s+/,'');
     const linkMatches=CARD=>{
@@ -130,7 +130,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
       linkText.textContent=vals.join(' · ');linkBadge.hidden=vals.length===0;linkBadge.style.display=vals.length?'flex':'none';
     };
     const clearLinkFilters=()=>{const url=new URL(location.href);linkKeys.forEach(k=>{linkParams.delete(k);url.searchParams.delete(k);});history.replaceState(null,'',url);showLinkBadge();};
-    linkClear.addEventListener('click',()=>{clearLinkFilters();apply();});
+    linkClear.addEventListener('click',()=>{const previous=Object.fromEntries(linkParams.entries());clearLinkFilters();document.dispatchEvent(new CustomEvent('listing-link-cleared',{detail:previous}));apply();});
     showLinkBadge();
 
     const numeric=(card,key)=>{const raw=card.dataset[key];return raw===undefined||raw===''?null:Number(raw);};
@@ -213,7 +213,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
       if(n===1)url.searchParams.delete('page');else url.searchParams.set('page',String(n));
       history.pushState(null,'',url);render(true);
     };
-    document.addEventListener('listing-filter-change',()=>apply());
+    document.addEventListener('listing-filter-change',()=>{linkParams=new URLSearchParams(location.search);showLinkBadge();apply();});
     sidebar?.addEventListener('change',()=>apply());
     document.querySelector('.mobile-clear-filter')?.addEventListener('click',()=>{clearLinkFilters();apply();});
     document.getElementById('reset-filters')?.addEventListener('click',()=>{

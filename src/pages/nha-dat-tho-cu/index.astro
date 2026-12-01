@@ -115,7 +115,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
     const originalOrder = new Map(cards.map((card,index) => [card,index]));
 
     // Liên kết từ chi tiết: lọc đúng trường, không trộn phường hiện hành và khu vực cũ.
-    const linkParams=new URLSearchParams(location.search);
+    let linkParams=new URLSearchParams(location.search);
     const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han'];
     const linkNorm=(VALUE:unknown)=>String(VALUE||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(duong|phuong|xa|quan|huyen)\s+/,'');
     const linkMatches=(CARD:HTMLElement)=>{
@@ -135,7 +135,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
       linkText.textContent=vals.join(' · ');linkBadge.hidden=vals.length===0;linkBadge.style.display=vals.length?'flex':'none';
     };
     const clearLinkFilters=()=>{const url=new URL(location.href);linkKeys.forEach(k=>{linkParams.delete(k);url.searchParams.delete(k);});history.replaceState(null,'',url);showLinkBadge();};
-    linkClear.addEventListener('click',()=>{clearLinkFilters();render();});
+    linkClear.addEventListener('click',()=>{const previous=Object.fromEntries(linkParams.entries());clearLinkFilters();document.dispatchEvent(new CustomEvent('listing-link-cleared',{detail:previous}));render();});
     showLinkBadge();
 
     const numeric = (card: HTMLElement,key: string) => { const v=card.dataset[key as keyof DOMStringMap];return v === undefined || v === '' ? null : Number(v); };
@@ -204,7 +204,7 @@ const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị t
       if (previous) previous.disabled = current === 1;
       if (next) next.disabled = current === pages;
     };
-    document.addEventListener('listing-filter-change',()=>render());
+    document.addEventListener('listing-filter-change',()=>{linkParams=new URLSearchParams(location.search);showLinkBadge();render();});
     sort?.addEventListener('change', () => render());
     form?.addEventListener('submit', event => { event.preventDefault(); keyword?.blur(); render(); });
     const syncRadio=(name:string,value:string)=>sidebar?.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach(input=>{input.checked=input.value===value;});

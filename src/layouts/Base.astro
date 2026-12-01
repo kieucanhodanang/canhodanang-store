@@ -256,6 +256,13 @@ const structuredData = {
            return candidates.reduce((widest, rect) => rect.width > widest.width ? rect : widest);
          };
         const closed = new WeakSet();
+        // Mỗi banner nhớ trạng thái đóng riêng trong cùng phiên/tab.
+        const closeKey = (ad) => 'canhodanang:floating-ad:closed:' + (ad.classList.contains('floating-ad--left') ? 'left' : 'right');
+        const isClosed = (ad) => {
+          if (closed.has(ad)) return true;
+          try { return sessionStorage.getItem(closeKey(ad)) === '1'; }
+          catch { return false; }
+        };
         let queued = false;
         const update = () => {
           queued = false;
@@ -268,7 +275,7 @@ const structuredData = {
           const fadeOut = Math.max(0, Math.min(1, (footerTop - viewport * 0.76) / 220));
           const opacity = desktop.matches && passedTop ? fadeOut : 0;
           ads.forEach((ad) => {
-            const value = closed.has(ad) ? 0 : opacity;
+            const value = isClosed(ad) ? 0 : opacity;
             const image = ad.querySelector('img[data-banner-src]');
             if (value > 0 && image && !image.getAttribute('src')) image.src = image.dataset.bannerSrc;
             ad.style.opacity = String(value);
@@ -288,12 +295,14 @@ const structuredData = {
         };
         ads.forEach((ad) => ad.querySelector('[data-floating-close]')?.addEventListener('click', () => {
           closed.add(ad);
+          try { sessionStorage.setItem(closeKey(ad), '1'); } catch { /* vẫn đóng trong trang hiện tại */ }
           requestUpdate();
         }));
         window.addEventListener('scroll', requestUpdate, { passive: true });
         window.addEventListener('resize', requestUpdate, { passive: true });
         desktop.addEventListener('change', requestUpdate);
         reduced.addEventListener('change', requestUpdate);
+        window.addEventListener('pageshow', requestUpdate);
         requestUpdate();
       })();
     </script>
