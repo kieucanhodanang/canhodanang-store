@@ -409,4 +409,7 @@ showInMenu: true
 status: published
 showOnHome: true
 featured: false
+oldDistrict: "Sơn Trà"
+oldWard: "An Hải Tây"
+ward: "An Hải"
 ---

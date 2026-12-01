@@ -632,6 +632,9 @@ progressText: >-
 
   ![tiến độ khu Vịnh Mây tháng 11 2026](/uploads/tien-do-vinh-may-thang-11-2026.webp "tiến độ khu Vịnh Mây tháng 11 2026")
 showOnHome: true
+oldDistrict: "Hòa Vang"
+oldWard: "Hòa Liên"
+ward: "Hải Vân"
 ---
 Vinhomes Hải Vân Bay mở ra một không gian đô thị nghỉ dưỡng đặc biệt tại phía Tây Bắc Đà Nẵng, nơi dãy núi Hải Vân hùng vĩ ôm trọn vùng vịnh Nam Chơn. Dự án được quy hoạch trên diện tích khoảng 512,2 ha, kết hợp các khu nhà ở, biệt thự, thương mại, vui chơi giải trí và nghỉ dưỡng trong một quần thể quy mô lớn.
 

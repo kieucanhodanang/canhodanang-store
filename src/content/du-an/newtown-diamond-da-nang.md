@@ -403,4 +403,7 @@ status: published
 showOnHome: true
 featured: true
 featuredOrder: 2
+oldDistrict: "Ngũ Hành Sơn"
+oldWard: "Hòa Hải"
+ward: "Ngũ Hành Sơn"
 ---

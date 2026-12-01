@@ -539,6 +539,9 @@ progressText: >-
 
 
   ![Cập nhật tiến độ Capital Square tháng 11/2026](/uploads/tien-do-thi-cong-capital-square-thang-11.png "Cập nhật tiến độ Capital Square tháng 11/2026")
+oldDistrict: "Sơn Trà"
+oldWard: "An Hải"
+ward: "An Hải"
 ---
 Capital Square Đà Nẵng là tổ hợp căn hộ cao cấp và thương mại dịch vụ tọa lạc bên bờ Đông sông Hàn, tại khu vực giao thoa giữa các tuyến đường Trần Hưng Đạo, Nguyễn Công Trứ và Ngô Quyền. Dự án mang đến một lựa chọn nhà ở đô thị hiện đại ngay khu vực trung tâm, nơi cư dân có thể tận hưởng nhịp sống sôi động của Đà Nẵng nhưng vẫn gần gũi với cảnh quan sông nước.
 

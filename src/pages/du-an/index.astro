@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ListingLocation from '../../components/ListingLocation.astro';
 import { getCollection } from 'astro:content';
 import { sortFeaturedFirst } from '../../utils/listingSort';
 
@@ -37,7 +38,7 @@ const imageFor = (data) => {
       <div class="project-container">
         <div class="section-heading">
           <div><p class="eyebrow">DANH SÁCH DỰ ÁN</p><h2>Các dự án đang giới thiệu</h2></div>
-          <span class="count">{projects.length} dự án</span>
+          <span class="count"><span id="project-count">{projects.length} dự án</span> <a id="project-clear-location" href="/du-an/" hidden>Xóa lọc địa chỉ</a></span>
         </div>
         {projects.length ? (
           <>
@@ -46,12 +47,13 @@ const imageFor = (data) => {
                 const d = project.data;
                 const image = imageFor(d);
                 return (
-                  <article class="project-card" data-project-card hidden={index >= 12}>
+                  <article class="project-card" data-project-card data-ward={d.ward || ''} data-old-ward={d.oldWard || ''} data-old-district={d.oldDistrict || d.district || ''} hidden={index >= 12}>
                     <a class="project-image" href={`/du-an/${project.id}/`} aria-label={`Xem dự án ${d.title}`}>
                       {image ? <img src={image} alt={`Hình ảnh dự án ${d.title}`} loading="lazy" /> : <div class="image-placeholder" aria-hidden="true">DỰ ÁN ĐÀ NẴNG</div>}
                     </a>
                     <div class="project-body">
                       <h3><a href={`/du-an/${project.id}/`}>{d.title}</a></h3>
+                      {(d.ward || d.oldWard || d.oldDistrict || d.district) && <p class="project-location"><ListingLocation data={{ward:d.ward,oldWard:d.oldWard,district:d.oldDistrict || d.district}} kind="du-an" /></p>}
                       {summary(d) && <p class="project-summary">{summary(d)}</p>}
                       <a class="detail-link" href={`/du-an/${project.id}/`}>Khám phá dự án <span aria-hidden="true">→</span></a>
                     </div>
@@ -59,6 +61,7 @@ const imageFor = (data) => {
                 );
               })}
             </div>
+            <p id="project-location-empty" hidden>Không có dự án phù hợp với địa chỉ này.</p>
             {projects.length > 12 && (
               <nav class="project-pagination" id="project-pagination" aria-label="Phân trang dự án">
                 <button type="button" id="project-prev" disabled>← Trước</button>
@@ -83,12 +86,28 @@ const imageFor = (data) => {
   const info = document.getElementById('project-page-info');
   const pagination = document.getElementById('project-pagination');
   const pageSize = 12;
-  const totalPages = Math.max(1, Math.ceil(cards.length / pageSize));
+  const params = new URLSearchParams(location.search);
+  const normalize = (value: unknown) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(phuong|xa|quan|huyen)\s+/,'');
+  const filters = [['phuong-hien-tai','ward'],['phuong-cu','oldWard'],['khu-vuc','oldDistrict']] as const;
+  const activeFilters = filters.filter(([key]) => normalize(params.get(key)));
+  const matched = cards.filter(card => activeFilters.every(([key,field]) => normalize(card.dataset[field]) === normalize(params.get(key))));
+  const matchedIndex = new Map(matched.map((card,index)=>[card,index]));
+  const count = document.getElementById('project-count');
+  const clear = document.getElementById('project-clear-location');
+  const empty = document.getElementById('project-location-empty');
+  if (activeFilters.length) {
+    if (count) count.textContent = `${matched.length} dự án`;
+    if (clear) clear.hidden = false;
+    if (empty) empty.hidden = matched.length !== 0;
+    if (pagination) pagination.hidden = matched.length <= pageSize;
+  }
+  const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
   let currentPage = 1;
   const showPage = (page: number, scroll = false) => {
     currentPage = Math.min(totalPages, Math.max(1, page));
-    cards.forEach((card, index) => {
-      card.hidden = index < (currentPage - 1) * pageSize || index >= currentPage * pageSize;
+    cards.forEach(card => {
+      const index = matchedIndex.get(card);
+      card.hidden = index === undefined || index < (currentPage - 1) * pageSize || index >= currentPage * pageSize;
     });
     if (prev) prev.disabled = currentPage === 1;
     if (next) next.disabled = currentPage === totalPages;
@@ -97,7 +116,7 @@ const imageFor = (data) => {
   };
   prev?.addEventListener('click', () => showPage(currentPage - 1, true));
   next?.addEventListener('click', () => showPage(currentPage + 1, true));
-  if (pagination) showPage(1);
+  showPage(1);
 </script>
 
 <style>
@@ -122,6 +141,8 @@ const imageFor = (data) => {
   .project-body{padding:23px;display:flex;flex-direction:column;flex:1}
   .project-body h3{font-size:21px;line-height:1.4;margin:0 0 12px}
   .project-body h3 a{color:#153d61;text-decoration:none}.project-body h3 a:hover{color:#b58642}
+  .project-location{color:#596e80;font-size:13px;line-height:1.6;margin:0 0 8px}
+  .project-pagination[hidden]{display:none}
   .project-summary{color:#596e80;line-height:1.7;font-size:14px;margin:0 0 22px;flex:1}
   .detail-link{margin-top:auto;color:#a77630;font-weight:800;text-decoration:none;font-size:14px}
   .detail-link:hover{text-decoration:underline}

@@ -18,5 +18,5 @@ export function locationFilterUrl(kind:string,transaction:string|undefined|null,
  const rent=transaction==='cho-thue'||transaction==='cho-thue-ngay';
  const params=new URLSearchParams({[field]:value});
  if(rent){params.set('loai',kind);params.set('ky-han',transaction);}
- return (rent?'/cho-thue/':kind==='can-ho'?'/can-ho/':'/nha-dat-tho-cu/')+'?'+params.toString();
+ return (kind==='du-an'?'/du-an/':rent?'/cho-thue/':kind==='can-ho'?'/can-ho/':'/nha-dat-tho-cu/')+'?'+params.toString();
 }

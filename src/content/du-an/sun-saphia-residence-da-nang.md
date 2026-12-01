@@ -361,6 +361,9 @@ progressText: >-
 
   ![Tiến độ Sun Saphia Residence cập nhật tháng 10 2026](/uploads/tien-do-sun-saphia-residence-thang-10-2026.webp "Tiến độ Sun Saphia Residence cập nhật tháng 10 2026")
 showOnHome: true
+oldDistrict: "Ngũ Hành Sơn"
+oldWard: "Khuê Mỹ"
+ward: "Ngũ Hành Sơn"
 ---
 Sun Saphia Residence Đà Nẵng là dự án căn hộ du lịch và thương mại dịch vụ nằm bên bờ biển Sơn Thủy, thuộc khu vực Ngũ Hành Sơn. Sở hữu vị trí trên trục đường ven biển Võ Nguyên Giáp – Trường Sa, dự án hướng đến phát triển không gian lưu trú và nghỉ dưỡng hiện đại, kết hợp cảnh quan biển Đà Nẵng với ngôn ngữ kiến trúc mang dấu ấn văn hóa Chăm Pa.
 

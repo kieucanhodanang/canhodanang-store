@@ -535,7 +535,7 @@ collections:
     - Sở hữu 50 năm
     - Khác / Theo pháp lý dự án
     hint: Chọn theo hồ sơ pháp lý chính thức của dự án. Để trống nếu chưa xác minh.
-  - label: Quận / Khu vực dự án
+  - label: Khu vực tham chiếu dự án
     name: district
     widget: select
     required: false
@@ -548,7 +548,19 @@ collections:
     - Cẩm Lệ
     - Hòa Vang
     - Khu vực khác
-    hint: Dùng để tự động lấy các dự án liên quan cùng quận.
+    hint: Giữ khu vực tham chiếu tìm kiếm và dự án liên quan; không nhất thiết là quận / huyện hành chính cũ.
+  - label: Quận / Huyện cũ
+    name: oldDistrict
+    widget: string
+    required: false
+  - label: Phường / Xã cũ
+    name: oldWard
+    widget: string
+    required: false
+  - label: Phường / Xã hiện hành
+    name: ward
+    widget: string
+    required: false
   - label: Tổng diện tích dự án
     name: totalArea
     widget: string

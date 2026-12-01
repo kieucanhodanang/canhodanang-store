@@ -504,6 +504,9 @@ progressText: >-
 
   Tiến độ thi công sẽ được cập nhật liên tục từ canhodanang.store
 showOnHome: true
+oldDistrict: "Hải Châu"
+oldWard: "Phước Ninh"
+ward: "Hải Châu"
 ---
 M Riverside Đà Nẵng là tổ hợp căn hộ và thương mại dịch vụ cao cấp tọa lạc tại trung tâm Hải Châu, sở hữu vị trí ba mặt tiền đường 2 Tháng 9 – Bình Hiên – Đào Tấn, liền kề không gian cảnh quan sông Hàn.
 

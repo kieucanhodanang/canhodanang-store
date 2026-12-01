@@ -172,7 +172,10 @@ const duAn = projects
     const summary = typeof d.summary === 'string' ? d.summary : typeof d.description === 'string' ? d.description : '';
     return {
       title: d.title,
-      place: d.location || 'Đà Nẵng',
+      place: d.ward ? `Phường ${d.ward}${d.oldWard || d.oldDistrict ? ' (' + [d.oldWard,d.oldDistrict].filter(Boolean).join(', ') + ')' : ''}` : d.location || 'Đà Nẵng',
+      ward: d.ward,
+      oldWard: d.oldWard,
+      district: d.oldDistrict || d.district,
       summary: summary.replace(/<[^>]*>/g, '').slice(0, 180),
       href: `/du-an/${item.id}/`,
       tag: 'Dự án bất động sản',
@@ -724,7 +727,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
 
             <div class="cardbody">
               <span class="location">
-                ⌖ {item.place}
+                ⌖ {(item.ward || item.oldWard || item.district) ? <ListingLocation data={item} kind="du-an" /> : item.place}
               </span>
 
               <h3><a href={item.href}>{item.title}</a></h3>
