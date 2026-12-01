@@ -33,6 +33,10 @@ status: published
 showOnHome: true
 featured: false
 oldWard: "Hòa Quý"
+focusKeyword: "Căn hộ sân vườn FourS Tower 2PN"
+secondaryKeywords: ["FourS Tower F1.03A22","căn góc FourS Tower 79m²"]
+seoTitle: "Bán Căn Hộ F1.03A22 FourS Tower – 2PN, Sân Vườn 79m²"
+seoDescription: "Căn góc F1.03A22 tại FourS Tower Đà Nẵng, 2 phòng ngủ, diện tích 79m², sân vườn riêng và view sông. Xem thông tin căn hộ đang bán."
 ---
 Sở hữu không gian sống xanh giữa lòng đô thị với căn góc F1.03A22 thuộc tòa F1, dự án FourS Tower Đà Nẵng. Căn hộ nằm tại tầng 3, thiết kế 2 phòng ngủ, 2 WC, đặc biệt có sân vườn riêng với tổng diện tích căn hộ và sân vườn lên đến 79m².
 

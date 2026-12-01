@@ -406,4 +406,6 @@ featuredOrder: 2
 oldDistrict: "Ngũ Hành Sơn"
 oldWard: "Hòa Hải"
 ward: "Ngũ Hành Sơn"
+focusKeyword: "Newtown Diamond Đà Nẵng"
+secondaryKeywords: ["căn hộ Newtown Diamond","dự án Newtown Diamond"]
 ---

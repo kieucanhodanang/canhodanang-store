@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 const articles = (await getCollection('bai-viet'))
   .filter((item) => item.data.status === 'published')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const description = 'Tin tức bất động sản Đà Nẵng: thông tin dự án, căn hộ, nhà đất, thị trường và cập nhật mới nhất từ Căn Hộ Đà Nẵng.';
+const description = 'Tin tức thị trường bất động sản Đà Nẵng, tiến độ dự án, kiến thức mua bán, cho thuê, định giá và pháp lý nhà đất.';
 const formatDate = (date: Date) => new Intl.DateTimeFormat('vi-VN', {
   day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh',
 }).format(date);
@@ -27,7 +27,7 @@ const schema = {
   },
 };
 ---
-<Base title="Tin Tức Bất Động Sản Đà Nẵng | Căn Hộ Đà Nẵng" description={description}>
+<Base title="Tin Tức Bất Động Sản Đà Nẵng – Thị Trường & Kiến Thức" description={description}>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u003c')} />
   <main class="news-index">
     <section class="hero">

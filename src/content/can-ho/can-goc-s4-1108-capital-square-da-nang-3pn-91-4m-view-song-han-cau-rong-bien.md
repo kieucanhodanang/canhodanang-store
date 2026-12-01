@@ -35,6 +35,10 @@ status: published
 showOnHome: true
 featured: false
 oldWard: "An Hải"
+focusKeyword: "Căn góc Capital Square 3PN"
+secondaryKeywords: ["Capital Square S4.1108","căn góc 91,4m² view sông Hàn"]
+seoTitle: "Căn Góc Capital Square S4.1108 – 3PN, View Sông Hàn"
+seoDescription: "Căn góc S4.1108 Hudson Place, Capital Square Đà Nẵng, 3 phòng ngủ, 91,4m², view sông Hàn, cầu Rồng và biển."
 ---
 Căn góc S4.1108 thuộc phân khu Hudson Place, dự án Capital Square Đà Nẵng, sở hữu thiết kế 3 phòng ngủ với diện tích 91,4m², ban công hướng Nam và lợi thế tầm nhìn hướng sông Hàn, cầu Rồng, khu vực pháo hoa DIFF cùng biển Đà Nẵng.
 

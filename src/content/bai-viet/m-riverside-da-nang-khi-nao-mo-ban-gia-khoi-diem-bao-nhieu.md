@@ -14,6 +14,8 @@ status: published
 showOnHome: true
 featured: false
 contentMode: markdown
+focusKeyword: "M Riverside khi nào mở bán"
+secondaryKeywords: ["lịch mở bán M Riverside","giá khởi điểm M Riverside"]
 ---
 **Dự án M Riverside Đà Nẵng đang bước vào giai đoạn triển khai kinh doanh với mức giá chào bán từ 2,7 tỷ đồng/căn. Sau các sự kiện ra mắt và công bố chính sách trong tháng 9–11/2026, thị trường tiếp tục ghi nhận hoạt động nhận booking ưu tiên, trong khi lịch mở bán chính thức được một số đơn vị phân phối dự kiến vào tháng 12/2026.**
 

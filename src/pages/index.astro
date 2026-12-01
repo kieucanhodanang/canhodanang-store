@@ -284,7 +284,7 @@ const haiVanCards = homeHaiVanSale.map(item => ({
 }));
 
 const seoTitle = 'Căn Hộ Đà Nẵng | Mua Bán, Cho Thuê & Dự Án Nổi Bật';
-const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, dự án nổi bật và thông tin thị trường. Liên hệ tư vấn 0869 437 415.';
+const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view biển, các dự án nổi bật, nhà đất và bất động sản cho thuê. Tham khảo tin đăng và thông tin thị trường.';
 ---
 <Base title={seoTitle} description={seoDescription}>
   <section class="hero cms-hero" data-interval={slideSeconds} aria-label="Giới thiệu bất động sản Đà Nẵng"
@@ -1410,6 +1410,26 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
 </style>
 
   <style is:global>
+    /* Chỉ áp dụng trong các section trang chủ, không giới hạn mô tả ở 760px. */
+    #du-an .sectionhead,
+    #can-ho-ban .sectionhead,
+    #khu-vuc .sectionhead,
+    #tho-cu .sectionhead,
+    #nha-dat-theo-khu-vuc .sectionhead,
+    #can-ho-thue .sectionhead,
+    #cho-thue-theo-khu-vuc .sectionhead,
+    #biet-thu .sectionhead,
+    #tin-tuc .sectionhead{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+    #du-an .sectionhead > div,
+    #can-ho-ban .sectionhead > div,
+    #khu-vuc .sectionhead > div,
+    #tho-cu .sectionhead > div,
+    #nha-dat-theo-khu-vuc .sectionhead > div,
+    #can-ho-thue .sectionhead > div,
+    #cho-thue-theo-khu-vuc .sectionhead > div,
+    #biet-thu .sectionhead > div,
+    #tin-tuc .sectionhead > div{flex:1 1 100%;max-width:none;width:100%;min-width:0}
+    #biet-thu .sectionhead h2,#tin-tuc .sectionhead h2{white-space:normal}
     .land-area-visual{display:block;position:relative;height:205px;overflow:hidden;background:linear-gradient(135deg,#cbdbe7,#7492a9);text-decoration:none}
     .land-area-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
     .land-area-visual:hover img{transform:scale(1.04)}

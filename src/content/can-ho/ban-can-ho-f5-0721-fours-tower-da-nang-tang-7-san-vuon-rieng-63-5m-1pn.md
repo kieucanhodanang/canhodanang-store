@@ -32,6 +32,10 @@ status: published
 showOnHome: true
 featured: false
 oldWard: "Hòa Quý"
+focusKeyword: "Căn hộ sân vườn FourS Tower 1PN+"
+secondaryKeywords: ["FourS Tower F5.0721","căn hộ sân vườn 63,5m²"]
+seoTitle: "Căn Hộ FourS Tower F5.0721 – 1PN+, Sân Vườn 63,5m²"
+seoDescription: "Căn hộ F5.0721 FourS Tower Đà Nẵng, 1PN+, tầng 7, diện tích 63,5m², sân vườn riêng. Xem thông tin căn hộ đang bán."
 ---
 Cơ hội sở hữu căn hộ có sân vườn riêng tại dự án FourS Tower Đà Nẵng với mức giá thanh toán sớm chỉ 2,688 tỷ đồng.
 

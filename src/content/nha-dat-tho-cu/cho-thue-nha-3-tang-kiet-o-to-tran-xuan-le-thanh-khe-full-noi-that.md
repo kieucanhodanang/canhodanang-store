@@ -46,6 +46,8 @@ status: published
 showOnHome: true
 featured: false
 oldWard: "Thanh Khê Đông"
+focusKeyword: "Cho thuê nhà Trần Xuân Lê"
+secondaryKeywords: ["thuê nhà kiệt ô tô Trần Xuân Lê","thuê nhà 3 tầng Thanh Khê"]
 ---
 Cho thuê nhà nguyên căn 3 tầng tại đường Trần Xuân Lê, phường Thanh Khê, Đà Nẵng. Vị trí gần Hà Huy Tập, Huỳnh Ngọc Huệ và các trục giao thông lớn của thành phố. Nhà mới xây, hướng Đông Nam, diện tích sử dụng 142m², đầy đủ nội thất, có 3 phòng ngủ cùng 2 sân thượng rộng, phù hợp cho gia đình sinh sống lâu dài.
 

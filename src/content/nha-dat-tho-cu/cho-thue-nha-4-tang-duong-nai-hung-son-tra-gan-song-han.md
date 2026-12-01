@@ -43,6 +43,8 @@ status: published
 showOnHome: true
 featured: false
 oldWard: "Nại Hiên Đông"
+focusKeyword: "Cho thuê nhà đường Nại Hưng"
+secondaryKeywords: ["thuê nhà 4 tầng Nại Hưng","thuê nhà Sơn Trà gần sông Hàn"]
 ---
 Cho thuê nhà nguyên căn 4 tầng đường Nại Hưng, phường Sơn Trà, Đà Nẵng. Căn nhà sở hữu vị trí đẹp, cách sông Hàn khoảng 100m, gần cầu Thuận Phước và trục đường Trần Hưng Đạo. Với diện tích đất 90m², nội thất đầy đủ, hệ thống PCCC và giấy phép hoàn chỉnh, bất động sản phù hợp để ở, kinh doanh, làm văn phòng hoặc khai thác dịch vụ lưu trú.
 

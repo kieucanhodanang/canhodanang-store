@@ -542,6 +542,8 @@ progressText: >-
 oldDistrict: "Sơn Trà"
 oldWard: "An Hải"
 ward: "An Hải"
+focusKeyword: "Capital Square Đà Nẵng"
+secondaryKeywords: ["Capital Đà Nẵng","Hudson Place"]
 ---
 Capital Square Đà Nẵng là tổ hợp căn hộ cao cấp và thương mại dịch vụ tọa lạc bên bờ Đông sông Hàn, tại khu vực giao thoa giữa các tuyến đường Trần Hưng Đạo, Nguyễn Công Trứ và Ngô Quyền. Dự án mang đến một lựa chọn nhà ở đô thị hiện đại ngay khu vực trung tâm, nơi cư dân có thể tận hưởng nhịp sống sôi động của Đà Nẵng nhưng vẫn gần gũi với cảnh quan sông nước.
 

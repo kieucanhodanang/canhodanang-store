@@ -14,6 +14,8 @@ showOnHome: true
 featured: true
 featuredOrder: 1
 contentMode: markdown
+focusKeyword: "Bất động sản Đà Nẵng sau kỳ họp Quốc hội 2026"
+secondaryKeywords: ["thị trường bất động sản Đà Nẵng","chính sách bất động sản 2026"]
 ---
 Với người đang tìm **[căn hộ Đà Nẵng](https://canhodanang.store/can-ho/)** hoặc nghiên cứu cơ hội đầu tư bất động sản, kỳ họp Quốc hội tháng 11/2026 mang đến nhiều thay đổi đáng chú ý về chính sách đất đai, nhà ở và hoạt động kinh doanh bất động sản.
 

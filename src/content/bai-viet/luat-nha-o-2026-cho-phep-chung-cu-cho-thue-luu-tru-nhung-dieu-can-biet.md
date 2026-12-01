@@ -21,6 +21,8 @@ showOnHome: true
 featured: true
 featuredOrder: 1
 contentMode: markdown
+focusKeyword: "Quy định chung cư cho thuê lưu trú"
+secondaryKeywords: ["pháp lý cho thuê chung cư","cho thuê lưu trú căn hộ"]
 ---
 Ngày 21/11/2026, Quốc hội chính thức thông qua Luật Nhà ở (sửa đổi), với một thay đổi đáng chú ý: bổ sung ngoại lệ cho phép sử dụng căn hộ chung cư để cho thuê ở hoặc lưu trú. Quy định này được kỳ vọng tháo gỡ những vướng mắc kéo dài đối với mô hình khai thác căn hộ lưu trú ngắn ngày, đặc biệt tại các đô thị du lịch như Đà Nẵng, Nha Trang, Hà Nội và TP.HCM.
 

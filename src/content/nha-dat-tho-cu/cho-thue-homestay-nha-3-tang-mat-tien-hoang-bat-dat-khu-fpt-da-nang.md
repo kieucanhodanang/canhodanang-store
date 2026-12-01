@@ -48,6 +48,8 @@ status: published
 showOnHome: true
 featured: true
 oldWard: "Hòa Hải"
+focusKeyword: "Cho thuê nhà Hoàng Bật Đạt FPT"
+secondaryKeywords: ["thuê nhà 3 tầng khu FPT","thuê homestay Hoàng Bật Đạt"]
 ---
 Cho thuê nhà nguyên căn 3 tầng mặt tiền đường Hoàng Bật Đạt, khu đô thị FPT, Hòa Hải, Ngũ Hành Sơn, Đà Nẵng. Căn nhà nổi bật với thiết kế hiện đại, nội thất được chăm chút tỉ mỉ, sân thượng đẹp và không gian sống thoáng đãng. Phù hợp để ở lâu dài hoặc kinh doanh homestay.
 

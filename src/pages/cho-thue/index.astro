@@ -22,7 +22,7 @@ const areaLinks=rentalAreas.map(area=>({...area,count:apartments.filter(item=>no
 const pageSize = 12;
 const pagination = paginateListings(apartments, 1, pageSize);
 const totalPages = pagination.totalPages;
-const description = 'Tìm căn hộ và nhà đất cho thuê Đà Nẵng theo giá thuê, diện tích, số phòng ngủ và vị trí.';
+const description = 'Tìm nhà nguyên căn và căn hộ cho thuê tại Đà Nẵng theo phường, giá thuê, diện tích, số phòng ngủ và kỳ hạn thuê.';
 const plain = (value: unknown) => typeof value === 'string' ? value.replace(/<[^>]*>/g, '').trim() : '';
 const formatArea = (value: string | null | undefined, fallback?: number | null) => {
   const raw = plain(value) || (fallback != null ? String(fallback) : '');
@@ -33,7 +33,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
   return candidates.find((value) => typeof value === 'string' && (value.startsWith('/') || value.startsWith('https://'))) || '';
 };
 ---
-<Base title="Cho Thuê Căn Hộ & Nhà Đất Đà Nẵng | Giá & Vị Trí" description={description}>
+<Base title="Cho Thuê Nhà & Căn Hộ Đà Nẵng – Giá Thuê, Vị Trí" description={description}>
   <main>
     <section class="listing-hero">
       <div class="listing-container">

@@ -635,6 +635,8 @@ showOnHome: true
 oldDistrict: "Hòa Vang"
 oldWard: "Hòa Liên"
 ward: "Hải Vân"
+focusKeyword: "Vinhomes Hải Vân Bay"
+secondaryKeywords: ["Vin Làng Vân","Vinhomes Làng Vân"]
 ---
 Vinhomes Hải Vân Bay mở ra một không gian đô thị nghỉ dưỡng đặc biệt tại phía Tây Bắc Đà Nẵng, nơi dãy núi Hải Vân hùng vĩ ôm trọn vùng vịnh Nam Chơn. Dự án được quy hoạch trên diện tích khoảng 512,2 ha, kết hợp các khu nhà ở, biệt thự, thương mại, vui chơi giải trí và nghỉ dưỡng trong một quần thể quy mô lớn.
 

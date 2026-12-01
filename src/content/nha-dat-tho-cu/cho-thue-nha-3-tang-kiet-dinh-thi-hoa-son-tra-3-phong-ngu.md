@@ -42,6 +42,8 @@ status: published
 showOnHome: true
 featured: false
 oldWard: "An Hải"
+focusKeyword: "Cho thuê nhà kiệt Đinh Thị Hòa"
+secondaryKeywords: ["thuê nhà Đinh Thị Hòa 3PN","thuê nhà 3 tầng Sơn Trà"]
 ---
 Cho thuê nhà nguyên căn tại kiệt Đinh Thị Hòa, khu vực Sơn Trà, Đà Nẵng. Ngôi nhà có diện tích đất 60m², mặt ngang rộng 5m, kết cấu 3 tầng với 3 phòng ngủ và 3 nhà vệ sinh, phù hợp cho gia đình hoặc nhóm khách thuê có nhu cầu sinh sống lâu dài.
 

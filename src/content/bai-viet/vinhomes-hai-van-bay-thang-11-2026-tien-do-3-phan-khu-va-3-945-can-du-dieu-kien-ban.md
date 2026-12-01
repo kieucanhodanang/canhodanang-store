@@ -14,6 +14,8 @@ status: published
 showOnHome: true
 featured: true
 featuredOrder: 1
+focusKeyword: "Tiến độ Vinhomes Hải Vân Bay"
+secondaryKeywords: ["tiến độ Hải Vân Bay tháng 11/2026","các phân khu Vinhomes Hải Vân Bay"]
 ---
 Tháng 11/2026 đánh dấu giai đoạn phát triển đáng chú ý của Vinhomes Hải Vân Bay khi các hạng mục giao thông, nhà ở thấp tầng và cảnh quan tại ba phân khu Bạch Vân, Vịnh Mây và Đảo Ngọc tiếp tục hình thành. Cùng với hoạt động thi công, dự án đã ghi nhận 3.945 căn nhà ở hình thành trong tương lai đủ điều kiện đưa vào kinh doanh qua bốn đợt trong năm 2026.
 

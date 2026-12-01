@@ -35,6 +35,10 @@ status: published
 showOnHome: true
 featured: true
 oldWard: "An Hải"
+focusKeyword: "Căn hộ Dual Key Capital Square"
+secondaryKeywords: ["Capital Square S4.1102","căn hộ Dual Key 3PN view sông Hàn"]
+seoTitle: "Căn Hộ Dual Key Capital Square S4.1102 – 3PN"
+seoDescription: "Căn hộ Dual Key S4.1102 Hudson Place, Capital Square Đà Nẵng, 3 phòng ngủ, 101,24m², view sông Hàn và cầu Rồng."
 ---
 Căn hộ S4.1102 thuộc phân khu Hudson Place, dự án Capital Square Đà Nẵng, là lựa chọn đáng chú ý dành cho khách hàng tìm kiếm căn hộ 3 phòng ngủ tại khu vực ven sông Hàn.
 

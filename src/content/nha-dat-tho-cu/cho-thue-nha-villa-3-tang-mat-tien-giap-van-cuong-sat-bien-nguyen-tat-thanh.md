@@ -51,6 +51,8 @@ highlightTags:
   - Hiện Đại
 featuredOrder: 2
 oldWard: "Hòa Minh"
+focusKeyword: "Cho thuê villa Giáp Văn Cương"
+secondaryKeywords: ["thuê villa 3 tầng Giáp Văn Cương","thuê nhà gần biển Nguyễn Tất Thành"]
 ---
 Tọa lạc trên đường Giáp Văn Cương, phường Hòa Khánh, Đà Nẵng, căn nhà 3 tầng sở hữu vị trí gần biển Nguyễn Tất Thành, mặt tiền đường rộng 5,5m, thuận tiện di chuyển và sinh hoạt. Nhà được trang bị đầy đủ nội thất hiện đại, không gian rộng thoáng, đặc biệt có sân thượng lớn với tầm nhìn hướng biển.
 

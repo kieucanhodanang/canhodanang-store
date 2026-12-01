@@ -13,6 +13,9 @@ status: published
 showOnHome: true
 featured: true
 featuredOrder: 3
+focusKeyword: "Vị trí Sun Saphia Residence"
+secondaryKeywords: ["Sun Saphia ven biển","kết nối Mỹ Khê Sơn Thủy"]
+seoTitle: "Vị Trí Sun Saphia Residence – Kết Nối Mỹ Khê Và Sơn Thủy"
 ---
 Trên trục ven biển phía Nam Đà Nẵng, nơi những khu nghỉ dưỡng cao cấp và không gian đô thị đang phát triển mạnh mẽ, Sun Saphia Residence xuất hiện tại một trong những vị trí đáng chú ý của thị trường bất động sản ven biển.
 

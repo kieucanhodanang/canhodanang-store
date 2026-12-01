@@ -12,6 +12,9 @@ date: 2026-11-09T09:40:00
 status: published
 showOnHome: true
 featured: false
+focusKeyword: "Mặt bằng Sun Saphia Residence"
+secondaryKeywords: ["layout căn hộ Sun Saphia","thiết kế Sun Saphia Đà Nẵng"]
+seoTitle: "Mặt Bằng Sun Saphia Residence – Layout Và Thiết Kế"
 ---
 Sun Saphia Residence là dự án căn hộ du lịch ven biển tại Đà Nẵng, thu hút sự quan tâm nhờ vị trí gần bãi biển Sơn Thủy và thiết kế mặt bằng đa dạng. Với các dòng căn hộ Studio, 1 phòng ngủ cộng 1 và 2 phòng ngủ, dự án hướng đến nhu cầu nghỉ dưỡng, lưu trú và khai thác cho thuê tại khu vực ven biển Ngũ Hành Sơn.
 

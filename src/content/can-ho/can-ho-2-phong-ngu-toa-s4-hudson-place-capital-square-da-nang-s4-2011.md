@@ -49,6 +49,9 @@ showOnHome: true
 featured: true
 featuredOrder: 1
 oldWard: "An Hải"
+focusKeyword: "Căn hộ Capital Square 2PN"
+secondaryKeywords: ["Capital Square S4.2011","căn hộ Hudson Place 2PN"]
+seoDescription: "Căn hộ S4.2011 Hudson Place tại Capital Square Đà Nẵng, 2 phòng ngủ, 72m², hướng Bắc. Tham khảo thông tin căn hộ đang bán."
 ---
 Căn hộ S4.2011 thuộc tầng 20 tòa Hudson Place, dự án Capital Square Đà Nẵng, sở hữu diện tích thông thủy 72m² cùng thiết kế 2 phòng ngủ phù hợp cho nhu cầu an cư và đầu tư. Ban công hướng Bắc, tầm nhìn chéo sông Hàn kết hợp cảnh quan nội khu là những lợi thế đáng chú ý của sản phẩm trong quần thể căn hộ trung tâm Sơn Trà.
 

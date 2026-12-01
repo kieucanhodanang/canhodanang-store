@@ -30,14 +30,14 @@ const formatPostedDate = (value: unknown) => {
   const date = value instanceof Date ? value : new Date(String(value));
   return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('vi-VN', {day:'2-digit',month:'2-digit',year:'numeric'}).format(date);
 };
-const description = 'Tìm mua bán nhà đất thổ cư Đà Nẵng theo vị trí, diện tích và giá chào bán. Xem thông tin pháp lý từng bất động sản, liên hệ 0869 437 415 để tư vấn.';
+const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà Nẵng theo đường, phường, diện tích và giá chào bán. Xem thông tin từng bất động sản.';
 ---
-<Base title="Mua Bán Nhà Đất Thổ Cư Đà Nẵng | Giá & Vị Trí" description={description}>
+<Base title="Mua Bán Nhà Đất Đà Nẵng – Nhà Phố, Nhà Kiệt, Đất Thổ Cư" description={description}>
   <main class="listing-page">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Nhà đất thổ cư</span></nav>
       <header class="heading">
-        <h1>Nhà đất thổ cư Đà Nẵng</h1>
+        <h1>Mua Bán Nhà Đất Thổ Cư Đà Nẵng</h1>
         <p>Tìm nhà phố, nhà trong kiệt và đất thổ cư đang bán theo đường, phường, diện tích và mức giá tại Đà Nẵng.</p>
       </header>
       <form class="apartment-search" id="property-search" role="search">

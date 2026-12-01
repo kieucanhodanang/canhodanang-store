@@ -51,6 +51,8 @@ highlightTags:
 featuredOrder: 1
 ward: "Thanh Khê"
 oldWard: "Xuân Hà"
+focusKeyword: "Cho thuê nhà Trần Cao Vân gần biển"
+secondaryKeywords: ["thuê nhà hai mặt kiệt Trần Cao Vân","thuê nhà 2 tầng Thanh Khê"]
 ---
 Cho thuê nhà nguyên căn 2 tầng tại kiệt Trần Cao Vân, phường Thanh Khê, Đà Nẵng. Căn nhà sở hữu vị trí cách biển Nguyễn Tất Thành chỉ 50m, hai mặt kiệt thoáng, thiết kế hiện đại và đầy đủ nội thất. Với 3 phòng ngủ, 2 phòng vệ sinh, trong đó có phòng ngủ tầng trệt, đây là lựa chọn phù hợp cho gia đình cần không gian sống tiện nghi gần biển.
 

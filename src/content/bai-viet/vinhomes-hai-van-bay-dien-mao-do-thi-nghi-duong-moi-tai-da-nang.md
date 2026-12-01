@@ -14,6 +14,8 @@ date: 2026-11-07T16:10:00
 status: published
 showOnHome: true
 featured: true
+focusKeyword: "Quy hoạch đô thị nghỉ dưỡng Hải Vân Bay"
+secondaryKeywords: ["đô thị nghỉ dưỡng Làng Vân","quy hoạch Vinhomes Hải Vân Bay"]
 ---
 ## Vinhomes Hải Vân Bay – Dự án hơn 512 ha dưới chân đèo Hải Vân
 

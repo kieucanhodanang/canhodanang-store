@@ -46,6 +46,8 @@ highlightTags:
   - Rộng Rãi
 featuredOrder: 1
 oldWard: "Nại Hiên Đông"
+focusKeyword: "Cho thuê nhà sân vườn Hồ Sĩ Phấn"
+secondaryKeywords: ["thuê nhà Hồ Sĩ Phấn 120m²","thuê nhà sân vườn 2PN Sơn Trà"]
 ---
 Cho thuê nhà sân vườn đường Hồ Sĩ Phấn, phường Sơn Trà, Đà Nẵng, diện tích 120m² với 2 phòng ngủ, 1 WC và đầy đủ nội thất. Ngôi nhà sở hữu không gian sinh hoạt rộng rãi, sân đậu ô tô riêng, nằm gần biển Mân Thái và các tuyến giao thông quan trọng của khu vực Sơn Trà.
 

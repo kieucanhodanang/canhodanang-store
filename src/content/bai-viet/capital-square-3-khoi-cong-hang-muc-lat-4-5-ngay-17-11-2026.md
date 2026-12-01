@@ -12,6 +12,9 @@ date: 2026-11-19T14:06:00
 status: published
 showOnHome: true
 featured: false
+focusKeyword: "Tiến độ Capital Square 3"
+secondaryKeywords: ["khởi công Capital Square 3","hạng mục LAT 4,5 Capital Square"]
+seoTitle: "Tiến Độ Capital Square 3 – Khởi Công Hạng Mục LAT 4,5"
 ---
 Ngày 17/11/2026, lễ khởi công hạng mục LAT 4,5 thuộc Khu đô thị Capital Square 3 đã được tổ chức tại phường An Hải, thành phố Đà Nẵng. Sự kiện đánh dấu bước triển khai xây dựng quan trọng của hai tòa căn hộ trong tổ hợp đô thị Capital Square, với sự tham gia của chủ đầu tư, nhà thầu thi công KTG Group và đơn vị tư vấn giám sát TEXO.
 

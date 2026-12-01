@@ -16,6 +16,8 @@ status: published
 showOnHome: true
 featured: false
 contentMode: markdown
+focusKeyword: "Tiến độ phân khu Bạch Vân"
+secondaryKeywords: ["phố thương mại Bạch Vân","đại lộ Hải Vân"]
 ---
 Những dãy nhà phố liền kề dọc Đại lộ Hải Vân thuộc phân khu Bạch Vân, Vinhomes Hải Vân Bay đang từng bước hoàn thiện, tạo nên diện mạo mới cho khu đô thị ven vịnh dưới chân đèo Hải Vân. Từ những công trình xây dựng phần thô, hệ thống nhà phố với kiến trúc đồng bộ, mặt tiền rộng mở và các tuyến đường nội khu đã bắt đầu hiện rõ hình hài.
 

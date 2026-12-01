@@ -53,6 +53,8 @@ highlightTags:
 featuredOrder: 3
 ward: "Hải Châu"
 oldWard: "Thanh Bình"
+focusKeyword: "Cho thuê nhà 5 tầng Ông Ích Khiêm"
+secondaryKeywords: ["thuê nhà Ông Ích Khiêm thông Cao Thắng","thuê nhà 5PN Hải Châu"]
 ---
 Nằm trong khu vực trung tâm phường Hải Châu, Đà Nẵng, căn nhà 5 tầng tại kiệt ô tô đường Ông Ích Khiêm sở hữu lợi thế giao thông thông sang Cao Thắng, thuận tiện kết nối các tiện ích đô thị. Với thiết kế 5 phòng ngủ, 5 phòng vệ sinh và không gian có giếng trời, căn nhà phù hợp cho gia đình đông thành viên, khách nước ngoài hoặc nhóm khách có nhu cầu thuê nhà nguyên căn dài hạn.
 

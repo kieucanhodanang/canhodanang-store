@@ -18,6 +18,8 @@ showOnHome: true
 featured: false
 contentMode: markdown
 contentBlocks: []
+focusKeyword: "Dự án BRG tại Đà Nẵng"
+secondaryKeywords: ["dấu ấn bất động sản BRG","tháp 108 tầng BRG"]
 ---
 Tháp tài chính 108 tầng tại Hà Nội, cao dự kiến 639m, là một trong những dấu ấn tham vọng nhất trong chiến lược phát triển bất động sản của Tập đoàn BRG. Đằng sau hành trình đó là Madame Nguyễn Thị Nga, nữ doanh nhân gắn liền với quá trình mở rộng hệ sinh thái BRG và những dự án đô thị quy mô lớn tại Việt Nam.
 

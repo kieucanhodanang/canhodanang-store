@@ -507,6 +507,8 @@ showOnHome: true
 oldDistrict: "Hải Châu"
 oldWard: "Phước Ninh"
 ward: "Hải Châu"
+focusKeyword: "M Riverside Đà Nẵng"
+secondaryKeywords: ["căn hộ M Riverside","dự án M Riverside ven sông Hàn"]
 ---
 M Riverside Đà Nẵng là tổ hợp căn hộ và thương mại dịch vụ cao cấp tọa lạc tại trung tâm Hải Châu, sở hữu vị trí ba mặt tiền đường 2 Tháng 9 – Bình Hiên – Đào Tấn, liền kề không gian cảnh quan sông Hàn.
 

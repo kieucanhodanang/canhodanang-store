@@ -2,7 +2,7 @@
 title: Bán Nhà 2 Tầng Kiệt Lương Thế Vinh, Sơn Trà Nở Hậu 7m
 description: Bán nhà 2 tầng kiệt Lương Thế Vinh, Sơn Trà. Diện tích 42m², ngang
   5,25m, nở hậu 7m, sổ chính chủ. Vị trí gần cầu Rồng, giá 4,98 tỷ.
-seoTitle: Bán nhà nở hậu kiệt Lương Thế Vinh Sơn Trà 42m², 4,98 tỷ
+seoTitle: Bán Nhà Nở Hậu Kiệt Lương Thế Vinh Sơn Trà – 42m²
 pinOnProject: false
 propertyType: nha-rieng
 transaction: ban

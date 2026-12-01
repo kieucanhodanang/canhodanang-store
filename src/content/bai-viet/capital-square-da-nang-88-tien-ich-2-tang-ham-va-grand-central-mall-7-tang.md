@@ -13,6 +13,8 @@ date: 2026-11-10T16:18:00
 status: published
 showOnHome: true
 featured: true
+focusKeyword: "Tiện ích Capital Square Đà Nẵng"
+secondaryKeywords: ["Grand Central Mall","tiện ích nội khu Capital Square"]
 ---
 Giữa nhịp phát triển mạnh mẽ của thị trường căn hộ cao cấp Đà Nẵng, [Capital Square](https://canhodanang.store/du-an/capital-square/) đang định hình một chuẩn sống mới bên bờ sông Hàn. Không chỉ sở hữu vị trí thuận tiện kết nối trung tâm thành phố, dự án còn chú trọng phát triển hạ tầng, không gian sinh hoạt và hệ sinh thái tiện ích nhằm mang đến cuộc sống an tâm, tiện nghi cho cộng đồng cư dân tương lai.
 

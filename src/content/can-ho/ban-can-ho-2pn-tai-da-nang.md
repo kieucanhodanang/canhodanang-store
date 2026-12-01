@@ -36,6 +36,10 @@ status: published
 showOnHome: true
 featured: true
 oldWard: "An Hải"
+focusKeyword: "Căn hộ Capital Square S4.1101"
+secondaryKeywords: ["Capital Square 3PN 91,29m²","căn hộ view sông Hàn Cầu Rồng"]
+seoTitle: "Căn Hộ Capital Square S4.1101 – 3PN, View Sông Hàn"
+seoDescription: "Căn hộ S4.1101 Hudson Place, Capital Square Đà Nẵng, 3 phòng ngủ, 91,29m², view sông Hàn và cầu Rồng."
 ---
 Căn hộ S4.1101 thuộc phân khu Hudson Place, dự án Capital Square Đà Nẵng, là lựa chọn đáng chú ý dành cho khách hàng tìm kiếm căn hộ 3 phòng ngủ tại khu vực ven sông Hàn.
 

@@ -37,6 +37,10 @@ showOnHome: true
 featured: false
 ward: "Ngũ Hành Sơn"
 oldWard: "Hòa Quý"
+focusKeyword: "Căn hộ FourS Tower 1PN+ view biển"
+secondaryKeywords: ["FourS Tower F2.0906","căn hộ FourS tầng 9 Đông Nam"]
+seoTitle: "Bán Căn Hộ FourS Tower F2.0906 – 1PN+, View Biển"
+seoDescription: "Căn hộ FourS Tower F2.0906 tại Đà Nẵng, 1PN+, tầng 9, diện tích 53m², hướng Đông Nam, view biển. Tham khảo thông tin căn hộ."
 ---
 Cơ hội sở hữu căn hộ **1 phòng ngủ mở rộng (1PN+) tại FourS Tower Đà Nẵng**, thuộc khu đô thị sinh thái Sun Riverpolis do Sun Property – thành viên Sun Group phát triển.
 
