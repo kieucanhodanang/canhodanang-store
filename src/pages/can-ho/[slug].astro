@@ -72,8 +72,8 @@ const regionProjects = region ? await getCollection('du-an') : [];
 const regionProjectNames = new Map(regionProjects.map(project => [project.id, project.data.title]));
 const areaSlugs=[{name:'Sơn Trà',slug:'son-tra'},{name:'Hải Châu',slug:'hai-chau'},{name:'Thanh Khê',slug:'thanh-khe'},{name:'Ngũ Hành Sơn',slug:'ngu-hanh-son'}];
 const normalizeListingArea=(value:unknown)=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
-const regionAreaSource=region?(await getCollection('can-ho')).filter(item=>item.data.status!=='draft'&&item.data.listingStatus==='available'):[];
-const areaLinks=areaSlugs.map(area=>({...area,count:regionAreaSource.filter(item=>normalizeListingArea(item.data.district||item.data.ward)===normalizeListingArea(area.name)).length}));
+const regionAreaSource=region?(await getCollection('can-ho')).filter(item=>item.data.status!=='draft'&&item.data.listingStatus==='available'&&item.data.transaction==='ban'):[];
+const areaLinks=areaSlugs.map(area=>({...area,count:regionAreaSource.filter(item=>normalizeListingArea(item.data.district)===normalizeListingArea(area.name)).length}));
 const regionProjectOptions=regionProjects.filter(item=>regionApartments.some(unit=>unit.data.project===item.id)).map(item=>({id:item.id,name:item.data.title}));
 const formatRegionPostedDate = (value: unknown) => {
   if (!value) return '';

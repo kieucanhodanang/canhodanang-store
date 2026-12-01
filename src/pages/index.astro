@@ -494,7 +494,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
         const counts=new Map();for(const i of relevant){const w=String(i.ward||'').trim();if(w)counts.set(w,(counts.get(w)||0)+1);}
         const locations=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'vi')).slice(0,6);
         const dest=mode==='can-ho'?'/can-ho/':mode==='cho-thue'?'/cho-thue/':'/nha-dat-tho-cu/';
-        sidebar.innerHTML=(selected.length?'<section class="sidebar-panel"><h3>'+heading+'</h3><div class="sidebar-projects">'+selected.map(card).join('')+'</div><a class="sidebar-more" href="'+link+'">'+label+' →</a></section>':'')+(locations.length?'<section class="sidebar-panel"><h3>'+(mode==='can-ho'?'Căn hộ theo phường':mode==='cho-thue'?'Cho thuê theo phường':'Nhà đất theo phường')+'</h3><div class="sidebar-regions">'+locations.map(([w,n])=>'<a href="'+dest+'?phuong-hien-tai='+encodeURIComponent(w)+'"><span>'+escapeHTML(w)+'</span><span>'+n+' →</span></a>').join('')+'</div></section>':'');
+        sidebar.innerHTML=(selected.length?'<section class="sidebar-panel"><h3>'+heading+'</h3><div class="sidebar-projects">'+selected.map(card).join('')+'</div><a class="sidebar-more" href="'+link+'">'+label+' →</a></section>':'')+(locations.length?'<section class="sidebar-panel"><h3>'+(mode==='can-ho'?'Căn hộ theo phường mới':mode==='cho-thue'?'Cho thuê theo phường mới':'Nhà đất theo phường mới')+'</h3><div class="sidebar-regions">'+locations.map(([w,n])=>'<a href="'+dest+'?phuong-hien-tai='+encodeURIComponent(w)+'"><span>'+escapeHTML(w)+'</span><span>'+n+' →</span></a>').join('')+'</div></section>':'');
       };
       const priceLimit = () => mode === 'cho-thue' ? (term.value==='cho-thue-ngay'?10:50) : 20;
       const priceUnit = () => mode === 'cho-thue' ? (term.value==='cho-thue-ngay'?'triệu/ngày':'triệu/tháng') : 'tỷ';
@@ -804,7 +804,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
             KHÁM PHÁ THEO KHU VỰC
           </span>
 
-          <h2>Căn Hộ Đà Nẵng Theo Khu Vực</h2>
+          <h2>Căn Hộ Đà Nẵng Theo Quận Cũ</h2>
 
           <p>
             Khám phá căn hộ Đà Nẵng gần biển tại Sơn Trà, Ngũ Hành Sơn, các lựa chọn view biển và căn hộ trung tâm; so sánh vị trí, giao thông và tiện ích trước khi mua.
@@ -888,7 +888,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
       <div class="sectionhead">
         <div>
           <span class="eyebrow">KHÁM PHÁ NHÀ ĐẤT THEO KHU VỰC</span>
-          <h2>Nhà Đất Thổ Cư Theo Khu Vực Đà Nẵng</h2>
+          <h2>Nhà Đất Thổ Cư Theo Quận Cũ Tại Đà Nẵng</h2>
           <p>Tìm nhà phố và đất thổ cư tại Sơn Trà, Hải Châu và Thanh Khê.</p>
         </div>
         <a class="textlink" href="/nha-dat-tho-cu/">Xem tất cả nhà đất →</a>
@@ -966,7 +966,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng mua bán, cho thuê, d�
       <div class="sectionhead">
         <div>
           <span class="eyebrow">CĂN HỘ & NHÀ ĐẤT CHO THUÊ</span>
-          <h2>Bất Động Sản Cho Thuê Theo Khu Vực Đà Nẵng</h2>
+          <h2>Bất Động Sản Cho Thuê Theo Quận Cũ Tại Đà Nẵng</h2>
           <p>Khám phá căn hộ và nhà đất cho thuê tại Sơn Trà, Hải Châu, Thanh Khê; tìm hiểu vị trí và sản phẩm đang có trước khi liên hệ.</p>
         </div>
         <a class="textlink" href="/cho-thue/">Xem tất cả cho thuê →</a>
