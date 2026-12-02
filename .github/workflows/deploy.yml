@@ -35,6 +35,8 @@ jobs:
 
       - name: Build Astro website
         run: npm run build
+        env:
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
 
       - name: Persist generated location URLs
         run: |

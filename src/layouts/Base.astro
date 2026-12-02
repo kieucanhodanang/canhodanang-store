@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import { getCollection } from 'astro:content';
 import homepage from '../data/homepage.json';
 import { brand, organization, person } from '../utils/brand';
@@ -151,6 +152,7 @@ const structuredData = {
       rel="stylesheet" media="print" onload="this.media='all'"
     />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+      <Analytics />
   </head>
 
   <body>
