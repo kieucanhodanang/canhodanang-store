@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { sortFeaturedFirst } from './listingSort';
+import registry from '../data/location-registry.json';
 export const placeKey=(v:unknown)=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function streetName(d:{address?:string|null;ward?:string|null;district?:string|null;project?:string|null}) {
  if(d.project)return '';
@@ -25,6 +26,8 @@ async function buildGroups():Promise<LocationGroup[]>{
   for(const entry of await getCollection(kind)){if(entry.data.status==='published'&&entry.data.listingStatus==='available')rows.push({id:entry.id,kind,data:entry.data});}
  }
  const map=new Map<string,LocationGroup>();
+ const retained=new Set<string>();
+ for(const record of registry as Omit<LocationGroup,'items'>[]){const key=[record.category,record.dimension,record.slug].join('/');retained.add(key);map.set(key,{...record,districts:[...record.districts],items:[]});}
  for(const row of rows){
   const category=categoryOf(row.kind,row.data.transaction);
   for(const dimension of ['duong','phuong'] as const){
@@ -34,11 +37,12 @@ async function buildGroups():Promise<LocationGroup[]>{
    const key=[category,dimension,slug].join('/');
    let g=map.get(key);
    if(!g){g={category,dimension,slug,name,items:[],districts:[]};map.set(key,g);}
+   if(retained.has(key)&&dimension==='duong'&&g.districts.length&&row.data.district&&!g.districts.some(x=>placeKey(x)===placeKey(row.data.district)))continue;
    g.items.push(row);
    if(row.data.district&&!g.districts.some(x=>placeKey(x)===placeKey(row.data.district)))g.districts.push(row.data.district);
   }
  }
- return [...map.values()].filter(g=>g.items.length>=3&&(g.dimension!=='duong'||g.districts.length<=1)).map(g=>({...g,items:sortFeaturedFirst(g.items)})).sort((a,b)=>groupUrl(a).localeCompare(groupUrl(b)));
+ return [...map.entries()].filter(([key,g])=>retained.has(key)||(g.items.length>=3&&(g.dimension!=='duong'||g.districts.length<=1))).map(([,g])=>g).map(g=>({...g,items:sortFeaturedFirst(g.items)})).sort((a,b)=>groupUrl(a).localeCompare(groupUrl(b)));
 }
 export function matchingGroup(groups:LocationGroup[],kind:Kind,data:any,dimension:Dimension){
  const name=dimension==='duong'?streetName(data):wardName(data);

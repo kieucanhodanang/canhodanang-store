@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: cloudflare-pages-production
@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -33,6 +35,22 @@ jobs:
 
       - name: Build Astro website
         run: npm run build
+
+      - name: Persist generated location URLs
+        run: |
+          cp dist/location-registry.json /tmp/location-registry-generated.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout --detach origin/main
+            node scripts/persist-location-registry.mjs /tmp/location-registry-generated.json
+            git add src/data/location-registry.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Persist generated location landing pages [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
 
       - name: Deploy to Cloudflare Pages
         run: |

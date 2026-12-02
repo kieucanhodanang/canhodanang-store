@@ -1,0 +1,74 @@
+[
+  {
+    "category": "can-ho",
+    "dimension": "phuong",
+    "slug": "an-hai",
+    "name": "An Hải",
+    "districts": []
+  },
+  {
+    "category": "can-ho",
+    "dimension": "phuong",
+    "slug": "ngu-hanh-son",
+    "name": "Ngũ Hành Sơn",
+    "districts": []
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "phuong",
+    "slug": "an-hai",
+    "name": "An Hải",
+    "districts": []
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "phuong",
+    "slug": "hai-chau",
+    "name": "Hải Châu",
+    "districts": []
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "phuong",
+    "slug": "son-tra",
+    "name": "Sơn Trà",
+    "districts": []
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "phuong",
+    "slug": "thanh-khe",
+    "name": "Thanh Khê",
+    "districts": []
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
+    "slug": "luong-the-vinh",
+    "name": "Lương Thế Vinh",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
+    "slug": "an-hai",
+    "name": "An Hải",
+    "districts": []
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
+    "slug": "son-tra",
+    "name": "Sơn Trà",
+    "districts": []
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
+    "slug": "thanh-khe",
+    "name": "Thanh Khê",
+    "districts": []
+  }
+]
