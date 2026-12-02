@@ -30,6 +30,20 @@ collections:
   view_groups: &listingTransactionGroups
   - { label: Hình thức giao dịch, field: transaction }
   fields:
+  - &id002
+    label: Tiêu đề bài đăng
+    name: title
+    widget: string
+  - &id003
+    label: Mô tả ngắn hiển thị trên website
+    name: description
+    widget: text
+    hint: 'Tóm tắt thông tin hữu ích cho người xem. Nếu chưa nhập Meta Description riêng, hệ thống sẽ dùng mô tả này.'
+  - &id004
+    label: SEO Title riêng (để trống dùng tiêu đề)
+    name: seoTitle
+    widget: string
+    required: false
   - label: Từ khóa SEO chính
     name: focusKeyword
     widget: string
@@ -97,25 +111,13 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    hint: 'URL YouTube hoặc file MP4/WebM lưu trữ ngoài. Không tự phát.'
+    pattern: ['^https://[^\\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
     widget: text
     required: false
     hint: 'Để trống sẽ dùng mô tả ngắn hiện tại. Viết tự nhiên, khoảng 140–160 ký tự.'
-  - &id002
-    label: Tiêu đề bài đăng
-    name: title
-    widget: string
-  - &id003
-    label: Mô tả SEO (khoảng 140–160 ký tự, viết tự nhiên)
-    name: description
-    widget: text
-  - &id004
-    label: SEO Title riêng (để trống dùng tiêu đề)
-    name: seoTitle
-    widget: string
-    required: false
   - &id016
     label: Thuộc dự án
     name: project
@@ -472,6 +474,7 @@ collections:
   slug: '{{fields.slug}}'
   identifier_field: title
   fields:
+  - *id002
   - label: Từ khóa SEO chính
     name: focusKeyword
     widget: string
@@ -495,8 +498,8 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    hint: 'URL YouTube hoặc file MP4/WebM lưu trữ ngoài. Không tự phát.'
-  - *id002
+    pattern: ['^https://[^\\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: SEO Title riêng (để trống để hệ thống tự tạo)
     name: seoTitle
     widget: string
@@ -985,6 +988,9 @@ collections:
   view_filters: *listingTransactionFilters
   view_groups: *listingTransactionGroups
   fields:
+  - *id002
+  - *id003
+  - *id004
   - label: Từ khóa SEO chính
     name: focusKeyword
     widget: string
@@ -1011,15 +1017,13 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    hint: 'URL YouTube hoặc file MP4/WebM lưu trữ ngoài. Không tự phát.'
+    pattern: ['^https://[^\\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
     widget: text
     required: false
     hint: 'Để trống sẽ dùng mô tả ngắn hiện tại. Viết tự nhiên, khoảng 140–160 ký tự.'
-  - *id002
-  - *id003
-  - *id004
   - label: Thuộc dự án (nếu có)
     name: project
     widget: relation
@@ -1161,6 +1165,9 @@ collections:
   slug: '{{slug}}'
   identifier_field: title
   fields:
+  - *id002
+  - *id003
+  - *id004
   - label: Từ khóa SEO chính
     name: focusKeyword
     widget: string
@@ -1184,15 +1191,13 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    hint: 'URL YouTube hoặc file MP4/WebM lưu trữ ngoài. Không tự phát.'
+    pattern: ['^https://[^\\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
     widget: text
     required: false
     hint: 'Để trống sẽ dùng mô tả ngắn hiện tại. Viết tự nhiên, khoảng 140–160 ký tự.'
-  - *id002
-  - *id003
-  - *id004
   - label: Danh mục bài viết
     name: category
     widget: select

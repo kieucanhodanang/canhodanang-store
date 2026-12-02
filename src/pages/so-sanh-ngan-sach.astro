@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { listingUrl } from '../utils/listingUrl';
+import { formatListingPrice } from '../utils/formatListingPrice';
+import { collectionSchema, listingOffer, site } from '../utils/structuredData';
+
+const [apartments, land] = await Promise.all([getCollection('can-ho'), getCollection('nha-dat-tho-cu')]);
+const active = [
+  ...apartments.map(entry => ({entry, kind:'can-ho'})),
+  ...land.map(entry => ({entry, kind:'nha-dat-tho-cu'}))
+].filter(({entry,kind}) => entry.data.status === 'published' && entry.data.listingStatus === 'available'
+  && ['ban','cho-thue'].includes(entry.data.transaction)
+  && !(kind === 'nha-dat-tho-cu' && entry.data.transaction === 'ban' && entry.data.project));
+const priced = active.flatMap(({entry,kind}) => {
+  const d = entry.data;
+  const href = listingUrl(kind,entry.id,d.transaction);
+  const offer = listingOffer(d,site+href,site+href+'#property');
+  if (!offer || typeof d.priceValue !== 'number') return [];
+  return [{kind, transaction:d.transaction, href, title:d.title, value:d.priceValue,
+    price:formatListingPrice(d.price,d.transaction,d.priceValue), ward:d.ward || '',
+    area:d.areaValue && d.areaValue > 0 ? d.areaValue : null}];
+}).sort((a,b)=>a.value-b.value || a.title.localeCompare(b.title,'vi'));
+const saleBands = [
+  {label:'Dưới 2 tỷ',min:0,max:2000},
+  {label:'2 đến dưới 3 tỷ',min:2000,max:3000},
+  {label:'3 đến dưới 5 tỷ',min:3000,max:5000},
+  {label:'5 đến dưới 7 tỷ',min:5000,max:7000},
+  {label:'7 đến dưới 10 tỷ',min:7000,max:10000},
+  {label:'Từ 10 tỷ',min:10000,max:Infinity},
+];
+const rentBands = [
+  {label:'Dưới 10 triệu/tháng',min:0,max:10},
+  {label:'10 đến dưới 15 triệu/tháng',min:10,max:15},
+  {label:'15 đến dưới 20 triệu/tháng',min:15,max:20},
+  {label:'20 đến dưới 30 triệu/tháng',min:20,max:30},
+  {label:'Từ 30 triệu/tháng',min:30,max:Infinity},
+];
+const fmt = (n:number) => n.toLocaleString('vi-VN',{maximumFractionDigits:2});
+const summarize = (items:typeof priced) => {
+  const areas=items.flatMap(x=>x.area===null?[]:[x.area]);
+  return {count:items.length,examples:items.slice(0,2),area:areas.length?(Math.min(...areas)===Math.max(...areas)?fmt(areas[0]):fmt(Math.min(...areas))+' – '+fmt(Math.max(...areas)))+' m²':''};
+};
+const makeRows = (bands:typeof saleBands, transaction:string) => bands.map(band=>{
+  const items=priced.filter(x=>x.transaction===transaction && x.value>=band.min && x.value<band.max);
+  return {label:band.label, apartment:summarize(items.filter(x=>x.kind==='can-ho')), house:summarize(items.filter(x=>x.kind==='nha-dat-tho-cu'))};
+});
+const sections=[
+  {id:'mua',heading:'So Sánh Mua Căn Hộ Và Nhà Đất Theo Ngân Sách',description:'Cùng một mức ngân sách, hãy so sánh diện tích, vị trí, pháp lý, công năng và tổng chi phí sở hữu. Nhà đất ở đây chỉ gồm sản phẩm thổ cư ngoài dự án; căn hộ có thể thuộc các dự án đang giới thiệu.',left:'Căn hộ đang bán',right:'Nhà đất đang bán',rows:makeRows(saleBands,'ban'),links:[{label:'Xem toàn bộ căn hộ đang bán',href:'/can-ho/'},{label:'Xem toàn bộ nhà đất đang bán',href:'/nha-dat-tho-cu/'}]},
+  {id:'thue',heading:'So Sánh Giá Thuê Nhà Và Căn Hộ Theo Tháng',description:'So sánh cùng kỳ hạn thuê tháng; lưu ý tiền cọc, nội thất, phí quản lý, điện nước và mục đích sử dụng. Không gộp giá thuê ngày vào các mức giá tháng.',left:'Căn hộ thuê tháng',right:'Nhà đất thuê tháng',rows:makeRows(rentBands,'cho-thue'),links:[{label:'Xem toàn bộ bất động sản cho thuê',href:'/cho-thue/'}]},
+];
+const examples = sections.flatMap(section=>section.rows.flatMap(row=>[...row.apartment.examples,...row.house.examples]));
+const collection = collectionSchema('/so-sanh-ngan-sach/',[{name:'So sánh theo ngân sách',href:'/so-sanh-ngan-sach/'}],examples.map(item=>({name:item.title,href:item.href})));
+const description='So sánh căn hộ, nhà đất và nhà cho thuê Đà Nẵng theo từng khoảng ngân sách, số lượng tin đăng, diện tích và sản phẩm thực tế trên website.';
+---
+<Base schemaPage={collection.page} schemaNodes={collection.nodes} title="So Sánh Bất Động Sản Đà Nẵng Theo Ngân Sách" description={description}>
+  <main class="budget-page">
+    <div class="budget-wrap">
+      <nav class="budget-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <span aria-current="page">So sánh theo ngân sách</span></nav>
+      <h1>So Sánh Bất Động Sản Đà Nẵng Theo Ngân Sách</h1>
+      <p class="budget-intro">Tìm hiểu những lựa chọn mua căn hộ, nhà đất thổ cư và thuê bất động sản tại Đà Nẵng theo số tiền dự kiến. Trang này tổng hợp tin đang giao dịch trên Căn Hộ Đà Nẵng để so sánh nguồn tin, khoảng diện tích và sản phẩm cụ thể. Giá là giá chào, không phải giá giao dịch đã xác nhận.</p>
+      <div class="budget-summary"><strong>{priced.length} tin có giá phù hợp để so sánh</strong><span>{active.length-priced.length} tin đang giao dịch chưa đưa vào thống kê do thiếu giá rõ ràng hoặc không khớp dữ liệu giá. Tin thuê ngày và nhà đất thuộc dự án không tính vào phạm vi so sánh.</span></div>
+      <nav class="budget-jump" aria-label="Chọn nhu cầu"><a href="#mua">Mua bất động sản</a><a href="#thue">Thuê theo tháng</a></nav>
+      {sections.map(section => <section class="budget-section" id={section.id}>
+        <h2>{section.heading}</h2><p>{section.description}</p>
+        <div class="budget-rows">{section.rows.map(row => <article class="budget-band">
+          <h3>{row.label}</h3>
+          <div class="budget-options">
+            {[{name:section.left,stats:row.apartment},{name:section.right,stats:row.house}].map(option => <div class="budget-option">
+              <h4>{option.name}</h4><strong class="budget-count">{option.stats.count} tin</strong>
+              {option.stats.area && <p class="budget-area">Diện tích ghi nhận: {option.stats.area}</p>}
+              {option.stats.examples.length > 0 ? <ul>{option.stats.examples.map(item => <li><a href={item.href}>{item.title}</a><strong>{item.price}</strong>{item.ward && <small>{item.ward}</small>}</li>)}</ul> : <p class="budget-empty">Chưa có tin phù hợp trong khoảng giá này.</p>}
+            </div>)}
+          </div>
+        </article>)}</div>
+        <p class="budget-method">Mỗi khoảng tính từ mức thấp đến dưới mức cao, không đếm trùng; số tin và diện tích lấy từ dữ liệu CMS lúc xuất bản. Mỗi nhóm hiển thị tối đa hai tin có giá thấp nhất, không phải xếp hạng chất lượng. Khoảng diện tích chỉ tính tin có diện tích số.</p>
+        <div class="budget-links">{section.links.map(link => <a href={link.href}>{link.label} →</a>)}</div>
+      </section>)}
+      <section class="budget-section"><h2>Cần Kiểm Tra Gì Trước Khi Chọn Bất Động Sản?</h2><p>So sánh vị trí, công năng, diện tích sử dụng, giấy tờ và các khoản chi phí phát sinh. Khi mua, kiểm tra hồ sơ pháp lý, quy hoạch và điều kiện giao dịch của từng sản phẩm. Khi thuê, xác nhận tiền cọc, kỳ hạn và điều khoản bàn giao. Xem thêm <a href="/du-an/">thông tin dự án</a> và <a href="/tin-tuc/">kiến thức bất động sản</a>.</p></section>
+    </div>
+  </main>
+  <style>
+    .budget-page{background:#f4f7fa;color:#19354b;padding:30px 0 60px}
+    .budget-wrap{max-width:1160px;margin:auto;padding:0 20px;box-sizing:border-box;min-width:0}
+    .budget-crumb{font-size:13px;color:#627688;margin-bottom:16px}.budget-crumb a,.budget-section a{color:#185d8c}
+    .budget-page h1{font-size:clamp(27px,4vw,39px);line-height:1.3;margin:0 0 12px}
+    .budget-intro,.budget-section>p{font-size:15px;line-height:1.8;color:#526778;margin:0 0 16px}
+    .budget-summary{background:#fff;border:1px solid #dce5ed;border-radius:10px;padding:14px;display:grid;gap:5px}.budget-summary strong{font-size:19px;color:#193b59}.budget-summary span{font-size:13px;color:#627688;line-height:1.6}
+    .budget-jump,.budget-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.budget-jump a,.budget-links a{border:1px solid #c6d6e3;border-radius:8px;background:white;padding:9px 13px;color:#185d8c;text-decoration:none;font-weight:650;font-size:14px}
+    .budget-section{margin-top:26px;scroll-margin-top:100px}.budget-section h2{font-size:clamp(22px,3vw,28px);line-height:1.4;margin:0 0 12px}
+    .budget-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .budget-band{background:#fff;border:1px solid #dce5ed;border-radius:12px;overflow:hidden;min-width:0}
+    .budget-band h3{font-size:17px;background:#e8eff5;padding:11px 14px;margin:0;color:#193b59}
+    .budget-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .budget-option{padding:12px;min-width:0}.budget-option+.budget-option{border-left:1px solid #e4ebf0}
+    .budget-option h4{font-size:14px;margin:0 0 5px}.budget-count{font-size:19px;color:#193b59}
+    .budget-area,.budget-empty,.budget-option small{font-size:12px;color:#627688;line-height:1.5;margin:4px 0}
+    .budget-option ul{list-style:none;padding:0;margin:7px 0 0}.budget-option li{display:grid;gap:3px;padding:8px 0;border-top:1px solid #edf1f5}
+    .budget-option li a{font-size:13px;line-height:1.45;font-weight:600;text-decoration:none;overflow-wrap:break-word}.budget-option li strong{font-size:14px;color:#b52424}
+    .budget-section .budget-method{font-size:13px;margin-top:12px}
+    @media(max-width:850px){.budget-rows{grid-template-columns:1fr}}
+    @media(max-width:600px){.budget-wrap{padding:0 10px}.budget-option{padding:9px}.budget-band h3{font-size:16px}.budget-intro,.budget-section>p{font-size:14px}.budget-page{padding-top:20px}}
+  </style>
+</Base>
