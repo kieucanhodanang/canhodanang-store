@@ -62,7 +62,8 @@ const faq = [
   ...(guide ? [{ question: guide.question, answer: guide.answer }] : []),
   { question: 'Tìm theo quận ' + area.name + ' cũ hay phường mới?', answer: 'Trang này tập hợp tin theo quận cũ để thuận tiện tìm kiếm. Địa chỉ từng sản phẩm và bộ lọc theo phường hiện hành giúp xác định phạm vi cụ thể. Cần đối chiếu địa chỉ thực tế và giấy tờ khi giao dịch.' }
 ];
-const faqJson = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','@id':new URL(Astro.url.pathname,'https://canhodanang.store').href+'#faq',mainEntity:faq.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))}).replace(/</g,'\\u003c');
+const pageUrl = new URL(Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/', 'https://canhodanang.store').href;
+const faqJson = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','@id':pageUrl+'#faq',url:pageUrl,isPartOf:{'@id':pageUrl+'#webpage'},mainEntity:faq.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))}).replace(/</g,'\\u003c');
 ---
 <section class="region-market-guide" aria-label={`Thông tin và câu hỏi thường gặp về ${label} ${area.name}`}>
   <h2>{guide?.heading || `Tham khảo ${label} tại ${area.name}`}</h2>

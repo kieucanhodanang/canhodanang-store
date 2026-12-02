@@ -15,7 +15,8 @@ try {
     else if (/\.(mp4|webm)$/i.test(u.pathname)) media = u.href;
   }
 } catch {}
-const json = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:items.map(x=>({'@type':'Question',name:x.question,acceptedAnswer:{'@type':'Answer',text:x.answer}}))}).replace(/</g,'\\u003c');
+const pageUrl = new URL(Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/', 'https://canhodanang.store').href;
+const json = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','@id':pageUrl+'#faq',url:pageUrl,isPartOf:{'@id':pageUrl+'#webpage'},mainEntity:items.map(x=>({'@type':'Question',name:x.question,acceptedAnswer:{'@type':'Answer',text:x.answer}}))}).replace(/</g,'\\u003c');
 ---
 {(items.length > 0 || media || youtube) && <section class="content-extras">
   {(media || youtube) && <div class="content-video"><h2>Video thực tế</h2>{youtube ? <iframe src={youtube} title="Video bất động sản" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe> : <video src={media} controls preload="none" playsinline></video>}</div>}

@@ -84,6 +84,7 @@ const structuredData = {
       '@id': organizationId,
       name: 'Căn Hộ Đà Nẵng',
       url: `${siteUrl}/`,
+      ...(brandLogo ? { logo: { '@type': 'ImageObject', url: new URL(brandLogo, siteUrl).href } } : {}),
       email: 'batdongsandanang8888@gmail.com',
       telephone: '+84869437415',
       contactPoint: {
