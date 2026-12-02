@@ -111,7 +111,7 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    pattern: ['^https://[^\\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
     hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
@@ -498,7 +498,7 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    pattern: ['^https://[^\\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
     hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: SEO Title riêng (để trống để hệ thống tự tạo)
     name: seoTitle
@@ -1017,7 +1017,7 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    pattern: ['^https://[^\\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
     hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
@@ -1199,7 +1199,7 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    pattern: ['^https://[^\\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
     hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
