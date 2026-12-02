@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { collectionSchema } from '../../utils/structuredData';
 import ListingLocation from '../../components/ListingLocation.astro';
 import { getCollection } from 'astro:content';
 import { sortFeaturedFirst } from '../../utils/listingSort';
@@ -21,9 +22,10 @@ const imageFor = (data) => {
   }
   return '';
 };
+const collection = collectionSchema(Astro.url.pathname, [{name:"Dự án",href:"/du-an/"}], projects.map(item => ({name:item.data.title,href:'/du-an/'+encodeURIComponent(item.id)+'/'})));
 ---
 
-<Base title="Dự Án Bất Động Sản Đà Nẵng | Căn Hộ, Biệt Thự" description={description}>
+<Base schemaPage={collection.page} schemaNodes={collection.nodes} title="Dự Án Bất Động Sản Đà Nẵng | Căn Hộ, Biệt Thự" description={description}>
   <main>
     <section class="project-hero">
       <div class="project-container">

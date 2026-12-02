@@ -561,6 +561,21 @@ oldWard: "Hòa Quý"
 ward: "Ngũ Hành Sơn"
 focusKeyword: "FourS Tower Đà Nẵng"
 secondaryKeywords: ["căn hộ FourS","Sun Riverpolis"]
+faq:
+  - question: "FourS Tower nằm ở đâu?"
+    answer: "Dự án được giới thiệu tại trục Nguyễn Phước Lan – Minh Mạng, khu đô thị Sun Riverpolis, phường Ngũ Hành Sơn, Đà Nẵng."
+  - question: "FourS Tower thuộc đơn vị phát triển nào?"
+    answer: "Thông tin dự án ghi Sun Property – thành viên Sun Group. Kiểm tra pháp nhân chủ đầu tư và bên ký hợp đồng trong hồ sơ chính thức."
+  - question: "FourS Tower có quy mô bao nhiêu?"
+    answer: "Hồ sơ dự án trên website ghi 4 tòa và 2.394 căn. Cần đối chiếu quy mô từng tòa và giai đoạn triển khai khi chọn căn."
+  - question: "Căn hộ sân vườn FourS Tower khác căn thường thế nào?"
+    answer: "Căn sân vườn có không gian ngoài trời riêng theo mặt bằng từng mã căn. Kiểm tra diện tích thông thủy, phần sân, quyền sử dụng và quy định cải tạo, bảo trì."
+  - question: "Giá căn hộ FourS Tower 1PN+ và 2PN bao nhiêu?"
+    answer: "Tham khảo giá chào của mã căn F2.0906, F5.0721 và F1.03A22 nếu còn giao dịch. Giá phụ thuộc vị trí, diện tích và chính sách tại thời điểm hỏi."
+  - question: "Mua FourS Tower cần kiểm tra thời hạn sở hữu ra sao?"
+    answer: "Trang dự án ghi sở hữu lâu dài; người mua cần đối chiếu hồ sơ pháp lý, đối tượng mua và điều khoản của chính căn hộ."
+  - question: "FourS Tower dự kiến bàn giao khi nào?"
+    answer: "Thông tin đang lưu ghi năm 2028. Cần kiểm tra lịch bàn giao theo từng tòa và hợp đồng."
 ---
 FourS Tower Đà Nẵng, còn được biết đến với tên gọi Tháp Bốn Mùa, là tổ hợp căn hộ cao tầng thuộc khu đô thị sinh thái Sun Riverpolis tại phía Nam thành phố. Dự án được phát triển bởi Sun Property – thành viên Tập đoàn Sun Group, hướng đến mô hình sống hiện đại, kết hợp kiến trúc căn hộ, hệ thống tiện ích nội khu và không gian cảnh quan sinh thái.
 

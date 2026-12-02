@@ -637,6 +637,21 @@ oldWard: "Hòa Liên"
 ward: "Hải Vân"
 focusKeyword: "Vinhomes Hải Vân Bay"
 secondaryKeywords: ["Vin Làng Vân","Vinhomes Làng Vân"]
+faq:
+  - question: "Vinhomes Hải Vân Bay nằm ở đâu?"
+    answer: "Dự án được giới thiệu tại Làng Vân, phường Hải Vân, thành phố Đà Nẵng. Cần xem vị trí phân khu và đường tiếp cận thực tế."
+  - question: "Vinhomes Hải Vân Bay có những phân khu nào?"
+    answer: "Thông tin trên website phân loại Tịnh Vân, Bạch Vân, Đảo Ngọc và Vịnh Mây. Quy hoạch và tên thương mại cần đối chiếu tài liệu từng giai đoạn."
+  - question: "Hải Vân Bay có những loại hình sản phẩm nào?"
+    answer: "Trang dự án giới thiệu biệt thự, nhà liền kề, shophouse và các loại hình theo phân khu. Hãy xem danh mục sản phẩm và hồ sơ của từng mã căn."
+  - question: "Giá nhà liền kề Vinhomes Hải Vân Bay bao nhiêu?"
+    answer: "Tham khảo giá chào theo mã căn như VU1-169 nếu còn giao dịch; giá phụ thuộc diện tích, vị trí, chính sách, điều kiện thanh toán và voucher."
+  - question: "Voucher Vinhomes Hải Vân Bay dùng thế nào?"
+    answer: "Cần kiểm tra đối tượng áp dụng, thời hạn, giá trị quy đổi và điều kiện đi kèm của chương trình. Xem bài hướng dẫn voucher trên website và xác nhận chính sách mới."
+  - question: "Hải Vân Bay đã đủ điều kiện bán chưa?"
+    answer: "Không mặc định toàn dự án đủ điều kiện giao dịch. Kiểm tra văn bản đủ điều kiện bán của từng phân khu, loại sản phẩm và mã căn trước khi đặt cọc."
+  - question: "Hải Vân Bay dự kiến bàn giao khi nào?"
+    answer: "Hồ sơ dự án đang ghi quý IV/2029. Thời điểm thực tế có thể khác nhau theo phân khu và hợp đồng, cần đối chiếu thông báo chính thức."
 ---
 Vinhomes Hải Vân Bay mở ra một không gian đô thị nghỉ dưỡng đặc biệt tại phía Tây Bắc Đà Nẵng, nơi dãy núi Hải Vân hùng vĩ ôm trọn vùng vịnh Nam Chơn. Dự án được quy hoạch trên diện tích khoảng 512,2 ha, kết hợp các khu nhà ở, biệt thự, thương mại, vui chơi giải trí và nghỉ dưỡng trong một quần thể quy mô lớn.
 

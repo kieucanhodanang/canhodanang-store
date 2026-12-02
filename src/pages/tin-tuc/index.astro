@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { collectionSchema } from '../../utils/structuredData';
 import { getCollection } from 'astro:content';
 
 const articles = (await getCollection('bai-viet'))
@@ -10,25 +11,10 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('vi-VN', {
   day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh',
 }).format(date);
 const summary = (value: string) => value.length > 165 ? `${value.slice(0, 162).trimEnd()}…` : value;
-const siteUrl = 'https://canhodanang.store';
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Tin tức bất động sản Đà Nẵng',
-  description,
-  url: `${siteUrl}/tin-tuc/`,
-  mainEntity: {
-    '@type': 'ItemList',
-    itemListElement: articles.map((article, index) => ({
-      '@type': 'ListItem', position: index + 1,
-      name: article.data.title,
-      url: `${siteUrl}/tin-tuc/${article.id}/`,
-    })),
-  },
-};
+const collection = collectionSchema(Astro.url.pathname, [{name:"Tin tức",href:"/tin-tuc/"}], articles.map(item => ({name:item.data.title,href:'/tin-tuc/'+encodeURIComponent(item.id)+'/'})));
+
 ---
-<Base title="Tin Tức Bất Động Sản Đà Nẵng – Thị Trường & Kiến Thức" description={description}>
-  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u003c')} />
+<Base schemaPage={collection.page} schemaNodes={collection.nodes} title="Tin Tức Bất Động Sản Đà Nẵng – Thị Trường & Kiến Thức" description={description}>
   <main class="news-index">
     <section class="hero">
       <div class="container">

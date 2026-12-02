@@ -366,6 +366,21 @@ oldWard: "Khuê Mỹ"
 ward: "Ngũ Hành Sơn"
 focusKeyword: "Sun Saphia Residence"
 secondaryKeywords: ["Sun Saphia Đà Nẵng","căn hộ Sun Saphia"]
+faq:
+  - question: "Sun Saphia Residence nằm ở đâu?"
+    answer: "Dự án được giới thiệu tại khu vực Võ Nguyên Giáp – Nguyễn Đức Thuận – Trường Sa, phường Ngũ Hành Sơn, Đà Nẵng."
+  - question: "Sun Saphia Residence có bao nhiêu căn?"
+    answer: "Thông tin đang lưu ghi một tòa với 782 căn. Kiểm tra mặt bằng và quy mô công bố theo từng loại sản phẩm."
+  - question: "Sun Saphia Residence sở hữu 50 năm hay lâu dài?"
+    answer: "Trang dự án đang ghi thời hạn sở hữu 50 năm. Đây là thông tin cần kiểm chứng theo loại hình, hồ sơ đất, hợp đồng và thời hạn còn lại của căn cụ thể, không suy diễn thành sở hữu lâu dài."
+  - question: "Mặt bằng Sun Saphia có gì cần lưu ý?"
+    answer: "Đối chiếu diện tích sử dụng, vị trí căn, ban công, thang máy và hướng nhìn; xem bài mặt bằng dự án để hiểu bố trí trước khi chọn căn."
+  - question: "Sun Saphia có phù hợp khai thác lưu trú không?"
+    answer: "Cần xác nhận công năng được phép, quy định vận hành, điều kiện lưu trú và chi phí. Không coi khả năng khai thác hay công suất thuê là cam kết."
+  - question: "Sun Saphia dự kiến bàn giao khi nào?"
+    answer: "Thông tin đang lưu ghi tháng 11/2028; xác nhận lịch trong hồ sơ và hợp đồng."
+  - question: "Giá Sun Saphia được xác định thế nào?"
+    answer: "Yêu cầu báo giá theo mã căn và chính sách còn hiệu lực; so sánh tổng chi phí sở hữu với dự án cùng loại và thời hạn pháp lý."
 ---
 Sun Saphia Residence Đà Nẵng là dự án căn hộ du lịch và thương mại dịch vụ nằm bên bờ biển Sơn Thủy, thuộc khu vực Ngũ Hành Sơn. Sở hữu vị trí trên trục đường ven biển Võ Nguyên Giáp – Trường Sa, dự án hướng đến phát triển không gian lưu trú và nghỉ dưỡng hiện đại, kết hợp cảnh quan biển Đà Nẵng với ngôn ngữ kiến trúc mang dấu ấn văn hóa Chăm Pa.
 

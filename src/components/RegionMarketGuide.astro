@@ -62,6 +62,7 @@ const faq = [
   ...(guide ? [{ question: guide.question, answer: guide.answer }] : []),
   { question: 'Tìm theo quận ' + area.name + ' cũ hay phường mới?', answer: 'Trang này tập hợp tin theo quận cũ để thuận tiện tìm kiếm. Địa chỉ từng sản phẩm và bộ lọc theo phường hiện hành giúp xác định phạm vi cụ thể. Cần đối chiếu địa chỉ thực tế và giấy tờ khi giao dịch.' }
 ];
+const faqJson = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','@id':new URL(Astro.url.pathname,'https://canhodanang.store').href+'#faq',mainEntity:faq.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))}).replace(/</g,'\\u003c');
 ---
 <section class="region-market-guide" aria-label={`Thông tin và câu hỏi thường gặp về ${label} ${area.name}`}>
   <h2>{guide?.heading || `Tham khảo ${label} tại ${area.name}`}</h2>
@@ -81,6 +82,7 @@ const faq = [
   <h2>Câu hỏi thường gặp về {label} {area.name}</h2>
   <div class="market-faq">{faq.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
   <p class="market-related">Xem thêm: <a href={base}>Tất cả {label} Đà Nẵng</a> · <a href={'/du-an/'}>Thông tin dự án</a> · <a href={'/tin-tuc/'}>Kiến thức bất động sản</a>.</p>
+  <script type="application/ld+json" set:html={faqJson} />
 </section>
 <style>
 .region-market-guide{margin:30px 0 0;border:1px solid #dce5ee;border-radius:14px;padding:clamp(16px,2.5vw,24px);background:#fff;color:#193a56;min-width:0}

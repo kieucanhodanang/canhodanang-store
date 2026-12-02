@@ -14,6 +14,8 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
+  schemaPage?: Record<string, unknown>;
+  schemaNodes?: Record<string, unknown>[];
 }
 
 const {
@@ -25,6 +27,8 @@ const {
   type = 'website',
   publishedTime,
   modifiedTime,
+  schemaPage = {},
+  schemaNodes = [],
 } = Astro.props;
 
 // Đặt đường dẫn logo sau khi tải ảnh lên public/uploads, ví dụ: '/uploads/logo-kieu-nguyen.png'.
@@ -108,7 +112,9 @@ const structuredData = {
       ...(publishedTime ? { datePublished: publishedTime } : {}),
       ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl } } : {}),
       ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+      ...schemaPage,
     },
+    ...schemaNodes,
   ],
 };
 ---

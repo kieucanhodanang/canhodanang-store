@@ -2,6 +2,8 @@
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
+import { collectionSchema } from '../../utils/structuredData';
+import ContentExtras from '../../components/ContentExtras.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import { getCollection } from 'astro:content';
@@ -31,13 +33,32 @@ const formatPostedDate = (value: unknown) => {
   return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('vi-VN', {day:'2-digit',month:'2-digit',year:'numeric'}).format(date);
 };
 const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà Nẵng theo đường, phường, diện tích và giá chào bán. Xem thông tin từng bất động sản.';
+const landFaq = [
+  {
+    "question": "Nhà đất Đà Nẵng dưới 3 tỷ có những lựa chọn nào?",
+    "answer": "Dùng bộ lọc giá dưới 3 tỷ để xem các tin còn giao dịch trên website. Nếu chưa có tin phù hợp, có thể mở rộng khu vực, diện tích hoặc loại hình. Không suy ra mức giá chung của toàn thị trường từ số tin đang đăng."
+  },
+  {
+    "question": "Mua nhà trong kiệt hay nhà mặt tiền cần so sánh gì?",
+    "answer": "So sánh chiều rộng lối đi, khả năng đỗ xe, diện tích, hiện trạng công trình, quy hoạch và mục đích sử dụng. Nhà mặt tiền có thể thuận tiện hơn cho một số nhu cầu kinh doanh nhưng cần cân nhắc tổng chi phí và quy định tại địa chỉ cụ thể."
+  },
+  {
+    "question": "Trước khi đặt cọc mua nhà đất cần kiểm tra giấy tờ nào?",
+    "answer": "Đối chiếu giấy chứng nhận, thông tin chủ sở hữu, ranh giới, quy hoạch, hiện trạng xây dựng và tình trạng thế chấp. Xác nhận điều kiện giao dịch và nội dung thỏa thuận trước khi thanh toán."
+  },
+  {
+    "question": "Giá trên tin đăng có phải giá giao dịch thực tế không?",
+    "answer": "Không. Đây là giá chào bán do tin đăng cung cấp, có thể thay đổi theo thương lượng và thời điểm. Nên xác nhận trực tiếp, so sánh các bất động sản tương đồng và dự trù chi phí giao dịch."
+  }
+];
+const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất thổ cư",href:"/nha-dat-tho-cu/"}], properties.map(item => ({name:item.data.title,href:'/nha-dat-tho-cu/'+encodeURIComponent(item.id)+'/'})));
 ---
-<Base title="Mua Bán Nhà Đất Đà Nẵng – Nhà Phố, Nhà Kiệt, Đất Thổ Cư" description={description}>
+<Base schemaPage={collection.page} schemaNodes={collection.nodes} title="Mua Bán Nhà Đất Đà Nẵng – Nhà Phố, Nhà Kiệt, Đất Thổ Cư" description={description}>
   <main class="listing-page">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Nhà đất thổ cư</span></nav>
       <header class="heading">
-        <h1>Mua Bán Nhà Đất Thổ Cư Đà Nẵng</h1>
+        <h1>Mua Bán Nhà Đất Đà Nẵng</h1>
         <p class="category-intro">Danh mục mua bán nhà đất Đà Nẵng tập hợp nhà phố, nhà trong kiệt, nhà mặt tiền, biệt thự và đất thổ cư đang giới thiệu. Tìm theo mức giá, diện tích, số tầng, phòng ngủ và tên đường tại <a href="/nha-dat-tho-cu/son-tra/">Sơn Trà</a>, <a href="/nha-dat-tho-cu/hai-chau/">Hải Châu</a>, <a href="/nha-dat-tho-cu/thanh-khe/">Thanh Khê</a> hoặc <a href="/nha-dat-tho-cu/ngu-hanh-son/">Ngũ Hành Sơn</a>. Khi so sánh, hãy xem chiều ngang, độ rộng lối đi, hiện trạng công trình, giấy chứng nhận và quy hoạch. Giá trên tin là giá chào, không phải giá giao dịch đã xác nhận.</p>
       </header>
       <form class="apartment-search" id="property-search" role="search">
@@ -55,6 +76,7 @@ const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà 
       </div>
       <button class="clear-search" type="button" id="clear-search">Xóa bộ lọc</button>
       <div class="listing-layout"><div class="listing-primary">
+      <section class="land-section-intro" aria-labelledby="land-sale-heading"><h2 id="land-sale-heading">Nhà Đất Đà Nẵng Đang Bán</h2><p>Tham khảo các tin bán nhà phố, nhà kiệt, biệt thự và đất thổ cư theo giá chào, diện tích, số tầng, phòng ngủ và vị trí. Sử dụng bộ lọc để chọn những sản phẩm phù hợp với ngân sách trước khi đi xem thực tế.</p></section>
       {totalItems > 0 ? (
         <>
           <div class="result-toolbar">
@@ -71,7 +93,7 @@ const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà 
                     {data.featured && <span class="featured-tag">Nổi bật</span>}
                   </a>
                   <div class="card-content">
-                    <h2><a href={`/nha-dat-tho-cu/${entry.id}/`}>{data.title}</a></h2>
+                    <h3 class="property-title"><a href={`/nha-dat-tho-cu/${entry.id}/`}>{data.title}</a></h3>
                     {(data.ward || data.oldWard || data.district) && <p class="location">📍 <ListingLocation data={data} kind="nha-dat-tho-cu" /></p>}
                     <ListingMeta {...data} kind={'nha-dat-tho-cu'} area={data.area || data.areaValue} />
                     <div class="card-footer">
@@ -94,6 +116,21 @@ const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà 
       ) : (
         <div class="empty-state"><h2>Đang cập nhật nhà đất</h2><p>Hiện chưa có bất động sản đang bán phù hợp. Anh/chị vui lòng quay lại sau hoặc liên hệ để được tư vấn.</p><a href="tel:0869437415">Gọi 0869 437 415</a></div>
       )}
+      <section class="land-seo-guide" aria-label="Hướng dẫn mua bán nhà đất Đà Nẵng">
+        <h2>Mua Bán Nhà Đất Đà Nẵng Theo Khu Vực</h2>
+        <p>Chọn khu vực theo nhu cầu sinh hoạt, đi làm hoặc kinh doanh. Các trang dưới đây phân loại theo quận cũ, còn địa chỉ trên từng sản phẩm thể hiện phường hiện hành.</p>
+        <ul class="land-area-guide">
+          <li><h3><a href="/nha-dat-tho-cu/son-tra/">Nhà đất Sơn Trà</a></h3><p>khảo sát nhà gần biển, ven sông Hàn và các tuyến kết nối trung tâm.</p></li>
+          <li><h3><a href="/nha-dat-tho-cu/hai-chau/">Nhà đất Hải Châu</a></h3><p>ưu tiên tiện ích trung tâm, nhà ở và công năng kinh doanh.</p></li>
+          <li><h3><a href="/nha-dat-tho-cu/thanh-khe/">Nhà đất Thanh Khê</a></h3><p>tìm nhà kiệt, nhà phố tại khu dân cư và trục Nguyễn Tất Thành.</p></li>
+          <li><h3><a href="/nha-dat-tho-cu/ngu-hanh-son/">Nhà đất Ngũ Hành Sơn</a></h3><p>tìm nhà đất gần biển, khu dân cư và đô thị phía nam.</p></li>
+        </ul>
+        <h2>Giá Nhà Đất Đà Nẵng Theo Ngân Sách</h2>
+        <p>Người mua có thể lọc các mức dưới 3 tỷ, 3–5 tỷ, 5–7 tỷ, 7–10 tỷ hoặc trên 10 tỷ. Hãy so sánh những căn có vị trí, diện tích, độ rộng đường hoặc kiệt và hiện trạng tương đương. Giá trên website là giá chào bán, không phải giá giao dịch đã được xác nhận.</p>
+        <h2>Kinh Nghiệm Mua Nhà Phố, Nhà Kiệt Và Đất Thổ Cư</h2>
+        <p>Đối chiếu giấy chứng nhận, ranh giới thửa đất, quy hoạch, hiện trạng xây dựng, lối đi và khả năng tiếp cận ô tô. Với nhà đã xây dựng, cần dự trù chi phí sửa chữa; với đất trống, cần kiểm tra mục đích sử dụng và điều kiện xây dựng. Tham khảo thêm <a href="/tin-tuc/">kiến thức thị trường và pháp lý bất động sản</a> trước khi đặt cọc.</p>
+      </section>
+      <ContentExtras faq={landFaq} />
       </div>
       <ListingFilterSidebar listings={properties} kind="house" areaLinks={areaLinks} /></div>
     </div>
@@ -290,9 +327,9 @@ const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà 
     .property-card:hover .image-link img{transform:scale(1.035)}
     .featured-tag{position:absolute;top:12px;left:12px;background:#bb7a26;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:6px 10px}
     .card-content{padding:17px;display:flex;flex-direction:column;gap:11px;flex:1}
-    .card-content h2{font-size:18px;line-height:1.45;margin:0}
-    .card-content h2 a{color:#193b59;text-decoration:none}
-    .card-content h2 a:hover{color:#14669b}
+    .card-content h3{font-size:18px;line-height:1.45;margin:0}
+    .card-content h3 a{color:#193b59;text-decoration:none}
+    .card-content h3 a:hover{color:#14669b}
     .location{margin:0;color:#6b7d8d;font-size:13px;line-height:1.5}
     .facts{display:flex;gap:7px 16px;flex-wrap:wrap;color:#415d74;font-size:16px;font-weight:700}
     .facts strong{color:#344f66}
@@ -324,8 +361,18 @@ const description = 'Tìm mua nhà phố, nhà kiệt và đất thổ cư Đà 
   }
   @media(max-width:380px){.quick-filters{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
-  .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
+  .listing-grid .listing-body h3,.property-grid .card-content h3,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
   .category-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
   .category-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .land-section-intro{margin:0 0 16px}
+  .land-section-intro h2,.land-seo-guide h2{font-size:clamp(20px,2.5vw,27px);line-height:1.4;margin:0 0 10px;color:#173a58}
+  .land-section-intro p,.land-seo-guide p,.land-seo-guide li{font-size:14px;line-height:1.8;color:#526b80;overflow-wrap:break-word}
+  .land-section-intro p,.land-seo-guide p{margin:0 0 14px}
+  .land-seo-guide{margin-top:30px;border:1px solid #dce5ee;border-radius:12px;padding:clamp(16px,2.5vw,24px);background:#fff}
+  .land-seo-guide h2:not(:first-child){margin-top:24px}
+  .land-area-guide{padding-left:20px;margin:0 0 16px}
+  .land-area-guide h3{font-size:16px;line-height:1.5;margin:0 0 4px}
+  .land-area-guide li p{margin:0 0 10px}
+  .land-seo-guide a{color:#1b5c8d;text-decoration:underline;text-underline-offset:3px}
 </style>
 </Base>

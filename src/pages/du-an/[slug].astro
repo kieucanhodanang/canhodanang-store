@@ -2,6 +2,7 @@
 import ListingMeta from '../../components/ListingMeta.astro';
 import ContentExtras from '../../components/ContentExtras.astro';
 import Base from '../../layouts/Base.astro';
+import { canonicalPath } from '../../utils/structuredData';
 import { getCollection } from 'astro:content';
 import { listingUrl } from '../../utils/listingUrl';
 
@@ -138,32 +139,27 @@ if (listings.length) addNav('products',productAnchor);
 addNav('contact','#lien-he');
 const navigationHref = (key:NavKey):string => visibleNavigation.find(item=>item.key===key)?.href || '';
 const siteUrl = 'https://canhodanang.store';
-const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const pageUrl = canonicalPath(Astro.url.pathname);
 const projectSeo = d as typeof d & { seoDescription?: string };
 const seoTitle = d?.seoTitle?.trim() || `${d?.title}${d?.location ? ` | ${d?.location}` : ' | Đà Nẵng'}`;
 const seoDescription = projectSeo?.seoDescription?.trim()
   || `Khám phá dự án ${d?.title}${d?.location ? ` tại ${d?.location}` : ' tại Đà Nẵng'}. Xem vị trí, thông tin dự án và sản phẩm liên quan. Liên hệ 0869 437 415.`;
 
 const projectImages = images.filter(Boolean).map(src => new URL(src, siteUrl).href);
-const structuredData = { '@context': 'https://schema.org', '@graph': [
-  {
-    '@type': 'WebPage', '@id': pageUrl + '#webpage', url: pageUrl,
-    name: seoTitle, description: seoDescription, inLanguage: 'vi-VN',
-    mainEntity: { '@id': pageUrl + '#project' },
-    breadcrumb: { '@id': pageUrl + '#breadcrumb' }
-  },
+const schemaPage = {mainEntity:{'@id':pageUrl+'#project'},breadcrumb:{'@id':pageUrl+'#breadcrumb'}};
+const schemaNodes = [
   {
     '@type': 'Place', '@id': pageUrl + '#project',
     name: d?.title, description: d?.description || seoDescription, url: pageUrl,
     ...(projectImages.length ? { image: projectImages } : {}),
-    ...(d?.location ? { address: { '@type': 'PostalAddress', streetAddress: d.location, addressLocality: 'Đà Nẵng', addressCountry: 'VN' } } : {})
+    ...(d?.location ? { address: { '@type': 'PostalAddress', streetAddress: d.location, addressLocality: d.ward || undefined, addressRegion: 'Đà Nẵng', addressCountry: 'VN' } } : {})
   },
   { '@type': 'BreadcrumbList', '@id': pageUrl + '#breadcrumb', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: siteUrl + '/' },
     { '@type': 'ListItem', position: 2, name: 'Dự án', item: siteUrl + '/du-an/' },
     { '@type': 'ListItem', position: 3, name: d?.title, item: pageUrl }
   ] }
-] };
+];
 const highlights = [
   d?.location && 'Vị trí: ' + d.location,
   d?.developer && 'Chủ đầu tư: ' + d.developer,
@@ -243,8 +239,7 @@ const unitPrice = (item: typeof listings[number]) => {
   return formatted + ' triệu/m²';
 };
 ---
-<Base title={seoTitle} description={seoDescription} image={d?.ogImage || d?.image || undefined} imageAlt={d?.imageAlt || d?.title} publishedTime={d?.date instanceof Date ? d.date.toISOString() : undefined} modifiedTime={d?.updatedAt instanceof Date ? d.updatedAt.toISOString() : (d?.date instanceof Date ? d.date.toISOString() : undefined)}>
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+<Base schemaPage={schemaPage} schemaNodes={schemaNodes} title={seoTitle} description={seoDescription} image={d?.ogImage || d?.image || undefined} imageAlt={d?.imageAlt || d?.title} publishedTime={d?.date instanceof Date ? d.date.toISOString() : undefined} modifiedTime={d?.updatedAt instanceof Date ? d.updatedAt.toISOString() : (d?.date instanceof Date ? d.date.toISOString() : undefined)}>
   <main class="experience">
     <nav class="preview-bar" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span> / </span><a href="/du-an/">Dự án</a><span> / </span><span aria-current="page">{d?.title}</span></nav>
     <section class="cinema" id="dau-trang">

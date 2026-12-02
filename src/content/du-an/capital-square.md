@@ -544,6 +544,21 @@ oldWard: "An Hải"
 ward: "An Hải"
 focusKeyword: "Capital Square Đà Nẵng"
 secondaryKeywords: ["Capital Đà Nẵng","Hudson Place"]
+faq:
+  - question: "Capital Square Đà Nẵng nằm ở đâu?"
+    answer: "Dự án nằm tại khu vực các tuyến Trần Hưng Đạo, Nguyễn Công Trứ và Ngô Quyền, phường An Hải, Đà Nẵng. Khi chọn căn, cần xem vị trí tòa và lối tiếp cận cụ thể."
+  - question: "Chủ đầu tư Capital Square là ai?"
+    answer: "Hồ sơ dự án trên website ghi nhận BRG Group. Người mua nên đối chiếu tên pháp nhân ký hợp đồng và hồ sơ từng giai đoạn."
+  - question: "Capital Square có bao nhiêu căn hộ?"
+    answer: "Thông tin tổng quan đang ghi nhận 14 tòa và 3.391 căn hộ. Quy mô và phân kỳ cần đối chiếu tài liệu chính thức tại thời điểm giao dịch."
+  - question: "Giá căn hộ Capital Square bao nhiêu?"
+    answer: "Xem giá chào bán của từng mã căn ở danh sách sản phẩm liên quan. Tổng giá phụ thuộc diện tích, tầng, hướng nhìn, chính sách và các khoản phí; cần xác nhận báo giá còn hiệu lực."
+  - question: "Hudson Place có những loại căn nào?"
+    answer: "Các tin Hudson Place trên website gồm căn 2PN, 3PN và Dual Key. Hãy kiểm tra mặt bằng, mã căn và diện tích thực tế của từng sản phẩm."
+  - question: "Cần kiểm tra gì về pháp lý Capital Square?"
+    answer: "Đối chiếu hồ sơ dự án, điều kiện bán theo từng tòa, thời hạn sở hữu, tình trạng thế chấp và mẫu hợp đồng. Không mặc định mọi căn có cùng điều kiện giao dịch."
+  - question: "Khi nào Capital Square bàn giao?"
+    answer: "Thông tin dự án đang ghi mốc dự kiến tháng 3/2027. Mốc này không phải cam kết chung cho mọi tòa; căn cứ lịch bàn giao trong hợp đồng và thông báo mới của chủ đầu tư."
 ---
 Capital Square Đà Nẵng là tổ hợp căn hộ cao cấp và thương mại dịch vụ tọa lạc bên bờ Đông sông Hàn, tại khu vực giao thoa giữa các tuyến đường Trần Hưng Đạo, Nguyễn Công Trứ và Ngô Quyền. Dự án mang đến một lựa chọn nhà ở đô thị hiện đại ngay khu vực trung tâm, nơi cư dân có thể tận hưởng nhịp sống sôi động của Đà Nẵng nhưng vẫn gần gũi với cảnh quan sông nước.
 

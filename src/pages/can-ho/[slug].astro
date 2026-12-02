@@ -2,6 +2,7 @@
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
+import { canonicalPath, collectionSchema, listingOffer } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import RegionMarketGuide from '../../components/RegionMarketGuide.astro';
 import { regionLeads } from '../../data/regionGuides';
@@ -158,7 +159,7 @@ const locationLine = [data.address, data.ward, data.district].filter(Boolean).jo
 
 // Schema.org: chỉ sử dụng dữ liệu thực tế từ CMS.
 const siteUrl = 'https://canhodanang.store';
-const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const pageUrl = canonicalPath(Astro.url.pathname);
 const absoluteImage = (path: string) => new URL(path, siteUrl).href;
 const images = [...new Set([data.image, ...(data.gallery ?? [])].filter((value): value is string => typeof value === 'string' && value.trim().length > 0))].map(absoluteImage);
 const areaFromText = (value: string | null | undefined) => {
@@ -185,24 +186,10 @@ const apartmentSchema = {
   ...(areaNumber !== undefined ? { floorSize: { '@type': 'QuantitativeValue', value: areaNumber, unitCode: 'MTK' } } : {}),
   ...(typeof data.bedrooms === 'number' && data.bedrooms >= 0 ? { numberOfBedrooms: data.bedrooms } : {}),
   ...(typeof data.bathrooms === 'number' && data.bathrooms >= 0 ? { numberOfBathroomsTotal: data.bathrooms } : {}),
-  ...(addressParts.length ? { address: { '@type': 'PostalAddress', streetAddress: data.address || undefined, addressLocality: [data.ward, data.district].filter(Boolean).join(', ') || undefined, addressRegion: 'Đà Nẵng', addressCountry: 'VN' } } : {}),
+  ...(addressParts.length ? { address: { '@type': 'PostalAddress', streetAddress: data.address || undefined, addressLocality: data.ward || undefined, addressRegion: 'Đà Nẵng', addressCountry: 'VN' } } : {}),
 };
 
-// priceValue trong CMS tính bằng triệu VND. Chỉ khai báo Offer cho tin bán,
-// vì giá thuê có thể theo ngày hoặc tháng và chưa có trường đơn vị giá riêng.
-const salePrice = !isRent && typeof data.priceValue === 'number' && Number.isFinite(data.priceValue) && data.priceValue > 0
-  ? Math.round(data.priceValue * 1_000_000) : undefined;
-const offerSchema = salePrice !== undefined ? {
-  '@type': 'Offer',
-  '@id': `${pageUrl}#offer`,
-  url: pageUrl,
-  price: salePrice,
-  priceCurrency: 'VND',
-  availability: data.listingStatus === 'available'
-    ? 'https://schema.org/InStock'
-    : data.listingStatus === 'closed' ? 'https://schema.org/SoldOut' : 'https://schema.org/OutOfStock',
-  itemOffered: { '@id': `${pageUrl}#apartment` },
-} : undefined;
+const offerSchema = listingOffer(data, pageUrl, pageUrl + '#apartment');
 const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   '@id': `${pageUrl}#breadcrumb`,
@@ -212,21 +199,14 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 3, name: data.title, item: pageUrl },
   ],
 };
-const regionBreadcrumb = region ? {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${siteUrl}/` },
-    { '@type': 'ListItem', position: 2, name: isRent ? 'Cho thuê' : 'Căn hộ', item: isRent ? `${siteUrl}/cho-thue/` : `${siteUrl}/can-ho/` },
-    { '@type': 'ListItem', position: 3, name: `Căn hộ ${region.name}`, item: pageUrl },
-  ],
-} : undefined;
-const schema = {
-  '@context': 'https://schema.org',
-  '@graph': region ? [regionBreadcrumb] : [apartmentSchema, ...(offerSchema ? [offerSchema] : []), breadcrumbSchema],
+const regionCollection = region ? collectionSchema(Astro.url.pathname, [{name:'Căn hộ',href:'/can-ho/'},{name:region.name,href:Astro.url.pathname}], regionApartments.map(item => ({name:item.data.title,href:listingUrl('can-ho',item.id,item.data.transaction)}))) : undefined;
+const schemaPage = regionCollection ? regionCollection.page : {
+  '@type': 'RealEstateListing', mainEntity: {'@id': pageUrl + '#apartment'}, breadcrumb: {'@id': pageUrl + '#breadcrumb'},
+  ...(offerSchema ? {offers:{'@id':offerSchema['@id']}} : {})
 };
+const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema, ...(offerSchema ? [offerSchema] : []), breadcrumbSchema];
 ---
-<Base noindex={isRent && !region && !Astro.url.pathname.startsWith('/cho-thue/')} title={seoTitle} description={seoDescription} image={region ? undefined : (data.ogImage || data.image || undefined)} imageAlt={data.imageAlt || data.title} publishedTime={!region && data.date instanceof Date ? data.date.toISOString() : undefined} modifiedTime={!region && data.updatedAt instanceof Date ? data.updatedAt.toISOString() : (!region && data.date instanceof Date ? data.date.toISOString() : undefined)}>
-  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+<Base schemaPage={schemaPage} schemaNodes={schemaNodes} noindex={isRent && !region && !Astro.url.pathname.startsWith('/cho-thue/')} title={seoTitle} description={seoDescription} image={region ? undefined : (data.ogImage || data.image || undefined)} imageAlt={data.imageAlt || data.title} publishedTime={!region && data.date instanceof Date ? data.date.toISOString() : undefined} modifiedTime={!region && data.updatedAt instanceof Date ? data.updatedAt.toISOString() : (!region && data.date instanceof Date ? data.date.toISOString() : undefined)}>
   {region ? (
     <section class="region-page">
       <div class="property-wrap">
@@ -236,6 +216,7 @@ const schema = {
         <h1>Căn Hộ {region.name} Đà Nẵng</h1>
         <p class="region-lead region-intro">{regionLeads[region.slug].apartment} Xem thêm <a href="/can-ho/">căn hộ Đà Nẵng</a> và <a href="/du-an/">thông tin dự án</a> để so sánh.</p>
         <div class="region-listing-layout"><div class="region-listing-primary">
+        <h2 class="region-list-heading">Căn hộ {region.name} đang bán</h2>
         <div class="region-toolbar">
           <p class="region-count" id="region-result-count">{regionApartments.length} căn hộ đang giao dịch</p>
           {regionApartments.length > 0 && <label class="region-sort-label" for="region-sort">Sắp xếp <select id="region-sort" aria-label="Sắp xếp căn hộ"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label>}
@@ -255,7 +236,7 @@ const schema = {
                       {item.data.project && regionProjectNames.has(item.data.project) && (item.data.ward || item.data.oldWard || item.data.district) && <span>, </span>}
                       <span><ListingLocation data={item.data} kind="can-ho" /></span>
                     </div>
-                    <h2><a href={listingUrl('can-ho', item.id, item.data.transaction)}>{item.data.title}</a></h2>
+                    <h3><a href={listingUrl('can-ho', item.id, item.data.transaction)}>{item.data.title}</a></h3>
                     <div class="region-facts">
                       <strong class="region-price">{formatListingPrice(item.data.price, item.data.transaction, item.data.priceValue)}</strong>
                       <ListingMeta {...item.data} kind="can-ho" area={item.data.area || item.data.areaValue} />
@@ -412,8 +393,8 @@ const schema = {
     .region-info {padding:20px 23px 23px;display:flex;flex-direction:column;flex:1;min-width:0}
     .region-address {color:#587187;font-size:13px;line-height:1.6;min-height:21px}
     .region-address strong {color:#21466a}
-    .region-info h2 {font-size:19px;line-height:1.45;margin:10px 0 20px;min-height:55px}
-    .region-info h2 a {color:#102f50;text-decoration:none}
+    .region-info h3 {font-size:19px;line-height:1.45;margin:10px 0 20px;min-height:55px}
+    .region-info h3 a {color:#102f50;text-decoration:none}
     .region-facts {display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-top:auto;margin-bottom:24px}
     .region-price {color:#c42626;font-size:19px;font-weight:800;margin-right:12px}
     .region-fact {color:#415d74;font-size:16px;font-weight:700;padding:0 11px;border-left:1px solid #d6e0e8;white-space:nowrap}
@@ -475,10 +456,11 @@ const schema = {
       .property-intro { flex-direction:column; gap:10px; }
     }
   
-  .listing-grid .listing-body h3,.property-grid .card-content h2,.region-grid .region-info h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
+  .listing-grid .listing-body h3,.property-grid .card-content h3,.region-grid .region-info h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
   .region-toolbar .region-count{display:block}
   .region-toolbar{justify-content:space-between;flex-wrap:wrap}
   .region-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
   .region-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .region-list-heading{font-size:clamp(20px,2.5vw,27px);line-height:1.4;margin:0 0 14px;color:#173a58}
 </style>
 </Base>

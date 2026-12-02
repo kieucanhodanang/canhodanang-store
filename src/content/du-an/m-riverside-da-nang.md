@@ -509,6 +509,21 @@ oldWard: "Phước Ninh"
 ward: "Hải Châu"
 focusKeyword: "M Riverside Đà Nẵng"
 secondaryKeywords: ["căn hộ M Riverside","dự án M Riverside ven sông Hàn"]
+faq:
+  - question: "M Riverside Đà Nẵng nằm ở đâu?"
+    answer: "Dự án được giới thiệu trên đường 2 Tháng 9, khu vực ven sông Hàn, phường Hải Châu, Đà Nẵng."
+  - question: "M Riverside có bao nhiêu căn hộ?"
+    answer: "Hồ sơ dự án đang ghi một tòa với 312 căn hộ. Cần đối chiếu tài liệu công bố chính thức."
+  - question: "M Riverside khi nào mở bán?"
+    answer: "Thời điểm nhận đăng ký, mở bán và ký hợp đồng có thể khác nhau. Xem bài cập nhật mở bán liên quan và xác nhận lịch chính thức của đơn vị phân phối."
+  - question: "Giá căn hộ M Riverside bao nhiêu?"
+    answer: "Giá khởi điểm chỉ là mức tham khảo cho sản phẩm và chính sách cụ thể. Nên yêu cầu bảng giá theo mã căn, tổng giá, lịch thanh toán và các khoản phí."
+  - question: "M Riverside phù hợp mua để ở hay cho thuê?"
+    answer: "Vị trí ven sông và kết nối trung tâm là tiêu chí đáng khảo sát. So sánh công năng, chi phí sở hữu và nhu cầu thuê thực tế; không mặc định lợi nhuận."
+  - question: "M Riverside dự kiến bàn giao khi nào?"
+    answer: "Thông tin hiện lưu trên website ghi tháng 6/2028. Kiểm tra tiến độ thực tế và điều khoản bàn giao trong hợp đồng."
+  - question: "Cần kiểm tra pháp lý nào trước khi mua M Riverside?"
+    answer: "Kiểm tra pháp nhân chủ đầu tư, hồ sơ đất, điều kiện bán nhà hình thành trong tương lai, tình trạng thế chấp và mẫu hợp đồng trước khi đặt cọc."
 ---
 M Riverside Đà Nẵng là tổ hợp căn hộ và thương mại dịch vụ cao cấp tọa lạc tại trung tâm Hải Châu, sở hữu vị trí ba mặt tiền đường 2 Tháng 9 – Bình Hiên – Đào Tấn, liền kề không gian cảnh quan sông Hàn.
 

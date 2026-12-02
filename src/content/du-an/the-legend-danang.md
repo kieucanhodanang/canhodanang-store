@@ -19,9 +19,7 @@ faq:
   - question: The Legend Danang là dự án của VIPICO hay ROX Signature?
     answer: Công ty TNHH MTV VIPICO là chủ đầu tư pháp lý. ROX Signature là đơn vị
       tư vấn phát triển dự án, tham gia định hướng sản phẩm, chiến lược phát
-      triển và kinh doanh.Công ty TNHH MTV VIPICO là chủ đầu tư pháp lý. ROX
-      Signature là đơn vị tư vấn phát triển dự án, tham gia định hướng sản phẩm,
-      chiến lược phát triển và kinh doanh.
+      triển và kinh doanh.
   - answer: Ngày 30/01/2026, Sở Xây dựng Đà Nẵng ban hành văn bản 1818/SXD-QLN xác
       nhận 800 căn hộ chung cư đủ điều kiện bán nhà ở hình thành trong tương
       lai. Người mua vẫn cần đối chiếu tình trạng pháp lý và giải chấp của căn
