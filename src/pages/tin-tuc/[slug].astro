@@ -117,6 +117,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
         <h1>{data.title}</h1>
         {dateText && <time datetime={dateText}>{new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(data.date)}</time>}
         <p class="lead">{description}</p>
+        <p style="font-size:13px;color:#526778">Đơn vị xuất bản: <a href="/gioi-thieu/">Căn Hộ Đà Nẵng</a>{updatedText && updatedText !== dateText && <> · Cập nhật: <time datetime={updatedText}>{new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(updatedText))}</time></>}</p>
       </header>
       {data.image && <img class="cover" src={data.image} alt={data.imageAlt || data.title} loading="eager" decoding="async" />}
 

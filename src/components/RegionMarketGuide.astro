@@ -1,8 +1,9 @@
 ---
+import { listingOffer, site } from '../utils/structuredData';
 interface Props {
   kind: 'apartment' | 'house' | 'rental';
   area: { slug: string; name: string };
-  listings: { data: { priceValue?: number | null; transaction?: string | null; ward?: string | null; areaValue?: number | null }; rentalType?: string }[];
+  listings: { data: { price?: string | null; listingStatus?: string | null; priceValue?: number | null; transaction?: string | null; ward?: string | null; areaValue?: number | null }; rentalType?: string }[];
 }
 const { kind, area, listings } = Astro.props;
 const label = kind === 'apartment' ? 'căn hộ' : kind === 'house' ? 'nhà đất' : 'bất động sản cho thuê';
@@ -25,10 +26,15 @@ const groups = kind === 'rental' ? [
   { name: 'Giá thuê tháng', term: 'cho-thue', suffix: '/tháng' },
   { name: 'Giá thuê ngày', term: 'cho-thue-ngay', suffix: '/ngày' },
 ] : [{ name: 'Giá chào bán', term: 'ban', suffix: '' }];
+const median = (values: number[]) => {
+  const sorted = [...values].sort((a,b)=>a-b);
+  const mid = Math.floor(sorted.length/2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
+};
 const ranges = groups.map(group => {
-  const values = listings.filter(item => item.data.transaction === group.term).map(item => item.data.priceValue).filter(numeric);
+  const values = listings.filter(item => item.data.transaction === group.term && listingOffer(item.data,site,site+'#property')).map(item => item.data.priceValue).filter(numeric);
   const lo = Math.min(...values), hi = Math.max(...values);
-  return { ...group, count: values.length, value: values.length ? (lo === hi ? priceLabel(lo) : priceLabel(lo) + ' – ' + priceLabel(hi)) + group.suffix : '' };
+  return { ...group, count: values.length, median: values.length >= 5 ? priceLabel(median(values)) + group.suffix : '', value: values.length ? (lo === hi ? priceLabel(lo) : priceLabel(lo) + ' – ' + priceLabel(hi)) + group.suffix : '' };
 }).filter(group => group.count > 0);
 const sizes = listings.map(item => item.data.areaValue).filter(numeric);
 const areaRange = sizes.length ? (Math.min(...sizes) === Math.max(...sizes) ? fmt(sizes[0]) : fmt(Math.min(...sizes)) + ' – ' + fmt(Math.max(...sizes))) + ' m²' : '';
@@ -71,10 +77,10 @@ const faqJson = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage
   <h3>Thống kê tin đăng tại khu vực {area.name} cũ</h3>
   <dl class="market-stats">
     <div><dt>Tin còn giao dịch</dt><dd>{listings.length} tin</dd></div>
-    {ranges.map(group => <div><dt>{group.name}</dt><dd>{group.value}</dd><small>{group.count} tin có giá số</small></div>)}
+    {ranges.map(group => <div><dt>{group.name}</dt><dd>{group.value}</dd><small>{group.count} tin có giá số{group.median && <> · Trung vị: {group.median}</>}</small></div>)}
     {areaRange && <div><dt>Diện tích ghi nhận</dt><dd>{areaRange}</dd><small>{sizes.length} tin có diện tích số</small></div>}
   </dl>
-  <p class="market-note">Dữ liệu được tính từ tin đang công khai và còn giao dịch trên website khi xuất bản, không đại diện toàn thị trường. Giá có thể thay đổi; giá thuê ngày và tháng không gộp chung.</p>
+  <p class="market-note">Dữ liệu được tính từ tin đang công khai và còn giao dịch trên website khi xuất bản, không đại diện toàn thị trường. Chỉ tính giá số khớp giá hiển thị; trung vị chỉ công bố khi có ít nhất 5 tin phù hợp. Giá thuê ngày và tháng không gộp chung. Xem <a href="/gioi-thieu/">phương pháp thống kê</a>.</p>
   {wardLinks.length > 0 && (
     <p>Phường hiện hành có tin: {wardLinks.map(item => (
       <span><a href={item.href}>{item.label}</a>{item.separator}</span>

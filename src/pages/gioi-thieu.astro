@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { canonicalPath } from '../utils/structuredData';
+const url=canonicalPath('/gioi-thieu/');
+const schemaPage={'@type':'AboutPage',about:{'@id':'https://canhodanang.store/#organization'},breadcrumb:{'@id':url+'#breadcrumb'}};
+const schemaNodes=[{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Trang chủ',item:'https://canhodanang.store/'},{'@type':'ListItem',position:2,name:'Giới thiệu',item:url}]}];
+---
+<Base title="Giới Thiệu Căn Hộ Đà Nẵng – Phương Pháp Biên Tập" description="Thông tin đơn vị xuất bản, phương pháp thống kê giá chào và cách liên hệ Căn Hộ Đà Nẵng." schemaPage={schemaPage} schemaNodes={schemaNodes}>
+<main class="about"><nav aria-label="Đường dẫn"><a href="/">Trang chủ</a> / Giới thiệu</nav>
+<h1>Giới Thiệu Căn Hộ Đà Nẵng</h1>
+<p>Căn Hộ Đà Nẵng là website giới thiệu căn hộ, nhà đất, bất động sản cho thuê và thông tin dự án tại Đà Nẵng. Đầu mối tư vấn: Kiều Nguyễn.</p>
+<h2>Phương pháp biên tập</h2><p>Thông tin sản phẩm được trình bày theo dữ liệu tin đăng, tài liệu dự án và thông tin cung cấp trong quá trình tư vấn. Các mốc bàn giao chưa hoàn thành được ghi là dự kiến; giá chào không phải giá giao dịch đã xác nhận.</p>
+<h2>Phương pháp thống kê giá</h2><p>Thống kê khu vực và trang so sánh ngân sách sử dụng các tin công khai còn giao dịch trên website tại thời điểm xuất bản. Khoảng giá chỉ tính tin có giá số hợp lệ khớp giá hiển thị. Trung vị khu vực là giá ở giữa dãy giá sắp xếp (hoặc trung bình hai giá giữa), chỉ hiện khi có ít nhất năm tin hợp lệ trong cùng nhóm. Giá thuê ngày và thuê tháng được tách riêng. Mẫu tin trên website không đại diện cho toàn thị trường và có thể bao gồm nhiều sản phẩm trong cùng dự án.</p>
+<p>Dữ liệu khảo sát bên ngoài, nếu có, được trình bày riêng theo thời điểm, khu vực, số mẫu và nguồn. <a href="/so-sanh-ngan-sach/">Xem so sánh theo ngân sách</a>.</p>
+<h2>Liên hệ và góp ý thông tin</h2><p>Để góp ý, yêu cầu sửa thông tin hoặc nhận tư vấn, liên hệ <a href="tel:0869437415">0869 437 415</a>, <a href="https://zalo.me/0869437415">Zalo</a> hoặc <a href="mailto:batdongsandanang8888@gmail.com">batdongsandanang8888@gmail.com</a>. Vui lòng cung cấp đường dẫn bài viết và thông tin cần sửa.</p>
+</main><style>.about{max-width:920px;margin:0 auto;padding:32px 20px 60px;line-height:1.8}.about h1{font-size:clamp(26px,4vw,38px);line-height:1.3}.about h2{font-size:23px;margin-top:26px}.about a{color:#185d8c;overflow-wrap:anywhere}.about nav{font-size:14px;color:#526778}</style>
+</Base>
