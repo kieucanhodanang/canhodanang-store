@@ -77,9 +77,26 @@ const trendCharts=trendGroups.map(rows=>{
 {marketRows.length>0 && <section class="price-data">
   <h2>Dữ liệu giá thị trường tham khảo</h2>
   <p class="muted">Giá chào khảo sát, không phải giá giao dịch. {transaction==='ban'?'Giá nhà tính trên m² đất, gồm giá trị công trình; giá đất tính trên m² đất; căn hộ tính trên m² căn hộ.':'Đơn vị theo kỳ hạn thuê của tin hiện tại.'}</p>
-  <div class="table-scroll"><table><thead><tr><th>Tháng / khu vực</th><th>Loại / nhóm</th><th>Khoảng giá ({marketUnit})</th><th>Số mẫu</th><th>Nguồn khảo sát</th></tr></thead><tbody>
-    {marketRows.map(r=><tr><td>{fmtMonth(r.month)}<br/>{r.area}</td><td>{kindLabels[r.kind]} · {r.group}</td><td><strong>{fmt(r.min)}–{fmt(r.max)}</strong></td><td>{r.samples}</td><td>{r.sourceUrl?<a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.source}</a>:r.source}{r.note&&<p class="note">{r.note}</p>}</td></tr>)}
-  </tbody></table></div>
+  <div class="table-scroll market-scroll" tabindex="0" role="region" aria-label="Bảng giá chào khảo sát">
+    <table class="market-table">
+      <colgroup><col class="market-area-col"/><col class="market-kind-col"/><col class="market-price-col"/><col class="market-samples-col"/><col class="market-source-col"/></colgroup>
+      <thead><tr><th scope="col">Tháng / khu vực</th><th scope="col">Loại / nhóm</th><th scope="col">Khoảng giá <span class="market-unit">({marketUnit})</span></th><th scope="col">Số mẫu</th><th scope="col">Nguồn khảo sát</th></tr></thead>
+      <tbody>{marketRows.map(r=><tr>
+        <td><span class="market-month">{fmtMonth(r.month)}</span><strong class="market-area">{r.area}</strong></td>
+        <td>{kindLabels[r.kind]}<span class="market-group">{r.group}</span></td>
+        <td class="market-amount"><strong>{fmt(r.min)}–{fmt(r.max)}</strong></td>
+        <td class="market-samples">{r.samples}</td>
+        <td>{r.sourceUrl?<a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.source}</a>:r.source}</td>
+      </tr>)}</tbody>
+    </table>
+  </div>
+  {marketRows.some(r=>r.note) && <div class="market-notes">
+    <h3>Phương pháp và ghi chú khảo sát</h3>
+    {marketRows.filter(r=>r.note).map(r=><div class="market-note-entry">
+      {marketRows.length>1 && <strong class="market-note-label">{fmtMonth(r.month)} · {r.area} · {kindLabels[r.kind]} – {r.group}</strong>}
+      <p>{r.note}</p>
+    </div>)}
+  </div>}
   {trendCharts.map(({rows,chartScale,x})=><figure class="price-chart"><h3>{rows[0].area} – {kindLabels[rows[0].kind]} – {rows[0].group}</h3><svg viewBox={'0 0 '+W+' '+H} role="img" aria-label={'Khoảng giá khảo sát theo tháng '+rows[0].group}>
       {chartScale.ticks.map(v=><g><line x1={L} x2={W-R} y1={chartScale.y(v)} y2={chartScale.y(v)} stroke="#dbe4eb"/><text x={L-7} y={chartScale.y(v)+4} text-anchor="end">{fmt(v)}</text></g>)}
       {rows.map(r=><g><line x1={x(r.month)} x2={x(r.month)} y1={chartScale.y(r.min)} y2={chartScale.y(r.max)} stroke="#185d8c" stroke-width="5" stroke-linecap="round"/><circle cx={x(r.month)} cy={chartScale.y(r.min)} r="3" fill="#185d8c"/><circle cx={x(r.month)} cy={chartScale.y(r.max)} r="3" fill="#185d8c"/><title>{fmtMonth(r.month)}: {fmt(r.min)}–{fmt(r.max)} {marketUnit}</title></g>)}
@@ -88,4 +105,26 @@ const trendCharts=trendGroups.map(rows=>{
 </section>}
 <style>
 .price-data{margin:22px 0;background:#fff;border:1px solid #e0e7ef;border-radius:14px;padding:20px;overflow-wrap:anywhere}.price-data h2{font-size:22px;margin:0 0 10px}.muted,figcaption{font-size:13px;color:#586c7c;line-height:1.6}.price-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.price-summary div{display:grid;gap:5px;padding:12px;background:#f4f7fa;border-radius:9px}.price-summary span,.price-summary small{font-size:13px;color:#586c7c}.price-summary strong{font-size:20px;color:#a82424}.price-summary .decrease{color:#176347}.price-summary .increase{color:#a82424}.price-chart{margin:16px 0}.price-chart h3{font-size:16px;margin:0 0 8px}.price-chart svg{width:100%;height:auto;display:block}.price-chart text{font-size:11px;fill:#536879}.table-scroll{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #e0e7ef;padding:10px}th{background:#eff4f8}td a{color:#185d8c}.note{margin:5px 0 0;color:#586c7c;font-size:12px;white-space:pre-line}@media(max-width:640px){.price-data{padding:14px}.price-data h2{font-size:19px}.price-summary strong{font-size:17px}}
+
+/* The market table is independent of Markdown tables and lengthy source notes. */
+.price-data{min-width:0;box-sizing:border-box;overflow-wrap:normal}
+.price-data .table-scroll{width:100%;min-width:0;max-width:100%;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.price-data .table-scroll:focus-visible{outline:2px solid #185d8c;outline-offset:3px}
+.price-data .market-table{table-layout:fixed;width:100%;min-width:540px;font-size:13px;line-height:1.5}
+.market-area-col{width:28%}.market-kind-col{width:18%}.market-price-col{width:22%}.market-samples-col{width:10%}.market-source-col{width:22%}
+.market-table th,.market-table td{padding:11px 9px;word-break:normal;overflow-wrap:normal}
+.market-table th{font-size:13px;font-weight:650;color:#28485f}
+.market-table td{color:#263c49}
+.market-table td:first-child,.market-table td:nth-child(2),.market-table td:last-child{overflow-wrap:break-word}
+.market-table .market-month,.market-table .market-group,.market-unit{display:block;color:#607583;font-size:12px;line-height:1.45}
+.market-month,.market-amount,.market-samples{white-space:nowrap}
+.market-area{display:block;font-size:14px;font-weight:650}
+.market-amount strong{color:#a82424;font-size:17px;font-weight:750}
+.market-table .market-samples,.market-table th:nth-child(4){text-align:center}
+.market-notes{margin-top:14px;padding:12px 14px;border-left:3px solid #b9cbd9;background:#f4f7fa;border-radius:0 8px 8px 0;min-width:0}
+.market-notes h3{margin:0 0 6px;font-size:14px;color:#28485f}
+.market-note-entry p{margin:0;color:#526575;font-size:13px;line-height:1.75;white-space:pre-line;overflow-wrap:break-word}
+.market-note-entry+.market-note-entry{margin-top:12px;padding-top:10px;border-top:1px solid #dce5ed}
+.market-note-label{display:block;font-size:12px;margin-bottom:4px;color:#28485f}
+@media(max-width:640px){.price-data .market-table{min-width:540px}.market-notes{padding:10px 12px}.market-table th,.market-table td{padding:9px 8px}}
 </style>
