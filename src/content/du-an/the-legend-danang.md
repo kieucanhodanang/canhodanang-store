@@ -7,47 +7,24 @@ secondaryKeywords:
   - Căn hộ cao cấp cầu Rồng
   - Dự án ROX Signature Đà Nẵng
 faq:
-  - question: The Legend Danang nằm ở đâu?
-    answer: Dự án tọa lạc tại lô A20 đường Võ Văn Kiệt, phường An Hải, Đà Nẵng. Khu
-      đất tiếp giáp bốn tuyến đường Võ Văn Kiệt, Ngô Quyền, Mai Hắc Đế và Lý Nam
-      Đế, ngay khu vực đầu cầu Rồng.
-  - question: Giá căn hộ The Legend Danang hiện nay bao nhiêu tiền/m²?
-    answer: Một số mã căn thương mại điển hình được công bố có đơn giá sau ưu đãi
-      khoảng 102–123 triệu đồng/m². Đây là mức tham khảo trên từng mã căn, không
-      phải đơn giá chung của toàn dự án. Giá thực tế phụ thuộc tầng cao, hướng
-      nhìn và chính sách bán hàng.
-  - question: The Legend Danang là dự án của VIPICO hay ROX Signature?
-    answer: Công ty TNHH MTV VIPICO là chủ đầu tư pháp lý. ROX Signature là đơn vị
-      tư vấn phát triển dự án, tham gia định hướng sản phẩm, chiến lược phát
-      triển và kinh doanh.
-  - answer: Ngày 30/01/2026, Sở Xây dựng Đà Nẵng ban hành văn bản 1818/SXD-QLN xác
-      nhận 800 căn hộ chung cư đủ điều kiện bán nhà ở hình thành trong tương
-      lai. Người mua vẫn cần đối chiếu tình trạng pháp lý và giải chấp của căn
-      cụ thể trước khi ký hợp đồng.
-    question: The Legend Danang đã đủ điều kiện mở bán chưa?
-  - answer: Vị trí bốn mặt tiền, kết nối cầu Rồng và biển Mỹ Khê là những lợi thế
-      đáng cân nhắc. Tuy nhiên, quyết định đầu tư cần dựa trên giá mua thực tế,
-      tiến độ thanh toán, chi phí vốn, nguồn cung cạnh tranh và khả năng khai
-      thác sau bàn giao.
-    question: Có nên đầu tư căn hộ The Legend Danang không?
-  - answer: The Legend Danang có thế mạnh về vị trí khu vực đầu cầu Rồng và trục kết
-      nối biển Mỹ Khê. Capital Square có định hướng phát triển tổ hợp đô thị quy
-      mô lớn ven sông Hàn. Người mua nên so sánh tổng giá, diện tích, pháp lý,
-      tiến độ bàn giao và hệ tiện ích theo nhu cầu sử dụng.
-    question: Nên mua The Legend Danang hay Capital Square?
-  - answer: Một số vị trí căn hộ hướng sông Hàn có lợi thế quan sát cảnh quan và các
-      sự kiện diễn ra ven sông. Khả năng xem pháo hoa phụ thuộc vị trí tổ chức,
-      hướng ban công, tầng cao và các vật cản xung quanh.
-    question: Căn hộ The Legend Danang có được ngắm pháo hoa sông Hàn không?
-  - answer: Công trình dự kiến bàn giao ngày 31/03/2028. Cập nhật tháng 11/2026 ghi
-      nhận dự án đã hoàn thành tầng 12 và chuẩn bị triển khai sàn tầng 13. Mốc
-      bàn giao cụ thể cần căn cứ vào hợp đồng mua bán.
-    question: The Legend Danang khi nào bàn giao?
-  - answer: Vị trí trung tâm, gần các tuyến phố dịch vụ và khu du lịch biển có tiềm
-      năng tiếp cận nhóm chuyên gia, người nước ngoài và khách thuê dài hạn.
-      Hiện chưa có dữ liệu vận hành thực tế của dự án để khẳng định tỷ lệ lấp
-      đầy hoặc mức lợi nhuận cho thuê.
-    question: Căn hộ The Legend Danang có dễ cho người nước ngoài thuê không?
+  - question: "The Legend Danang nằm ở đâu?"
+    answer: "Dự án tọa lạc tại lô A20 Võ Văn Kiệt, phường An Hải, tiếp giáp Võ Văn Kiệt, Ngô Quyền, Mai Hắc Đế và Lý Nam Đế, ngay đầu cầu Rồng."
+  - question: "Giá căn hộ The Legend Danang bao nhiêu?"
+    answer: "Giá tham khảo trong các giỏ hàng khoảng 5,41–19 tỷ đồng. Giỏ hàng công bố tháng 11/2026 ghi căn 1PN khoảng 7,65–9,59 tỷ, 1PN+ góc 9,39–10,97 tỷ, 2PN 8,96–14,60 tỷ và 3PN góc 16,83–18,98 tỷ. Một số căn nhỏ có giá thấp hơn sau ưu đãi."
+  - question: "The Legend Danang là dự án của VIPICO hay ROX Signature?"
+    answer: "Công ty TNHH MTV VIPICO là chủ đầu tư pháp lý; ROX Signature là đơn vị tư vấn phát triển, thuộc hệ sinh thái ROX Group có khoảng 30 năm phát triển."
+  - question: "The Legend Danang đã đủ điều kiện mở bán chưa?"
+    answer: "Theo văn bản 1818/SXD-QLN ngày 30/01/2026 của Sở Xây dựng Đà Nẵng, 800 căn hộ chung cư thuộc dự án đủ điều kiện bán nhà ở hình thành trong tương lai."
+  - question: "Có nên đầu tư căn hộ The Legend Danang không?"
+    answer: "Dự án có lợi thế bốn mặt tiền, vị trí đầu cầu Rồng và kết nối biển Mỹ Khê, phù hợp nhóm khách mua căn hộ cao cấp để ở hoặc khai thác cho thuê dài hạn. Hiệu quả đầu tư phụ thuộc giá mua và chi phí vốn."
+  - question: "Nên mua The Legend Danang hay Capital Square?"
+    answer: "The Legend Danang nổi bật với vị trí đầu cầu Rồng và quy mô 800 căn; Capital Square có lợi thế quần thể đô thị 14 tòa ven sông Hàn cùng hệ tiện ích quy mô lớn."
+  - question: "Căn hộ The Legend Danang có được ngắm pháo hoa sông Hàn không?"
+    answer: "Một số căn tầng cao hướng sông Hàn có thể quan sát pháo hoa nếu hướng nhìn không bị che khuất và phù hợp vị trí tổ chức."
+  - question: "The Legend Danang khi nào bàn giao?"
+    answer: "Mốc bàn giao dự kiến là ngày 31/03/2028."
+  - question: "Căn hộ The Legend Danang có dễ cho người nước ngoài thuê không?"
+    answer: "Vị trí gần trung tâm, cầu Rồng và biển Mỹ Khê có lợi thế tiếp cận chuyên gia và khách nước ngoài thuê dài hạn; mức thuê và tỷ lệ lấp đầy chưa có dữ liệu vận hành thực tế."
 title: The Legend Danang
 seoTitle: The Legend Danang | Giá Bán, Mặt Bằng, Tiến Độ 2026
 seoDescription: The Legend Danang gồm 800 căn hộ cao cấp tại đầu cầu Rồng, Đà
