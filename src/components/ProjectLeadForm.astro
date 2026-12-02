@@ -1,0 +1,68 @@
+---
+interface Props {projectName:string;lowRise?:boolean;formId:string;popup?:boolean}
+const {projectName,lowRise=false,formId,popup=false}=Astro.props;
+const items=[
+  {type:'XLS',title:'Quỹ căn '+projectName,description:lowRise?'Giá từng mã căn theo phân khu':'Giá từng mã căn theo tòa, tầng và loại căn'},
+  {type:'PDF',title:lowRise?'Mặt bằng mã căn':'Mặt bằng căn hộ',description:lowRise?'Vị trí lô, mẫu nhà, diện tích đất và xây dựng':'Vị trí căn, thiết kế, diện tích và hướng nhìn'},
+  {type:'PDF',title:'Chính sách bán hàng',description:'Ưu đãi, chiết khấu và hỗ trợ vay vốn'},
+  {type:'XLS',title:'Bảng tính dòng tiền',description:'Vốn tự có, phương án vay và thanh toán'},
+];
+const action='https://docs.google.com/forms/d/e/1FAIpQLScpdMvW3g0dfHdc4sx_k9Mps05ObD57aOzy1ugbEY0UBBENqQ/formResponse';
+---
+<div class="project-lead-card" data-project-lead-card>
+  <header class="project-lead-header">
+    {popup && <button type="button" class="project-lead-close" data-project-lead-close aria-label="Đóng">×</button>}
+    <span>ĐĂNG KÝ NHANH</span><strong>BẢNG GIÁ / THÔNG TIN DỰ ÁN</strong><em>{projectName}</em>
+  </header>
+  <div class="project-lead-content">
+    <p class="project-lead-notice"><span aria-hidden="true">✓</span> Thông tin chỉ dùng để gửi tài liệu và tư vấn về dự án này.</p>
+    <div class="project-lead-columns">
+      <div class="project-lead-benefits"><strong>♧ ANH CHỊ SẼ NHẬN ĐƯỢC:</strong>
+        <ul>{items.map(item=><li><span class:list={['project-lead-file',item.type.toLowerCase()]} aria-hidden="true">{item.type}</span><div><b>{item.title}</b><small>{item.description}</small></div></li>)}</ul>
+      </div>
+      <form action={action} method="POST" target={formId+'-response'} data-project-lead-form>
+        <input type="hidden" name="entry.2014010319" value={'Nhận bảng giá/thông tin dự án: '+projectName+' | '+Astro.url.pathname}/>
+        <label for={formId+'-name'}>Họ và tên *</label><input id={formId+'-name'} name="entry.1817354620" autocomplete="name" placeholder="Nhập họ tên của anh/chị" required maxlength="120"/>
+        <label for={formId+'-phone'}>Số điện thoại (Zalo) *</label><input id={formId+'-phone'} name="entry.996658541" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+(). -]{9,16}" placeholder="Nhập số điện thoại (Zalo)" required/>
+        <button type="submit">NHẬN THÔNG TIN QUA ZALO</button>
+        <p class="project-lead-note">Bảng giá và thông tin dự án sẽ được gửi qua Zalo.</p>
+        <p class="project-lead-consent">Bấm nút là anh/chị đồng ý để Căn Hộ Đà Nẵng liên hệ gửi thông tin và tư vấn dự án.</p>
+        <p data-project-lead-status role="status" hidden></p>
+      </form>
+      <iframe name={formId+'-response'} title="Kết quả gửi đăng ký" hidden></iframe>
+    </div>
+  </div>
+</div>
+<script>
+  const dialog=document.querySelector<HTMLDialogElement>('#project-lead-dialog');
+  document.querySelectorAll<HTMLButtonElement>('[data-project-lead-open]').forEach(button=>button.addEventListener('click',()=>{if(dialog&&!dialog.open)dialog.showModal();}));
+  dialog?.querySelector('[data-project-lead-close]')?.addEventListener('click',()=>dialog.close());
+  dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  document.querySelectorAll<HTMLElement>('[data-project-lead-card]').forEach(card=>{
+    const form=card.querySelector<HTMLFormElement>('[data-project-lead-form]');
+    const frame=card.querySelector<HTMLIFrameElement>('iframe');
+    const status=card.querySelector<HTMLElement>('[data-project-lead-status]');
+    const submit=form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if(!form||!frame||!status||!submit)return;
+    let pending=false;
+    let timeout:ReturnType<typeof setTimeout>;
+    form.addEventListener('submit',()=>{
+      pending=true;submit.disabled=true;status.hidden=false;status.textContent='Đang gửi yêu cầu…';
+      timeout=setTimeout(()=>{pending=false;submit.disabled=false;status.textContent='Chưa xác nhận được phản hồi. Anh/chị có thể liên hệ trực tiếp qua Zalo.';},15000);
+    });
+    frame.addEventListener('load',()=>{
+      if(!pending)return;
+      clearTimeout(timeout);pending=false;submit.disabled=false;
+      status.textContent='Cảm ơn anh/chị! Yêu cầu đã được chuyển đến biểu mẫu. Nếu chưa được liên hệ, vui lòng nhắn Zalo trực tiếp.';
+    });
+  });
+</script>
+<style>
+.project-lead-card{width:100%;max-width:740px;margin:12px auto;border:1px solid #e6dcc1;border-radius:12px;background:#fff;overflow:hidden;color:#25313b;box-shadow:0 6px 20px #172a3910}
+.project-lead-header{position:relative;background:linear-gradient(120deg,#d0ad47,#a8892b);color:#fff;text-align:center;display:grid;gap:5px;padding:20px 32px 30px}
+.project-lead-header>span{font-size:11px;font-weight:800;letter-spacing:.14em}.project-lead-header>strong{font-size:clamp(17px,2.3vw,24px);line-height:1.35}.project-lead-header>em{font-size:14px}.project-lead-close{position:absolute;right:9px;top:9px;border:0;background:white;color:#333;border-radius:50%;width:32px;height:32px;font-size:23px;cursor:pointer}
+.project-lead-content{padding:0 18px 20px}.project-lead-notice{position:relative;background:white;box-shadow:0 5px 20px #172a3914;border-radius:9px;margin:-15px 0 20px;padding:11px;font-size:12px;color:#55616b}.project-lead-notice span{color:#20986d;font-weight:800}
+.project-lead-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.project-lead-benefits>strong{font-size:12px;color:#9b7b26}.project-lead-benefits ul{list-style:none;margin:6px 0 0;padding:0}.project-lead-benefits li{display:flex;gap:12px;align-items:center;border-bottom:1px solid #ece7dc;padding:10px 0}.project-lead-benefits li:last-child{border:0}.project-lead-file{background:#21965e;color:#fff;font-size:10px;font-weight:800;padding:9px 5px;border-radius:4px;flex:none}.project-lead-file.pdf{background:#d9434d}.project-lead-benefits b{display:block;font-size:13px;line-height:1.4}.project-lead-benefits small{display:block;font-size:12px;color:#65717a;line-height:1.5;margin-top:3px}
+.project-lead-card form{display:grid;gap:7px;align-content:start}.project-lead-card label{font-size:13px;font-weight:650}.project-lead-card input:not([type=hidden]){width:100%;border:1px solid #a4adb1;border-radius:7px;padding:11px;font:inherit;font-size:13px;margin-bottom:5px}.project-lead-card form button{border:0;background:#ee4d2d;border-radius:30px;color:#fff;padding:12px 8px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.project-lead-card form button:disabled{opacity:.6;cursor:wait}.project-lead-note,.project-lead-consent{font-size:11px;color:#65717a;text-align:center;line-height:1.5;margin:2px 0}.project-lead-consent{font-size:10px}.project-lead-card [data-project-lead-status]{font-size:12px;color:#216b50;margin:3px 0}
+@media(max-width:600px){.project-lead-columns{grid-template-columns:1fr;gap:14px}.project-lead-content{padding:0 13px 16px}.project-lead-benefits li{padding:7px 0}.project-lead-header{padding:16px 25px 28px}}
+</style>
