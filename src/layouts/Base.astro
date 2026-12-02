@@ -41,7 +41,8 @@ const canonicalPath = pathname === '/' || pathname.endsWith('/') || /\/[^/]+\.[a
   ? pathname
   : `${pathname}/`;
 const canonicalUrl = new URL(canonicalPath, siteUrl).href;
-const imageUrl = new URL(image, siteUrl).href;
+const socialImage = (optimizedAssets as Record<string, { social?: string }>)[image]?.social;
+const imageUrl = new URL(socialImage || image || '/uploads/can-ho-da-nang-cap-nhat-moi-nhat.png', siteUrl).href;
 const websiteId = `${siteUrl}/#website`;
 const organizationId = `${siteUrl}/#organization`;
 const pageId = `${canonicalUrl}#webpage`;
@@ -140,6 +141,9 @@ const structuredData = {
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:secure_url" content={imageUrl} />
     <meta property="og:image:alt" content={imageAlt} />
+    {socialImage && <meta property="og:image:width" content="1200" />}
+    {socialImage && <meta property="og:image:height" content="630" />}
+    {socialImage && <meta property="og:image:type" content="image/jpeg" />
     {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 

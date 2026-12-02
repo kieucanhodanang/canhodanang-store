@@ -61,6 +61,16 @@ async function generate(source) {
       console.warn('Optimize: using original for', source, String(error));
     }
   }
+  try {
+    const folder = join(optimizedRoot, 'social');
+    await mkdir(folder, {recursive:true});
+    const route = '/optimized/social/' + name + '.jpg';
+    await sharp(file, {limitInputPixels:80000000}).rotate()
+      .resize(1200,630,{fit:'contain',background:'#ffffff'})
+      .flatten({background:'#ffffff'}).jpeg({quality:82,mozjpeg:true})
+      .toFile(join(folder,name+'.jpg'));
+    result.social=route;
+  } catch (error) { console.warn('Social image: using original for',source,String(error)); }
   if (Object.keys(result).length) manifest[source]=result;
 }
 const queue=[...entries];const workers=Array.from({length:3},async()=>{while(queue.length)await generate(queue.pop())});
