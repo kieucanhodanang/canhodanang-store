@@ -426,7 +426,7 @@ select:focus-visible {
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  color: #a37b40;
+  color: #795822;
   font-size: 13px;
   font-weight: 800;
   transition: gap .2s, color .2s;

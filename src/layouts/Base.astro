@@ -266,9 +266,11 @@ const structuredData = {
           catch { return false; }
         };
         let queued = false;
+        let mobileHidden = false;
         const update = () => {
           queued = false;
-          if (!desktop.matches) { ads.forEach(ad => { ad.style.opacity = '0'; ad.style.pointerEvents = 'none'; ad.setAttribute('aria-hidden','true'); ad.querySelectorAll('a,button').forEach(control => {control.tabIndex=-1;}); }); return; }
+          if (!desktop.matches) { if(!mobileHidden){mobileHidden=true;ads.forEach(ad => { ad.style.opacity = '0'; ad.style.pointerEvents = 'none'; ad.setAttribute('aria-hidden','true'); ad.querySelectorAll('a,button').forEach(control => {control.tabIndex=-1;}); });} return; }
+          mobileHidden=false;
           const viewport = window.innerHeight;
           const heroBottom = hero ? hero.getBoundingClientRect().bottom : 0;
           const passedTop = hero ? heroBottom < 0 : window.scrollY > 320;
@@ -300,7 +302,7 @@ const structuredData = {
           try { sessionStorage.setItem(closeKey(ad), '1'); } catch { /* vẫn đóng trong trang hiện tại */ }
           requestUpdate();
         }));
-        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('scroll', () => {if(desktop.matches)requestUpdate();}, { passive: true });
         window.addEventListener('resize', requestUpdate, { passive: true });
         desktop.addEventListener('change', requestUpdate);
         reduced.addEventListener('change', requestUpdate);
