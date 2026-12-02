@@ -2,6 +2,7 @@
 import ContentExtras from './ContentExtras.astro';
 import PropertyPriceData from './PropertyPriceData.astro';
 import { locationFilterUrl } from '../utils/relatedListings';
+import { locationGroups, matchingGroup, groupUrl } from '../utils/locationGroups';
 import { formatListingPrice } from '../utils/formatListingPrice';
 /**
  * Shared property detail UI for can-ho and nha-dat-tho-cu.
@@ -164,7 +165,10 @@ for (const value of [property.ward, property.district]) {
   if (!seenPlaces.has(normalized)) { locationParts.push(value.trim()); seenPlaces.add(normalized); }
 }
 const locationText = locationParts.join(', ');
+const groups = await locationGroups();
 const locationLink = (label: string, value: unknown) => {
+  const group = label === 'Địa chỉ' ? matchingGroup(groups,kind,property,'duong') : label === 'Phường / xã' ? matchingGroup(groups,kind,property,'phuong') : undefined;
+  if(group)return groupUrl(group);
   const field = label === 'Địa chỉ' ? 'duong' : label === 'Phường / xã' ? 'phuong-hien-tai' : label === 'Khu vực' ? 'khu-vuc' : null;
   return field && typeof value === 'string' && value.trim() ? locationFilterUrl(kind,property.transaction,field,value.trim()) : null;
 };
