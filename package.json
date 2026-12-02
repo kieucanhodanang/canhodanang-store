@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/prepare-optimized-assets.mjs && astro build",
-    "preview": "astro preview"
+    "build": "node scripts/prepare-optimized-assets.mjs && astro build && npm run audit:seo",
+    "preview": "astro preview",
+    "audit:seo": "node scripts/audit-seo.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",
