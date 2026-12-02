@@ -4,7 +4,20 @@ const value = raw as Record<string, unknown>;
 const str = (v:unknown) => typeof v === 'string' ? v.trim() : '';
 const safeUrl = (v:unknown) => {try{const u=new URL(str(v));return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}};
 const labels:Record<string,string>={facebook:'Facebook',youtube:'YouTube',tiktok:'TikTok',threads:'Threads',instagram:'Instagram',google:'Google Business Profile',other:'Hồ sơ khác'};
-const links = (v:unknown) => {const seen=new Set<string>();return Object.entries(v && typeof v==='object'?v:{}).flatMap(([key,val])=>{const url=safeUrl(val);if(!url||!labels[key]||seen.has(url))return [];seen.add(url);return [{label:labels[key],url}];});};
+const links = (v:unknown) => {
+  const seen = new Set<string>();
+  return Object.entries(v && typeof v === 'object' ? v : {}).flatMap(([key, val]) => {
+    if (!Object.prototype.hasOwnProperty.call(labels, key)) return [];
+    // Decap list with a single string field; also accept the legacy string.
+    const values = key === 'other' && Array.isArray(val) ? val : [val];
+    return values.flatMap(item => {
+      const url = safeUrl(item);
+      if (!url || seen.has(url)) return [];
+      seen.add(url);
+      return [{label: labels[key], url}];
+    });
+  });
+};
 export const brandLinks=links(value.social);
 export const personLinks=links(value.personSocial);
 const phone=/^\+?\d{8,15}$/.test(str(value.phone))?str(value.phone):'';

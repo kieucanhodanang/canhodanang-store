@@ -1654,8 +1654,14 @@ collections:
         required: false
       - label: Website hoặc hồ sơ khác cùng thực thể
         name: other
-        widget: string
+        widget: list
         required: false
+        label_singular: Hồ sơ
+        hint: Chỉ thêm URL HTTPS của hồ sơ chính thức đại diện cho cùng thực thể, không thêm website vệ tinh chỉ để tạo backlink.
+        field:
+          label: URL hồ sơ
+          name: url
+          widget: string
     - label: Hồ sơ chính thức của chuyên viên (sameAs)
       name: personSocial
       widget: object
@@ -1687,5 +1693,11 @@ collections:
         required: false
       - label: Website hoặc hồ sơ khác cùng thực thể
         name: other
-        widget: string
+        widget: list
         required: false
+        label_singular: Hồ sơ
+        hint: Chỉ thêm URL HTTPS của hồ sơ chính thức đại diện cho cùng thực thể, không thêm website vệ tinh chỉ để tạo backlink.
+        field:
+          label: URL hồ sơ
+          name: url
+          widget: string
