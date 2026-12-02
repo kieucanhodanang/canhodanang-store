@@ -23,17 +23,16 @@ const project = data.project
 const activeLand = (await getCollection('nha-dat-tho-cu')).filter(item => item.data.status === 'published' && item.data.listingStatus === 'available' && item.data.transaction === 'ban' && !item.data.project);
 const relatedLand = relatedListings(entry, await getCollection('nha-dat-tho-cu'));
 const relatedNews = data.project ? (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && (item.data.project === data.project || (item.data.relatedProjects ?? []).includes(data.project))).sort((a,b)=>Number(b.data.date??0)-Number(a.data.date??0)).slice(0,3) : [];
-const allowedWards = [
-  { name: 'Sơn Trà', slug: 'Son Tra' },
-  { name: 'Hải Châu', slug: 'Hai Chau' },
-  { name: 'Thanh Khê', slug: 'Thanh Khe' },
-  { name: 'Ngũ Hành Sơn', slug: 'Ngu Hanh Son' },
-];
-const normalizeWard = (value: unknown) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/^(phuong|quan|huyen)\s+/, '').trim();
-const wardCounts = allowedWards.map(ward => ({
-  ...ward,
-  count: activeLand.filter(item => [item.data.ward, item.data.district].some(value => normalizeWard(value) === normalizeWard(ward.name))).length,
-}));
+const normalizeWard = (value: unknown) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/^(phuong|xa)\s+/, '').trim();
+const wardMap = new Map<string, {name:string;count:number}>();
+for (const item of activeLand) {
+  const name = String(item.data.ward || '').trim();
+  const key = normalizeWard(name);
+  if (!key) continue;
+  const previous = wardMap.get(key);
+  wardMap.set(key,{name:previous?.name || name,count:(previous?.count || 0)+1});
+}
+const wardCounts = [...wardMap.values()].sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,'vi'));
 const siteUrl = 'https://canhodanang.store';
 const pageUrl = canonicalPath(Astro.url.pathname);
 const absoluteImage = (path: string) => new URL(path, siteUrl).href;
@@ -124,7 +123,7 @@ const schemaNodes = [propertySchema, ...(offerSchema ? [offerSchema] : []), brea
             </div>
           </section>
           {!isRent && !project && <section class="sidebar-regions"><h2>Nhà đất theo phường</h2>
-            <ul>{wardCounts.map(ward => <li><a href={`/nha-dat-tho-cu/?phuong=${encodeURIComponent(ward.slug)}`}>{ward.name}</a><strong>{ward.count} tin đang bán</strong></li>)}</ul>
+            <ul>{wardCounts.map(ward => <li><a href={`/nha-dat-tho-cu/?phuong-hien-tai=${encodeURIComponent(ward.name)}`}>{ward.name}</a><strong>{ward.count} tin đang bán</strong></li>)}</ul>
           </section>}
         </aside>
       </div>

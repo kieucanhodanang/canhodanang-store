@@ -3,6 +3,7 @@ import ListingMeta from '../../components/ListingMeta.astro';
 import ContentExtras from '../../components/ContentExtras.astro';
 import Base from '../../layouts/Base.astro';
 import { canonicalPath } from '../../utils/structuredData';
+import { listingUrl } from '../../utils/listingUrl';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -19,10 +20,11 @@ const projects = (await getCollection('du-an')).filter(item => item.data.status 
 const articles = (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && item.id !== entry.id);
 // Trường project cũ vẫn là dự án chính; relatedProjects bổ sung nhiều dự án, không làm mất bài cũ.
 const linkedProjectIds = [...new Set([data.project, ...(data.relatedProjects ?? [])].filter((id): id is string => typeof id === 'string' && id.length > 0))];
-const relatedArticles = linkedProjectIds.length
+const relatedArticles = (linkedProjectIds.length
   ? articles.filter(item => [item.data.project, ...(item.data.relatedProjects ?? [])].some(id => id && linkedProjectIds.includes(id)))
-      .sort((a,b) => b.data.date.getTime() - a.data.date.getTime()).slice(0,6)
-  : [];
+  : articles.filter(item => data.category && item.data.category === data.category))
+  .sort((a,b) => b.data.date.getTime() - a.data.date.getTime()).slice(0,6);
+const relatedArticleHeading = linkedProjectIds.length === 1 ? 'Tin tức liên quan dự án' : 'Bài viết liên quan';
 const newsBlocks = data.contentBlocks ?? [];
 const useBuilder = data.contentMode === 'builder' && newsBlocks.length > 0;
 const headingIds = new Map<number, string>();
@@ -59,6 +61,7 @@ const relatedApartments = data.project
   : [];
 const saleApartments = relatedApartments.filter(item => item.data.transaction === 'ban').slice(0, 6);
 const rentApartments = relatedApartments.filter(item => item.data.transaction !== 'ban').slice(0, 6);
+const relatedLand = data.project ? (await getCollection('nha-dat-tho-cu')).filter(item => item.data.status === 'published' && item.data.listingStatus === 'available' && item.data.project === data.project).slice(0,6) : [];
 const formatApartmentPrice = (value: unknown) => {
   if (value === undefined || value === null || value === '') return 'Liên hệ';
   return String(value);
@@ -212,7 +215,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
           { title: 'Căn hộ cho thuê', items: rentApartments },
         ].filter(group => group.items.length > 0).map(group => <div class="news-apartment-group">
           <h3>{group.title}</h3>
-          <div class="news-apartment-grid">{group.items.map(item => <a class="news-apartment-card" href={`/can-ho/${encodeURIComponent(item.id)}/`}>
+          <div class="news-apartment-grid">{group.items.map(item => <a class="news-apartment-card" href={listingUrl('can-ho',item.id,item.data.transaction)}>
             {item.data.image ? <img src={item.data.image} alt={item.data.title} loading="lazy" decoding="async" /> : <div class="news-apartment-placeholder">Căn hộ Đà Nẵng</div>}
             <div class="news-apartment-info">
               <strong>{item.data.title}</strong>
@@ -224,6 +227,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
         </div>)}
       </section>}
 
+      {relatedLand.length > 0 && <section class="related-articles" aria-label="Sản phẩm nhà đất thuộc dự án"><h2>Sản phẩm nhà đất thuộc dự án</h2><ul>{relatedLand.map(item => <li><a href={listingUrl('nha-dat-tho-cu',item.id,item.data.transaction)}>{item.data.title}</a></li>)}</ul></section>}
       {linkedProjects.length > 0 && <section class="news-related-projects" aria-label="Các dự án liên quan">
         <h2>Dự án liên quan</h2>
         <div class="news-related-project-grid">{linkedProjects.map(project => <a class="news-related-project-card" href={'/du-an/' + project.id + '/'}>
@@ -240,10 +244,11 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
         </div>
         <span class="share-feedback" aria-live="polite"></span>
       </section>
-      {linkedProjects.length > 0 && <section class="related-articles" aria-label="Tin tức liên quan dự án">
-        <h2>{linkedProjects.length === 1 ? 'Tin tức liên quan dự án ' + linkedProjects[0].data.title : 'Tin tức liên quan các dự án'}</h2>
+      {relatedArticles.length > 0 && <section class="related-articles" aria-label="Bài viết liên quan">
+        <h2>{relatedArticleHeading}</h2>
         {relatedArticles.length > 0 ? <div class="related-list">{relatedArticles.map(item => <a class="related-item" href={`/tin-tuc/${item.id}/`}>{item.data.image ? <img src={item.data.image} alt={item.data.imageAlt || item.data.title} loading="lazy" /> : <span class="related-placeholder" aria-hidden="true">Tin tức</span>}<span class="related-info"><time datetime={item.data.date.toISOString()}>{new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(item.data.date)}</time><strong>{item.data.title}</strong>{item.data.description && <span class="related-description">{item.data.description}</span>}</span></a>)}</div> : <p class="related-empty">Chưa có bài viết liên quan khác về dự án này.</p>}
       </section>}
+      <section class="related-articles" aria-label="Khám phá bất động sản"><h2>Khám phá bất động sản Đà Nẵng</h2><p>Tham khảo <a href="/can-ho/">căn hộ đang bán</a>, <a href="/nha-dat-tho-cu/">nhà đất đang bán</a> hoặc <a href="/cho-thue/">bất động sản cho thuê</a> theo nhu cầu. Xem thêm <a href="/tin-tuc/">kiến thức và tin tức thị trường</a>.</p></section>
       <script>
         document.querySelectorAll<HTMLButtonElement>('.share-copy').forEach(button => {
           button.addEventListener('click', async () => {
