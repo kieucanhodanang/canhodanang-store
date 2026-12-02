@@ -1165,6 +1165,14 @@ collections:
   slug: '{{slug}}'
   identifier_field: title
   fields:
+  - label: Tác giả bài viết
+    name: articleAuthor
+    widget: select
+    required: false
+    options:
+    - {label: Ban biên tập, value: editorial}
+    - {label: Chuyên viên trong hồ sơ thương hiệu, value: specialist}
+    hint: Chỉ chọn chuyên viên nếu thực sự là tác giả. Để trống nếu chưa xác định.
   - *id002
   - *id003
   - *id004
@@ -1558,3 +1566,126 @@ collections:
       max: 12
       default: 5
       required: false
+
+- name: entity-seo
+  label: Quản lý thương hiệu & Entity SEO
+  files:
+  - name: brand
+    label: Thương hiệu và chuyên viên
+    file: src/data/brand.json
+    format: json
+    fields:
+    - label: Tên thương hiệu
+      name: name
+      widget: string
+      required: false
+    - label: Hotline quốc tế (+84...)
+      name: phone
+      widget: string
+      required: false
+    - label: Email
+      name: email
+      widget: string
+      required: false
+    - label: URL Zalo liên hệ
+      name: zalo
+      widget: string
+      required: false
+    - label: Địa chỉ văn phòng công khai
+      name: address
+      widget: string
+      required: false
+    - label: Năm thành lập thương hiệu
+      name: founded
+      widget: string
+      required: false
+    - label: Tên chuyên viên
+      name: personName
+      widget: string
+      required: false
+    - label: Chức danh
+      name: jobTitle
+      widget: string
+      required: false
+    - label: Ảnh chuyên viên
+      name: personImage
+      widget: image
+      required: false
+    - label: Giới thiệu và kinh nghiệm chuyên viên
+      name: bio
+      widget: text
+      required: false
+    - label: Số năm kinh nghiệm
+      name: experience
+      widget: string
+      required: false
+    - label: Thông tin chứng chỉ hành nghề công khai
+      name: credential
+      widget: string
+      required: false
+    - label: Hồ sơ chính thức của thương hiệu (sameAs)
+      name: social
+      widget: object
+      required: false
+      fields:
+      - label: Facebook
+        name: facebook
+        widget: string
+        required: false
+      - label: YouTube
+        name: youtube
+        widget: string
+        required: false
+      - label: TikTok
+        name: tiktok
+        widget: string
+        required: false
+      - label: Threads
+        name: threads
+        widget: string
+        required: false
+      - label: Instagram
+        name: instagram
+        widget: string
+        required: false
+      - label: Google Business Profile
+        name: google
+        widget: string
+        required: false
+      - label: Website hoặc hồ sơ khác cùng thực thể
+        name: other
+        widget: string
+        required: false
+    - label: Hồ sơ chính thức của chuyên viên (sameAs)
+      name: personSocial
+      widget: object
+      required: false
+      fields:
+      - label: Facebook
+        name: facebook
+        widget: string
+        required: false
+      - label: YouTube
+        name: youtube
+        widget: string
+        required: false
+      - label: TikTok
+        name: tiktok
+        widget: string
+        required: false
+      - label: Threads
+        name: threads
+        widget: string
+        required: false
+      - label: Instagram
+        name: instagram
+        widget: string
+        required: false
+      - label: Google Business Profile
+        name: google
+        widget: string
+        required: false
+      - label: Website hoặc hồ sơ khác cùng thực thể
+        name: other
+        widget: string
+        required: false

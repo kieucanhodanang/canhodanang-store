@@ -2,6 +2,7 @@
 import ListingMeta from '../../components/ListingMeta.astro';
 import ContentExtras from '../../components/ContentExtras.astro';
 import Base from '../../layouts/Base.astro';
+import { brand, person } from '../../utils/brand';
 import { canonicalPath } from '../../utils/structuredData';
 import { listingUrl } from '../../utils/listingUrl';
 import { getCollection, render } from 'astro:content';
@@ -80,6 +81,7 @@ const dateText = data.date instanceof Date && !Number.isNaN(data.date.getTime())
   ? data.date.toISOString() : undefined;
 const updatedText = data.updatedAt instanceof Date && !Number.isNaN(data.updatedAt.getTime())
   ? data.updatedAt.toISOString() : dateText;
+const author = data.articleAuthor === 'specialist' && person ? {id:person['@id'],name:brand.personName,url:'/gioi-thieu/#chuyen-vien'} : data.articleAuthor === 'editorial' ? {id:siteUrl+'/#organization',name:brand.name,url:'/gioi-thieu/'} : null;
 const schemaNodes = [
     {
       '@type': 'BlogPosting',
@@ -92,6 +94,7 @@ const schemaNodes = [
       ...(dateText ? { datePublished: dateText } : {}),
       ...(updatedText ? { dateModified: updatedText } : {}),
       publisher: { '@id': siteUrl + '/#organization' },
+      ...(author ? {author:{'@id':author.id}} : {}),
     },
     {
       '@type': 'BreadcrumbList',
@@ -117,7 +120,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
         <h1>{data.title}</h1>
         {dateText && <time datetime={dateText}>{new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(data.date)}</time>}
         <p class="lead">{description}</p>
-        <p style="font-size:13px;color:#526778">Đơn vị xuất bản: <a href="/gioi-thieu/">Căn Hộ Đà Nẵng</a>{updatedText && updatedText !== dateText && <> · Cập nhật: <time datetime={updatedText}>{new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(updatedText))}</time></>}</p>
+        <p style="font-size:13px;color:#526778">{author && <>Tác giả: <a href={author.url}>{author.name}</a> · </>}Đơn vị xuất bản: <a href="/gioi-thieu/">{brand.name}</a>{updatedText && updatedText !== dateText && <> · Cập nhật: <time datetime={updatedText}>{new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(updatedText))}</time></>}</p>
       </header>
       {data.image && <img class="cover" src={data.image} alt={data.imageAlt || data.title} loading="eager" decoding="async" />}
 

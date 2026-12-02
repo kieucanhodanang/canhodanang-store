@@ -248,6 +248,7 @@ const baiViet = defineCollection({
   schema: z.object({
     ...seoFields,
     date: z.coerce.date(),
+    articleAuthor: z.enum(['editorial','specialist']).nullish(),
     category: optionalText,
     project: optionalText,
     relatedProjects: z.array(z.string()).nullish(),

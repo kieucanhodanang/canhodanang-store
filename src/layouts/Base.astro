@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
 import homepage from '../data/homepage.json';
+import { brand, organization, person } from '../utils/brand';
 import optimizedAssets from '../data/optimized-assets.json';
 const optimizedLogo = (source, variant = 'logo') => optimizedAssets[source]?.[variant] || source;
 
@@ -79,26 +80,13 @@ const projectUrl = (id: string) => `/du-an/${encodeURIComponent(id)}/`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': organizationId,
-      name: 'Căn Hộ Đà Nẵng',
-      url: `${siteUrl}/`,
-      ...(brandLogo ? { logo: { '@type': 'ImageObject', url: new URL(brandLogo, siteUrl).href } } : {}),
-      email: 'batdongsandanang8888@gmail.com',
-      telephone: '+84869437415',
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: '+84869437415',
-        contactType: 'customer service',
-        availableLanguage: 'Vietnamese',
-      },
-    },
+    {...organization, ...(brandLogo ? { logo: { '@type': 'ImageObject', url: new URL(brandLogo, siteUrl).href } } : {})},
+    ...(person ? [person] : []),
     {
       '@type': 'WebSite',
       '@id': websiteId,
       url: `${siteUrl}/`,
-      name: 'Căn Hộ Đà Nẵng',
+      name: brand.name,
       inLanguage: 'vi-VN',
       publisher: { '@id': organizationId },
     },
@@ -238,10 +226,10 @@ const structuredData = {
         </section>
         <section class="footer-contact" aria-label="Thông tin liên hệ">
           <h2>THÔNG TIN LIÊN HỆ</h2>
-          <p class="footer-contact-name">CĂN HỘ ĐÀ NẴNG</p>
-          <p class="footer-mobile-owner">Mr. Kiều Nguyễn</p>
-          <p>Hotline: <a href="tel:0869437415">0869 437 415</a></p>
-          <p>Email: <a href="mailto:batdongsandanang8888@gmail.com">batdongsandanang8888@gmail.com</a></p>
+          <p class="footer-contact-name">{brand.name.toLocaleUpperCase("vi")}</p>
+          {brand.personName && <p class="footer-mobile-owner">{brand.personName}</p>}
+          {brand.phone && <p>Hotline: <a href={"tel:"+brand.phone}>{brand.phoneLabel}</a></p>}
+          {brand.email && <p>Email: <a href={"mailto:"+brand.email}>{brand.email}</a></p>}{brand.address && <p>{brand.address}</p>}
           <p><a href="/gioi-thieu/">Giới thiệu và phương pháp biên tập</a></p>
           <p class="footer-copyright">© {new Date().getFullYear()} canhodanang.store. Bảo lưu mọi quyền.</p>
         </section>
