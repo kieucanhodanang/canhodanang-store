@@ -815,3 +815,19 @@ footer a:hover {
 .markdown-table-scroll th,.markdown-table-scroll td{border:1px solid #d6e0e7;padding:9px 10px;vertical-align:top}
 .markdown-table-scroll th{background:#eef4f7;color:#153d61;font-weight:700;text-align:left}
 .markdown-table-scroll tbody tr:nth-child(even) td{background:#f8fafb}
+
+/* Markdown body links and the editor's limited text-color palette. */
+.article-body a[href], .cms-body a[href]{color:#17628e;text-decoration:underline;text-underline-offset:2px}
+.article-body a[href]:hover, .cms-body a[href]:hover{color:#12496b}
+.article-body .md-color-red, .cms-body .md-color-red{color:#b42318}
+.article-body .md-color-red a[href], .cms-body .md-color-red a[href]{color:inherit}
+.article-body .md-color-blue, .cms-body .md-color-blue{color:#17628e}
+.article-body .md-color-blue a[href], .cms-body .md-color-blue a[href]{color:inherit}
+.article-body .md-color-green, .cms-body .md-color-green{color:#176347}
+.article-body .md-color-green a[href], .cms-body .md-color-green a[href]{color:inherit}
+.article-body .md-color-orange, .cms-body .md-color-orange{color:#a54c0b}
+.article-body .md-color-orange a[href], .cms-body .md-color-orange a[href]{color:inherit}
+.article-body .md-color-purple, .cms-body .md-color-purple{color:#7041a1}
+.article-body .md-color-purple a[href], .cms-body .md-color-purple a[href]{color:inherit}
+.article-body .md-color-gray, .cms-body .md-color-gray{color:#475569}
+.article-body .md-color-gray a[href], .cms-body .md-color-gray a[href]{color:inherit}
