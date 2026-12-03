@@ -1,4 +1,5 @@
 ---
+articleAuthor: specialist
 title: "Bất Động Sản Đà Nẵng Sau Kỳ Họp Quốc Hội 2026: Cơ Hội Và Thách Thức"
 description: Quốc hội thông qua ba luật về đất đai, nhà ở, kinh doanh BĐS. Phân
   tích mốc áp dụng 2027–2028, cơ hội và rủi ro đầu tư tại Đà Nẵng cho người mua
