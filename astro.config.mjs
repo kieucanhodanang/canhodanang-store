@@ -75,8 +75,8 @@ function propertyWatermarks() {
           const oriented = await sharp(input).rotate().toBuffer({ resolveWithObject: true });
           const { width, height } = oriented.info;
           const pad = Math.max(1, Math.round(Math.min(width, height) * .03));
-          const markWidth = Math.max(1, Math.min(width - 2 * pad, Math.round(width * .18)));
-          const markHeight = Math.max(1, Math.min(height - 2 * pad, Math.round(height * .22)));
+          const markWidth = Math.max(1, Math.min(width - 2 * pad, Math.round(width * .12)));
+          const markHeight = Math.max(1, Math.min(height - 2 * pad, Math.round(height * (.22 * 2 / 3))));
           if (width < 16 || height < 16) { skipped++; return; }
           const mark = await sharp(logoFile).rotate().resize(markWidth, markHeight, { fit: 'inside' })
             .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
