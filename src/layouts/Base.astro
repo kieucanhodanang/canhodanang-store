@@ -185,6 +185,7 @@ const structuredData = {
           </details>
           <a href="/cho-thue/">Cho thuê</a>
           <a href="/nha-dat-tho-cu/">Nhà đất</a>
+          <a href="/gioi-thieu/" aria-current={pathname === '/gioi-thieu/' ? 'page' : undefined}>Giới thiệu</a>
           <a class="nav-contact" href="tel:0869437415">Liên hệ 0869 437 415</a>
         </nav>
       </div>
@@ -241,7 +242,7 @@ const structuredData = {
           {brand.personName && <p class="footer-mobile-owner">{brand.personName}</p>}
           {brand.phone && <p>Hotline: <a href={"tel:"+brand.phone}>{brand.phoneLabel}</a></p>}
           {brand.email && <p>Email: <a href={"mailto:"+brand.email}>{brand.email}</a></p>}{brand.address && <p>{brand.address}</p>}
-          <p><a href="/gioi-thieu/">Giới thiệu và phương pháp biên tập</a></p>
+          <p><a href="/gioi-thieu/">Giới thiệu</a> · <a href="/phuong-phap-thong-tin/">Phương pháp thông tin</a></p>
           <p class="footer-copyright">© {new Date().getFullYear()} canhodanang.store. Bảo lưu mọi quyền.</p>
         </section>
       </div>
@@ -529,7 +530,7 @@ const structuredData = {
         .site-main-nav > a, .site-main-nav > details { min-width:0; width:100%; box-sizing:border-box; }
         .site-main-nav > a, .site-main-nav > details > summary { display:flex; align-items:center; justify-content:center; text-align:center; min-height:58px; box-sizing:border-box; padding:10px 8px; font-size:16px; font-weight:700; line-height:1.35; border:1px solid #dfbd85; border-radius:8px; background:#986b31; }
         .site-main-nav > details > summary { gap:8px; }
-        .site-main-nav > .nav-contact { background:#845823; border-radius:8px; }
+        .site-main-nav > .nav-contact { grid-column:1/-1; background:#845823; border-radius:8px; }
         .site-main-nav > details[open] { grid-column:1/-1; }
         .site-main-nav > details[open] > summary { min-height:58px; }
         .site-main-nav > details[open] > .site-dropdown-panel { margin:8px 0 0; }
