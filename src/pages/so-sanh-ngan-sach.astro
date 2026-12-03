@@ -39,7 +39,7 @@ const rentBands = [
 const fmt = (n:number) => n.toLocaleString('vi-VN',{maximumFractionDigits:2});
 const summarize = (items:typeof priced) => {
   const areas=items.flatMap(x=>x.area===null?[]:[x.area]);
-  return {count:items.length,examples:items.slice(0,2),area:areas.length?(Math.min(...areas)===Math.max(...areas)?fmt(areas[0]):fmt(Math.min(...areas))+' – '+fmt(Math.max(...areas)))+' m²':''};
+  return {count:items.length,examples:items.slice(0,2),remaining:items.slice(2),area:areas.length?(Math.min(...areas)===Math.max(...areas)?fmt(areas[0]):fmt(Math.min(...areas))+' – '+fmt(Math.max(...areas)))+' m²':''};
 };
 const makeRows = (bands:typeof saleBands, transaction:string) => bands.map(band=>{
   const items=priced.filter(x=>x.transaction===transaction && x.value>=band.min && x.value<band.max);
@@ -49,7 +49,7 @@ const sections=[
   {id:'mua',heading:'So Sánh Mua Căn Hộ Và Nhà Đất Theo Ngân Sách',description:'Cùng một mức ngân sách, hãy so sánh diện tích, vị trí, pháp lý, công năng và tổng chi phí sở hữu. Nhà đất ở đây chỉ gồm sản phẩm thổ cư ngoài dự án; căn hộ có thể thuộc các dự án đang giới thiệu.',left:'Căn hộ đang bán',right:'Nhà đất đang bán',rows:makeRows(saleBands,'ban'),links:[{label:'Xem toàn bộ căn hộ đang bán',href:'/can-ho/'},{label:'Xem toàn bộ nhà đất đang bán',href:'/nha-dat-tho-cu/'}]},
   {id:'thue',heading:'So Sánh Giá Thuê Nhà Và Căn Hộ Theo Tháng',description:'So sánh cùng kỳ hạn thuê tháng; lưu ý tiền cọc, nội thất, phí quản lý, điện nước và mục đích sử dụng. Không gộp giá thuê ngày vào các mức giá tháng.',left:'Căn hộ thuê tháng',right:'Nhà đất thuê tháng',rows:makeRows(rentBands,'cho-thue'),links:[{label:'Xem toàn bộ bất động sản cho thuê',href:'/cho-thue/'}]},
 ];
-const examples = sections.flatMap(section=>section.rows.flatMap(row=>[...row.apartment.examples,...row.house.examples]));
+const examples = sections.flatMap(section=>section.rows.flatMap(row=>[...row.apartment.examples,...row.apartment.remaining,...row.house.examples,...row.house.remaining]));
 const collection = collectionSchema('/so-sanh-ngan-sach/',[{name:'So sánh theo ngân sách',href:'/so-sanh-ngan-sach/'}],examples.map(item=>({name:item.title,href:item.href})));
 const description='So sánh căn hộ, nhà đất và nhà cho thuê Đà Nẵng theo từng khoảng ngân sách, số lượng tin đăng, diện tích và sản phẩm thực tế trên website.';
 ---
@@ -70,10 +70,11 @@ const description='So sánh căn hộ, nhà đất và nhà cho thuê Đà Nẵn
               <h4>{option.name}</h4><strong class="budget-count">{option.stats.count} tin</strong>
               {option.stats.area && <p class="budget-area">Diện tích ghi nhận: {option.stats.area}</p>}
               {option.stats.examples.length > 0 ? <ul>{option.stats.examples.map(item => <li><a href={item.href}>{item.title}</a><strong>{item.price}</strong>{item.ward && <small>{item.ward}</small>}</li>)}</ul> : <p class="budget-empty">Chưa có tin phù hợp trong khoảng giá này.</p>}
+              {option.stats.remaining.length > 0 && <details class="budget-more"><summary><span class="budget-more-open">Xem tất cả {option.stats.count} tin</span><span class="budget-more-close">Thu gọn</span></summary><ul>{option.stats.remaining.map(item => <li><a href={item.href}>{item.title}</a><strong>{item.price}</strong>{item.ward && <small>{item.ward}</small>}</li>)}</ul></details>}
             </div>)}
           </div>
         </article>)}</div>
-        <p class="budget-method">Mỗi khoảng tính từ mức thấp đến dưới mức cao, không đếm trùng; số tin và diện tích lấy từ dữ liệu CMS lúc xuất bản. Mỗi nhóm hiển thị tối đa hai tin có giá thấp nhất, không phải xếp hạng chất lượng. Khoảng diện tích chỉ tính tin có diện tích số.</p>
+        <p class="budget-method">Mỗi khoảng tính từ mức thấp đến dưới mức cao, không đếm trùng; số tin và diện tích lấy từ dữ liệu CMS lúc xuất bản. Mỗi nhóm hiển thị trước hai tin có giá thấp nhất; chọn Xem tất cả để mở rộng danh sách. Thứ tự giá không phải xếp hạng chất lượng. Khoảng diện tích chỉ tính tin có diện tích số.</p>
         <div class="budget-links">{section.links.map(link => <a href={link.href}>{link.label} →</a>)}</div>
       </section>)}
       <section class="budget-section"><h2>Cần Kiểm Tra Gì Trước Khi Chọn Bất Động Sản?</h2><p>So sánh vị trí, công năng, diện tích sử dụng, giấy tờ và các khoản chi phí phát sinh. Khi mua, kiểm tra hồ sơ pháp lý, quy hoạch và điều kiện giao dịch của từng sản phẩm. Khi thuê, xác nhận tiền cọc, kỳ hạn và điều khoản bàn giao. Xem thêm <a href="/du-an/">thông tin dự án</a> và <a href="/tin-tuc/">kiến thức bất động sản</a>.</p></section>
@@ -97,6 +98,7 @@ const description='So sánh căn hộ, nhà đất và nhà cho thuê Đà Nẵn
     .budget-area,.budget-empty,.budget-option small{font-size:12px;color:#627688;line-height:1.5;margin:4px 0}
     .budget-option ul{list-style:none;padding:0;margin:7px 0 0}.budget-option li{display:grid;gap:3px;padding:8px 0;border-top:1px solid #edf1f5}
     .budget-option li a{font-size:13px;line-height:1.45;font-weight:600;text-decoration:none;overflow-wrap:break-word}.budget-option li strong{font-size:14px;color:#b52424}
+    .budget-more{margin-top:8px}.budget-more summary{cursor:pointer;color:#185d8c;font-weight:650;font-size:13px;line-height:1.5;padding:9px 6px;border:1px solid #c6d6e3;border-radius:7px;background:#f4f7fa;text-align:center;list-style:none}.budget-more summary::-webkit-details-marker{display:none}.budget-more summary:focus-visible{outline:2px solid #185d8c;outline-offset:2px}.budget-more-close,.budget-more[open] .budget-more-open{display:none}.budget-more[open] .budget-more-close{display:inline}.budget-more[open]{display:flex;flex-direction:column}.budget-more[open] summary{order:1;margin-top:8px}
     .budget-section .budget-method{font-size:13px;margin-top:12px}
     @media(max-width:850px){.budget-rows{grid-template-columns:1fr}}
     @media(max-width:600px){.budget-wrap{padding:0 10px}.budget-option{padding:9px}.budget-band h3{font-size:16px}.budget-intro,.budget-section>p{font-size:14px}.budget-page{padding-top:20px}}
