@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: "Mặt Bằng Sun Saphia Đà Nẵng: Vị Trí Dự Án, Layout Căn Hộ Và Thiết Kế Chi Tiết"
 description: Khám phá vị trí Sun Saphia Đà Nẵng, mặt bằng tổng thể, layout căn
   hộ và thiết kế các tầng. Cập nhật sơ đồ mặt bằng, hướng nhìn và thông tin dự
