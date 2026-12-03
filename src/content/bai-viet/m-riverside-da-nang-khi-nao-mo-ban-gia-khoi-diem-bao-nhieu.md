@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: M Riverside Đà Nẵng Khi Nào Mở Bán? Giá Khởi Điểm Bao Nhiêu?
 description: Cập nhật lịch mở bán M Riverside Đà Nẵng, giá căn hộ từ 2,7 tỷ
   đồng, chính sách chiết khấu và thông tin booking mới nhất tháng 11/2026.
