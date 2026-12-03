@@ -120,7 +120,7 @@ const regionSeoDescription = region ? regionSeoMetadata[region.slug]?.descriptio
 const isAvailable = data.listingStatus === 'available';
 const isRent = data.transaction === 'cho-thue' || data.transaction === 'cho-thue-ngay';
 const statusLabel = isAvailable
-  ? (isRent ? 'Đang cho thuê' : 'Đang bán')
+  ? (isRent ? 'Đang trống' : 'Đang bán')
   : data.listingStatus === 'reserved'
     ? 'Đã nhận cọc'
     : data.listingStatus === 'paused'
