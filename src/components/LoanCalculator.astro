@@ -6,7 +6,7 @@ interface Props {
 }
 const {priceMillion,config,inline=false}=Astro.props;
 const clamp=(v:number|null|undefined,d:number,min:number,max:number)=>typeof v==='number'&&Number.isFinite(v)?Math.min(max,Math.max(min,v)):d;
-const maxRatio=clamp(config?.maxRatio,70,10,100);
+const maxRatio=clamp(config?.maxRatio,100,10,100);
 const years=clamp(config?.years,35,1,35);
 const price=clamp(priceMillion ?? config?.priceMillion,0,0,1000000);
 ---
@@ -15,12 +15,13 @@ const price=clamp(priceMillion ?? config?.priceMillion,0,0,1000000);
   <p>{config?.bank ? 'Ngân hàng tham khảo: '+config.bank : 'Mô phỏng phương án tài chính; không phải báo giá tín dụng.'}</p>
   <div class="loan-inputs">
     <label>Giá bất động sản (triệu đồng)<input data-field="price" type="number" min="0" max="1000000" step="0.01" value={price || ''} placeholder="Ví dụ: 6640" inputmode="decimal"/></label>
-    <label>Tỷ lệ vay (%)<input data-field="ratio" type="number" min="0" max={maxRatio} step="1" value={Math.min(maxRatio,clamp(config?.ratio,70,0,100))}/></label>
+    <label>Tỷ lệ vay (%) — tối đa {maxRatio}%<input data-field="ratio" type="number" min="0" max={maxRatio} step="1" value={Math.min(maxRatio,clamp(config?.ratio,70,0,100))}/></label>
     <label>Thời hạn vay (năm)<input data-field="years" type="number" min="1" max="35" step="1" value={years}/></label>
     <label>Ân hạn gốc (tháng)<input data-field="grace" type="number" min="0" max={years*12-1} step="1" value={clamp(config?.grace,0,0,years*12-1)}/></label>
     <label>Hỗ trợ lãi 0% (tháng)<input data-field="support" type="number" min="0" max={years*12} step="1" value={clamp(config?.support,0,0,years*12)}/></label>
     <label>Lãi suất sau hỗ trợ (%/năm)<input data-field="rate" type="number" min="0" max="100" step="0.01" value={clamp(config?.rate,12,0,100)}/></label>
   </div>
+  <p data-loan-ratio-error role="status" hidden style="color:#b42318;font-size:14px">Tỷ lệ vay phải nằm trong khoảng 0–{maxRatio}%.</p>
   <div class="loan-results" aria-live="polite">
     <div>Vốn tự có<strong data-result="equity">—</strong></div>
     <div>Tiền vay<strong data-result="loan">—</strong></div>
@@ -57,7 +58,15 @@ const price=clamp(priceMillion ?? config?.priceMillion,0,0,1000000);
         const grace=Math.min(months-1,Math.round(value('grace')));
         const support=Math.min(months,Math.round(value('support')));
         const price=Math.min(1000000,value('price'));
-        const ratio=Math.min(Number(fields('ratio').max),value('ratio'));
+        const ratioField=fields('ratio');
+        const ratio=Number(ratioField.value);
+        const invalidRatio=ratioField.value.trim()==='' || !Number.isFinite(ratio) || ratio<0 || ratio>Number(ratioField.max);
+        const warning=root.querySelector<HTMLElement>('[data-loan-ratio-error]');
+        if(warning)warning.hidden=!invalidRatio;
+        if(invalidRatio){
+          root.querySelectorAll('[data-result]').forEach(out=>out.textContent='—');
+          return;
+        }
         const loan=price*ratio/100;
         const principal=loan/(months-grace);
         const rate=Math.min(100,value('rate'))/1200;
