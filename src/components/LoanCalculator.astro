@@ -1,0 +1,76 @@
+---
+interface Props {
+  priceMillion?: number | null;
+  config?: { title?: string|null; bank?: string|null; priceMillion?: number|null; ratio?: number|null; maxRatio?: number|null; years?: number|null; grace?: number|null; support?: number|null; rate?: number|null } | null;
+  inline?: boolean;
+}
+const {priceMillion,config,inline=false}=Astro.props;
+const clamp=(v:number|null|undefined,d:number,min:number,max:number)=>typeof v==='number'&&Number.isFinite(v)?Math.min(max,Math.max(min,v)):d;
+const maxRatio=clamp(config?.maxRatio,70,10,100);
+const years=clamp(config?.years,35,1,35);
+const price=clamp(priceMillion ?? config?.priceMillion,0,0,1000000);
+---
+<div class="loan-calculator" data-loan-calculator data-inline={inline?'true':'false'} hidden={inline}>
+  <h2>{config?.title || 'Tính khoản vay mua bất động sản'}</h2>
+  <p>{config?.bank ? 'Ngân hàng tham khảo: '+config.bank : 'Mô phỏng phương án tài chính; không phải báo giá tín dụng.'}</p>
+  <div class="loan-inputs">
+    <label>Giá bất động sản (triệu đồng)<input data-field="price" type="number" min="0" max="1000000" step="0.01" value={price || ''} placeholder="Ví dụ: 6640" inputmode="decimal"/></label>
+    <label>Tỷ lệ vay (%)<input data-field="ratio" type="number" min="0" max={maxRatio} step="1" value={Math.min(maxRatio,clamp(config?.ratio,70,0,100))}/></label>
+    <label>Thời hạn vay (năm)<input data-field="years" type="number" min="1" max="35" step="1" value={years}/></label>
+    <label>Ân hạn gốc (tháng)<input data-field="grace" type="number" min="0" max={years*12-1} step="1" value={clamp(config?.grace,0,0,years*12-1)}/></label>
+    <label>Hỗ trợ lãi 0% (tháng)<input data-field="support" type="number" min="0" max={years*12} step="1" value={clamp(config?.support,0,0,years*12)}/></label>
+    <label>Lãi suất sau hỗ trợ (%/năm)<input data-field="rate" type="number" min="0" max="100" step="0.01" value={clamp(config?.rate,12,0,100)}/></label>
+  </div>
+  <div class="loan-results" aria-live="polite">
+    <div>Vốn tự có<strong data-result="equity">—</strong></div>
+    <div>Tiền vay<strong data-result="loan">—</strong></div>
+    <div>Gốc mỗi tháng sau ân hạn<strong data-result="principal">—</strong></div>
+    <div>Lãi kỳ đầu sau hỗ trợ<strong data-result="interest">—</strong></div>
+    <div class="loan-total">Gốc và lãi kỳ đầu sau cả hai ưu đãi<strong data-result="total">—</strong></div>
+  </div>
+  <p class="loan-note">Ước tính theo gốc trả đều, dư nợ giảm dần, giải ngân một lần. Giả định lãi suất nhập giữ nguyên sau hỗ trợ; chưa gồm phí, thuế, bảo hiểm hoặc lãi suất cố định trung gian. Các đợt giải ngân thực tế cần tính riêng.</p>
+  <a class="loan-cta" href="https://zalo.me/0869437415" target="_blank" rel="noopener noreferrer">Nhận tư vấn phương án vay vốn</a>
+</div>
+<style>
+.loan-calculator{box-sizing:border-box;border:1px solid #d8e1e8;border-radius:14px;padding:clamp(14px,3vw,26px);margin:24px auto;background:#f8fafc;color:#202a36;max-width:1100px;text-align:left}.loan-calculator[hidden]{display:none}.loan-calculator h2{margin:0 0 8px;font-size:clamp(20px,3vw,26px)}.loan-inputs,.loan-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.loan-inputs label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;min-width:0}.loan-inputs input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #aab7c3;border-radius:8px;padding:10px;font-size:16px;background:white;color:#202a36}.loan-results>div{padding:12px;background:white;border-radius:8px;font-size:13px;overflow-wrap:anywhere}.loan-results strong{display:block;font-size:18px;color:#176c87;margin-top:5px}.loan-total{grid-column:1/-1}.loan-total strong{font-size:25px;color:#b42318}.loan-note{font-size:13px;line-height:1.55}.loan-cta{display:inline-block;background:#b45309;color:#fff!important;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700}@media(max-width:400px){.loan-inputs{grid-template-columns:1fr}}
+</style>
+<script>
+  function initLoans(){
+    document.querySelectorAll<HTMLElement>('[data-loan-calculator]').forEach(root=>{
+      if(root.dataset.ready)return;
+      if(root.dataset.inline==='true'){
+        const body=document.querySelector('.article-body');
+        const marker='[loan-calculator]';
+        const paragraph=Array.from(body?.querySelectorAll('p')??[]).find(p=>p.textContent?.trim()===marker&&!p.closest('pre,code'));
+        if(paragraph)paragraph.replaceWith(root);
+        root.hidden=false;
+      }
+      root.dataset.ready='true';
+      const fields=(key:string)=>root.querySelector<HTMLInputElement>('[data-field="'+key+'"]')!;
+      const value=(key:string)=>Math.max(0,Number(fields(key).value)||0);
+      const format=(n:number)=>new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(n)+' triệu đ';
+      const update=()=>{
+        const years=Math.min(35,Math.max(1,Math.round(value('years'))));
+        const months=years*12;
+        fields('grace').max=String(months-1);
+        fields('support').max=String(months);
+        const grace=Math.min(months-1,Math.round(value('grace')));
+        const support=Math.min(months,Math.round(value('support')));
+        const price=Math.min(1000000,value('price'));
+        const ratio=Math.min(Number(fields('ratio').max),value('ratio'));
+        const loan=price*ratio/100;
+        const principal=loan/(months-grace);
+        const rate=Math.min(100,value('rate'))/1200;
+        const interest=support<months?Math.max(0,loan-principal*Math.max(0,support-grace))*rate:0;
+        const first=Math.max(grace,support);
+        const total=first<months?principal+Math.max(0,loan-principal*Math.max(0,first-grace))*rate:0;
+        const results={equity:price-loan,loan,principal,interest,total};
+        for(const [key,v] of Object.entries(results)){const out=root.querySelector('[data-result="'+key+'"]');if(out)out.textContent=price>0?format(v):'—';}
+      };
+      root.addEventListener('input',update);
+      update();
+    });
+  }
+  initLoans();
+  document.addEventListener('astro:page-load',initLoans);
+</script>

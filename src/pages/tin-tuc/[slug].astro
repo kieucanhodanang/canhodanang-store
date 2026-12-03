@@ -1,5 +1,6 @@
 ---
 import ListingMeta from '../../components/ListingMeta.astro';
+import LoanCalculator from '../../components/LoanCalculator.astro';
 import ContentExtras from '../../components/ContentExtras.astro';
 import Base from '../../layouts/Base.astro';
 import { brand, person } from '../../utils/brand';
@@ -161,6 +162,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
           </section>)}
         </div> : <Content />}
       </div>
+      {data.loanCalculator?.enabled && <LoanCalculator config={data.loanCalculator} inline={true} />}
       <ContentExtras faq={data.faq} videoUrl={data.contentVideoUrl} />
       <!-- CMS shortcode: place [[FORM_TU_VAN]] on its own line in article Markdown. -->
       <template id="news-lead-template">

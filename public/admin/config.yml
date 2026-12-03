@@ -30,6 +30,24 @@ collections:
   view_groups: &listingTransactionGroups
   - { label: Hình thức giao dịch, field: transaction }
   fields:
+  - &loanCalculator
+    label: Công cụ tính khoản vay
+    name: loanCalculator
+    widget: object
+    required: false
+    collapsed: true
+    hint: 'Bài viết: đặt [loan-calculator] trên dòng riêng để chèn công cụ; nếu không có mã, công cụ nằm cuối nội dung. Giá nhập theo triệu đồng.'
+    fields:
+    - { label: Hiển thị công cụ, name: enabled, widget: boolean, default: false, required: false }
+    - { label: Tiêu đề công cụ, name: title, widget: string, required: false }
+    - { label: Ngân hàng tham khảo, name: bank, widget: string, required: false }
+    - { label: Giá mặc định (triệu đồng), name: priceMillion, widget: number, value_type: float, min: 0, required: false }
+    - { label: Tỷ lệ vay mặc định (%), name: ratio, widget: number, value_type: int, min: 0, max: 100, required: false }
+    - { label: Tỷ lệ vay tối đa (%), name: maxRatio, widget: number, value_type: int, min: 10, max: 100, required: false }
+    - { label: Thời hạn vay (năm), name: years, widget: number, value_type: int, min: 1, max: 35, required: false }
+    - { label: Ân hạn gốc (tháng), name: grace, widget: number, value_type: int, min: 0, max: 419, required: false }
+    - { label: Hỗ trợ lãi suất 0% (tháng), name: support, widget: number, value_type: int, min: 0, max: 420, required: false }
+    - { label: Lãi suất sau ưu đãi (%/năm), name: rate, widget: number, value_type: float, min: 0, max: 100, required: false }
   - &id002
     label: Tiêu đề bài đăng
     name: title
@@ -474,6 +492,7 @@ collections:
   slug: '{{fields.slug}}'
   identifier_field: title
   fields:
+  - *loanCalculator
   - *id002
   - label: Từ khóa SEO chính
     name: focusKeyword
@@ -988,6 +1007,7 @@ collections:
   view_filters: *listingTransactionFilters
   view_groups: *listingTransactionGroups
   fields:
+  - *loanCalculator
   - *id002
   - *id003
   - *id004
@@ -1165,6 +1185,7 @@ collections:
   slug: '{{slug}}'
   identifier_field: title
   fields:
+  - *loanCalculator
   - label: Tác giả bài viết
     name: articleAuthor
     widget: select

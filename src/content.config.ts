@@ -14,6 +14,18 @@ const confirmedDate = z.preprocess(value => value === '' ? null : value, z.coerc
 const optionalDate = z.coerce.date().nullish();
 
 const seoFields = {
+  loanCalculator: z.object({
+    enabled: z.boolean().optional(),
+    title: optionalText,
+    bank: optionalText,
+    priceMillion: optionalDecimal,
+    ratio: optionalDecimal,
+    maxRatio: optionalDecimal,
+    years: optionalDecimal,
+    grace: optionalDecimal,
+    support: optionalDecimal,
+    rate: optionalDecimal,
+  }).nullish(),
   title: z.string(),
   description: z.string(),
   seoTitle: optionalText,
