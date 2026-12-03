@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: "Vinhomes Hải Vân Bay Tháng 11/2026: Tiến Độ 3 Phân Khu Và 3.945 Căn Đủ
   Điều Kiện Bán"
 description: "Tiến độ Vinhomes Hải Vân Bay tháng 11/2026: cập nhật Bạch Vân,
