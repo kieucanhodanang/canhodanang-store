@@ -19,7 +19,8 @@ const priced = active.flatMap(({entry,kind}) => {
   if (!offer || typeof d.priceValue !== 'number') return [];
   return [{kind, transaction:d.transaction, href, title:d.title, value:d.priceValue,
     price:formatListingPrice(d.price,d.transaction,d.priceValue), ward:d.ward || '',
-    area:d.areaValue && d.areaValue > 0 ? d.areaValue : null}];
+    area:d.areaValue && d.areaValue > 0 ? d.areaValue : null,
+    bedrooms:('propertyType' in d && d.propertyType==='dat-tho-cu') ? null : typeof d.bedrooms==='number' && d.bedrooms>=0 ? d.bedrooms : null}];
 }).sort((a,b)=>a.value-b.value || a.title.localeCompare(b.title,'vi'));
 const saleBands = [
   {label:'Dưới 2 tỷ',min:0,max:2000},
@@ -69,8 +70,8 @@ const description='So sánh căn hộ, nhà đất và nhà cho thuê Đà Nẵn
             {[{name:section.left,stats:row.apartment},{name:section.right,stats:row.house}].map(option => <div class="budget-option">
               <h4>{option.name}</h4><strong class="budget-count">{option.stats.count} tin</strong>
               {option.stats.area && <p class="budget-area">Diện tích ghi nhận: {option.stats.area}</p>}
-              {option.stats.examples.length > 0 ? <ul>{option.stats.examples.map(item => <li><a href={item.href}>{item.title}</a><strong>{item.price}</strong>{item.ward && <small>{item.ward}</small>}</li>)}</ul> : <p class="budget-empty">Chưa có tin phù hợp trong khoảng giá này.</p>}
-              {option.stats.remaining.length > 0 && <details class="budget-more"><summary><span class="budget-more-open">Xem tất cả {option.stats.count} tin</span><span class="budget-more-close">Thu gọn</span></summary><ul>{option.stats.remaining.map(item => <li><a href={item.href}>{item.title}</a><strong>{item.price}</strong>{item.ward && <small>{item.ward}</small>}</li>)}</ul></details>}
+              {option.stats.examples.length > 0 ? <ul>{option.stats.examples.map(item => <li><a href={item.href}>{item.title}</a><div class="budget-meta"><strong>{item.price}</strong>{item.area !== null && <span>{fmt(item.area)} m²</span>}{item.bedrooms !== null && <span>{item.bedrooms===0?'Studio':item.bedrooms+' PN'}</span>}</div>{item.ward && <small>{item.ward}</small>}</li>)}</ul> : <p class="budget-empty">Chưa có tin phù hợp trong khoảng giá này.</p>}
+              {option.stats.remaining.length > 0 && <details class="budget-more"><summary><span class="budget-more-open">Xem tất cả {option.stats.count} tin</span><span class="budget-more-close">Thu gọn</span></summary><ul>{option.stats.remaining.map(item => <li><a href={item.href}>{item.title}</a><div class="budget-meta"><strong>{item.price}</strong>{item.area !== null && <span>{fmt(item.area)} m²</span>}{item.bedrooms !== null && <span>{item.bedrooms===0?'Studio':item.bedrooms+' PN'}</span>}</div>{item.ward && <small>{item.ward}</small>}</li>)}</ul></details>}
             </div>)}
           </div>
         </article>)}</div>
@@ -97,10 +98,11 @@ const description='So sánh căn hộ, nhà đất và nhà cho thuê Đà Nẵn
     .budget-option h4{font-size:14px;margin:0 0 5px}.budget-count{font-size:19px;color:#193b59}
     .budget-area,.budget-empty,.budget-option small{font-size:12px;color:#627688;line-height:1.5;margin:4px 0}
     .budget-option ul{list-style:none;padding:0;margin:7px 0 0}.budget-option li{display:grid;gap:3px;padding:8px 0;border-top:1px solid #edf1f5}
-    .budget-option li a{font-size:13px;line-height:1.45;font-weight:600;text-decoration:none;overflow-wrap:break-word}.budget-option li strong{font-size:14px;color:#b52424}
+    .budget-option li a{font-size:13px;line-height:1.45;font-weight:600;text-decoration:none;overflow-wrap:break-word}.budget-option li strong{font-size:13px;color:#b52424}.budget-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px;line-height:1.4;font-size:12px;color:#526778}.budget-meta>span{white-space:nowrap}.budget-meta>span:before{content:'·';margin-right:6px;color:#8594a0}.budget-meta>strong{white-space:nowrap}.budget-meta>span,.budget-meta>strong{font-variant-numeric:tabular-nums}
     .budget-more{margin-top:8px}.budget-more summary{cursor:pointer;color:#185d8c;font-weight:650;font-size:13px;line-height:1.5;padding:9px 6px;border:1px solid #c6d6e3;border-radius:7px;background:#f4f7fa;text-align:center;list-style:none}.budget-more summary::-webkit-details-marker{display:none}.budget-more summary:focus-visible{outline:2px solid #185d8c;outline-offset:2px}.budget-more-close,.budget-more[open] .budget-more-open{display:none}.budget-more[open] .budget-more-close{display:inline}.budget-more[open]{display:flex;flex-direction:column}.budget-more[open] summary{order:1;margin-top:8px}
     .budget-section .budget-method{font-size:13px;margin-top:12px}
     @media(max-width:850px){.budget-rows{grid-template-columns:1fr}}
+    @media(max-width:420px){.budget-meta{font-size:11px;gap:2px 4px}.budget-meta>span:before{margin-right:3px}.budget-meta>strong{font-size:12px}}
     @media(max-width:600px){.budget-wrap{padding:0 10px}.budget-option{padding:9px}.budget-band h3{font-size:16px}.budget-intro,.budget-section>p{font-size:14px}.budget-page{padding-top:20px}}
   </style>
 </Base>
