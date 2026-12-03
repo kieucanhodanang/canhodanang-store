@@ -6,15 +6,58 @@ const url=canonicalPath('/gioi-thieu/');
 const schemaPage={'@type':'AboutPage',about:[{'@id':'https://canhodanang.store/#organization'},...(person?[{'@id':person['@id']}]:[])],breadcrumb:{'@id':url+'#breadcrumb'}};
 const schemaNodes=[{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Trang chủ',item:'https://canhodanang.store/'},{'@type':'ListItem',position:2,name:'Giới thiệu',item:url}]}];
 ---
-<Base title="Giới Thiệu Căn Hộ Đà Nẵng – Phương Pháp Biên Tập" description="Thông tin đơn vị xuất bản, phương pháp thống kê giá chào và cách liên hệ Căn Hộ Đà Nẵng." schemaPage={schemaPage} schemaNodes={schemaNodes}>
-<main class="about"><nav aria-label="Đường dẫn"><a href="/">Trang chủ</a> / Giới thiệu</nav>
-<h1>Giới Thiệu {brand.name}</h1>
-<p>{brand.name} là website giới thiệu căn hộ, nhà đất, bất động sản cho thuê và thông tin dự án tại Đà Nẵng.{brand.founded && <> Năm thành lập: {brand.founded}.</>}</p>
-{brandLinks.length>0 && <section><h2>Kênh chính thức</h2><ul>{brandLinks.map(link=><li><a href={link.url} rel="noopener noreferrer">{link.label}</a></li>)}</ul></section>}
-{person && <section id="chuyen-vien"><h2>Chuyên viên tư vấn: {brand.personName}</h2>{brand.personImage && <img src={brand.personImage} alt={brand.personName} width="180" style="max-width:100%;height:auto" loading="lazy"/>}{brand.jobTitle && <p>{brand.jobTitle}</p>}{brand.bio && <p style="white-space:pre-line">{brand.bio}</p>}{brand.experience && <p>Kinh nghiệm: {brand.experience} năm</p>}{brand.credential && <p>Chứng chỉ hành nghề: {brand.credential}</p>}{personLinks.length>0 && <ul>{personLinks.map(link=><li><a href={link.url} rel="noopener noreferrer">{link.label}</a></li>)}</ul>}</section>}
-<h2>Phương pháp biên tập</h2><p>Thông tin sản phẩm được trình bày theo dữ liệu tin đăng, tài liệu dự án và thông tin cung cấp trong quá trình tư vấn. Các mốc bàn giao chưa hoàn thành được ghi là dự kiến; giá chào không phải giá giao dịch đã xác nhận.</p>
-<h2>Phương pháp thống kê giá</h2><p>Thống kê khu vực và trang so sánh ngân sách sử dụng các tin công khai còn giao dịch trên website tại thời điểm xuất bản. Khoảng giá chỉ tính tin có giá số hợp lệ khớp giá hiển thị. Trung vị khu vực là giá ở giữa dãy giá sắp xếp (hoặc trung bình hai giá giữa), chỉ hiện khi có ít nhất năm tin hợp lệ trong cùng nhóm. Giá thuê ngày và thuê tháng được tách riêng. Mẫu tin trên website không đại diện cho toàn thị trường và có thể bao gồm nhiều sản phẩm trong cùng dự án.</p>
-<p>Dữ liệu khảo sát bên ngoài, nếu có, được trình bày riêng theo thời điểm, khu vực, số mẫu và nguồn. <a href="/so-sanh-ngan-sach/">Xem so sánh theo ngân sách</a>.</p>
-<h2>Liên hệ và góp ý thông tin</h2><p>Để góp ý, yêu cầu sửa thông tin hoặc nhận tư vấn, liên hệ {brand.phone && <a href={"tel:"+brand.phone}>{brand.phoneLabel}</a>}{brand.zalo && <> · <a href={brand.zalo}>Zalo</a></>}{brand.email && <> · <a href={"mailto:"+brand.email}>{brand.email}</a></>}.{brand.address && <> Địa chỉ: {brand.address}.</>} Vui lòng cung cấp đường dẫn bài viết và thông tin cần sửa.</p>
-</main><style>.about{max-width:920px;margin:0 auto;padding:32px 20px 60px;line-height:1.8}.about h1{font-size:clamp(26px,4vw,38px);line-height:1.3}.about h2{font-size:23px;margin-top:26px}.about a{color:#185d8c;overflow-wrap:anywhere}.about nav{font-size:14px;color:#526778}</style>
+<Base title="Giới Thiệu Căn Hộ Đà Nẵng | Kiều Nguyễn – Tư Vấn Bất Động Sản" description="Tìm hiểu Căn Hộ Đà Nẵng, chuyên viên Kiều Nguyễn và dịch vụ tư vấn mua bán, cho thuê căn hộ, nhà đất, dự án tại Đà Nẵng." schemaPage={schemaPage} schemaNodes={schemaNodes}>
+<div class="about">
+  <nav aria-label="Đường dẫn"><a href="/">Trang chủ</a> / Giới thiệu</nav>
+  <section class="about-hero">
+    <span class="about-kicker">CANHODANANG.STORE</span>
+    <h1>Giới Thiệu {brand.name}</h1>
+    <p class="about-tagline">Đồng hành cùng bạn tìm kiếm bất động sản phù hợp tại Đà Nẵng.</p>
+    <p>{brand.name} là thương hiệu tư vấn và môi giới bất động sản tại Đà Nẵng{brand.founded ? ' được xây dựng từ năm '+brand.founded : ''}. Chúng tôi phát triển Canhodanang.store để khách hàng dễ dàng tìm kiếm căn hộ, nhà đất, bất động sản cho thuê và các dự án phù hợp với nhu cầu ở thực, kinh doanh hoặc đầu tư.</p>
+    <p>Chúng tôi mong muốn mỗi khách hàng không chỉ tìm được một bất động sản ưng ý mà còn hiểu rõ vị trí, giá trị và những lựa chọn của mình trước khi quyết định.</p>
+    <div class="about-actions">{brand.phone && <a class="about-primary" href={'tel:'+brand.phone}>Gọi tư vấn {brand.phoneLabel}</a>}{brand.zalo && <a class="about-secondary" href={brand.zalo}>Nhắn Zalo</a>}</div>
+  </section>
+  <section class="about-section">
+    <h2>Chúng Tôi Có Thể Hỗ Trợ Bạn Những Gì?</h2>
+    <div class="about-services">
+      {[
+        {title:'Mua bán căn hộ',text:'Tìm căn hộ phù hợp ngân sách, nhu cầu sinh sống và đầu tư tại các khu vực của Đà Nẵng.',href:'/can-ho/'},
+        {title:'Mua bán nhà đất',text:'Tìm hiểu nhà ở, đất thổ cư, vị trí, công năng và giá chào bán theo từng khu vực.',href:'/nha-dat-tho-cu/'},
+        {title:'Bất động sản cho thuê',text:'Tìm căn hộ, nhà nguyên căn và mặt bằng phù hợp với nhu cầu thuê để ở hoặc kinh doanh.',href:'/cho-thue/'},
+        {title:'Tư vấn dự án',text:'Khám phá vị trí, mặt bằng, tiến độ, tiện ích và chính sách bán hàng của các dự án.',href:'/du-an/'}
+      ].map(s=><a class="about-service" href={s.href}><h3>{s.title}</h3><p>{s.text}</p><span>Khám phá →</span></a>)}
+    </div>
+  </section>
+  {person && <section class="about-section about-profile" id="chuyen-vien">
+    {brand.personImage && <div class="about-portrait"><img src={brand.personImage} alt={brand.personName+' – chuyên viên bất động sản Đà Nẵng'} width="360" height="440" loading="lazy" decoding="async"/></div>}
+    <div class="about-profile-copy"><span class="about-kicker">CHUYÊN VIÊN TƯ VẤN</span><h2>{brand.personName}</h2><p class="about-role">{brand.jobTitle || 'Chuyên viên tư vấn bất động sản Đà Nẵng'}</p>
+      {brand.experience && <p class="about-experience">{brand.experience} năm kinh nghiệm</p>}
+      {brand.bio ? <div class="about-bio">{brand.bio.split(/\n\s*\n/).filter(Boolean).map(p=><p>{p}</p>)}</div> : <p>Đồng hành cùng khách hàng tìm hiểu thị trường và lựa chọn bất động sản phù hợp tại Đà Nẵng.</p>}
+      {brand.credential && <p class="about-credential">Thông tin chuyên môn: {brand.credential}</p>}
+      {personLinks.length>0 && <div class="about-social" aria-label="Kết nối với chuyên viên">{personLinks.map(link=><a href={link.url} rel="noopener noreferrer">{link.label==='Hồ sơ khác'?'Hồ sơ chuyên viên':link.label}</a>)}</div>}
+    </div>
+  </section>}
+  <section class="about-section">
+    <h2>Giá Trị Chúng Tôi Hướng Đến</h2>
+    <div class="about-values">
+      <div><h3>Minh bạch thông tin</h3><p>Cung cấp thông tin rõ ràng về giá chào, vị trí và đặc điểm bất động sản; cùng khách hàng tìm hiểu những vấn đề cần xác nhận trước giao dịch.</p></div>
+      <div><h3>Tận tâm tư vấn</h3><p>Lắng nghe nhu cầu, ngân sách và mục tiêu của từng khách hàng để cùng tìm ra lựa chọn phù hợp.</p></div>
+      <div><h3>Đồng hành lâu dài</h3><p>Hỗ trợ khách hàng trong quá trình tìm kiếm, xem thực tế, trao đổi và chuẩn bị các bước giao dịch.</p></div>
+    </div>
+  </section>
+  <section class="about-section about-contact">
+    <h2>Kết Nối Với {brand.name}</h2>
+    <p>Đang tìm một căn hộ để ở, một ngôi nhà phù hợp hay cơ hội đầu tư tại Đà Nẵng? Hãy chia sẻ nhu cầu của bạn để chúng tôi hỗ trợ.</p>
+    {brand.phone && <p>Hotline: <a href={'tel:'+brand.phone}>{brand.phoneLabel}</a></p>}
+    {brand.email && <p>Email: <a href={'mailto:'+brand.email}>{brand.email}</a></p>}
+    {brand.address && <p>Địa chỉ: {brand.address}</p>}
+    <div class="about-actions">{brand.phone && <a class="about-primary" href={'tel:'+brand.phone}>Liên hệ tư vấn</a>}{brand.zalo && <a class="about-secondary" href={brand.zalo}>Trao đổi qua Zalo</a>}</div>
+    {brandLinks.length>0 && <div class="about-social" aria-label="Kênh chính thức">{brandLinks.map(link=><a href={link.url} rel="noopener noreferrer">{link.label==='Google Business Profile'?'Google Maps':link.label}</a>)}</div>}
+  </section>
+  <p class="about-note"><a href="/phuong-phap-thong-tin/">Tìm hiểu cách chúng tôi cập nhật thông tin và thống kê giá</a></p>
+</div>
+<style>
+.about{max-width:1120px;margin:0 auto;padding:30px 20px 64px;color:#19354b;line-height:1.75}.about nav{font-size:13px;margin-bottom:18px;color:#526778}.about a{color:#185d8c;overflow-wrap:anywhere}.about h1{font-size:clamp(30px,4vw,46px);line-height:1.23;margin:12px 0}.about h2{font-size:clamp(24px,3vw,32px);line-height:1.3;margin:0 0 16px}.about h3{font-size:18px;line-height:1.4;margin:0 0 8px}.about p{margin:0 0 14px}.about-hero{background:#f8f3eb;border:1px solid #e8d8be;border-radius:16px;padding:clamp(24px,5vw,52px)}.about-kicker{font-size:12px;font-weight:800;letter-spacing:.13em;color:#805621}.about-tagline{font-size:clamp(18px,2.5vw,24px);font-weight:650}.about-section{margin-top:40px;scroll-margin-top:100px}.about-services,.about-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.about-service,.about-values>div{display:block;background:#fff;border:1px solid #dce5ed;border-radius:12px;padding:22px;text-decoration:none}.about-service h3,.about-values h3{color:#19354b}.about-service p{color:#526778}.about-service span{font-weight:700;color:#805621}.about-service:hover{border-color:#a77a38}.about-profile{display:flex;align-items:flex-start;gap:clamp(20px,4vw,44px);padding:24px;background:#fff;border:1px solid #e3e9ed;border-radius:16px}.about-portrait{flex:0 0 30%;max-width:340px}.about-portrait img{width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:12px;display:block}.about-profile-copy{flex:1;min-width:0}.about-profile h2{margin:8px 0}.about-role{font-weight:650;color:#805621}.about-experience{font-weight:650}.about-bio{color:#344b5c}.about-values{grid-template-columns:repeat(3,minmax(0,1fr))}.about-contact{background:#f8f3eb;border-radius:16px;padding:clamp(22px,4vw,40px)}.about-actions,.about-social{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.about-actions a,.about-social a{padding:10px 16px;border-radius:8px;border:1px solid #9c7137;text-decoration:none;font-weight:650}.about-actions .about-primary{background:#8e632b;color:white}.about-actions .about-secondary{background:#fff;color:#805621}.about-social a{padding:6px 12px;font-size:13px;border-color:#dce5ed;background:#fff}.about-note{font-size:13px;margin-top:22px!important}
+@media(max-width:700px){.about{padding:20px 12px 44px}.about-services,.about-values{grid-template-columns:1fr}.about-profile{flex-direction:column;padding:18px}.about-portrait{width:min(100%,280px);margin:0 auto;max-width:none;flex:auto}.about-section{margin-top:28px}}
+</style>
 </Base>
