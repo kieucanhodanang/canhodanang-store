@@ -8,6 +8,84 @@ const files=await walk(root);
 const html=files.filter(p=>p.endsWith('.html')&&!relative(root,p).startsWith('admin/'));
 const attrs=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m=>[m[1].toLowerCase(),m[2]??m[3]]));
 const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+
+const schemaCounts=new Map();
+const schemaIssues=[];
+const nonempty=v=>typeof v==='string'&&v.trim().length>0;
+const types=n=>Array.isArray(n['@type'])?n['@type']:[n['@type']].filter(Boolean);
+const asArray=v=>Array.isArray(v)?v:v?[v]:[];
+const localAsset=async(raw,rel,label)=>{
+ try{
+  const u=new URL(decode(raw),site);
+  if(u.origin!==site)return;
+  const p=join(root,decodeURIComponent(u.pathname).replace(/^\/+/,''));
+  if(!(await stat(p)).isFile())throw Error('not a file');
+ }catch{schemaIssues.push(rel+': missing or invalid '+label+' '+raw);}
+};
+function auditSchema(documents,rel,url){
+ const nodes=[],definitions=new Map(),refs=new Set();
+ const issue=message=>schemaIssues.push(rel+': '+message);
+ function visit(n){
+  if(Array.isArray(n)){n.forEach(visit);return;}
+  if(!n||typeof n!=='object')return;
+  const t=types(n);
+  if(t.length){nodes.push(n);for(const type of t)schemaCounts.set(type,(schemaCounts.get(type)||0)+1);}
+  if(nonempty(n['@id'])){
+   const id=n['@id'];
+   if(Object.keys(n).some(k=>!['@id','@context'].includes(k))){
+    if(definitions.has(id))issue('duplicate Schema definition '+id);
+    definitions.set(id,n);
+   }else refs.add(id);
+  }
+  for(const [k,v] of Object.entries(n))if(k!=='@context')visit(v);
+ }
+ documents.forEach(visit);
+ if(!nodes.length){issue('missing structured data');return;}
+ for(const ref of refs){
+  if((ref.startsWith(url+'#')||ref===site+'/#organization'||ref===site+'/#website'||ref===site+'/#specialist')&&!definitions.has(ref))issue('unresolved Schema reference '+ref);
+ }
+ for(const n of nodes){
+  const t=types(n),label=t.join('/')+(n['@id']?' '+n['@id']:'');
+  const requireFields=(...fields)=>{for(const k of fields)if(n[k]===undefined||n[k]===null||n[k]===''||(Array.isArray(n[k])&&!n[k].length))issue(label+' missing '+k);};
+  if(t.some(x=>['WebPage','CollectionPage','RealEstateListing','AboutPage','ContactPage'].includes(x))){
+   requireFields('@id','url','name','isPartOf');
+   if(n.url&&n.url!==url)issue(label+' URL differs from canonical');
+  }
+  if(t.includes('RealEstateListing'))requireFields('mainEntity','breadcrumb');
+  if(t.includes('Organization')||t.includes('Person')||t.includes('WebSite'))requireFields('@id','name','url');
+  if(t.includes('BreadcrumbList')||t.includes('ItemList')){
+   if(!Array.isArray(n.itemListElement))issue(label+' missing itemListElement array');
+   else{
+    const items=n.itemListElement;
+    if(t.includes('BreadcrumbList')&&items.length<2)issue(label+' needs at least two breadcrumb items');
+    if(n.numberOfItems!==undefined&&n.numberOfItems!==items.length)issue(label+' numberOfItems differs from actual list');
+    items.forEach((item,i)=>{
+     if(item.position!==i+1)issue(label+' invalid position '+(i+1));
+     if(t.includes('BreadcrumbList')&&(!nonempty(item.name)||!item.item))issue(label+' incomplete breadcrumb '+(i+1));
+    });
+   }
+  }
+  if(t.includes('Offer')){
+   requireFields('price','priceCurrency','availability','itemOffered');
+   if(n.price!==undefined&&(!Number.isFinite(Number(n.price))||Number(n.price)<=0))issue(label+' invalid price');
+   if(n.priceCurrency&&n.priceCurrency!=='VND')issue(label+' unexpected currency');
+   if(String(n.businessFunction||'').endsWith('#LeaseOut')){
+    const q=n.priceSpecification?.referenceQuantity;
+    if(!q||!['DAY','MON'].includes(q.unitCode))issue(label+' missing rental price period');
+    if(n.priceSpecification&&Number(n.priceSpecification.price)!==Number(n.price))issue(label+' rental price mismatch');
+   }
+  }
+  if(t.some(x=>['Article','BlogPosting','NewsArticle'].includes(x))){
+   requireFields('headline','datePublished','publisher','author','image');
+   for(const key of ['datePublished','dateModified'])if(n[key]&&Number.isNaN(Date.parse(n[key])))issue(label+' invalid '+key);
+  }
+  if(t.includes('FAQPage')){
+   requireFields('mainEntity');
+   for(const q of asArray(n.mainEntity))if(!types(q).includes('Question')||!nonempty(q.name)||!nonempty(q.acceptedAnswer?.text))issue(label+' incomplete question or answer');
+  }
+ }
+}
+
 const canonicals=new Map(), pages=new Map();
 for(const file of html){
  const rel=relative(root,file).replaceAll('\\','/');
@@ -27,7 +105,15 @@ for(const file of html){
  if(!head.match(/<title\b[^>]*>\s*[^<\s][\s\S]*?<\/title>/i))warnings.push(rel+': missing title');
  if(!metas.some(x=>x.name==='description'&&x.content?.trim()))warnings.push(rel+': missing description');
  if(!metas.some(x=>x.property==='og:image'&&x.content?.startsWith('https://')))warnings.push(rel+': missing absolute social image');
- for(const match of source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(attrs(match[1]).type!=='application/ld+json')continue;try{JSON.parse(match[2]);}catch{warnings.push(rel+': invalid JSON-LD');}}
+ const documents=[];
+ for(const match of source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(attrs(match[1]).type!=='application/ld+json')continue;try{documents.push(JSON.parse(match[2]));}catch{warnings.push(rel+': invalid JSON-LD');}}
+ auditSchema(documents,rel,url);
+ for(const tag of metas.filter(x=>['og:image','og:image:secure_url'].includes(x.property)||x.name==='twitter:image')){
+  if(tag.content)await localAsset(tag.content,rel,tag.property||tag.name);
+ }
+ const og=metas.find(x=>x.property==='og:image')?.content;
+ const twitter=metas.find(x=>x.name==='twitter:image')?.content;
+ if(og&&twitter&&og!==twitter)schemaIssues.push(rel+': social preview URLs differ');
 }
 const sitemapFiles=files.filter(p=>/\/sitemap[^/]*\.xml$/.test(p));
 const sitemapUrls=new Set();
@@ -38,5 +124,7 @@ try{const redirects=await read(join(root,'_redirects'));const seen=new Set();for
 console.log('SEO audit: '+html.length+' HTML pages, '+sitemapUrls.size+' sitemap URLs, '+warnings.length+' warnings, '+errors.length+' errors');
 for(const warning of warnings)console.warn('SEO warning: '+warning);
 for(const error of errors)console.error('SEO error: '+error);
+console.log('Schema audit: '+schemaIssues.length+' findings; types: '+JSON.stringify(Object.fromEntries([...schemaCounts].sort())));
+for(const issue of schemaIssues)console.warn('Schema finding: '+issue);
 // Report-only initially: baseline existing pages before making SEO checks blocking.
-if(process.argv.includes('--strict')&&(errors.length||warnings.length))process.exitCode=1;
+if(process.argv.includes('--strict')&&(errors.length||warnings.length||schemaIssues.length))process.exitCode=1;
