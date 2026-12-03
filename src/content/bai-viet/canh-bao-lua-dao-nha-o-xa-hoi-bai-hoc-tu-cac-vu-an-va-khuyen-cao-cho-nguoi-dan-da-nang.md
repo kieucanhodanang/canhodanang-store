@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 focusKeyword: Lừa đảo nhà ở xã hội Đà Nẵng
 secondaryKeywords:
   - Làm giả hồ sơ nhà ở xã hội
