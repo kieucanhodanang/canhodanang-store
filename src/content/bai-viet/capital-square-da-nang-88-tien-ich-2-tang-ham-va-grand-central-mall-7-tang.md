@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: "Capital Square Đà Nẵng: 88+ tiện ích, 2 tầng hầm và Grand Central Mall 7 tầng"
 description: Khám phá Capital Square Đà Nẵng với 2 tầng hầm liên thông, 88+ tiện
   ích nội khu và Grand Central Mall 7 tầng, kiến tạo cuộc sống all-in-one bên
