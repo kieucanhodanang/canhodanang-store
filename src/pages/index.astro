@@ -708,12 +708,34 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
     })();
   </script>
 
-  <section class="wrap" aria-label="Tìm bất động sản theo ngân sách" style="margin:20px auto 0">
-    <div style="background:#fff8ed;border:1px solid #dfc79f;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="flex:1 1 240px;min-width:0"><h2 style="margin:0 0 4px;font-size:clamp(18px,2vw,22px);color:#19354b">Bạn Có Bao Nhiêu Ngân Sách?</h2><p style="margin:0;color:#526778;font-size:14px;line-height:1.6">So sánh căn hộ, nhà đất cùng tầm giá hoặc tìm nhà thuê phù hợp mỗi tháng.</p></div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/so-sanh-ngan-sach/#mua" style="display:inline-block;padding:10px 14px;border-radius:7px;background:#8e632b;color:#fff;font-weight:700;text-decoration:none">So sánh giá mua →</a><a href="/so-sanh-ngan-sach/#thue" style="display:inline-block;padding:10px 14px;border:1px solid #a77a38;border-radius:7px;color:#805621;background:#fff;font-weight:700;text-decoration:none">So sánh giá thuê →</a></div>
+  <section class="wrap home-budget-tools" aria-label="So sánh ngân sách và tính khoản vay" style="margin:20px auto 0">
+    <div class="home-budget-tools-grid">
+      <div class="home-budget-tool">
+        <h2>Chọn Căn hộ hay Nhà đất</h2>
+        <div class="home-budget-tool-buttons">
+          <a href="/so-sanh-ngan-sach/#mua" class="home-budget-primary">So sánh giá mua</a>
+          <a href="/so-sanh-ngan-sach/#thue" class="home-budget-secondary">So sánh giá thuê</a>
+        </div>
+      </div>
+      <div class="home-budget-tool">
+        <h2>Tính lãi suất vay mua nhà</h2>
+        <div class="home-budget-tool-buttons">
+          <a href="/cong-cu/tinh-lai-suat-vay-mua-nha/" class="home-budget-primary">Tính ngay</a>
+        </div>
+      </div>
     </div>
   </section>
+  <style>
+    .home-budget-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .home-budget-tool{box-sizing:border-box;background:#fff8ed;border:1px solid #dfc79f;border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;min-width:0}
+    .home-budget-tool h2{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.35;color:#19354b}
+    .home-budget-tool-buttons{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
+    .home-budget-tool-buttons a{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:7px;border:1px solid #8e632b;font-weight:700;text-decoration:none;line-height:1.45;min-height:42px;box-sizing:border-box;text-align:center}
+    .home-budget-tool-buttons .home-budget-primary{background:#8e632b;color:#fff}
+    .home-budget-tool-buttons .home-budget-secondary{border-color:#a77a38;background:#fff;color:#805621}
+    .home-budget-tool-buttons a:focus-visible{outline:2px solid #19354b;outline-offset:3px}
+    @media(max-width:640px){.home-budget-tools-grid{grid-template-columns:1fr;gap:10px}.home-budget-tool{padding:14px 10px;gap:10px}.home-budget-tool-buttons a{font-size:14px;padding:10px 12px}}
+  </style>
 
   <!-- H2: DU AN NOI BAT -->
   <section class="section" id="du-an">
