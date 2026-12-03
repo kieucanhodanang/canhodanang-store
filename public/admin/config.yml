@@ -44,7 +44,8 @@ collections:
     - { label: Giá mặc định (triệu đồng), name: priceMillion, widget: number, value_type: float, min: 0, required: false }
     - { label: Tỷ lệ vay mặc định (%), name: ratio, widget: number, value_type: int, min: 0, max: 100, required: false }
     - { label: Tỷ lệ vay tối đa (%), name: maxRatio, widget: number, value_type: int, min: 10, max: 100, required: false }
-    - { label: Thời hạn vay (năm), name: years, widget: number, value_type: int, min: 1, max: 35, required: false }
+    - { label: Thời hạn vay (tháng), name: months, widget: number, value_type: int, min: 1, max: 420, required: false, hint: 'Ví dụ: 42 tháng = 3 năm 6 tháng; 420 tháng = 35 năm. Nếu để trống, dữ liệu cũ theo năm vẫn được dùng.' }
+    - { label: Thời hạn vay theo năm (dữ liệu cũ), name: years, widget: hidden, required: false }
     - { label: Ân hạn gốc (tháng), name: grace, widget: number, value_type: int, min: 0, max: 419, required: false }
     - { label: Hỗ trợ lãi suất 0% (tháng), name: support, widget: number, value_type: int, min: 0, max: 420, required: false }
     - { label: Lãi suất sau ưu đãi (%/năm), name: rate, widget: number, value_type: float, min: 0, max: 100, required: false }
