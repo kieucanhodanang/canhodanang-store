@@ -251,7 +251,7 @@ const unitPrice = (item: typeof listings[number]) => {
   return formatted + ' triệu/m²';
 };
 ---
-<Base schemaPage={schemaPage} schemaNodes={schemaNodes} title={seoTitle} description={seoDescription} image={d?.ogImage || d?.image || undefined} imageAlt={d?.imageAlt || d?.title} publishedTime={d?.date instanceof Date ? d.date.toISOString() : undefined} modifiedTime={d?.updatedAt instanceof Date ? d.updatedAt.toISOString() : (d?.date instanceof Date ? d.date.toISOString() : undefined)}>
+<Base socialDescription={d?.description} schemaPage={schemaPage} schemaNodes={schemaNodes} title={seoTitle} description={seoDescription} image={d?.ogImage || d?.image || undefined} imageAlt={d?.imageAlt || d?.title} publishedTime={d?.date instanceof Date ? d.date.toISOString() : undefined} modifiedTime={d?.updatedAt instanceof Date ? d.updatedAt.toISOString() : (d?.date instanceof Date ? d.date.toISOString() : undefined)}>
   <main class="experience">
     <nav class="preview-bar" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span> / </span><a href="/du-an/">Dự án</a><span> / </span><span aria-current="page">{d?.title}</span></nav>
     <section class="cinema" id="dau-trang">
