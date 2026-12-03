@@ -57,6 +57,7 @@ collections:
     label: Mô tả ngắn hiển thị trên website
     name: description
     widget: text
+    required: false
     hint: 'Tóm tắt thông tin hữu ích cho người xem. Nếu chưa nhập Meta Description riêng, hệ thống sẽ dùng mô tả này.'
   - &id004
     label: SEO Title riêng (để trống dùng tiêu đề)
@@ -241,6 +242,7 @@ collections:
   - label: Giá bán hoặc cho thuê
     name: price
     widget: string
+    required: false
   - &id023
     label: Giá để lọc (triệu đồng)
     name: priceValue
@@ -252,6 +254,7 @@ collections:
     label: Diện tích (m²)
     name: area
     widget: string
+    required: false
   - &id022
     label: Diện tích để lọc (m²)
     name: areaValue
@@ -346,6 +349,7 @@ collections:
   - label: Địa chỉ bất động sản
     name: address
     widget: string
+    required: false
   - &id025
     label: Thông tin pháp lý
     name: legal
@@ -418,6 +422,7 @@ collections:
     label: Ảnh đại diện
     name: image
     widget: image
+    required: false
   - &id008
     label: Alt Text ảnh đại diện
     name: imageAlt
@@ -483,6 +488,7 @@ collections:
     label: Nội dung chi tiết
     name: body
     widget: markdown-gfm
+    required: false
 - name: du-an
   label: Dự án bất động sản — CMS mới
   label_singular: Dự án bất động sản
@@ -541,6 +547,7 @@ collections:
   - label: Mô tả ngắn dự án (hiển thị tại phần Tổng quan)
     name: description
     widget: text
+    required: false
     hint: Đoạn giới thiệu hiển thị trên trang dự án, không phải Meta Description dành cho Google.
   - label: Chủ đầu tư
     name: developer
@@ -549,6 +556,7 @@ collections:
   - label: Vị trí dự án
     name: location
     widget: string
+    required: false
   - label: Hình thức sở hữu
     name: ownership
     widget: select
@@ -1099,6 +1107,7 @@ collections:
   - label: Loại tài sản
     name: propertyType
     widget: select
+    required: false
     options:
     - label: Nhà riêng
       value: nha-rieng
@@ -1120,17 +1129,20 @@ collections:
     name: district
     widget: select
     options: *id030
-    required: true
+    required: false
   - label: Địa chỉ
     name: address
     widget: string
+    required: false
   - label: Giá bán hoặc cho thuê
     name: price
     widget: string
+    required: false
   - *id023
   - label: Diện tích đất
     name: area
     widget: string
+    required: false
   - *id022
   - *id020
   - *oldWardField
@@ -1270,7 +1282,7 @@ collections:
   - label: Ngày đăng
     name: date
     widget: datetime
-    required: true
+    required: false
     date_format: YYYY-MM-DD
     time_format: HH:mm
     format: YYYY-MM-DDTHH:mm:ss
