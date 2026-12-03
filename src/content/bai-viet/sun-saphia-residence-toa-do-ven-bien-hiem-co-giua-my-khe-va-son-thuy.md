@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: "Sun Saphia Residence: Tọa độ ven biển hiếm có giữa Mỹ Khê và Sơn Thủy"
 description: Khám phá vị trí Sun Saphia Residence tại Đà Nẵng, cách biển 300m,
   kết nối ba bãi tắm ven biển và sở hữu tầm nhìn sông Đô Tỏa, Ngũ Hành Sơn.
