@@ -21,7 +21,8 @@ const seoFields = {
     priceMillion: optionalDecimal,
     ratio: optionalDecimal,
     maxRatio: optionalDecimal,
-    years: optionalDecimal,
+    months: optionalDecimal,
+    years: optionalDecimal, // legacy: convert to months when months is absent
     grace: optionalDecimal,
     support: optionalDecimal,
     rate: optionalDecimal,
