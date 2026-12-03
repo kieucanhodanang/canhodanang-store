@@ -3,7 +3,24 @@
   "phone": "+84869437415",
   "email": "batdongsandanang8888@gmail.com",
   "zalo": "https://zalo.me/0869437415",
+  "address": "305 Đ. Trần Hưng Đạo",
+  "founded": "2024",
   "personName": "Kiều Nguyễn",
-  "social": {},
-  "personSocial": {}
+  "jobTitle": "Chuyên Viên Kinh Doanh",
+  "personImage": "/uploads/tu-van-vien-vest.jpg",
+  "bio": "Kiều Nguyễn là chuyên viên tư vấn và môi giới bất động sản tại Đà Nẵng, đồng thời phụ trách phát triển nội dung và hệ thống thông tin bất động sản trên website Canhodanang.store.\n\nLĩnh vực hoạt động tập trung vào mua bán căn hộ, nhà đất thổ cư, bất động sản ven biển, nhà cho thuê và các dự án bất động sản tại thành phố Đà Nẵng.\n\nVới định hướng tư vấn dựa trên dữ liệu thực tế, Kiều Nguyễn tập trung nghiên cứu thị trường, phân tích vị trí, mặt bằng giá, quy hoạch, pháp lý, tiềm năng đầu tư và khả năng khai thác dòng tiền của từng bất động sản.\n\nBên cạnh hoạt động môi giới, Kiều Nguyễn thường xuyên cập nhật thông tin thị trường, tiến độ xây dựng các dự án, chính sách bán hàng và kiến thức bất động sản, giúp khách hàng có thêm cơ sở để lựa chọn sản phẩm phù hợp với ngân sách và nhu cầu thực tế.\n\nPhương châm hoạt động: Minh bạch thông tin – Tận tâm tư vấn – Đồng hành cùng khách hàng trong quá trình giao dịch và sở hữu bất động sản.",
+  "experience": "2 năm",
+  "credential": "Giấy Chứng Nhận",
+  "social": {
+    "youtube": "https://www.youtube.com/@kieunguyenbatdongsan",
+    "facebook": "https://www.facebook.com/canhodanang.store/",
+    "google": "https://share.google/9ad0GdUAFm56gmXzQ",
+    "threads": "https://www.threads.com/@canhodanang.store"
+  },
+  "personSocial": {
+    "other": [
+      "https://sites.google.com/view/kieunguyenbatdongsan/"
+    ],
+    "facebook": "https://www.facebook.com/kieulands/"
+  }
 }
