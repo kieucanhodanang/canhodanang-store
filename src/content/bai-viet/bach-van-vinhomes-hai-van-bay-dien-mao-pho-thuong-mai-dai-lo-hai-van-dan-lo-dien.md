@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: "Bạch Vân Vinhomes Hải Vân Bay: Diện Mạo Phố Thương Mại Đại Lộ Hải Vân
   Dần Lộ Diện"
 description: Cập nhật tiến độ phân khu Bạch Vân Vinhomes Hải Vân Bay tháng
