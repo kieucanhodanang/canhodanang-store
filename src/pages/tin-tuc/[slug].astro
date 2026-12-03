@@ -43,7 +43,15 @@ const builderHeadings = newsBlocks.flatMap((block, index) => {
   return [{ depth: block.headingLevel === 'h3' ? 3 : 2, slug, text }];
 });
 const tocHeadings = (useBuilder ? builderHeadings : markdownHeadings).filter(h => h.depth === 2 || h.depth === 3);
-const showToc = tocHeadings.filter(h => h.depth === 2).length >= 3;
+// Only H2 headings participate in the ordered list. H3s belong to the preceding H2.
+const tocSections: { heading: (typeof tocHeadings)[number]; children: (typeof tocHeadings)[number][] }[] = [];
+const tocIntro: (typeof tocHeadings)[number][] = [];
+for (const heading of tocHeadings) {
+  if (heading.depth === 2) tocSections.push({ heading, children: [] });
+  else if (tocSections.length) tocSections[tocSections.length - 1].children.push(heading);
+  else tocIntro.push(heading);
+}
+const showToc = tocSections.length >= 3;
 const safePalette = new Set(['#202A36', '#007BFF', '#176C87', '#C53232', '#AB7925', '#747D89']);
 const blockColor = (block: (typeof newsBlocks)[number]) => {
   const custom = block.customTextColor?.trim();
@@ -128,7 +136,11 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
       {showToc && <nav class="news-toc" aria-label="Mục lục bài viết">
         <details open>
           <summary><strong>Nội dung bài viết</strong><span>Ẩn / hiện mục lục</span></summary>
-          <ol>{tocHeadings.map(heading => <li class:list={{ 'toc-subheading': heading.depth === 3 }}><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ol>
+          {tocIntro.length > 0 && <ul class="toc-intro">{tocIntro.map(heading => <li><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ul>}
+          <ol class="toc-main">{tocSections.map(section => <li>
+            <a href={'#' + section.heading.slug}>{section.heading.text}</a>
+            {section.children.length > 0 && <ul class="toc-children">{section.children.map(heading => <li><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ul>}
+          </li>)}</ol>
         </details>
       </nav>}
       <script is:inline>
@@ -328,8 +340,11 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
     .news-toc{border:1px solid #d6e5f2;background:#f5faff;border-radius:12px;margin:0 0 26px;overflow:hidden}
     .news-toc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;color:#17476d}
     .news-toc summary span{font-size:12px;color:#68829a}
-    .news-toc ol{margin:0;padding:0 22px 16px 44px;font-size:14px;line-height:1.7}
-    .news-toc li{padding:3px 0}.news-toc li.toc-subheading{margin-left:20px;list-style-type:circle}
+    .news-toc .toc-main{margin:0;padding:0 22px 16px 44px;font-size:14px;line-height:1.7;list-style:decimal outside}
+    .news-toc .toc-main>li{display:list-item;list-style:decimal outside;padding:3px 0}
+    .news-toc .toc-children{margin:3px 0 0;padding:0 0 0 20px;list-style:circle outside}
+    .news-toc .toc-intro{margin:0;padding:0 22px 4px 44px;font-size:14px;line-height:1.7;list-style:circle outside}
+    .news-toc .toc-children>li,.news-toc .toc-intro>li{display:list-item;list-style:circle outside;padding:3px 0}
     .news-toc a{color:#17628e;text-decoration:none}.news-toc a:hover{text-decoration:underline}
     .article-body :global(h2[id]),.article-body :global(h3[id]){scroll-margin-top:110px}
     :global(html){scroll-behavior:smooth}
