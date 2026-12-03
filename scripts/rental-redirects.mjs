@@ -10,7 +10,10 @@ export function rentalRedirects() {
     name: 'rental-legacy-redirects',
     hooks: {
       'astro:build:done': async ({ dir }) => {
-        const rules = [];
+        const rules = [
+          '/tin-tuc/dfaf/ /tin-tuc/chinh-sach-vay-von-capital-square-newtown-diamond/ 301',
+          '/tin-tuc/dfaf /tin-tuc/chinh-sach-vay-von-capital-square-newtown-diamond/ 301',
+        ];
         const collections = [
           ['nha-dat-tho-cu', 'nha'],
           ['can-ho', 'can-ho']
