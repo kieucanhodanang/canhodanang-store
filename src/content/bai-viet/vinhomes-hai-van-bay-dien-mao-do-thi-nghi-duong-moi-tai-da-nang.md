@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: "Vinhomes Hải Vân Bay: Diện mạo đô thị nghỉ dưỡng mới tại Đà Nẵng"
 description: "Khám phá Vinhomes Hải Vân Bay tại Làng Vân, Đà Nẵng: quy mô hơn
   500 ha, vị trí ven biển, hạ tầng Tây Bắc và tiềm năng đầu tư biệt thự,
