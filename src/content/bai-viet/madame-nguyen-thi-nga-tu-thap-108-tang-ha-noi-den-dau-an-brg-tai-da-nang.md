@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: "Madame Nguyễn Thị Nga: Từ Tháp 108 Tầng Hà Nội Đến Dấu Ấn BRG Tại Đà Nẵng"
 description: Madame Nguyễn Thị Nga, Chủ tịch BRG, ghi dấu với tháp Phương Trạch
   108 tầng tại Hà Nội cùng hai dự án Capital Square và Newtown Diamond Đà Nẵng.
