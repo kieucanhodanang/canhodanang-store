@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: Capital Square 3 khởi công hạng mục LAT 4,5 ngày 17/11/2026
 description: Ngày 17/11/2026, Capital Square 3 Đà Nẵng tổ chức lễ khởi công hạng
   mục LAT 4,5 với nhà thầu KTG Group và đơn vị tư vấn giám sát TEXO.
