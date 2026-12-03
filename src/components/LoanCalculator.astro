@@ -18,7 +18,7 @@ const price=clamp(priceMillion ?? config?.priceMillion,0,0,1000000);
     <label>Tỷ lệ vay (%) — tối đa {maxRatio}%<input data-field="ratio" type="number" min="0" max={maxRatio} step="1" value={Math.min(maxRatio,clamp(config?.ratio,70,0,100))}/></label>
     <label>Thời hạn vay (tháng)<input data-field="months" type="number" min="1" max="420" step="1" value={months} inputmode="numeric"/><small>Ví dụ: 42 tháng = 3 năm 6 tháng</small></label>
     <label>Ân hạn gốc (tháng)<input data-field="grace" type="number" min="0" max={months-1} step="1" value={clamp(config?.grace,0,0,months-1)}/></label>
-    <label>Hỗ trợ lãi 0% (tháng)<input data-field="support" type="number" min="0" max={months} step="1" value={clamp(config?.support,0,0,months)}/></label>
+    <label>Thời gian hỗ trợ lãi 0% (tháng)<input data-field="support" type="number" min="0" max={months} step="1" value={clamp(config?.support,0,0,months)}/></label>
     <label>Lãi suất sau hỗ trợ (%/năm)<input data-field="rate" type="number" min="0" max="100" step="0.01" value={clamp(config?.rate,12,0,100)}/></label>
   </div>
   <p data-loan-ratio-error role="status" hidden style="color:#b42318;font-size:14px">Tỷ lệ vay phải nằm trong khoảng 0–{maxRatio}%.</p>
