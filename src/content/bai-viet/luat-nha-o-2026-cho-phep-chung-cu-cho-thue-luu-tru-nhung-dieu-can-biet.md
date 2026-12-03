@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: "Luật Nhà Ở 2026 Cho Phép Chung Cư Cho Thuê Lưu Trú: Những Điều Cần Biết"
 description: Luật Nhà ở sửa đổi thông qua ngày 21/11/2026 mở đường cho căn hộ
   chung cư cho thuê lưu trú từ 1/7/2027. Phân tích điều kiện và tác động tại Đà
