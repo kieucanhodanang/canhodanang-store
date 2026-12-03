@@ -42,6 +42,33 @@
         var oldMarkdown = CMS.getWidget('markdown');
         CMS.registerWidget('markdown-gfm', 'markdown', oldMarkdown && oldMarkdown.preview);
       }
+      // Editorial drafts are intentionally allowed to omit content fields.
+      // Decap awaits prePublish before merging the draft branch into main.
+      CMS.registerEventListener({
+        name: 'prePublish',
+        handler: function ({ entry }) {
+          var required = {
+            'can-ho': ['title', 'description', 'price', 'area', 'address', 'image', 'body'],
+            'nha-dat-tho-cu': ['title', 'description', 'propertyType', 'district', 'address', 'price', 'area', 'image', 'body'],
+            'du-an': ['title', 'slug', 'description', 'location', 'image'],
+            'bai-viet': ['title', 'description', 'image', 'date']
+          };
+          var fields = required[entry.get('collection')];
+          if (!fields) return;
+          var data = entry.get('data');
+          var labels = { title: 'Tiêu đề', slug: 'Slug dự án', description: 'Mô tả ngắn', price: 'Giá', area: 'Diện tích', address: 'Địa chỉ', image: 'Ảnh đại diện', body: 'Nội dung chi tiết', propertyType: 'Loại tài sản', district: 'Quận / Khu vực cũ', location: 'Vị trí dự án', date: 'Ngày đăng' };
+          var missing = fields.filter(function (key) {
+            var value = data && data.get(key);
+            return value == null || (typeof value === 'string' && !value.trim());
+          });
+          if (entry.get('collection') === 'bai-viet' && data && data.get('date') && !Number.isFinite(new Date(data.get('date')).getTime())) {
+            if (missing.indexOf('date') === -1) missing.push('date');
+          }
+          if (missing.length) {
+            throw new Error('Chưa thể đăng bài. Hãy bổ sung: ' + missing.map(function (key) { return labels[key] || key; }).join(', ') + '. Bản nháp vẫn có thể lưu.');
+          }
+        }
+      });
       CMS.init();
     }
   </script>
