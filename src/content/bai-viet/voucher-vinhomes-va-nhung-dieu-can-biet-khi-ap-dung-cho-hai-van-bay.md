@@ -1,4 +1,5 @@
 ---
+articleAuthor: editorial
 title: Voucher Vinhomes Và Những Điều Cần Biết Khi Áp Dụng Cho Hải Vân Bay
 description: "Tìm hiểu Voucher Vinhomes áp dụng tại Hải Vân Bay: ai được sử
   dụng, hạn mức tối đa 30%, cách tính cho nhà liền kề giãn xây và thời hạn năm
