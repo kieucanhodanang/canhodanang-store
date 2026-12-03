@@ -1,4 +1,5 @@
 ---
+import LoanCalculator from './LoanCalculator.astro';
 import ContentExtras from './ContentExtras.astro';
 import PropertyPriceData from './PropertyPriceData.astro';
 import { locationFilterUrl } from '../utils/relatedListings';
@@ -11,6 +12,7 @@ import { formatListingPrice } from '../utils/formatListingPrice';
  */
 interface Property {
   title: string;
+  loanCalculator?: { enabled?: boolean; title?: string|null; bank?: string|null; priceMillion?: number|null; ratio?: number|null; maxRatio?: number|null; years?: number|null; grace?: number|null; support?: number|null; rate?: number|null } | null;
   description?: string | null;
   faq?: { question: string; answer: string }[] | null;
   contentVideoUrl?: string | null;
@@ -286,6 +288,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
     </button>
   </section>
 
+  {isSale && property.listingStatus !== 'closed' && property.loanCalculator?.enabled !== false && ((property.priceValue ?? 0)>0 || property.loanCalculator?.enabled) && <LoanCalculator priceMillion={property.priceValue && property.priceValue>0 ? property.priceValue : undefined} config={property.loanCalculator} />}
   <ContentExtras faq={property.faq} videoUrl={property.contentVideoUrl} />
 
   {property.suitableAudience?.trim() && <section class="suitable-audience"><h2>Ai phù hợp với bất động sản này?</h2><p>{property.suitableAudience}</p></section>}
