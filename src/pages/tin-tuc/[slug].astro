@@ -108,7 +108,7 @@ const schemaNodes = [
   ];
 const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':pageUrl+'#breadcrumb'}};
 ---
-<Base schemaPage={schemaPage} schemaNodes={schemaNodes} title={seoTitle} description={data.seoDescription?.trim() || description} image={image} imageAlt={data.imageAlt || data.title} type="article" publishedTime={dateText} modifiedTime={updatedText}>
+<Base socialDescription={description} schemaPage={schemaPage} schemaNodes={schemaNodes} title={seoTitle} description={data.seoDescription?.trim() || description} image={image} imageAlt={data.imageAlt || data.title} type="article" publishedTime={dateText} modifiedTime={updatedText}>
   <main class="news-page">
     <div class="news-layout"><article class="news-wrap">
       <nav class="breadcrumbs" aria-label="Đường dẫn">
