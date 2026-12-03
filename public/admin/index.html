@@ -28,6 +28,11 @@
       .seo-management-link { bottom: 70px; background: #176347; }
     .seo-management-link:hover, .seo-management-link:focus-visible { background:#124c38; }
     @media (max-width:480px) { .seo-management-link { bottom:56px; } }
+    #cnd-quick-publish{flex:none;margin:0 6px;padding:0 14px;min-height:40px;background:#176347;color:#fff;border:0;border-radius:5px;font:700 14px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+    #cnd-quick-publish:disabled{opacity:.55;cursor:not-allowed}
+    #cnd-quick-publish:focus-visible{outline:3px solid #bcdccc;outline-offset:2px}
+    #cnd-quick-publish-progress{position:fixed;z-index:2147483647;inset:auto 14px 14px auto;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 28px);padding:12px 16px;background:#153d61;color:white;border-radius:8px;box-shadow:0 4px 18px #0004;font:600 14px/1.4 system-ui,sans-serif}
+    #cnd-quick-publish-progress button{border:1px solid white;border-radius:5px;background:transparent;color:white;padding:6px 10px;cursor:pointer}
   </style>
 </head>
 <body>
@@ -69,6 +74,146 @@
           }
         }
       });
+      // One direct publishing action for the editorial workflow; native Decap
+      // still owns validation, saving, readiness transitions and publication.
+      (function installQuickPublish() {
+        var active = null;
+        var collections = ['can-ho','nha-dat-tho-cu','du-an','bai-viet'];
+        var clean = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+        var visible = function (el) { return !!(el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'); };
+        function route() {
+          var hash = location.hash.replace(/^#/, '').split('?')[0].replace(/\/$/, '');
+          var m = hash.match(/^\/collections\/([^/]+)\/(new|entries\/.+)$/);
+          return m && collections.indexOf(m[1]) !== -1 ? {collection:m[1], key:hash, isNew:m[2] === 'new'} : null;
+        }
+        function unique(selector, predicate, scope) {
+          var found = Array.from((scope || document).querySelectorAll(selector)).filter(function (el) {
+            return visible(el) && predicate(clean(el.textContent), el);
+          });
+          return found.length === 1 ? found[0] : null;
+        }
+        function nativeSave() {
+          return unique('button,[role="button"]', function (s) {return s === 'Lưu';});
+        }
+        function nativeStatus() {
+          return unique('button,[role="button"]', function (s) {return /^(Trạng|Trạng thái): (Bản nháp|Đang xét duyệt|Sẵn sàng)$/.test(s);});
+        }
+        function ready() { var b = nativeStatus(); return b && /Sẵn sàng$/.test(clean(b.textContent)); }
+        function disabled(b) { return !!(b && (b.disabled || b.getAttribute('aria-disabled') === 'true')); }
+        function publishMenu() { return unique('button,[role="button"]', function (s) {return s === 'Công bố';}); }
+        function menuItem(label) {
+          return unique('[role="menuitem"],[role="menuitemradio"],[role="menuitemcheckbox"]', function (s) {return s === label;});
+        }
+        function check(op) {
+          if (active !== op || op.cancelled) throw new Error('Đã dừng thao tác đăng nhanh.');
+          var current = route();
+          if (!current || current.collection !== op.collection) throw new Error('Đã chuyển sang trang khác. Không tiếp tục đăng.');
+          if (op.key !== current.key) {
+            if (!op.originalNew || op.routeChanged || current.isNew || !op.saved) throw new Error('Đã chuyển sang bài khác. Không tiếp tục đăng.');
+            op.key = current.key;
+            op.routeChanged = true;
+          }
+        }
+        function waitFor(op, test, failure, limit) {
+          var started = Date.now();
+          return new Promise(function (resolve,reject) {
+            function tick() {
+              try {
+                check(op);
+                var result = test();
+                if (result) { resolve(result); return; }
+                if (Date.now() - started >= limit) throw new Error(failure);
+                setTimeout(tick, 150);
+              } catch (e) { reject(e); }
+            }
+            tick();
+          });
+        }
+        // The save event is emitted only once Decap has persisted the entry.
+        CMS.registerEventListener({name:'postSave',handler:function ({entry}) {
+          if (active && active.saving && entry.get('collection') === active.collection) active.saved = true;
+        }});
+        function showProgress(op, message) {
+          op.message.textContent = message;
+          if (op.button && op.button.isConnected) op.button.textContent = message;
+        }
+        async function publishNow(event) {
+          if (active) return;
+          var current = route(), save = nativeSave(), status = nativeStatus();
+          if (!current || !save || (!current.isNew && !status && disabled(save))) return;
+          var op = {collection:current.collection,key:current.key,originalNew:current.isNew,routeChanged:false,saving:false,saved:false,cancelled:false,button:event.currentTarget};
+          active = op;
+          var overlay = document.createElement('div');
+          overlay.id = 'cnd-quick-publish-progress';
+          overlay.setAttribute('role','status');
+          var message = document.createElement('span');
+          op.message = message;
+          var cancel = document.createElement('button');
+          cancel.type = 'button';
+          cancel.textContent = 'Dừng';
+          cancel.onclick = function () { op.cancelled = true; };
+          overlay.append(message,cancel);
+          document.body.appendChild(overlay);
+          op.button.disabled = true;
+          try {
+            if (!disabled(save)) {
+              op.saving = true;
+              showProgress(op,'Đang lưu bài…');
+              save.click();
+              await waitFor(op,function () {
+                var b = nativeSave();
+                return op.saved && b && disabled(b) && nativeStatus() && !route().isNew;
+              },'Chưa xác nhận lưu thành công. Kiểm tra thông báo lỗi của CMS; bài chưa được tự động đăng.',90000);
+              op.saving = false;
+            }
+            if (!ready()) {
+              showProgress(op,'Đang chuẩn bị xuất bản…');
+              var statusButton = await waitFor(op,nativeStatus,'Không tìm thấy trạng thái bài. Bài chưa được tự động đăng.',10000);
+              statusButton.click();
+              var readyItem = await waitFor(op,function(){return menuItem('Sẵn sàng');},'Không tìm thấy lựa chọn Sẵn sàng.',5000);
+              readyItem.click();
+              await waitFor(op,function(){return ready() && disabled(nativeSave());},'Chưa xác nhận trạng thái Sẵn sàng. Bài chưa được tự động đăng.',45000);
+            }
+            showProgress(op,'Đang mở xác nhận đăng…');
+            var pub = await waitFor(op,publishMenu,'Không tìm thấy nút Công bố. Bài vẫn nằm trong quy trình biên tập.',10000);
+            if (!ready() || !disabled(nativeSave())) throw new Error('Bài có thay đổi chưa lưu. Hãy bấm Đăng ngay lại.');
+            pub.click();
+            var now = await waitFor(op,function(){return menuItem('Công bố ngay');},'Không tìm thấy lựa chọn Công bố ngay.',5000);
+            check(op);
+            if (!ready() || !disabled(nativeSave())) throw new Error('Bài có thay đổi chưa lưu. Không tiếp tục đăng.');
+            // Native Decap confirmation and prePublish validation are preserved.
+            now.click();
+          } catch (e) {
+            if (!op.cancelled) window.alert(e.message || String(e));
+          } finally {
+            active = null;
+            overlay.remove();
+            if (op.button.isConnected) {op.button.disabled = false;op.button.textContent='Đăng ngay';}
+            mount();
+          }
+        }
+        function mount() {
+          var current = route(), save = nativeSave();
+          var allowed = current && save && (current.isNew || nativeStatus() || !disabled(save));
+          var existing = document.getElementById('cnd-quick-publish');
+          if (!allowed) {if(existing)existing.remove();return;}
+          if (existing && existing.previousElementSibling === save) return;
+          if (existing) existing.remove();
+          var btn = document.createElement('button');
+          btn.id = 'cnd-quick-publish';
+          btn.type = 'button';
+          btn.textContent = 'Đăng ngay';
+          btn.title = 'Lưu, chuyển Sẵn sàng và mở xác nhận công bố ngay';
+          btn.disabled = !!active || (current.isNew && disabled(save));
+          btn.onclick = publishNow;
+          save.insertAdjacentElement('afterend',btn);
+        }
+        var queued = false;
+        function queueMount(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;mount();var btn=document.getElementById('cnd-quick-publish'),s=nativeSave(),r=route();if(btn&&!active&&s&&r){var next=r.isNew&&disabled(s);if(btn.disabled!==next)btn.disabled=next;}});}
+        new MutationObserver(queueMount).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','aria-disabled']});
+        window.addEventListener('hashchange',queueMount);
+        queueMount();
+      })();
       CMS.init();
     }
   </script>
