@@ -23,6 +23,7 @@ const seoFields = {
     ratio: optionalDecimal,
     maxRatio: optionalDecimal,
     months: optionalDecimal,
+    maxMonths: optionalDecimal,
     years: optionalDecimal, // legacy: convert to months when months is absent
     grace: optionalDecimal,
     support: optionalDecimal,
