@@ -15,7 +15,7 @@ import { formatListingPrice } from '../utils/formatListingPrice';
  */
 interface Property {
   title: string;
-  loanCalculator?: { enabled?: boolean; title?: string|null; bank?: string|null; priceMillion?: number|null; ratio?: number|null; maxRatio?: number|null; months?: number|null; years?: number|null; grace?: number|null; support?: number|null; rate?: number|null } | null;
+  loanCalculator?: { enabled?: boolean; title?: string|null; bank?: string|null; priceMillion?: number|null; ratio?: number|null; maxRatio?: number|null; months?: number|null; maxMonths?: number|null; years?: number|null; grace?: number|null; support?: number|null; rate?: number|null } | null;
   description?: string | null;
   faq?: { question: string; answer: string }[] | null;
   contentVideoUrl?: string | null;
