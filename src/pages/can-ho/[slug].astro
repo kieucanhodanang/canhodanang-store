@@ -233,9 +233,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
                   </a>
                   <div class="region-info">
                     <div class="region-address">
-                      {item.data.project && regionProjectNames.has(item.data.project) && <strong>{regionProjectNames.get(item.data.project)}</strong>}
-                      {item.data.project && regionProjectNames.has(item.data.project) && (item.data.ward || item.data.oldWard || item.data.district) && <span>, </span>}
-                      <span><ListingLocation data={item.data} kind="can-ho" /></span>
+                      <span><ListingLocation data={item.data} kind="can-ho" showProject /></span>
                     </div>
                     <h3><a href={listingUrl('can-ho', item.id, item.data.transaction)}>{item.data.title}</a></h3>
                     <div class="region-facts">

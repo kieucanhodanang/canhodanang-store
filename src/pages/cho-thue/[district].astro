@@ -73,7 +73,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:
                   </a>
                   <div class="card-content">
                     <h3><a href={listingUrl(entry.rentalType, entry.id, data.transaction)}>{data.title}</a></h3>
-                    {(data.ward || data.oldWard || data.district) && <p class="location">📍 <ListingLocation data={data} kind={entry.rentalType} /></p>}
+                    {((entry.rentalType === "can-ho" && data.project) || data.ward || data.oldWard || data.district) && <p class="location">📍 <ListingLocation data={data} kind={entry.rentalType} showProject /></p>}
                     <ListingMeta {...data} kind={entry.rentalType} area={data.area || data.areaValue} />
                     <div class="card-footer">
                       <strong class="price">{formatListingPrice(data.price, data.transaction || 'cho-thue', data.priceValue)}</strong>

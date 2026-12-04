@@ -90,7 +90,9 @@ const gallery = Array.from(new Set(gallerySources)).map((src, index) => ({
     : altByImage.get(src) || `Ảnh ${index + 1} của ${property.title}`,
 }));
 const isSale = (property.transaction ?? 'ban') === 'ban';
-const loanProject = isSale && property.project ? await getEntry('du-an', property.project) : undefined;
+const linkedProject = property.project && (kind === 'can-ho' || isSale) ? await getEntry('du-an', property.project) : undefined;
+const apartmentProject = kind === 'can-ho' && linkedProject?.data.status === 'published' ? linkedProject : undefined;
+const loanProject = isSale ? linkedProject : undefined;
 const loanConfig = property.loanCalculator?.enabled === true ? property.loanCalculator : loanProject?.data.status === 'published' && loanProject.data.loanCalculator?.enabled === true ? loanProject.data.loanCalculator : undefined;
 const displayPrice = formatListingPrice(property.price, property.transaction ?? 'ban', property.priceValue);
 const pricePerSqm = isSale && typeof property.priceValue === 'number' && property.priceValue > 0 && typeof property.areaValue === 'number' && property.areaValue > 0
@@ -144,6 +146,7 @@ const projectTypeNames: Record<string, string> = {
   'resort': 'Resort',
 };
 const details = [
+  ...(apartmentProject ? [{ icon: 'home', label: 'Dự án', value: apartmentProject.data.title }] : []),
   { icon: 'tag', label: isSale ? 'Giá bán' : 'Giá thuê', value: displayPrice },
   { icon: 'area', label: areaLabel, value: formattedArea },
   { icon: 'bed', label: 'Số phòng ngủ', value: property.bedrooms != null ? `${property.bedrooms} phòng` : null },
@@ -157,7 +160,7 @@ const details = [
   { icon: 'legal', label: 'Pháp lý', value: property.legal },
   { icon: 'furniture', label: 'Nội thất', value: property.interior ?? property.furniture },
   ...(isHaiVanBay ? [
-    { icon: 'home', label: 'Dự án', value: 'Vinhomes Hải Vân Bay' },
+    ...(apartmentProject ? [] : [{ icon: 'home', label: 'Dự án', value: 'Vinhomes Hải Vân Bay' }]),
     { icon: 'location', label: 'Phân khu', value: property.subdivision ? subdivisionNames[property.subdivision] || property.subdivision : null },
     { icon: 'home', label: 'Loại hình', value: property.projectPropertyType ? projectTypeNames[property.projectPropertyType] || property.projectPropertyType : null },
     { icon: 'tag', label: 'Mã sản phẩm', value: property.productCode },
@@ -266,7 +269,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
       <h2>Thông số bất động sản</h2>
       <dl class="parameters-grid">
         {details.map((item) => (
-          <div class="parameter-row">
+          <div class:list={['parameter-row', {'parameter-project-row': item.label === 'Dự án' && kind === 'can-ho'}]}>
             <svg class="parameter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               {item.icon === 'tag' && <><circle cx="9" cy="12" r="7"/><path d="M9 8v8m3-6H8m7 2h6"/></>}
               {item.icon === 'area' && <><rect x="4" y="6" width="16" height="13" rx="1"/><path d="M4 3h16M2 6v13m20-13v13"/></>}
@@ -281,8 +284,8 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
               {item.icon === 'home' && <><path d="m3 11 9-8 9 8v10H3V11Zm6 10v-8h6v8"/></>}
               {item.icon === 'location' && <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>}
             </svg>
-            <dt>{item.label}</dt>
-            <dd>{locationLink(item.label,item.value) ? <a href={locationLink(item.label,item.value) || undefined}>{item.value}</a> : item.value}</dd>
+            <dt>{item.label}{item.label === 'Dự án' && kind === 'can-ho' ? ':' : ''}</dt>
+            <dd>{item.label === 'Dự án' && apartmentProject ? <strong><a href={`/du-an/${apartmentProject.id}/`}>{item.value}</a></strong> : locationLink(item.label,item.value) ? <a href={locationLink(item.label,item.value) || undefined}>{item.value}</a> : item.value}</dd>
           </div>
         ))}
       </dl>
@@ -396,6 +399,6 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
   .spec-card.price-card,.unit-price-card{border:0;box-shadow:none}.property-parameters{margin-bottom:22px}.suitable-audience{background:#fff;border:1px solid #e5e9eb;border-radius:14px;padding:20px;margin-top:20px}.suitable-audience h2{font-size:21px;margin:0 0 10px}.suitable-audience p{white-space:pre-line;line-height:1.7;margin:0;overflow-wrap:anywhere}
   .property-info{box-sizing:border-box;background:#fff;border:1px solid #dce4e8;border-radius:16px;padding:22px}.property-info h2{font-size:clamp(23px,2.5vw,28px);font-weight:800;line-height:1.35;margin:0 0 14px}.property-description{position:relative;line-height:1.75;overflow-wrap:anywhere}.property-description.is-collapsed{max-height:148px;overflow:hidden}.property-description.is-collapsed:after{content:"";position:absolute;left:0;right:0;bottom:0;height:66px;background:linear-gradient(transparent,#fff);pointer-events:none}.summary-description{margin:0 0 12px;white-space:pre-line}.details-list{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:0 0 14px}.detail-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e3e7e9;padding:9px 0}.detail-row dt{color:#6a777e}.detail-row dd{margin:0;font-weight:600;text-align:right}.cms-body :global(img){max-width:100%;height:auto;border-radius:10px}.cms-body :global(p){margin:0 0 12px}.cms-body :global(h2),.cms-body :global(h3){margin:18px 0 10px}
   .description-toggle{display:flex;align-items:center;justify-content:center;gap:5px;width:max-content;max-width:100%;min-height:36px;margin:8px auto 0;padding:4px 8px;background:transparent;border:0;border-radius:0;color:#176347;font-weight:700;font-size:14px;cursor:pointer}.description-toggle:hover{background:transparent;text-decoration:underline}.description-hover-icon{width:16px;height:16px;opacity:0;transform:translateX(-5px);transition:opacity .18s ease,transform .18s ease}.description-toggle:hover .description-hover-icon,.description-toggle:focus-visible .description-hover-icon{opacity:1;transform:translateX(0)}
-  .property-parameters{margin-top:22px;background:#fff;border:1px solid #e5e9eb;border-radius:16px;padding:24px}.property-parameters h2{font-size:22px;margin:0 0 16px}.parameters-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;margin:0}.parameter-row{display:grid;grid-template-columns:25px minmax(100px,1fr) minmax(0,1fr);align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #e9edef;padding:10px 0}.parameter-icon{width:22px;height:22px;color:#263c49}.parameter-row dt{font-size:14px;font-weight:550}.parameter-row dd{font-size:14px;margin:0;overflow-wrap:anywhere}
+  .property-parameters{margin-top:22px;background:#fff;border:1px solid #e5e9eb;border-radius:16px;padding:24px}.property-parameters h2{font-size:22px;margin:0 0 16px}.parameters-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;margin:0}.parameter-row{display:grid;grid-template-columns:25px minmax(100px,1fr) minmax(0,1fr);align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #e9edef;padding:10px 0}.parameter-icon{width:22px;height:22px;color:#263c49}.parameter-row dt{font-size:14px;font-weight:550}.parameter-row dd{font-size:14px;margin:0;overflow-wrap:anywhere}.parameter-row.parameter-project-row{grid-column:1/-1;grid-template-columns:25px max-content minmax(0,1fr)}.parameter-project-row dd strong{font-weight:750}.parameter-project-row dd a{text-decoration:none}.parameter-project-row dd a:hover{text-decoration:underline}
   @media(max-width:640px){.gallery-main{aspect-ratio:4/3;border-radius:13px}.gallery-thumb{flex-basis:78px;height:57px} .spec-grid{gap:5px}.spec-grid.rental-house-specs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.spec-card,.unit-price-card{padding:9px 3px;min-height:76px}.spec-value{font-size:13px}.unit-price-card strong{font-size:12px}.spec-label,.unit-price-card span{font-size:10px}.contact-actions{gap:8px}.contact-actions a{font-size:14px;min-height:49px}.property-info{padding:16px}.property-info h2{font-size:23px}.parameters-grid{grid-template-columns:1fr}.property-parameters{padding:16px}.parameter-row{grid-template-columns:24px minmax(95px,1fr) minmax(0,1fr);gap:9px}.gallery-arrow{width:35px;height:35px}}
 </style>

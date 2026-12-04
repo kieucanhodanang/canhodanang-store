@@ -102,7 +102,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
                       <h3><a href={href}>{d.title}</a></h3>
                       <strong class="price">{formatListingPrice(plain(d.price), d.transaction, d.priceValue)}</strong>
                       <ListingMeta {...d} kind={'can-ho'} area={d.area || d.areaValue} />
-                      {(d.ward || d.oldWard || d.district) && <p class="address"><ListingLocation data={d} kind="can-ho" /></p>}
+                      {(d.project || d.ward || d.oldWard || d.district) && <p class="address"><ListingLocation data={d} kind="can-ho" showProject /></p>}
                       <div class="listing-card-bottom"><a class="detail-link" href={href}>Xem chi tiết <span aria-hidden="true">→</span></a>{formatPostedDate(d.date) && <time class="posted-date" datetime={d.date instanceof Date ? d.date.toISOString().slice(0,10) : String(d.date).slice(0,10)}>Ngày đăng: {formatPostedDate(d.date)}</time>}</div>
                     </div>
                   </article>
