@@ -25,15 +25,15 @@ suitableAudience: >-
   Lô đất kiệt K420 Lê Văn Hiến phù hợp với các nhóm khách hàng:
 
 
-  - **Gia đình mua đất xây nhà ở:** Mong muốn sinh sống lâu dài tại khu dân cư hiện hữu, gần chợ, trường học và các tiện ích tại Ngũ Hành Sơn.
+  - Gia đình mua đất xây nhà ở: Mong muốn sinh sống lâu dài tại khu dân cư hiện hữu, gần chợ, trường học và các tiện ích tại Ngũ Hành Sơn.
 
-  - **Khách hàng có ngân sách khoảng 3–3,5 tỷ đồng:** Tìm mua đất thổ cư tại khu vực phía Nam Đà Nẵng, thuận tiện kết nối đường Minh Mạng, sông Hàn và biển Xuân Thủy.
+  - Khách hàng có ngân sách khoảng 3–3,5 tỷ đồng: Tìm mua đất thổ cư tại khu vực phía Nam Đà Nẵng, thuận tiện kết nối đường Minh Mạng, sông Hàn và biển Xuân Thủy.
 
-  - **Khách hàng coi trọng phong thủy:** Ưu tiên lô đất nở hậu, hướng Đông Nam, thuận lợi bố trí không gian sống và đón gió tự nhiên.
+  - Khách hàng coi trọng phong thủy: Ưu tiên lô đất nở hậu, hướng Đông Nam, thuận lợi bố trí không gian sống và đón gió tự nhiên.
 
-  - **Nhà đầu tư tích sản dài hạn:** Muốn sở hữu đất tại khu dân cư hiện hữu, gần các khu đô thị và khu vực phát triển du lịch ven biển.
+  - Nhà đầu tư tích sản dài hạn: Muốn sở hữu đất tại khu dân cư hiện hữu, gần các khu đô thị và khu vực phát triển du lịch ven biển.
 
-  - **Nhà đầu tư xây dựng nhà cho thuê:** Có nhu cầu phát triển nhà cho thuê nguyên căn hoặc nhà ở nhiều phòng phù hợp với đặc điểm lô đất và điều kiện xây dựng thực tế.
+  - Nhà đầu tư xây dựng nhà cho thuê: Có nhu cầu phát triển nhà cho thuê nguyên căn hoặc nhà ở nhiều phòng phù hợp với đặc điểm lô đất và điều kiện xây dựng thực tế.
 seoDescription: Bán đất kiệt K420 Lê Văn Hiến, Ngũ Hành Sơn, Đà Nẵng. Diện tích
   76,5m², ngang 3,56m, đất nở hậu, hướng Đông Nam, gần biển Xuân Thủy.
 pinOnProject: false
