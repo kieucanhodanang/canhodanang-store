@@ -1,4 +1,5 @@
 ---
+import { getNewsCollection } from '../utils/newsCollection';
 import CategorySearchFilter from './CategorySearchFilter.astro';
 import { getCollection } from 'astro:content';
 import { listingUrl } from '../utils/listingUrl';
@@ -25,7 +26,7 @@ const itemKind=(item:any)=>rent?item.rentalType:apt?'can-ho':'nha-dat-tho-cu';
 const normalize=(v:unknown)=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 const newsPattern=rent?/cho thue|luu tru|hop dong thue/:apt?/can ho|chung cu|nha o xa hoi/:/nha dat|dinh gia|so do|quy hoach|phap ly/;
 const activeArea=areaLinks.find(area=>area.slug===activeSlug)?.name;
-const relatedNews=(await getCollection('bai-viet')).filter(item=>{
+const relatedNews=(await getNewsCollection()).filter(item=>{
   const text=normalize(item.data.title+' '+(item.data.category||''));
   return item.data.status==='published'&&newsPattern.test(text)&&(!isRegion||!activeArea||text.includes(normalize(activeArea)));
 }).sort((a,b)=>new Date(b.data.date).getTime()-new Date(a.data.date).getTime()).slice(0,3);

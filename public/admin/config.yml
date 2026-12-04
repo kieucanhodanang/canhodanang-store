@@ -1280,7 +1280,11 @@ collections:
     required: false
     pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
     hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
-  - *id007
+  - label: Ảnh đại diện (không bắt buộc nếu nội dung đã có ảnh)
+    name: image
+    widget: image
+    required: false
+    hint: 'Nếu để trống, dùng thumbnail YouTube hoặc ảnh đầu tiên trong nội dung. Nếu không có ảnh nào, vẫn lưu nháp được nhưng không thể công bố.'
   - *id008
   - label: Ngày đăng
     name: date
@@ -1317,7 +1321,7 @@ collections:
     name: body
     widget: markdown-gfm
     required: false
-    hint: Hỗ trợ đoạn văn, H2–H4, danh sách, liên kết, ảnh và bảng Markdown GFM.
+    hint: Hỗ trợ đoạn văn, H2–H4, danh sách, liên kết, ảnh và bảng Markdown GFM. Ảnh đầu tiên tự dùng cho thẻ và chia sẻ nếu chưa có ảnh đại diện.
 - name: cai-dat-trang-chu
   label: Cài đặt trang chủ
   files:

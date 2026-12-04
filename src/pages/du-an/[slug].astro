@@ -1,4 +1,5 @@
 ---
+import { getNewsCollection } from '../../utils/newsCollection';
 import ListingMeta from '../../components/ListingMeta.astro';
 import ContentExtras from '../../components/ContentExtras.astro';
 import LoanCalculator from '../../components/LoanCalculator.astro';
@@ -86,7 +87,7 @@ const listingGroups = [
   { key:'cho-thue', title:'Căn hộ cho thuê', items:sortProjectListings(listings.filter(item=>item.data.transaction !== 'ban')) },
 ].filter(group=>group.items.length);
 // Tin tức liên quan được lấy một lần, tự động theo slug dự án.
-const relatedNews = project ? [...new Map((await getCollection('bai-viet'))
+const relatedNews = project ? [...new Map((await getNewsCollection())
   .filter(item => item.data.status === 'published' && (item.data.project === project.id || (item.data.relatedProjects ?? []).includes(project.id)))
   .map(item => [item.id, item] as const)).values()]
   .sort((a,b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()) : [];

@@ -1,9 +1,10 @@
 ---
+import { getNewsCollection } from '../../utils/newsCollection';
 import Base from '../../layouts/Base.astro';
 import { collectionSchema } from '../../utils/structuredData';
 import { getCollection } from 'astro:content';
 
-const articles = (await getCollection('bai-viet'))
+const articles = (await getNewsCollection())
   .filter((item) => item.data.status === 'published')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const description = 'Tin tức thị trường bất động sản Đà Nẵng, tiến độ dự án, kiến thức mua bán, cho thuê, định giá và pháp lý nhà đất.';

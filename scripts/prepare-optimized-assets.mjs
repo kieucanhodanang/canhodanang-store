@@ -1,6 +1,8 @@
 import sharp from 'sharp';
 import { readFile, readdir, mkdir, access, writeFile } from 'node:fs/promises';
 import { join, basename } from 'node:path';
+import { parseDocument } from 'yaml';
+import { articleCover } from '../src/utils/articleMedia.mjs';
 
 const root = process.cwd();
 const uploadRoot = join(root, 'public', 'uploads');
@@ -28,6 +30,15 @@ for (const group of ['du-an', 'can-ho', 'nha-dat-tho-cu', 'bai-viet']) {
     const body = await readFile(join(folder, file.name), 'utf8');
     const meta = body.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
     if (!meta) continue;
+    if (group === 'bai-viet') {
+      const doc = parseDocument(meta[1]);
+      if (!doc.errors.length) {
+        const data = doc.toJS() || {};
+        const cover = articleCover(data,body.slice(meta[0].length));
+        collect(cover.src);
+        collect(data.ogImage);
+      }
+    }
     for (const match of meta[1].matchAll(/^(?:image|coverImage|thumbnail|logo):\s*(.+)$/gm)) {
       const value = match[1].trim().replace(/^["']|["']$/g, '');
       collect(value);

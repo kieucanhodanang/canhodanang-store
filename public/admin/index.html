@@ -53,6 +53,7 @@
   <script src="https://unpkg.com/decap-cms@3/dist/decap-cms.js"></script>
   <script src="/admin/markdown-widget.js"></script>
   <script src="/admin/optional-sections.js"></script>
+  <script src="/admin/article-media.js"></script>
   <script>
     if (window.CMS) {
       if (!CMS.getWidget('markdown-gfm')) {
@@ -64,38 +65,12 @@
       CMS.registerEventListener({
         name: 'prePublish',
         handler: function ({ entry }) {
-          var required = {
-            'can-ho': ['title'],
-            'nha-dat-tho-cu': ['title'],
-            'du-an': ['title', 'slug', 'description', 'location', 'image'],
-            'bai-viet': ['title', 'description', 'date']
-          };
-          var fields = required[entry.get('collection')];
-          if (!fields) return;
-          var data = entry.get('data');
-          var labels = { title: 'Tiêu đề', slug: 'Slug dự án', description: 'Mô tả ngắn', price: 'Giá', area: 'Diện tích', address: 'Địa chỉ', image: 'Ảnh đại diện', body: 'Nội dung chi tiết', propertyType: 'Loại tài sản', district: 'Quận / Khu vực cũ', location: 'Vị trí dự án', date: 'Ngày đăng' };
-          var missing = fields.filter(function (key) {
-            var value = data && data.get(key);
-            return value == null || (typeof value === 'string' && !value.trim());
-          });
-          if (entry.get('collection') === 'bai-viet' && data && !String(data.get('image') || '').trim()) {
-            var isYouTube = false;
-            try {
-              var u = new URL(String(data.get('contentVideoUrl') || '').trim());
-              var host = u.hostname.toLowerCase();
-              var id = host === 'youtu.be' ? u.pathname.split('/').filter(Boolean)[0] :
-                ['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(host) ?
-                (u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})\/?$/) || [])[1]) : '';
-              isYouTube = u.protocol === 'https:' && /^[A-Za-z0-9_-]{11}$/.test(id || '');
-            } catch (e) {}
-            if (!isYouTube) missing.push('image');
-          }
-          if (entry.get('collection') === 'bai-viet' && data && data.get('date') && !Number.isFinite(new Date(data.get('date')).getTime())) {
-            if (missing.indexOf('date') === -1) missing.push('date');
-          }
-          if (missing.length) {
-            throw new Error('Chưa thể đăng bài. Hãy bổ sung: ' + missing.map(function (key) { return labels[key] || key; }).join(', ') + '. Bản nháp vẫn có thể lưu.');
-          }
+          var collection = entry.get('collection');
+          var raw = entry.get('data');
+          var data = raw && typeof raw.toJS === 'function' ? raw.toJS() : (raw || {});
+          if (!window.CNDArticleMedia) throw new Error('Không tải được kiểm tra SEO và hình ảnh. Hãy tải lại CMS trước khi đăng.');
+          var missing = window.CNDArticleMedia.publicationProblems(collection,data,entry.get('slug'));
+          if (missing.length) throw new Error('Chưa thể đăng bài. Hãy bổ sung hoặc kiểm tra: ' + missing.join('; ') + '. Bản nháp vẫn có thể lưu.');
         }
       });
       // One direct publishing action for the editorial workflow; native Decap
@@ -133,7 +108,7 @@
           var current = route();
           if (!current || current.collection !== op.collection) throw new Error('Đã chuyển sang trang khác. Không tiếp tục đăng.');
           if (op.key !== current.key) {
-            if (!op.originalNew || op.routeChanged || current.isNew || !op.saved) throw new Error('Đã chuyển sang bài khác. Không tiếp tục đăng.');
+            if (!op.originalNew || op.routeChanged || current.isNew || !op.saved || current.key !== op.savedKey) throw new Error('Đã chuyển sang bài khác hoặc slug chưa khớp với bản vừa lưu. Không tiếp tục đăng.');
             op.key = current.key;
             op.routeChanged = true;
           }
@@ -155,7 +130,14 @@
         }
         // The save event is emitted only once Decap has persisted the entry.
         CMS.registerEventListener({name:'postSave',handler:function ({entry}) {
-          if (active && active.saving && entry.get('collection') === active.collection) active.saved = true;
+          if (active && active.saving && entry.get('collection') === active.collection) {
+            var savedSlug = String(entry.get('slug') || '').trim();
+            if (!savedSlug) return;
+            var savedKey = '/collections/' + active.collection + '/entries/' + savedSlug;
+            if (!active.originalNew && active.key !== savedKey) return;
+            active.savedKey = savedKey;
+            active.saved = true;
+          }
         }});
         function showProgress(op, message) {
           op.message.textContent = message;

@@ -1,4 +1,5 @@
 ---
+import { getNewsCollection } from '../../utils/newsCollection';
 import ListingMeta from '../../components/ListingMeta.astro';
 import LoanCalculator from '../../components/LoanCalculator.astro';
 import ContentExtras from '../../components/ContentExtras.astro';
@@ -11,7 +12,7 @@ import { listingUrl } from '../../utils/listingUrl';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('bai-viet');
+  const articles = await getNewsCollection();
   return articles
     .filter((entry) => entry.data.status === 'published')
     .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -23,7 +24,7 @@ const coverVideo = parseCoverVideo(data.contentVideoUrl);
 const showLoanCalculator = data.loanCalculator?.enabled === true || /^\s*\[loan-calculator\]\s*$/m.test(entry.body || '');
 const { Content, headings: markdownHeadings } = await render(entry);
 const projects = (await getCollection('du-an')).filter(item => item.data.status === 'published');
-const articles = (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && item.id !== entry.id);
+const articles = (await getNewsCollection()).filter(item => item.data.status === 'published' && item.id !== entry.id);
 // Trường project cũ vẫn là dự án chính; relatedProjects bổ sung nhiều dự án, không làm mất bài cũ.
 const linkedProjectIds = [...new Set([data.project, ...(data.relatedProjects ?? [])].filter((id): id is string => typeof id === 'string' && id.length > 0))];
 const relatedArticles = (linkedProjectIds.length
@@ -135,7 +136,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
         <p class="lead">{description}</p>
         <p style="font-size:13px;color:#526778">{author && <>Tác giả: <a href={author.url}>{author.name}</a> · </>}Đơn vị xuất bản: <a href="/gioi-thieu/">{brand.name}</a>{updatedText && updatedText !== dateText && <> · Cập nhật: <time datetime={updatedText}>{new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(updatedText))}</time></>}</p>
       </header>
-      {coverVideo ? <div class="news-cover-video"><CoverVideo url={data.contentVideoUrl} title={data.title} poster={data.originalCoverImage} /></div> : data.image && <img class="cover" src={data.image} alt={data.imageAlt || data.title} loading="eager" decoding="async" />}
+      {coverVideo ? <div class="news-cover-video"><CoverVideo url={data.contentVideoUrl} title={data.title} poster={data.originalCoverImage} /></div> : data.showArticleCover && data.image && <img class="cover" src={data.image} alt={data.imageAlt || data.title} loading="eager" decoding="async" />}
 
       {showToc && <nav class="news-toc" aria-label="Mục lục bài viết">
         <details open>

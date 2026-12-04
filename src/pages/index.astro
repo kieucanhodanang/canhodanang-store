@@ -1,3 +1,4 @@
+import { getNewsCollection } from '../utils/newsCollection';
 
 ---
 import Base from '../layouts/Base.astro';
@@ -47,7 +48,7 @@ const optimizedCardSrc = (source, size = 'small') => optimizedAssets[source]?.[s
 const optimizedCardSet = (source) => { const a = optimizedAssets[source]; return a ? [[a.tiny,240],[a.small,480],[a.medium,720],[a.large,960]].filter(([url])=>url).map(([url,w])=>`${url} ${w}w`).join(', ') || undefined : undefined; };
 const heroDesktopSrc = optimizedAssets[heroPoster]?.desktop || heroPoster;
 const heroMobileSrc = optimizedAssets[heroMobilePoster]?.mobile || heroMobilePoster;
-const latestNews = (await getCollection('bai-viet'))
+const latestNews = (await getNewsCollection())
   .filter(item => item.data.status === 'published')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
