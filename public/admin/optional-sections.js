@@ -63,7 +63,7 @@
       const value = key => data.get(key);
       const isProduct = kind === 'can-ho' || kind === 'nha-dat-tho-cu';
       const youtube = kind !== 'du-an' && isYoutube(value('contentVideoUrl'));
-      const groups = isProduct ? product : kind === 'bai-viet' ? news : [];
+      const groups = isProduct ? product : kind === 'bai-viet' ? news : kind === 'du-an' ? [['loan','Chính sách vay riêng của dự án',['loanCalculator']]] : [];
       const active = groups.filter(([id,,keys])=>this.manual.has(id)?this.manual.get(id):keys.some(key=>hasData(value(key)))).map(g=>g[0]);
       const toHide = new Set();
       groups.forEach(([id,,keys])=>{ if(!active.includes(id))keys.forEach(key=>toHide.add(key)); });
@@ -84,7 +84,7 @@
           el.classList.toggle('cnd-hai-van-layer-option',true);
       });
       if (JSON.stringify(groups)!==JSON.stringify(this.state.groups)||active.join(',')!==this.state.active.join(',')||youtube!==this.state.youtube) this.setState({groups,active,youtube});
-      own.classList.toggle('cnd-field-hidden',kind==='du-an');
+      own.classList.remove('cnd-field-hidden');
     },
     choose(id) { this.manual.set(id,true); this.setState({chosen:''},this.tick); },
     collapse(id) { this.manual.set(id,false); this.tick(); },

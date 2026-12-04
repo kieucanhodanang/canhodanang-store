@@ -1,5 +1,6 @@
 ---
 import LoanCalculator from './LoanCalculator.astro';
+import { getEntry } from 'astro:content';
 import ContentExtras from './ContentExtras.astro';
 import CoverVideo from './CoverVideo.astro';
 import { parseCoverVideo } from '../utils/coverVideo';
@@ -14,7 +15,7 @@ import { formatListingPrice } from '../utils/formatListingPrice';
  */
 interface Property {
   title: string;
-  loanCalculator?: { enabled?: boolean; title?: string|null; bank?: string|null; priceMillion?: number|null; ratio?: number|null; maxRatio?: number|null; months?: number|null; years?: number|null; grace?: number|null; support?: number|null; rate?: number|null } | null;
+  loanCalculator?: { enabled?: boolean; title?: string|null; bank?: string|null; priceMillion?: number|null; ratio?: number|null; maxRatio?: number|null; months?: number|null; maxMonths?: number|null; years?: number|null; grace?: number|null; support?: number|null; rate?: number|null } | null;
   description?: string | null;
   faq?: { question: string; answer: string }[] | null;
   contentVideoUrl?: string | null;
@@ -89,6 +90,8 @@ const gallery = Array.from(new Set(gallerySources)).map((src, index) => ({
     : altByImage.get(src) || `Ảnh ${index + 1} của ${property.title}`,
 }));
 const isSale = (property.transaction ?? 'ban') === 'ban';
+const loanProject = isSale && property.project ? await getEntry('du-an', property.project) : undefined;
+const loanConfig = property.loanCalculator?.enabled === true ? property.loanCalculator : loanProject?.data.status === 'published' && loanProject.data.loanCalculator?.enabled === true ? loanProject.data.loanCalculator : undefined;
 const displayPrice = formatListingPrice(property.price, property.transaction ?? 'ban', property.priceValue);
 const pricePerSqm = isSale && typeof property.priceValue === 'number' && property.priceValue > 0 && typeof property.areaValue === 'number' && property.areaValue > 0
   ? new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(property.priceValue / property.areaValue)
@@ -297,7 +300,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
     </button>
   </section>
 
-  {isSale && property.listingStatus !== 'closed' && property.loanCalculator?.enabled !== false && ((property.priceValue ?? 0)>0 || property.loanCalculator?.enabled) && <LoanCalculator priceMillion={property.priceValue && property.priceValue>0 ? property.priceValue : undefined} config={property.loanCalculator} blankInputs />}
+  {isSale && property.listingStatus !== 'closed' && <LoanCalculator config={loanConfig} blankInputs />}
   <ContentExtras faq={property.faq} videoUrl={coverVideo ? undefined : property.contentVideoUrl} />
 
   {property.suitableAudience?.trim() && <section class="suitable-audience"><h2>Ai phù hợp với bất động sản này?</h2><p>{property.suitableAudience}</p></section>}
