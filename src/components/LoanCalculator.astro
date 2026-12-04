@@ -3,23 +3,25 @@ interface Props {
   priceMillion?: number | null;
   config?: { title?: string|null; bank?: string|null; priceMillion?: number|null; ratio?: number|null; maxRatio?: number|null; months?: number|null; years?: number|null; grace?: number|null; support?: number|null; rate?: number|null } | null;
   inline?: boolean;
+  blankInputs?: boolean;
 }
-const {priceMillion,config,inline=false}=Astro.props;
+const {priceMillion,config,inline=false,blankInputs=false}=Astro.props;
 const clamp=(v:number|null|undefined,d:number,min:number,max:number)=>typeof v==='number'&&Number.isFinite(v)?Math.min(max,Math.max(min,v)):d;
 const maxRatio=clamp(config?.maxRatio,100,10,100);
 const months=Math.round(clamp(config?.months ?? (typeof config?.years==='number' ? config.years*12 : undefined),420,1,420));
 const price=clamp(priceMillion ?? config?.priceMillion,0,0,1000000);
 ---
-<div class="loan-calculator" data-loan-calculator data-inline={inline?'true':'false'} hidden={inline}>
+<div class="loan-calculator" data-loan-calculator data-inline={inline?'true':'false'} data-blank-inputs={blankInputs?'true':'false'} hidden={inline}>
   <h2>{config?.title || 'Tính khoản vay mua bất động sản'}</h2>
   <p>{config?.bank ? 'Ngân hàng tham khảo: '+config.bank : 'Mô phỏng phương án tài chính; không phải báo giá tín dụng.'}</p>
+  {blankInputs && <p class="loan-input-hint">Nhập thông tin khoản vay của bạn. Nếu không có ân hạn gốc hoặc hỗ trợ lãi suất, hãy nhập 0 vào ô tương ứng.</p>}
   <div class="loan-inputs">
-    <label>Giá bất động sản (triệu đồng)<input data-field="price" type="number" min="0" max="1000000" step="0.01" value={price || ''} placeholder="Ví dụ: 6640" inputmode="decimal"/></label>
-    <label>Tỷ lệ vay (%) — tối đa {maxRatio}%<input data-field="ratio" type="number" min="0" max={maxRatio} step="1" value={Math.min(maxRatio,clamp(config?.ratio,70,0,100))}/></label>
-    <label>Thời hạn vay (tháng)<input data-field="months" type="number" min="1" max="420" step="1" value={months} inputmode="numeric"/><small>Ví dụ: 42 tháng = 3 năm 6 tháng</small></label>
-    <label>Ân hạn gốc (tháng)<input data-field="grace" type="number" min="0" max={months-1} step="1" value={clamp(config?.grace,0,0,months-1)}/></label>
-    <label>Thời gian hỗ trợ lãi 0% (tháng)<input data-field="support" type="number" min="0" max={months} step="1" value={clamp(config?.support,0,0,months)}/></label>
-    <label>Lãi suất sau hỗ trợ (%/năm)<input data-field="rate" type="number" min="0" max="100" step="0.01" value={clamp(config?.rate,12,0,100)}/></label>
+    <label>Giá bất động sản (triệu đồng)<input data-field="price" type="number" min="0" max="1000000" step="0.01" value={blankInputs ? '' : price || ''} placeholder="Ví dụ: 6640" inputmode="decimal"/></label>
+    <label>Tỷ lệ vay (%) — tối đa {maxRatio}%<input data-field="ratio" type="number" min="0" max={maxRatio} step="1" value={blankInputs ? '' : Math.min(maxRatio,clamp(config?.ratio,70,0,100))} placeholder="Ví dụ: 70"/></label>
+    <label>Thời hạn vay (tháng)<input data-field="months" type="number" min="1" max="420" step="1" value={blankInputs ? '' : months} placeholder="Ví dụ: 240" inputmode="numeric"/><small>Ví dụ: 42 tháng = 3 năm 6 tháng</small></label>
+    <label>Ân hạn gốc (tháng)<input data-field="grace" type="number" min="0" max={months-1} step="1" value={blankInputs ? '' : clamp(config?.grace,0,0,months-1)} placeholder="Ví dụ: 0"/></label>
+    <label>Thời gian hỗ trợ lãi 0% (tháng)<input data-field="support" type="number" min="0" max={months} step="1" value={blankInputs ? '' : clamp(config?.support,0,0,months)} placeholder="Ví dụ: 24"/></label>
+    <label>Lãi suất sau hỗ trợ (%/năm)<input data-field="rate" type="number" min="0" max="100" step="0.01" value={blankInputs ? '' : clamp(config?.rate,12,0,100)} placeholder="Ví dụ: 10"/></label>
   </div>
   <p data-loan-ratio-error role="status" hidden style="color:#b42318;font-size:14px">Tỷ lệ vay phải nằm trong khoảng 0–{maxRatio}%.</p>
   <p data-loan-term-error role="status" hidden style="color:#b42318;font-size:14px">Thời hạn vay phải là số tháng nguyên từ 1 đến 420. Ân hạn gốc phải ngắn hơn thời hạn vay; hỗ trợ lãi không được vượt thời hạn vay.</p>
@@ -34,7 +36,7 @@ const price=clamp(priceMillion ?? config?.priceMillion,0,0,1000000);
   <a class="loan-cta" href="https://zalo.me/0869437415" target="_blank" rel="noopener noreferrer">Nhận tư vấn phương án vay vốn</a>
 </div>
 <style>
-.loan-calculator{box-sizing:border-box;border:1px solid #d8e1e8;border-radius:14px;padding:clamp(14px,3vw,26px);margin:24px auto;background:#f8fafc;color:#202a36;max-width:1100px;text-align:left}.loan-calculator[hidden]{display:none}.loan-calculator h2{margin:0 0 8px;font-size:clamp(20px,3vw,26px)}.loan-inputs,.loan-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.loan-inputs label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;min-width:0}.loan-inputs input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #aab7c3;border-radius:8px;padding:10px;font-size:16px;background:white;color:#202a36}.loan-results>div{padding:12px;background:white;border-radius:8px;font-size:13px;overflow-wrap:anywhere}.loan-results strong{display:block;font-size:18px;color:#176c87;margin-top:5px}.loan-total{grid-column:1/-1}.loan-total strong{font-size:25px;color:#b42318}.loan-note{font-size:13px;line-height:1.55}.loan-cta{display:inline-block;background:#b45309;color:#fff!important;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700}@media(max-width:400px){.loan-inputs{grid-template-columns:1fr}}
+.loan-calculator{box-sizing:border-box;border:1px solid #d8e1e8;border-radius:14px;padding:clamp(14px,3vw,26px);margin:24px auto;background:#f8fafc;color:#202a36;max-width:1100px;text-align:left}.loan-calculator[hidden]{display:none}.loan-calculator h2{margin:0 0 8px;font-size:clamp(20px,3vw,26px)}.loan-inputs,.loan-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.loan-inputs label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;min-width:0}.loan-inputs input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #aab7c3;border-radius:8px;padding:10px;font-size:16px;background:white;color:#202a36}.loan-inputs input::placeholder{color:#77828e;opacity:1;font-weight:400}.loan-input-hint{font-size:14px;color:#526171;line-height:1.5}.loan-results>div{padding:12px;background:white;border-radius:8px;font-size:13px;overflow-wrap:anywhere}.loan-results strong{display:block;font-size:18px;color:#176c87;margin-top:5px}.loan-total{grid-column:1/-1}.loan-total strong{font-size:25px;color:#b42318}.loan-note{font-size:13px;line-height:1.55}.loan-cta{display:inline-block;background:#b45309;color:#fff!important;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700}@media(max-width:400px){.loan-inputs{grid-template-columns:1fr}}
 </style>
 <script>
   function initLoans(){
@@ -52,6 +54,16 @@ const price=clamp(priceMillion ?? config?.priceMillion,0,0,1000000);
       const value=(key:string)=>Math.max(0,Number(fields(key).value)||0);
       const format=(n:number)=>new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(n)+' triệu đ';
       const update=()=>{
+        if(root.dataset.blankInputs==='true'){
+          const enteredMonths=Number(fields('months').value);
+          if(Number.isInteger(enteredMonths)&&enteredMonths>=1&&enteredMonths<=420){fields('grace').max=String(enteredMonths-1);fields('support').max=String(enteredMonths);}
+          const keys=['price','ratio','months','grace','support','rate'];
+          if(keys.some(key=>fields(key).value.trim()==='') || !fields('price').validity.valid || !fields('rate').validity.valid){
+            root.querySelectorAll('[data-result]').forEach(out=>out.textContent='—');
+            root.querySelectorAll<HTMLElement>('[data-loan-term-error],[data-loan-ratio-error]').forEach(w=>w.hidden=true);
+            return;
+          }
+        }
         const termField=fields('months');
         const months=Number(termField.value);
         const validTerm=Number.isInteger(months)&&months>=1&&months<=420;
