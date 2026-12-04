@@ -51,6 +51,7 @@ const seoFields = {
 const propertyFields = {
   ...seoFields,
   project: optionalText,
+  manualProjectName: optionalText,
   // Ghim riêng trong từng dự án; không thay đổi cờ featured của trang chủ.
   pinOnProject: z.boolean().default(false),
   projectPinOrder: optionalNumber,

@@ -126,6 +126,12 @@ collections:
     value_field: '{{slug}}'
     display_fields: &id029
     - title
+    hint: 'Chọn dự án đã có hồ sơ trên website; nếu chưa có, để trống và nhập tên ở ô bên dưới.'
+  - label: Tên dự án / chung cư khác (nhập tay)
+    name: manualProjectName
+    widget: string
+    required: false
+    hint: 'Ví dụ: Chung cư BlueHouse. Chỉ dùng nếu chưa chọn dự án có sẵn. Không tự tạo trang dự án hoặc đường dẫn mới.'
   - label: Ghim nổi bật trong dự án
     name: pinOnProject
     widget: boolean

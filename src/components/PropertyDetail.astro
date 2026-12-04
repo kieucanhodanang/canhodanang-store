@@ -51,6 +51,7 @@ interface Property {
   listingStatus?: 'available' | 'reserved' | 'closed' | 'paused';
   propertyType?: string | null;
   project?: string | null;
+  manualProjectName?: string | null;
   subdivision?: string | null;
   projectPropertyType?: string | null;
   productCode?: string | null;
@@ -92,6 +93,7 @@ const gallery = Array.from(new Set(gallerySources)).map((src, index) => ({
 const isSale = (property.transaction ?? 'ban') === 'ban';
 const linkedProject = property.project && (kind === 'can-ho' || isSale) ? await getEntry('du-an', property.project) : undefined;
 const apartmentProject = kind === 'can-ho' && linkedProject?.data.status === 'published' ? linkedProject : undefined;
+const apartmentProjectName = kind === 'can-ho' ? apartmentProject?.data.title || property.manualProjectName?.trim() || '' : '';
 const loanProject = isSale ? linkedProject : undefined;
 const loanConfig = property.loanCalculator?.enabled === true ? property.loanCalculator : loanProject?.data.status === 'published' && loanProject.data.loanCalculator?.enabled === true ? loanProject.data.loanCalculator : undefined;
 const displayPrice = formatListingPrice(property.price, property.transaction ?? 'ban', property.priceValue);
@@ -146,7 +148,7 @@ const projectTypeNames: Record<string, string> = {
   'resort': 'Resort',
 };
 const details = [
-  ...(apartmentProject ? [{ icon: 'home', label: 'Dự án', value: apartmentProject.data.title }] : []),
+  ...(apartmentProjectName ? [{ icon: 'home', label: 'Dự án', value: apartmentProjectName }] : []),
   { icon: 'tag', label: isSale ? 'Giá bán' : 'Giá thuê', value: displayPrice },
   { icon: 'area', label: areaLabel, value: formattedArea },
   { icon: 'bed', label: 'Số phòng ngủ', value: property.bedrooms != null ? `${property.bedrooms} phòng` : null },
@@ -160,7 +162,7 @@ const details = [
   { icon: 'legal', label: 'Pháp lý', value: property.legal },
   { icon: 'furniture', label: 'Nội thất', value: property.interior ?? property.furniture },
   ...(isHaiVanBay ? [
-    ...(apartmentProject ? [] : [{ icon: 'home', label: 'Dự án', value: 'Vinhomes Hải Vân Bay' }]),
+    ...(apartmentProjectName ? [] : [{ icon: 'home', label: 'Dự án', value: 'Vinhomes Hải Vân Bay' }]),
     { icon: 'location', label: 'Phân khu', value: property.subdivision ? subdivisionNames[property.subdivision] || property.subdivision : null },
     { icon: 'home', label: 'Loại hình', value: property.projectPropertyType ? projectTypeNames[property.projectPropertyType] || property.projectPropertyType : null },
     { icon: 'tag', label: 'Mã sản phẩm', value: property.productCode },
@@ -285,7 +287,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
               {item.icon === 'location' && <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>}
             </svg>
             <dt>{item.label}{item.label === 'Dự án' && kind === 'can-ho' ? ':' : ''}</dt>
-            <dd>{item.label === 'Dự án' && apartmentProject ? <strong><a href={`/du-an/${apartmentProject.id}/`}>{item.value}</a></strong> : locationLink(item.label,item.value) ? <a href={locationLink(item.label,item.value) || undefined}>{item.value}</a> : item.value}</dd>
+            <dd>{item.label === 'Dự án' && kind === 'can-ho' ? <strong>{apartmentProject ? <a href={`/du-an/${apartmentProject.id}/`}>{item.value}</a> : item.value}</strong> : locationLink(item.label,item.value) ? <a href={locationLink(item.label,item.value) || undefined}>{item.value}</a> : item.value}</dd>
           </div>
         ))}
       </dl>

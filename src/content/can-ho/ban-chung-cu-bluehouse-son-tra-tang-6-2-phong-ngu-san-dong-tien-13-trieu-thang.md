@@ -37,6 +37,7 @@ suitableAudience: Căn hộ phù hợp với gia đình trẻ muốn sở hữu 
   thuê.
 seoDescription: Bán chung cư BlueHouse Sơn Trà, đường Phạm Huy Thông, tầng 6,
   diện tích 51,2m², 2PN, full nội thất, giá 2,15 tỷ, dòng tiền 13 triệu/tháng.
+manualProjectName: Chung cư BlueHouse
 pinOnProject: false
 transaction: ban
 listingStatus: available

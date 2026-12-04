@@ -2,13 +2,13 @@
 import { locationFilterUrl } from '../utils/relatedListings';
 import { getEntry } from 'astro:content';
 interface Props {
-  data: { ward?: string | null; oldWard?: string | null; district?: string | null; transaction?: string | null; project?: string | null };
+  data: { ward?: string | null; oldWard?: string | null; district?: string | null; transaction?: string | null; project?: string | null; manualProjectName?: string | null };
   kind: string;
   showProject?: boolean;
 }
 const { data, kind, showProject = false } = Astro.props;
 const project = showProject && kind === 'can-ho' && data.project ? await getEntry('du-an', data.project) : undefined;
-const projectName = project?.data.status === 'published' ? project.data.title.trim().replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim() : '';
+const projectName = showProject && kind === 'can-ho' ? (project?.data.status === 'published' ? project.data.title : data.manualProjectName || '').trim().replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim() : '';
 const clean = (value: unknown) => String(value ?? '').trim().replace(/^(?:phường|xã|quận|huyện)\s+/i, '');
 const ward = clean(data.ward);
 const oldWard = clean(data.oldWard);

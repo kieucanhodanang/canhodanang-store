@@ -33,7 +33,7 @@ const searchableListings = listingCollections.flatMap((entries, index) =>
         featuredOrder: numeric(d.featuredOrder),
         description: d.description || '',
         project,
-        projectName: projectNames.get(project) || '',
+        projectName: projectNames.get(project) || (type === 'can-ho' ? d.manualProjectName?.trim() || '' : ''),
         district: d.district || '',
         ward: d.ward || '',
         oldWard: d.oldWard || '',
