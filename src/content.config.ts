@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { withVideoCover } from './utils/coverVideo';
 
 // Cấu hình tương ứng với public/admin/config.yml.
 // Các trường không bắt buộc có thể để trống trong Decap CMS.
@@ -28,7 +29,7 @@ const seoFields = {
     rate: optionalDecimal,
   }).nullish(),
   title: z.string(),
-  description: z.string(),
+  description: z.string().nullish().transform(v => v || ''),
   seoTitle: optionalText,
   focusKeyword: optionalText,
   secondaryKeywords: z.array(z.string()).nullish(),
@@ -102,16 +103,17 @@ const canHo = defineCollection({
   schema: z.object({
     ...propertyFields,
     areaSlug: z.enum(['son-tra', 'ngu-hanh-son', 'hai-chau']).nullish(),
-    price: z.string(),
-    area: z.string(),
-    address: z.string(),
-    image: z.string(),
+    price: z.string().nullish().transform(v => v || ''),
+    area: z.string().nullish().transform(v => v || ''),
+    address: z.string().nullish().transform(v => v || ''),
+    image: z.string().nullish().transform(v => v || ''),
+    frontage: optionalText,
     bathrooms: optionalNumber,
     apartmentType: optionalText,
     apartmentFloor: optionalText,
     balconyDirection: optionalText,
     interior: optionalText,
-  }),
+  }).transform(withVideoCover),
 });
 
 const duAn = defineCollection({
@@ -242,18 +244,18 @@ const thoCu = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/nha-dat-tho-cu' }),
   schema: z.object({
     ...propertyFields,
-    image: z.string(),
-    propertyType: z.string(),
-    district: z.string(),
-    address: z.string(),
-    price: z.string(),
-    area: z.string(),
+    image: z.string().nullish().transform(v => v || ''),
+    propertyType: z.string().nullish().transform(v => v || ''),
+    district: z.string().nullish().transform(v => v || ''),
+    address: z.string().nullish().transform(v => v || ''),
+    price: z.string().nullish().transform(v => v || ''),
+    area: z.string().nullish().transform(v => v || ''),
     frontage: optionalText,
     floors: optionalNumber,
     roadWidth: z.union([z.string(), z.number()]).transform(String).nullish(),
     interior: optionalText,
     bathrooms: optionalNumber,
-  }),
+  }).transform(withVideoCover),
 });
 
 const baiViet = defineCollection({
@@ -283,7 +285,7 @@ const baiViet = defineCollection({
       customTextColor: optionalText,
       backgroundTone: z.enum(['none', 'blue', 'cream', 'gray']).nullish(),
     })).nullish(),
-  }),
+  }).transform(withVideoCover),
 });
 
 export const collections = {
