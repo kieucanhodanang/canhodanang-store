@@ -33,6 +33,17 @@
     #cnd-quick-publish:focus-visible{outline:3px solid #bcdccc;outline-offset:2px}
     #cnd-quick-publish-progress{position:fixed;z-index:2147483647;inset:auto 14px 14px auto;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 28px);padding:12px 16px;background:#153d61;color:white;border-radius:8px;box-shadow:0 4px 18px #0004;font:600 14px/1.4 system-ui,sans-serif}
     #cnd-quick-publish-progress button{border:1px solid white;border-radius:5px;background:transparent;color:white;padding:6px 10px;cursor:pointer}
+    .cnd-field-hidden{display:none!important}
+    .cnd-no-hai-van-layer .cnd-hai-van-layer-option{display:none!important}
+    .cnd-optional-panel{background:#f4f7fa;border:1px solid #d4e0e8;border-radius:8px;padding:12px;color:#153d61;font-size:14px}
+    .cnd-optional-panel p{margin:0 0 9px}
+    .cnd-optional-row{display:flex;align-items:center;gap:8px}
+    .cnd-optional-row select{min-width:0;flex:1;padding:8px;border:1px solid #bacbd8;border-radius:5px;background:#fff;color:#153d61;font:inherit}
+    .cnd-optional-row button,.cnd-optional-tags button{background:#153d61;border:0;border-radius:5px;color:#fff;font:inherit;padding:8px 12px;cursor:pointer}
+    .cnd-optional-row button:disabled{opacity:.45;cursor:default}
+    .cnd-optional-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .cnd-optional-tags button{background:#e0eaf2;color:#153d61;padding:5px 9px}
+    .cnd-video-note{margin-top:10px!important;color:#176347;font-weight:600}
   </style>
 </head>
 <body>
@@ -41,6 +52,7 @@
   <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@3/dist/decap-cms.js"></script>
   <script src="/admin/markdown-widget.js"></script>
+  <script src="/admin/optional-sections.js"></script>
   <script>
     if (window.CMS) {
       if (!CMS.getWidget('markdown-gfm')) {
@@ -53,10 +65,10 @@
         name: 'prePublish',
         handler: function ({ entry }) {
           var required = {
-            'can-ho': ['title', 'description', 'price', 'area', 'address', 'image', 'body'],
-            'nha-dat-tho-cu': ['title', 'description', 'propertyType', 'district', 'address', 'price', 'area', 'image', 'body'],
+            'can-ho': ['title'],
+            'nha-dat-tho-cu': ['title'],
             'du-an': ['title', 'slug', 'description', 'location', 'image'],
-            'bai-viet': ['title', 'description', 'image', 'date']
+            'bai-viet': ['title', 'description', 'date']
           };
           var fields = required[entry.get('collection')];
           if (!fields) return;
@@ -66,6 +78,18 @@
             var value = data && data.get(key);
             return value == null || (typeof value === 'string' && !value.trim());
           });
+          if (entry.get('collection') === 'bai-viet' && data && !String(data.get('image') || '').trim()) {
+            var isYouTube = false;
+            try {
+              var u = new URL(String(data.get('contentVideoUrl') || '').trim());
+              var host = u.hostname.toLowerCase();
+              var id = host === 'youtu.be' ? u.pathname.split('/').filter(Boolean)[0] :
+                ['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(host) ?
+                (u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})\/?$/) || [])[1]) : '';
+              isYouTube = u.protocol === 'https:' && /^[A-Za-z0-9_-]{11}$/.test(id || '');
+            } catch (e) {}
+            if (!isYouTube) missing.push('image');
+          }
           if (entry.get('collection') === 'bai-viet' && data && data.get('date') && !Number.isFinite(new Date(data.get('date')).getTime())) {
             if (missing.indexOf('date') === -1) missing.push('date');
           }
