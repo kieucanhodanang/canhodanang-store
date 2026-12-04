@@ -3,17 +3,52 @@ title: Bán Đất Kiệt K420 Lê Văn Hiến, Ngũ Hành Sơn – 76,5m² Nở
 description: Đất kiệt K420 Lê Văn Hiến, Ngũ Hành Sơn, diện tích 76,5m², ngang
   3,56m, nở hậu, hướng Đông Nam. Gần Minh Mạng, biển Xuân Thủy và cầu Bờ Quan.
 seoTitle: Bán đất K420 Lê Văn Hiến, Ngũ Hành Sơn – 76,5m² nở hậu
+focusKeyword: Bán đất kiệt K420 Lê Văn Hiến
+secondaryKeywords:
+  - Đất nở hậu Ngũ Hành Sơn
+  - đất đường Lê Văn Hiến
+  - đất hướng Đông Nam Đà Nẵng
+faq:
+  - question: Đường Lê Văn Hiến ở đâu Đà Nẵng
+    answer: Là một tuyến đường trục chính ở khu vực Ngũ Hành Sơn, Đà Nẵng, dài
+      khoảng 3,3 km (rộng khoảng 30 m), nối từ nút giao Ngũ Hành Sơn – Hồ Xuân
+      Hương đến khu vực cầu Biện
+  - question: Lô đất nằm ở đâu?
+    answer: Kiệt K420 Lê Văn Hiến, Ngũ Hành Sơn.
+  - question: Diện tích bao nhiêu?
+    answer: 76,5m², ngang 3,56m.
+  - question: Đất hướng gì?
+    answer: Hướng Đông Nam.
+  - question: Đất có nở hậu không?
+    answer: Có, lô đất có hình dáng nở hậu.
+suitableAudience: >-
+  Lô đất kiệt K420 Lê Văn Hiến phù hợp với các nhóm khách hàng:
+
+
+  - **Gia đình mua đất xây nhà ở:** Mong muốn sinh sống lâu dài tại khu dân cư hiện hữu, gần chợ, trường học và các tiện ích tại Ngũ Hành Sơn.
+
+  - **Khách hàng có ngân sách khoảng 3–3,5 tỷ đồng:** Tìm mua đất thổ cư tại khu vực phía Nam Đà Nẵng, thuận tiện kết nối đường Minh Mạng, sông Hàn và biển Xuân Thủy.
+
+  - **Khách hàng coi trọng phong thủy:** Ưu tiên lô đất nở hậu, hướng Đông Nam, thuận lợi bố trí không gian sống và đón gió tự nhiên.
+
+  - **Nhà đầu tư tích sản dài hạn:** Muốn sở hữu đất tại khu dân cư hiện hữu, gần các khu đô thị và khu vực phát triển du lịch ven biển.
+
+  - **Nhà đầu tư xây dựng nhà cho thuê:** Có nhu cầu phát triển nhà cho thuê nguyên căn hoặc nhà ở nhiều phòng phù hợp với đặc điểm lô đất và điều kiện xây dựng thực tế.
+seoDescription: Bán đất kiệt K420 Lê Văn Hiến, Ngũ Hành Sơn, Đà Nẵng. Diện tích
+  76,5m², ngang 3,56m, đất nở hậu, hướng Đông Nam, gần biển Xuân Thủy.
 pinOnProject: false
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
-district: "Ngũ Hành Sơn"
+priceConfirmedAt: 2026-12-04
+district: Ngũ Hành Sơn
 address: Lê Văn Hiến
 price: 3,3 Tỷ
 priceValue: 3300
 area: 76,5
-areaValue: 76
-ward: "Ngũ Hành Sơn"
+areaValue: "76.5"
+ward: Ngũ Hành Sơn
+oldWard: Khuê Mỹ
 frontage: 3,56 m
 roadWidth: 3
 legal: Sổ hồng lâu dài
@@ -29,25 +64,13 @@ image: /uploads/duong-kiet-k420-le-van-hien-ngu-hanh-son.jpg
 imageAlt: Đường kiệt nhựa tại K420 Lê Văn Hiến, khu dân cư Khuê Mỹ, phường Ngũ
   Hành Sơn, Đà Nẵng.
 date: 2026-11-21T12:09:00
+updatedAt: 2026-12-04T09:21:00
 status: published
 showOnHome: true
 featured: false
-focusKeyword: "Bán đất kiệt K420 Lê Văn Hiến"
-secondaryKeywords: 
-  - "Đất nở hậu Ngũ Hành Sơn"
-  - "đất đường Lê Văn Hiến"
-  - "đất hướng Đông Nam Đà Nẵng"
-seoDescription: "Bán đất kiệt K420 Lê Văn Hiến, Ngũ Hành Sơn, Đà Nẵng. Diện tích 76,5m², ngang 3,56m, đất nở hậu, hướng Đông Nam, gần biển Xuân Thủy."
-faq: 
-  - question: "Lô đất nằm ở đâu?"
-    answer: "Kiệt K420 Lê Văn Hiến, Ngũ Hành Sơn."
-  - question: "Diện tích bao nhiêu?"
-    answer: "76,5m², ngang 3,56m."
-  - question: "Đất hướng gì?"
-    answer: "Hướng Đông Nam."
-  - question: "Đất có nở hậu không?"
-    answer: "Có, lô đất có hình dáng nở hậu."
-oldWard: "Khuê Mỹ"
+highlightTags:
+  - Nở Hậu
+  - Giá Tốt
 ---
 Bán đất kiệt K420 Lê Văn Hiến, khu vực Khuê Mỹ, phường Ngũ Hành Sơn, Đà Nẵng. Lô đất có diện tích 76,5m², ngang 3,56m, chiều sâu khoảng 22m, đặc biệt sở hữu thế đất nở hậu và hướng Đông Nam.
 
