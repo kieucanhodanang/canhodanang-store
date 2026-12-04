@@ -18,6 +18,6 @@ export function parseCoverVideo(raw?: string | null) {
 /** Keep source uploads intact; derive card and social image at content-load time. */
 export function withVideoCover<T extends { contentVideoUrl?: string | null; image?: string | null; imageAlt?: string | null; ogImage?: string | null; title: string }>(data: T) {
   const video = parseCoverVideo(data.contentVideoUrl);
-  if (video?.kind !== 'youtube') return { ...data, originalCoverImage: data.image, originalCoverAlt: data.imageAlt };
-  return { ...data, originalCoverImage: data.image, originalCoverAlt: data.imageAlt, image: video.thumbnail, imageAlt: 'Video: ' + data.title, ogImage: video.thumbnail };
+  if (video?.kind !== 'youtube') return { ...data, originalCoverImage: data.image, originalCoverAlt: data.imageAlt, image: data.image || '/images/property-placeholder.svg' };
+  return { ...data, originalCoverImage: data.image, originalCoverAlt: data.imageAlt, image: video.thumbnail, imageAlt: data.imageAlt?.trim() || 'Video: ' + data.title, ogImage: video.thumbnail };
 }
