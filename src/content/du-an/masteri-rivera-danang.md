@@ -25,7 +25,7 @@ faq:
   - question: Masteri Rivera Danang có phù hợp để đầu tư cho thuê không?
     answer: Vị trí gần trung tâm thương mại, hệ tiện ích và chất lượng hoàn thiện là những lợi thế để tiếp cận khách thuê dài hạn. Hiệu quả phụ thuộc vào giá mua, nội thất, chi phí vận hành và tỷ lệ lấp đầy thực tế.
 seoTitle: Masteri Rivera Danang – Giá bán, vị trí, mặt bằng căn hộ
-seoDescription: Masteri Rivera Danang tại đường Quy Mỹ, Đà Nẵng: căn hộ chuẩn quốc tế, 2 tháp 39 tầng, 31 tiện ích. Cập nhật giá bán và bàn giao tháng 12/2026.
+seoDescription: "Masteri Rivera Danang tại đường Quy Mỹ, Đà Nẵng: căn hộ chuẩn quốc tế, 2 tháp 39 tầng, 31 tiện ích. Cập nhật giá bán và bàn giao tháng 12/2026."
 slug: masteri-rivera-danang
 description: Masteri Rivera Danang là tổ hợp căn hộ cao cấp đầu tiên do Masterise Homes phát triển tại Đà Nẵng, tọa lạc trên đường Quy Mỹ, phường Hòa Cường. Dự án thuộc Masteri Collection, kết hợp kiến trúc hiện đại, cảnh quan vùng giao hội các dòng sông và hệ tiện ích nội khu dành cho cư dân. Hai tòa tháp A và B bắt đầu đón cư dân nhận nhà vào cuối tháng 11/2026, mở ra lựa chọn an cư và đầu tư căn hộ tại khu vực Hải Châu.
 developer: Công ty Cổ phần Phát triển Nhà Tuyên Sơn – Phát triển bởi Masterise Homes
