@@ -288,7 +288,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
     </button>
   </section>
 
-  {isSale && property.listingStatus !== 'closed' && property.loanCalculator?.enabled !== false && ((property.priceValue ?? 0)>0 || property.loanCalculator?.enabled) && <LoanCalculator priceMillion={property.priceValue && property.priceValue>0 ? property.priceValue : undefined} config={property.loanCalculator} />}
+  {isSale && property.listingStatus !== 'closed' && property.loanCalculator?.enabled !== false && ((property.priceValue ?? 0)>0 || property.loanCalculator?.enabled) && <LoanCalculator priceMillion={property.priceValue && property.priceValue>0 ? property.priceValue : undefined} config={property.loanCalculator} blankInputs />}
   <ContentExtras faq={property.faq} videoUrl={property.contentVideoUrl} />
 
   {property.suitableAudience?.trim() && <section class="suitable-audience"><h2>Ai phù hợp với bất động sản này?</h2><p>{property.suitableAudience}</p></section>}
