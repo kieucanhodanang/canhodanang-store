@@ -42,10 +42,12 @@ const csvResponse = (rows: unknown[][]) => new Response(rows.map(row => row.map(
 });
 export const GET: APIRoute = async ({ params }) => {
   if (params.loai === 'tin-tuc') {
+    const projectNames = new Map((await getCollection('du-an')).filter(({data}) => data.status === 'published').map(({id,data}) => [id,data.title]));
     const articles = (await getCollection('bai-viet')).filter(({data:d}) => d.status === 'published')
       .sort((a,b) => (b.data.date?.getTime() ?? 0)-(a.data.date?.getTime() ?? 0) || a.id.localeCompare(b.id,'vi'));
-    return csvResponse([['Tiêu đề','Ngày đăng','Link bài viết'], ...articles.map(({id,data:d}) => [
-      d.title, dateText(d.date), 'https://canhodanang.store/tin-tuc/' + encodeURIComponent(id) + '/'
+    return csvResponse([['Tiêu đề','Ngày đăng','Link bài viết','Thuộc dự án'], ...articles.map(({id,data:d}) => [
+      d.title, dateText(d.date), 'https://canhodanang.store/tin-tuc/' + encodeURIComponent(id) + '/',
+      [...new Set([d.project, ...(d.relatedProjects ?? [])].flatMap(key => key && projectNames.has(key) ? [projectNames.get(key)!] : []))].join('; ')
     ])]);
   }
   const rent = params.loai === 'cho-thue';
