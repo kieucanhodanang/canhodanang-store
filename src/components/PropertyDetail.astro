@@ -1,6 +1,8 @@
 ---
 import LoanCalculator from './LoanCalculator.astro';
 import ContentExtras from './ContentExtras.astro';
+import CoverVideo from './CoverVideo.astro';
+import { parseCoverVideo } from '../utils/coverVideo';
 import PropertyPriceData from './PropertyPriceData.astro';
 import { locationFilterUrl } from '../utils/relatedListings';
 import { locationGroups, matchingGroup, groupUrl } from '../utils/locationGroups';
@@ -18,6 +20,8 @@ interface Property {
   contentVideoUrl?: string | null;
   image?: string | null;
   imageAlt?: string | null;
+  originalCoverImage?: string | null;
+  originalCoverAlt?: string | null;
   gallery?: string[] | null; // Ảnh cũ: danh sách URL, không có ALT riêng
   galleryItems?: { image: string; imageAlt?: string | null }[] | null; // Ảnh mới có ALT riêng
   price?: string | null;
@@ -70,15 +74,18 @@ for (const item of property.galleryItems ?? []) {
     altByImage.set(item.image.trim(), item.imageAlt.trim());
   }
 }
+const coverVideo = parseCoverVideo(property.contentVideoUrl);
+const sourceCover = property.originalCoverImage !== undefined ? property.originalCoverImage : property.image;
+const sourceAlt = property.originalCoverAlt !== undefined ? property.originalCoverAlt : property.imageAlt;
 const gallerySources = [
-  property.image,
+  sourceCover,
   ...(property.gallery ?? []),
   ...(property.galleryItems ?? []).map(item => item?.image),
 ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0).map(src => src.trim());
 const gallery = Array.from(new Set(gallerySources)).map((src, index) => ({
   src,
-  alt: src === property.image && property.imageAlt?.trim()
-    ? property.imageAlt.trim()
+  alt: src === sourceCover && sourceAlt?.trim()
+    ? sourceAlt.trim()
     : altByImage.get(src) || `Ảnh ${index + 1} của ${property.title}`,
 }));
 const isSale = (property.transaction ?? 'ban') === 'ban';
@@ -142,7 +149,7 @@ const details = [
   { icon: 'floors', label: 'Số tầng', value: kind !== 'can-ho' && property.floors != null ? `${String(property.floors).replace('.', ',')} tầng` : null },
   { icon: 'compass', label: kind === 'can-ho' ? 'Hướng căn hộ' : 'Hướng nhà', value: property.direction },
   { icon: 'compass', label: 'Hướng ban công', value: property.balconyDirection },
-  { icon: 'frontage', label: 'Mặt tiền', value: kind !== 'can-ho' ? formatMetres(property.frontage) : null },
+  { icon: 'frontage', label: kind === 'can-ho' ? 'Chiều ngang' : 'Mặt tiền', value: formatMetres(property.frontage) },
   { icon: 'road', label: 'Đường vào', value: kind !== 'can-ho' ? formatMetres(property.roadWidth) : null },
   { icon: 'legal', label: 'Pháp lý', value: property.legal },
   { icon: 'furniture', label: 'Nội thất', value: property.interior ?? property.furniture },
@@ -196,9 +203,10 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
   {property.listingStatus === 'closed' && <p class="property-status">Bất động sản này đã giao dịch</p>}
   {property.listingStatus === 'paused' && <p class="property-status">Bất động sản đang tạm ngừng giao dịch</p>}
 
-  {gallery.length > 0 && (
-    <div class="property-gallery" aria-label="Thư viện hình ảnh bất động sản">
-      <div class="gallery-main">
+  {(coverVideo || gallery.length > 0) && (
+    <div class="property-gallery" aria-label="Thư viện video và hình ảnh bất động sản">
+      {coverVideo && <div class="gallery-video-view"><CoverVideo url={property.contentVideoUrl} title={'Video: '+property.title} poster={sourceCover} /></div>}
+      {gallery.length > 0 && <div class="gallery-main" hidden={!!coverVideo}>
         <img class="gallery-featured" src={gallery[0].src} alt={gallery[0].alt} loading="eager" decoding="async" />
         <button type="button" class="gallery-fullscreen" aria-label="Mở ảnh toàn màn hình" title="Xem toàn màn hình">⛶ <span>Xem toàn màn hình</span></button>
         {gallery.length > 1 && (
@@ -208,18 +216,19 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
             <span class="gallery-count" aria-live="polite">1 / {gallery.length}</span>
           </>
         )}
-      </div>
-      <dialog class="gallery-lightbox" aria-label="Xem ảnh bất động sản toàn màn hình">
+      </div>}
+      {gallery.length > 0 && <dialog class="gallery-lightbox" aria-label="Xem ảnh bất động sản toàn màn hình">
         <button type="button" class="lightbox-close" aria-label="Đóng ảnh">×</button>
         <button type="button" class="lightbox-nav lightbox-prev" aria-label="Ảnh trước">❮</button>
         <img class="lightbox-image" src={gallery[0].src} alt={gallery[0].alt} />
         <button type="button" class="lightbox-nav lightbox-next" aria-label="Ảnh tiếp theo">❯</button>
         <span class="lightbox-count"></span>
-      </dialog>
-      {gallery.length > 1 && (
-        <div class="gallery-thumbs" aria-label="Chọn ảnh">
+      </dialog>}
+      {(gallery.length > 1 || (coverVideo && gallery.length > 0)) && (
+        <div class="gallery-thumbs" aria-label="Chọn video hoặc ảnh">
+          {coverVideo && <button type="button" class="gallery-thumb gallery-video-thumb active" aria-label="Xem video" aria-pressed="true">{(coverVideo.thumbnail || sourceCover) && <img src={coverVideo.thumbnail || sourceCover} alt="" loading="lazy"/>}<span>▶ Video</span></button>}
           {gallery.map(({ src, alt }, index) => (
-            <button type="button" class:list={['gallery-thumb', { active: index === 0 }]} data-index={index} aria-label={`Xem ảnh ${index + 1}`} aria-pressed={index === 0}>
+            <button type="button" class:list={['gallery-thumb', { active: index === 0 && !coverVideo }]} data-index={index} aria-label={`Xem ảnh ${index + 1}`} aria-pressed={index === 0 && !coverVideo}>
               <img src={src} alt={alt} loading="lazy" decoding="async" />
             </button>
           ))}
@@ -289,7 +298,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
   </section>
 
   {isSale && property.listingStatus !== 'closed' && property.loanCalculator?.enabled !== false && ((property.priceValue ?? 0)>0 || property.loanCalculator?.enabled) && <LoanCalculator priceMillion={property.priceValue && property.priceValue>0 ? property.priceValue : undefined} config={property.loanCalculator} blankInputs />}
-  <ContentExtras faq={property.faq} videoUrl={property.contentVideoUrl} />
+  <ContentExtras faq={property.faq} videoUrl={coverVideo ? undefined : property.contentVideoUrl} />
 
   {property.suitableAudience?.trim() && <section class="suitable-audience"><h2>Ai phù hợp với bất động sản này?</h2><p>{property.suitableAudience}</p></section>}
 
@@ -300,11 +309,29 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
     if (root.dataset.initialized === 'true') return;
     root.dataset.initialized = 'true';
     const featured = root.querySelector<HTMLImageElement>('.gallery-featured');
-    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('.gallery-thumb'));
+    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('.gallery-thumb[data-index]'));
+    const videoThumb = root.querySelector<HTMLButtonElement>('.gallery-video-thumb');
+    const videoView = root.querySelector<HTMLElement>('.gallery-video-view');
+    const imageView = root.querySelector<HTMLElement>('.gallery-main');
+    const iframe = videoView?.querySelector<HTMLIFrameElement>('iframe');
+    const video = videoView?.querySelector<HTMLVideoElement>('video');
+    const videoSrc = iframe?.getAttribute('src');
+    const showVideo = () => {
+      if (!videoView) return;
+      if (iframe && videoSrc && !iframe.getAttribute('src')) iframe.setAttribute('src', videoSrc);
+      videoView.hidden = false;
+      if (imageView) imageView.hidden = true;
+      videoThumb?.classList.add('active'); videoThumb?.setAttribute('aria-pressed','true');
+      thumbs.forEach(button=>{button.classList.remove('active');button.setAttribute('aria-pressed','false');});
+    };
+    videoThumb?.addEventListener('click',showVideo);
     const counter = root.querySelector<HTMLElement>('.gallery-count');
     let current = 0;
     const showImage = (index: number) => {
       if (!featured || !thumbs.length) return;
+      if(videoView && !videoView.hidden){videoView.hidden=true;if(iframe)iframe.removeAttribute('src');video?.pause();}
+      if(imageView)imageView.hidden=false;
+      videoThumb?.classList.remove('active');videoThumb?.setAttribute('aria-pressed','false');
       current = (index + thumbs.length) % thumbs.length;
       const img = thumbs[current].querySelector<HTMLImageElement>('img');
       if (!img) return;
@@ -354,7 +381,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
 <style>
   .property-detail{width:100%;max-width:1100px;margin:0 auto;color:#202b32;font-family:inherit}
   .gallery-fullscreen{position:absolute;right:12px;top:12px;z-index:2;display:flex;align-items:center;gap:6px;padding:8px 11px;background:#101820c9;color:#fff;border:1px solid #ffffff70;border-radius:8px;font-size:12px;font-weight:650;cursor:pointer}.gallery-fullscreen:hover{background:#101820}.gallery-lightbox{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:55px 55px 40px;border:0;background:#080b0ef5;color:#fff;box-sizing:border-box}.gallery-lightbox::backdrop{background:#000e}.gallery-lightbox[open]{display:flex;align-items:center;justify-content:center}.lightbox-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.lightbox-close{position:absolute;right:16px;top:10px;background:transparent;border:0;color:#fff;font-size:38px;cursor:pointer;z-index:2}.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:#ffffff24;color:#fff;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}.lightbox-prev{left:8px}.lightbox-next{right:8px}.lightbox-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:13px;color:#ddd}@media(max-width:640px){.gallery-lightbox{padding:55px 35px 40px}.gallery-fullscreen span{display:none}.gallery-fullscreen{font-size:19px;padding:5px 11px}}
-  .property-gallery{margin-bottom:22px}.gallery-main{position:relative;overflow:hidden;border-radius:18px;background:#000;aspect-ratio:16/9}
+  .gallery-video-view[hidden],.gallery-main[hidden]{display:none!important}.gallery-video-thumb{position:relative;color:#fff}.gallery-video-thumb span{position:absolute;inset:auto 0 0;padding:4px;background:#000a;font-size:12px;font-weight:700}.property-gallery{margin-bottom:22px}.gallery-main{position:relative;overflow:hidden;border-radius:18px;background:#000;aspect-ratio:16/9}
   .gallery-featured{width:100%;height:100%;object-fit:contain;display:block}.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:43px;height:43px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#26343b;cursor:pointer;font-size:22px;box-shadow:0 2px 12px #0002}
   .gallery-arrow.prev{left:14px}.gallery-arrow.next{right:14px}.gallery-arrow:hover{background:#fff}.gallery-count{position:absolute;right:16px;bottom:14px;border-radius:20px;background:#0009;color:#fff;padding:6px 12px;font-size:13px}
   .gallery-thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 3px}.gallery-thumb{flex:0 0 108px;height:72px;border:3px solid transparent;border-radius:11px;overflow:hidden;padding:0;background:#000;cursor:pointer}.gallery-thumb.active{border-color:#176347}.gallery-thumb img{width:100%;height:100%;object-fit:contain;display:block}

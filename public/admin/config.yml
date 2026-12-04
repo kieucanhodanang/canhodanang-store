@@ -30,29 +30,12 @@ collections:
   view_groups: &listingTransactionGroups
   - { label: Hình thức giao dịch, field: transaction }
   fields:
-  - &loanCalculator
-    label: Công cụ tính khoản vay
-    name: loanCalculator
-    widget: object
-    required: false
-    collapsed: true
-    hint: 'Bài viết: đặt [loan-calculator] trên dòng riêng để chèn công cụ; nếu không có mã, công cụ nằm cuối nội dung. Giá nhập theo triệu đồng.'
-    fields:
-    - { label: Hiển thị công cụ, name: enabled, widget: boolean, default: false, required: false }
-    - { label: Tiêu đề công cụ, name: title, widget: string, required: false }
-    - { label: Ngân hàng tham khảo, name: bank, widget: string, required: false }
-    - { label: Giá mặc định (triệu đồng), name: priceMillion, widget: number, value_type: float, min: 0, required: false }
-    - { label: Tỉ lệ khách hàng vay (%), name: ratio, widget: number, value_type: int, min: 0, max: 100, required: false }
-    - { label: Tỷ lệ vay tối đa (%), name: maxRatio, widget: number, value_type: int, min: 10, max: 100, required: false }
-    - { label: Thời hạn vay (tháng), name: months, widget: number, value_type: int, min: 1, max: 420, required: false, hint: 'Ví dụ: 42 tháng = 3 năm 6 tháng; 420 tháng = 35 năm. Nếu để trống, dữ liệu cũ theo năm vẫn được dùng.' }
-    - { label: Thời hạn vay theo năm (dữ liệu cũ), name: years, widget: hidden, required: false }
-    - { label: Ân hạn gốc (tháng), name: grace, widget: number, value_type: int, min: 0, max: 419, required: false }
-    - { label: Thời gian hỗ trợ lãi 0% (tháng), name: support, widget: number, value_type: int, min: 0, max: 420, required: false }
-    - { label: Lãi suất sau ưu đãi (%/năm), name: rate, widget: number, value_type: float, min: 0, max: 100, required: false }
+  - &loanCalculator { label: Công cụ tính khoản vay (dữ liệu cũ), name: loanCalculator, widget: hidden, required: false }
   - &id002
     label: Tiêu đề bài đăng
     name: title
     widget: string
+  - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - &id003
     label: Mô tả ngắn hiển thị trên website
     name: description
@@ -127,12 +110,6 @@ collections:
     - { label: Nguồn khảo sát, name: source, widget: string }
     - { label: URL nguồn HTTPS, name: sourceUrl, widget: string, required: false, pattern: ['^https://[^ ]+$', 'Dùng URL HTTPS.'] }
     - { label: Phương pháp và ghi chú công khai, name: note, widget: text, required: false }
-  - label: Video nội dung (URL HTTPS)
-    name: contentVideoUrl
-    widget: string
-    required: false
-    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
-    hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
     widget: text
@@ -157,11 +134,8 @@ collections:
     hint: 'Chỉ áp dụng khi sản phẩm thuộc một dự án. Độc lập với ghim trang chủ.'
   - label: Thứ tự ghim trong dự án
     name: projectPinOrder
-    widget: number
+    widget: hidden
     required: false
-    value_type: int
-    min: 1
-    hint: 'Số nhỏ ưu tiên trước; bỏ trống để sắp xếp theo ngày.'
   - label: Phân khu Vinhomes Hải Vân Bay
     name: subdivision
     condition: { field: project, value: vinhomes-hai-van-bay }
@@ -289,6 +263,11 @@ collections:
     required: false
     value_type: int
     min: 0
+  - label: Chiều ngang (m)
+    name: frontage
+    widget: string
+    required: false
+    hint: Nhập chiều ngang thực tế, ví dụ 5,5 hoặc 5.5.
   - label: Tầng căn hộ
     name: apartmentFloor
     widget: string
@@ -418,8 +397,84 @@ collections:
     name: ogImage
     widget: image
     required: false
+  - label: Video đại diện (URL HTTPS)
+    name: contentVideoUrl
+    widget: string
+    required: false
+    pattern: ['^https://[^\s]+    label: Ảnh đại diện (không cần nếu dùng YouTube)
+    name: image
+    widget: image
+    required: false
+  - &id008
+    label: Alt Text ảnh đại diện
+    name: imageAlt
+    widget: string
+    required: false
+  - &id009
+    label: Ngày đăng
+    name: date
+    widget: datetime
+    required: false
+    date_format: YYYY-MM-DD
+    time_format: HH:mm
+    format: YYYY-MM-DDTHH:mm:ss
+  - &id010
+    label: Ngày cập nhật
+    name: updatedAt
+    widget: datetime
+    required: false
+    date_format: YYYY-MM-DD
+    time_format: HH:mm
+    format: YYYY-MM-DDTHH:mm:ss
+  - &id011
+    label: Trạng thái xuất bản
+    name: status
+    widget: select
+    options:
+    - label: Công khai
+      value: published
+    - label: Bản nháp / Ẩn
+      value: draft
+    default: published
+  - &id012
+    label: Hiển thị trên trang chủ
+    name: showOnHome
+    widget: boolean
+    default: true
+  - &id013
+    label: Ghim nổi bật trên trang chủ
+    name: featured
+    widget: boolean
+    default: false
+  - &highlightTagsV2
+    label: Nhãn nổi bật (tối đa 3 nhãn tự nhập)
+    name: highlightTags
+    widget: list
+    required: false
+    min: 1
+    max: 3
+    collapsed: false
+    hint: 'Nhập 1–3 nhãn ngắn, ví dụ Giá tốt, Nở hậu, Căn góc. Chỉ hiển thị nhãn trên thẻ sản phẩm khi đã ghim nổi bật trên trang chủ hoặc ghim trong dự án.'
+    field:
+      label: Nội dung nhãn
+      name: label
+      widget: string
+  - &id014
+    label: Thứ tự ưu tiên (số nhỏ lên trước)
+    name: featuredOrder
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+  - &id015
+    label: Nội dung chi tiết
+    name: body
+    widget: markdown-gfm
+    required: false
+, 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
   - &id007
-    label: Ảnh đại diện
+    label: Ảnh đại diện (không cần nếu dùng YouTube)
     name: image
     widget: image
     required: false
@@ -501,6 +556,7 @@ collections:
   fields:
   - *loanCalculator
   - *id002
+  - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - label: Từ khóa SEO chính
     name: focusKeyword
     widget: string
@@ -1018,6 +1074,7 @@ collections:
   fields:
   - *loanCalculator
   - *id002
+  - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - *id003
   - *id004
   - label: Từ khóa SEO chính
@@ -1042,12 +1099,6 @@ collections:
   - *suitableAudienceV3
   - *priceHistoryV3
   - *marketPricesV3
-  - label: Video nội dung (URL HTTPS)
-    name: contentVideoUrl
-    widget: string
-    required: false
-    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
-    hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
     widget: text
@@ -1069,11 +1120,8 @@ collections:
     hint: 'Chỉ áp dụng khi sản phẩm thuộc một dự án. Độc lập với ghim trang chủ.'
   - label: Thứ tự ghim trong dự án
     name: projectPinOrder
-    widget: number
+    widget: hidden
     required: false
-    value_type: int
-    min: 1
-    hint: 'Số nhỏ ưu tiên trước; bỏ trống để sắp xếp theo ngày.'
   - label: Phân khu Vinhomes Hải Vân Bay
     name: subdivision
     condition: { field: project, value: vinhomes-hai-van-bay }
@@ -1178,6 +1226,21 @@ collections:
   - *id005
   - *richGalleryV2
   - *id006
+  - label: Video đại diện (URL HTTPS)
+    name: contentVideoUrl
+    widget: string
+    required: false
+    pattern: ['^https://[^\s]+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *highlightTagsV2
+  - *id014
+  - *id015
+, 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
   - *id007
   - *id008
   - *id009
@@ -1208,6 +1271,7 @@ collections:
     - {label: Chuyên viên trong hồ sơ thương hiệu, value: specialist}
     hint: Chỉ chọn chuyên viên nếu thực sự là tác giả. Để trống nếu chưa xác định.
   - *id002
+  - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - *id003
   - *id004
   - label: Từ khóa SEO chính
@@ -1229,12 +1293,6 @@ collections:
     fields:
     - { label: Câu hỏi, name: question, widget: string }
     - { label: Câu trả lời, name: answer, widget: text }
-  - label: Video nội dung (URL HTTPS)
-    name: contentVideoUrl
-    widget: string
-    required: false
-    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
-    hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
   - label: Meta Description riêng
     name: seoDescription
     widget: text
@@ -1277,6 +1335,49 @@ collections:
     display_fields: *id029
     hint: Bài viết xuất hiện trong Tin tức của tất cả dự án đã chọn. Không cần chọn lại dự án chính.
   - *id006
+  - label: Video đại diện (URL HTTPS)
+    name: contentVideoUrl
+    widget: string
+    required: false
+    pattern: ['^https://[^\s]+  - *id008
+  - label: Ngày đăng
+    name: date
+    widget: datetime
+    required: false
+    date_format: YYYY-MM-DD
+    time_format: HH:mm
+    format: YYYY-MM-DDTHH:mm:ss
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+
+  - label: Ghim bài kinh nghiệm theo danh mục
+    name: sidebarCategories
+    widget: select
+    multiple: true
+    required: false
+    options:
+    - { label: Căn hộ, value: can-ho }
+    - { label: Nhà đất thổ cư, value: nha-dat-tho-cu }
+    - { label: Cho thuê, value: cho-thue }
+    - { label: Dự án, value: du-an }
+    hint: 'Chuẩn bị dữ liệu cho sidebar tháng 12; chưa hiển thị ở sidebar công khai.'
+  - label: Thứ tự ghim bài kinh nghiệm
+    name: sidebarPinOrder
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+    hint: Số nhỏ ưu tiên trước trong từng danh mục.
+  - label: Nội dung Markdown truyền thống
+    name: body
+    widget: markdown-gfm
+    required: false
+    hint: Hỗ trợ đoạn văn, H2–H4, danh sách, liên kết, ảnh và bảng Markdown GFM.
+, 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
   - *id007
   - *id008
   - label: Ngày đăng

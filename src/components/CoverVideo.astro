@@ -1,0 +1,13 @@
+---
+import { parseCoverVideo } from '../utils/coverVideo';
+interface Props { url?: string | null; title: string; poster?: string | null }
+const { url, title, poster } = Astro.props;
+const video = parseCoverVideo(url);
+---
+{video && <div class="cover-video-player">
+  {video.kind === 'youtube' ? <iframe src={video.src} title={title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe> : <video src={video.src} poster={poster || undefined} controls playsinline preload="metadata" aria-label={title}></video>}
+</div>}
+<style>
+.cover-video-player{width:100%;aspect-ratio:16/9;position:relative;background:#101820;border-radius:12px;overflow:hidden}
+.cover-video-player iframe,.cover-video-player video{display:block;width:100%;height:100%;border:0;object-fit:contain}
+</style>
