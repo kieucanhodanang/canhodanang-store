@@ -248,7 +248,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
       if(scroll)grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
     };
     const apply = (resetPage=true) => {
-      const q=norm(keyword.value),district=chosen('district'),price=chosen('price'),area=chosen('area'),bedrooms=chosen('bedrooms'),proj=project.value;
+      const q=norm(document.querySelector('.listing-sidebar[data-unified-ready]') || ['duong','phuong-hien-tai','phuong-cu','khu-vuc'].some(k=>linkParams.get(k)) ? '' : keyword.value),district=chosen('district'),price=chosen('price'),area=chosen('area'),bedrooms=chosen('bedrooms'),proj=project.value;
       filtered=cards.filter(card => card.dataset.unifiedMatch !== '0' && linkMatches(card) && matchesKeyword(card,q) && (!district||clean(card.dataset.district).includes(district)) && within(card.dataset.price,price) && within(card.dataset.area,area) && (!bedrooms || (bedrooms === '4+' ? Number(card.dataset.bedrooms) >= 4 : card.dataset.bedrooms === bedrooms)) && (!proj||card.dataset.project===proj));
       const sortMode = sort?.value || 'default';
       filtered.sort((left,right) => {
