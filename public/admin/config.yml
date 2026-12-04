@@ -401,77 +401,7 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    pattern: ['^https://[^\s]+    label: Ảnh đại diện (không cần nếu dùng YouTube)
-    name: image
-    widget: image
-    required: false
-  - &id008
-    label: Alt Text ảnh đại diện
-    name: imageAlt
-    widget: string
-    required: false
-  - &id009
-    label: Ngày đăng
-    name: date
-    widget: datetime
-    required: false
-    date_format: YYYY-MM-DD
-    time_format: HH:mm
-    format: YYYY-MM-DDTHH:mm:ss
-  - &id010
-    label: Ngày cập nhật
-    name: updatedAt
-    widget: datetime
-    required: false
-    date_format: YYYY-MM-DD
-    time_format: HH:mm
-    format: YYYY-MM-DDTHH:mm:ss
-  - &id011
-    label: Trạng thái xuất bản
-    name: status
-    widget: select
-    options:
-    - label: Công khai
-      value: published
-    - label: Bản nháp / Ẩn
-      value: draft
-    default: published
-  - &id012
-    label: Hiển thị trên trang chủ
-    name: showOnHome
-    widget: boolean
-    default: true
-  - &id013
-    label: Ghim nổi bật trên trang chủ
-    name: featured
-    widget: boolean
-    default: false
-  - &highlightTagsV2
-    label: Nhãn nổi bật (tối đa 3 nhãn tự nhập)
-    name: highlightTags
-    widget: list
-    required: false
-    min: 1
-    max: 3
-    collapsed: false
-    hint: 'Nhập 1–3 nhãn ngắn, ví dụ Giá tốt, Nở hậu, Căn góc. Chỉ hiển thị nhãn trên thẻ sản phẩm khi đã ghim nổi bật trên trang chủ hoặc ghim trong dự án.'
-    field:
-      label: Nội dung nhãn
-      name: label
-      widget: string
-  - &id014
-    label: Thứ tự ưu tiên (số nhỏ lên trước)
-    name: featuredOrder
-    widget: number
-    required: false
-    value_type: int
-    min: 1
-  - &id015
-    label: Nội dung chi tiết
-    name: body
-    widget: markdown-gfm
-    required: false
-, 'Dùng URL HTTPS không có khoảng trắng.']
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
     hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
   - &id007
     label: Ảnh đại diện (không cần nếu dùng YouTube)
@@ -1248,16 +1178,7 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    pattern: ['^https://[^\s]+  - *id008
-  - *id009
-  - *id010
-  - *id011
-  - *id012
-  - *id013
-  - *highlightTagsV2
-  - *id014
-  - *id015
-, 'Dùng URL HTTPS không có khoảng trắng.']
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
     hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
   - *id007
   - *id008
@@ -1357,44 +1278,7 @@ collections:
     name: contentVideoUrl
     widget: string
     required: false
-    pattern: ['^https://[^\s]+  - *id008
-  - label: Ngày đăng
-    name: date
-    widget: datetime
-    required: false
-    date_format: YYYY-MM-DD
-    time_format: HH:mm
-    format: YYYY-MM-DDTHH:mm:ss
-  - *id010
-  - *id011
-  - *id012
-  - *id013
-  - *id014
-
-  - label: Ghim bài kinh nghiệm theo danh mục
-    name: sidebarCategories
-    widget: select
-    multiple: true
-    required: false
-    options:
-    - { label: Căn hộ, value: can-ho }
-    - { label: Nhà đất thổ cư, value: nha-dat-tho-cu }
-    - { label: Cho thuê, value: cho-thue }
-    - { label: Dự án, value: du-an }
-    hint: 'Chuẩn bị dữ liệu cho sidebar tháng 12; chưa hiển thị ở sidebar công khai.'
-  - label: Thứ tự ghim bài kinh nghiệm
-    name: sidebarPinOrder
-    widget: number
-    required: false
-    value_type: int
-    min: 1
-    hint: Số nhỏ ưu tiên trước trong từng danh mục.
-  - label: Nội dung Markdown truyền thống
-    name: body
-    widget: markdown-gfm
-    required: false
-    hint: Hỗ trợ đoạn văn, H2–H4, danh sách, liên kết, ảnh và bảng Markdown GFM.
-, 'Dùng URL HTTPS không có khoảng trắng.']
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
     hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
   - *id007
   - *id008
