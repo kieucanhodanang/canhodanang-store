@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
+import { listingUrl } from '../../utils/listingUrl';
 
 export const prerender = true;
 export function getStaticPaths() {
@@ -49,17 +50,18 @@ export const GET: APIRoute = async ({ params }) => {
   }
   const rent = params.loai === 'cho-thue';
   const collections = await Promise.all([getCollection('can-ho'),getCollection('nha-dat-tho-cu')]);
-  const items = [...collections[0], ...collections[1]]
+  const items = [...collections[0].map(item => ({...item, kind:'can-ho'})), ...collections[1].map(item => ({...item, kind:'nha-dat-tho-cu'}))]
     .filter(({data:d}) => d.status === 'published' && (rent ? d.transaction === 'cho-thue' || d.transaction === 'cho-thue-ngay' : d.transaction === 'ban'))
     .sort((a,b) => (b.data.date?.getTime() ?? 0)-(a.data.date?.getTime() ?? 0) || a.id.localeCompare(b.id,'vi'));
-  const rows = [['Tiêu đề',rent ? 'Giá thuê' : 'Giá (tỷ đồng)','Diện tích (m²)','Phòng ngủ','Tên đường','Quận cũ','Ngày đăng'], ...items.map(({data:d}) => [
+  const rows = [['Tiêu đề',rent ? 'Giá thuê' : 'Giá (tỷ đồng)','Diện tích (m²)','Phòng ngủ','Tên đường','Quận cũ','Ngày đăng','Link bài viết'], ...items.map(({id,kind,data:d}) => [
     d.title,
     rent ? formatListingPrice(d.price,d.transaction,d.priceValue) : salePrice(d.price,d.priceValue),
     d.areaValue ?? d.area ?? '',
     d.bedrooms ?? '',
     street(d.address,d.ward,d.oldWard,d.district),
     districtText(d.district),
-    dateText(d.date)
+    dateText(d.date),
+    'https://canhodanang.store' + listingUrl(kind,id,d.transaction)
   ])];
   return csvResponse(rows);
 };
