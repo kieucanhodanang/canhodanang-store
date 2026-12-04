@@ -75,8 +75,8 @@ for (const item of property.galleryItems ?? []) {
   }
 }
 const coverVideo = parseCoverVideo(property.contentVideoUrl);
-const sourceCover = coverVideo?.kind === 'youtube' ? property.originalCoverImage : property.image;
-const sourceAlt = coverVideo?.kind === 'youtube' ? property.originalCoverAlt : property.imageAlt;
+const sourceCover = property.originalCoverImage !== undefined ? property.originalCoverImage : property.image;
+const sourceAlt = property.originalCoverAlt !== undefined ? property.originalCoverAlt : property.imageAlt;
 const gallerySources = [
   sourceCover,
   ...(property.gallery ?? []),
