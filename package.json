@@ -4,13 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/prepare-optimized-assets.mjs && astro build && npm run audit:seo",
+    "build": "npm run validate:cms && node scripts/prepare-optimized-assets.mjs && astro build && npm run audit:seo",
     "preview": "astro preview",
-    "audit:seo": "node scripts/audit-seo.mjs"
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "validate:cms": "node scripts/validate-cms-config.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",
     "@astrojs/sitemap": "^3.0.0",
-    "sharp": "^0.34.1"
+    "sharp": "^0.34.1",
+    "yaml": "^2.8.0"
   }
 }
