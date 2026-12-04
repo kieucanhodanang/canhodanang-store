@@ -554,9 +554,27 @@ collections:
   slug: '{{fields.slug}}'
   identifier_field: title
   fields:
-  - *loanCalculator
   - *id002
   - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
+  - label: Chính sách vay riêng của dự án
+    name: loanCalculator
+    widget: object
+    required: false
+    collapsed: true
+    hint: 'Chỉ sử dụng khi dự án có chính sách vay riêng. Bảng tính luôn hiển thị; các số nhập tại đây chỉ là ví dụ mờ hoặc giới hạn, không tự điền cho khách.'
+    fields:
+    - { label: Áp dụng chính sách vay riêng, name: enabled, widget: boolean, default: false, required: false }
+    - { label: Tiêu đề công cụ, name: title, widget: string, required: false }
+    - { label: Ngân hàng tham khảo, name: bank, widget: string, required: false }
+    - { label: Ví dụ giá căn (triệu đồng), name: priceMillion, widget: number, value_type: float, min: 0, required: false }
+    - { label: Ví dụ tỷ lệ vay (%), name: ratio, widget: number, value_type: int, min: 0, max: 100, required: false }
+    - { label: Tỷ lệ vay tối đa (%), name: maxRatio, widget: number, value_type: int, min: 10, max: 100, required: false }
+    - { label: Ví dụ thời hạn vay (tháng), name: months, widget: number, value_type: int, min: 1, max: 420, required: false }
+    - { label: Thời hạn vay tối đa (tháng), name: maxMonths, widget: number, value_type: int, min: 1, max: 420, required: false }
+    - { label: Thời hạn vay theo năm (dữ liệu cũ), name: years, widget: hidden, required: false }
+    - { label: Ví dụ ân hạn gốc (tháng), name: grace, widget: number, value_type: int, min: 0, max: 419, required: false }
+    - { label: Ví dụ hỗ trợ lãi 0% (tháng), name: support, widget: number, value_type: int, min: 0, max: 420, required: false }
+    - { label: Ví dụ lãi suất sau ưu đãi (%/năm), name: rate, widget: number, value_type: float, min: 0, max: 100, required: false }
   - label: Từ khóa SEO chính
     name: focusKeyword
     widget: string
