@@ -631,6 +631,18 @@ const structuredData = {
           font-size:14px!important;line-height:1.35!important;margin:2px 0!important;
           min-height:2.7em!important;max-height:2.7em!important;display:-webkit-box;
           -webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;
+          box-sizing:border-box;height:2.7em!important;padding:0!important;border:0!important;
+          flex-shrink:0;clip-path:inset(0);-webkit-text-size-adjust:100%;
+        }
+        /* Safari may paint accents from a third line when clamping a nested inline link.
+           Clamp the link itself and keep its parent a hard two-line clipping boundary. */
+        :is(.listing-grid .listing-body,.property-grid .card-content,.region-grid .region-info,.home-listing-grid .home-listing-body,.search-results-list .result-card-main) h3:has(>a:only-child){
+          display:block!important;-webkit-line-clamp:unset;
+        }
+        :is(.listing-grid .listing-body,.property-grid .card-content,.region-grid .region-info,.home-listing-grid .home-listing-body,.search-results-list .result-card-main) h3>a:only-child{
+          display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;
+          font-size:inherit;line-height:inherit;font-weight:inherit;margin:0;padding:0;
+          max-height:2.7em;overflow:hidden;clip-path:inset(0);overflow-wrap:anywhere;
         }
         .listing-grid .address,.property-grid .location,.region-grid .region-address,
         .home-listing-grid .home-listing-address,.home-listing-grid .home-listing-body > .location,
