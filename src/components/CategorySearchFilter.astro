@@ -3,7 +3,7 @@ interface Props {kind:'apartment'|'house'|'rental';isRegion:boolean;listings:any
 const {kind,isRegion,listings,projects}=Astro.props;
 const apt=kind==='apartment',rent=kind==='rental';
 const distinct=(key:string)=>[...new Set<string>(listings.map(item=>String(item.data[key]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
-const wards=distinct('ward'),directions=apt?distinct('direction'):[],types=distinct('propertyType');
+const wards=distinct('ward'),types=distinct('propertyType');
 const typeNames:Record<string,string>={'nha-kiet':'Nhà kiệt','nha-mat-tien':'Nhà mặt tiền','dat-tho-cu':'Đất thổ cư','biet-thu':'Biệt thự','shophouse':'Shophouse','nha':'Nhà ở'};
 const priceMax=rent?50:20;
 ---
@@ -18,7 +18,6 @@ const priceMax=rent?50:20;
       {rent && <label>Kỳ hạn<select data-field="term"><option value="">Tất cả kỳ hạn</option><option value="cho-thue">Theo tháng</option><option value="cho-thue-ngay">Theo ngày</option></select></label>}
       <label>Phòng ngủ<select data-field="beds"><option value="">Tất cả</option>{apt&&<option value="0">Studio</option>}{[1,2,3,4].map(n=><option value={n}>{n===4?'4+ phòng':n+' phòng'}</option>)}</select></label>
       {!apt&&<label>Số tầng<select data-field="floors"><option value="">Tất cả</option>{[1,1.5,2,3,4].map(n=><option value={n}>{n===4?'4+ tầng':String(n).replace('.',',')+' tầng'}</option>)}</select></label>}
-      {apt&&<label data-location-sensitive="direction">Hướng<select data-field="direction"><option value="">Tất cả hướng</option>{directions.map(d=><option value={d}>{d}</option>)}</select></label>}
     </div>
     <div class="category-range-grid">
       {([{key:'price',label:'Khoảng giá',min:0,max:priceMax,step:0.1},{key:'area',label:'Diện tích',min:0,max:125,step:1}]).map(r=><div class="category-range" data-range={r.key}><div class="category-range-heading"><strong>{r.label}</strong><output></output></div><div class="category-dual"><div class="category-track"><i></i></div><input type="range" data-edge="min" aria-label={r.label+' từ'} min={r.min} max={r.max} step={r.step} value={r.min}/><input type="range" data-edge="max" aria-label={r.label+' đến'} min={r.min} max={r.max} step={r.step} value={r.max}/></div><div class="category-range-limits"><span>0</span><span data-limit></span></div></div>)}
@@ -115,7 +114,7 @@ const priceMax=rent?50:20;
     const rentalPriceActive=panel.dataset.kind==='rental'&&(pr.lo!==0||pr.hi!==pr.max);
     const regionQuery=panel.dataset.region==='1';
     const ok=(!regionQuery||(!query.get('loai')||d.categoryType===query.get('loai'))&&(!query.get('ky-han')||d.categoryTerm===query.get('ky-han'))&&(!query.get('phuong-hien-tai')||matchPlace(d.categoryWard,query.get('phuong-hien-tai')))&&(!query.get('phuong-cu')||matchPlace(d.categoryOldWard,query.get('phuong-cu'))))
-      &&tokens.every(t=>norm(d.categoryKeywords).includes(t))&&(wantedBeds===null||d.categoryBeds!==''&&+d.categoryBeds===wantedBeds)&&(wantedPrice===null||price!==''&&Math.abs(+price-wantedPrice)<=1&&(panel.dataset.kind!=='rental'||d.categoryTerm===(term||'cho-thue')))&&(!value('ward')||matchPlace(d.categoryWard,value('ward')))&&(!value('type')||d.categoryType===value('type'))&&(!value('project')||d.categoryProject===value('project'))&&(!term||d.categoryTerm===term)&&(!value('direction')||norm(d.categoryDirection)===norm(value('direction')))&&(!value('beds')||d.categoryBeds!==''&&(value('beds')==='4'?+d.categoryBeds>=4:d.categoryBeds===value('beds')))&&(!value('floors')||d.categoryFloors!==''&&(value('floors')==='4'?+d.categoryFloors>=4:+d.categoryFloors===+value('floors')))&&(!rentalPriceActive||d.categoryTerm===(term||'cho-thue'))&&pass(price,pr)&&pass(d.categoryArea,ar);
+      &&tokens.every(t=>norm(d.categoryKeywords).includes(t))&&(wantedBeds===null||d.categoryBeds!==''&&+d.categoryBeds===wantedBeds)&&(wantedPrice===null||price!==''&&Math.abs(+price-wantedPrice)<=1&&(panel.dataset.kind!=='rental'||d.categoryTerm===(term||'cho-thue')))&&(!value('ward')||matchPlace(d.categoryWard,value('ward')))&&(!value('type')||d.categoryType===value('type'))&&(!value('project')||d.categoryProject===value('project'))&&(!term||d.categoryTerm===term)&&(!value('beds')||d.categoryBeds!==''&&(value('beds')==='4'?+d.categoryBeds>=4:d.categoryBeds===value('beds')))&&(!value('floors')||d.categoryFloors!==''&&(value('floors')==='4'?+d.categoryFloors>=4:+d.categoryFloors===+value('floors')))&&(!rentalPriceActive||d.categoryTerm===(term||'cho-thue'))&&pass(price,pr)&&pass(d.categoryArea,ar);
     card.dataset.unifiedMatch=ok?'1':'0';
    });
    document.dispatchEvent(new Event('listing-filter-change'));
@@ -143,7 +142,7 @@ const priceMax=rent?50:20;
   panel.querySelector('[data-category-toggle]').addEventListener('click',e=>{const collapsed=panel.classList.toggle('is-collapsed');e.currentTarget.textContent=collapsed?'Mở rộng':'Thu gọn';e.currentTarget.setAttribute('aria-expanded',String(!collapsed));});
   groups.forEach(resetRange);move();if(panel.dataset.region==='1'||syncLocationControls())apply();
   addEventListener('pageshow',event=>{if(event.persisted)apply();});
-  addEventListener('popstate',()=>{if(syncLocationControls()||cards.some(card=>card.dataset.unifiedMatch!==undefined))apply();});
+  addEventListener('popstate',()=>{const next=new URLSearchParams(location.search);if(locationKeys.some(k=>next.get(k)!==query.get(k)))apply();});
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(start),{once:true});else requestAnimationFrame(start);
 })();
