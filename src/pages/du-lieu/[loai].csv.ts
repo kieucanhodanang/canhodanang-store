@@ -4,10 +4,10 @@ import { formatListingPrice } from '../../utils/formatListingPrice';
 
 export const prerender = true;
 export function getStaticPaths() {
-  return ['mua-ban', 'cho-thue'].map(loai => ({ params: { loai } }));
+  return ['mua-ban', 'cho-thue', 'tin-tuc'].map(loai => ({ params: { loai } }));
 }
 
-// Only the five requested fields from published listings are exported.
+// Export only selected public fields from published content.
 // Preserve the public price wording, and leave unknown values blank.
 function street(address: unknown, ward: unknown, oldWard: unknown, district: unknown): string {
   const normalize = (v: unknown) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim().replace(/^(phuong|xa|quan|huyen)\s+/,'');
@@ -19,20 +19,47 @@ function street(address: unknown, ward: unknown, oldWard: unknown, district: unk
   return value;
 }
 const quote = (v: unknown) => '"' + String(v ?? '').replace(/\r?\n/g,' ').replace(/"/g,'""') + '"';
+// Use the CMS numeric price (million VND) where reliable; normalize sale prices to billion VND.
+function salePrice(price: unknown, priceMillion: number | null | undefined): number | string {
+  const raw = String(price ?? '').trim();
+  if (!raw || /^(liên hệ|lien he|thỏa thuận|thoả thuận|thoa thuan|đang cập nhật)$/i.test(raw)) return raw || 'Liên hệ';
+  // A range, per-m² quote, or non-VND quote must not be mistaken for a single total.
+  if (/[/–—]|\s-\s|\b(?:usd|eur)\b|\$/i.test(raw)) return raw;
+  const match = raw.match(/^(\d+(?:[.,]\d+)?)\s*(tỷ|tỉ|ty|triệu|trieu)(?:\s*(?:đồng|vnđ|vnd))?$/i);
+  if (match) {
+    const n = Number(match[1].replace(',', '.'));
+    return /^(?:tỷ|tỉ|ty)$/i.test(match[2]) ? n : n / 1000;
+  }
+  if (typeof priceMillion === 'number' && Number.isFinite(priceMillion) && priceMillion > 0) return priceMillion / 1000;
+  return raw.replace(/\s+(?:tỷ|tỉ)\s*$/i,'');
+}
+const dateFormat = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'});
+const dateText = (date: Date | null | undefined) => date instanceof Date && Number.isFinite(date.getTime()) ? dateFormat.format(date) : '';
+const districtText = (v: unknown) => String(v ?? '').trim().replace(/^(?:quận|huyện)\s+/i,'');
+const csvResponse = (rows: unknown[][]) => new Response(rows.map(row => row.map(quote).join(',')).join('\r\n')+'\r\n', {
+  headers:{'Content-Type':'text/csv; charset=utf-8','X-Robots-Tag':'noindex'}
+});
 export const GET: APIRoute = async ({ params }) => {
+  if (params.loai === 'tin-tuc') {
+    const articles = (await getCollection('bai-viet')).filter(({data:d}) => d.status === 'published')
+      .sort((a,b) => (b.data.date?.getTime() ?? 0)-(a.data.date?.getTime() ?? 0) || a.id.localeCompare(b.id,'vi'));
+    return csvResponse([['Tiêu đề','Ngày đăng','Link bài viết'], ...articles.map(({id,data:d}) => [
+      d.title, dateText(d.date), 'https://canhodanang.store/tin-tuc/' + encodeURIComponent(id) + '/'
+    ])]);
+  }
   const rent = params.loai === 'cho-thue';
   const collections = await Promise.all([getCollection('can-ho'),getCollection('nha-dat-tho-cu')]);
   const items = [...collections[0], ...collections[1]]
     .filter(({data:d}) => d.status === 'published' && (rent ? d.transaction === 'cho-thue' || d.transaction === 'cho-thue-ngay' : d.transaction === 'ban'))
     .sort((a,b) => (b.data.date?.getTime() ?? 0)-(a.data.date?.getTime() ?? 0) || a.id.localeCompare(b.id,'vi'));
-  const rows = [['Tiêu đề','Giá','Diện tích (m²)','Phòng ngủ','Tên đường'], ...items.map(({data:d}) => [
+  const rows = [['Tiêu đề',rent ? 'Giá thuê' : 'Giá (tỷ đồng)','Diện tích (m²)','Phòng ngủ','Tên đường','Quận cũ','Ngày đăng'], ...items.map(({data:d}) => [
     d.title,
-    formatListingPrice(d.price,d.transaction,d.priceValue),
+    rent ? formatListingPrice(d.price,d.transaction,d.priceValue) : salePrice(d.price,d.priceValue),
     d.areaValue ?? d.area ?? '',
     d.bedrooms ?? '',
-    street(d.address,d.ward,d.oldWard,d.district)
+    street(d.address,d.ward,d.oldWard,d.district),
+    districtText(d.district),
+    dateText(d.date)
   ])];
-  return new Response(rows.map(row => row.map(quote).join(',')).join('\r\n')+'\r\n', {
-    headers:{'Content-Type':'text/csv; charset=utf-8','X-Robots-Tag':'noindex'}
-  });
+  return csvResponse(rows);
 };
