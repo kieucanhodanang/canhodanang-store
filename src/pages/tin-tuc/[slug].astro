@@ -2,6 +2,8 @@
 import ListingMeta from '../../components/ListingMeta.astro';
 import LoanCalculator from '../../components/LoanCalculator.astro';
 import ContentExtras from '../../components/ContentExtras.astro';
+import CoverVideo from '../../components/CoverVideo.astro';
+import { parseCoverVideo } from '../../utils/coverVideo';
 import Base from '../../layouts/Base.astro';
 import { brand, person } from '../../utils/brand';
 import { canonicalPath } from '../../utils/structuredData';
@@ -17,6 +19,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const data = entry.data;
+const coverVideo = parseCoverVideo(data.contentVideoUrl);
+const showLoanCalculator = data.loanCalculator?.enabled === true || /^\s*\[loan-calculator\]\s*$/m.test(entry.body || '');
 const { Content, headings: markdownHeadings } = await render(entry);
 const projects = (await getCollection('du-an')).filter(item => item.data.status === 'published');
 const articles = (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && item.id !== entry.id);
@@ -131,7 +135,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
         <p class="lead">{description}</p>
         <p style="font-size:13px;color:#526778">{author && <>Tác giả: <a href={author.url}>{author.name}</a> · </>}Đơn vị xuất bản: <a href="/gioi-thieu/">{brand.name}</a>{updatedText && updatedText !== dateText && <> · Cập nhật: <time datetime={updatedText}>{new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(updatedText))}</time></>}</p>
       </header>
-      {data.image && <img class="cover" src={data.image} alt={data.imageAlt || data.title} loading="eager" decoding="async" />}
+      {coverVideo ? <div class="news-cover-video"><CoverVideo url={data.contentVideoUrl} title={data.title} poster={data.originalCoverImage} /></div> : data.image && <img class="cover" src={data.image} alt={data.imageAlt || data.title} loading="eager" decoding="async" />}
 
       {showToc && <nav class="news-toc" aria-label="Mục lục bài viết">
         <details open>
@@ -174,8 +178,8 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
           </section>)}
         </div> : <Content />}
       </div>
-      {data.loanCalculator?.enabled && <LoanCalculator config={data.loanCalculator} inline={true} />}
-      <ContentExtras faq={data.faq} videoUrl={data.contentVideoUrl} />
+      {showLoanCalculator && <LoanCalculator config={data.loanCalculator} inline={true} blankInputs />}
+      <ContentExtras faq={data.faq} videoUrl={coverVideo ? undefined : data.contentVideoUrl} />
       <!-- CMS shortcode: place [[FORM_TU_VAN]] on its own line in article Markdown. -->
       <template id="news-lead-template">
         <section class="news-lead-box" aria-label="Đăng ký nhận tư vấn">
@@ -334,6 +338,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
     .category{color:#ad7c32;font-size:13px;font-weight:700;text-transform:uppercase;margin:0}
     .news-header time{color:#6d7e8b;font-size:14px}
     .lead{font-size:17px;line-height:1.75;color:#536879;margin:20px 0 26px}
+    .news-cover-video{margin:0 0 28px}
     .cover{display:block;width:100%;max-height:490px;object-fit:cover;border-radius:12px;margin-bottom:28px}
     .article-body{font-size:16px;line-height:1.85;overflow-wrap:anywhere}
 
