@@ -199,7 +199,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
     let mobileLimit=20;
     const render = (reset = true) => {
       if (reset){current = 1;mobileLimit=20;}
-      const tokens = normalize(keyword?.value || '').split(/\s+/).filter(Boolean);
+      const tokens = normalize(document.querySelector('.listing-sidebar[data-unified-ready]') || ['duong','phuong-hien-tai','phuong-cu','khu-vuc'].some(k=>linkParams.get(k)) ? '' : keyword?.value || '').split(/\s+/).filter(Boolean);
       const selectedArea = normalize(area?.value || '');
       const selectedSidebarArea = normalize(selected('district'));
       const selectedPrice = selected('price') || price?.value || '';
