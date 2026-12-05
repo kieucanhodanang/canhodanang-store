@@ -60,6 +60,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "phuong",
+    "slug": "hai-chau",
+    "name": "Hải Châu",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
     "slug": "son-tra",
     "name": "Sơn Trà",
     "districts": []
