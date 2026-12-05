@@ -16,7 +16,7 @@ const priceMax=rent?50:20;
   <div class="category-filter-heading"><button type="button" data-category-toggle aria-expanded="false" aria-controls="category-filter-fields"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Lọc</span><span data-filter-count hidden></span><svg class="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" data-category-reset>Xóa lọc</button></div>
   <div class="category-filter-fields" id="category-filter-fields" hidden>
     <div class="category-filter-grid">
-      {!isRegion&&<label>Khu vực (quận cũ)<select data-field="district"><option value="">Tất cả khu vực</option>{districts.map(w=><option value={w}>{w}</option>)}</select></label>
+      {!isRegion&&<label>Khu vực (quận cũ)<select data-field="district"><option value="">Tất cả khu vực</option>{districts.map(w=><option value={w}>{w}</option>)}</select></label>}
       {apt && <label>Dự án<select data-field="project"><option value="">Tất cả dự án</option>{availableProjects.map(p=><option value={p.id}>{p.name}</option>)}</select></label>}
       {!apt && <label>Loại hình<select data-field="type"><option value="">Tất cả</option>{rent?<><option value="can-ho">Căn hộ</option><option value="nha-dat-tho-cu">Nhà đất</option></>:types.map(t=><option value={t}>{typeNames[t]||t.replace(/-/g,' ')}</option>)}</select></label>}
       <label>Phường / xã<select data-field="ward"><option value="">Tất cả phường</option>{wards.map(w=><option value={w}>{w}</option>)}</select></label>
