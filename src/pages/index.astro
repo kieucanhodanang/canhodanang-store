@@ -385,6 +385,58 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const form = document.getElementById('hero-property-search');
       const keyword = document.getElementById('hero-keyword');
+      // Animate only the placeholder; never change the user's search value.
+      const heroHints = {
+        'can-ho': ['Tìm tên dự án, khu vực, căn hộ...', 'Căn hộ 2PN, Sơn Trà, Ngũ Hành Sơn...'],
+        'cho-thue': ['Thuê căn hộ, nhà Sơn Trà...', 'Căn hộ 2PN, thuê 15 triệu/tháng...'],
+        'nha-dat-tho-cu': ['Nhà 3 tỷ Sơn Trà, Hải Châu...', 'Tìm đất thổ cư, tên đường, khu vực...']
+      };
+      const hintMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let hintMode = 'can-ho', hintIndex = 0, hintTimer = 0, hintFrame = 0, hintVisible = true;
+      const stopHint = () => {
+        clearTimeout(hintTimer);
+        cancelAnimationFrame(hintFrame);
+        hintTimer = hintFrame = 0;
+      };
+      const canAnimateHint = () => keyword && !keyword.value && document.activeElement !== keyword && !document.hidden && hintVisible && !hintMotion.matches;
+      const typeHint = () => {
+        stopHint();
+        const text = heroHints[hintMode][hintIndex];
+        if (!canAnimateHint()) { if(keyword) keyword.placeholder = text; return; }
+        const letters = Array.from(text.normalize('NFC'));
+        keyword.placeholder = '';
+        const started = performance.now();
+        const draw = (now) => {
+          if (!canAnimateHint()) { stopHint(); keyword.placeholder = text; return; }
+          const progress = Math.min(1, Math.max(0, (now - started) / 750));
+          const next = letters.slice(0, Math.floor(progress * letters.length)).join('');
+          if (keyword.placeholder !== next) keyword.placeholder = next;
+          if (progress < 1) hintFrame = requestAnimationFrame(draw);
+          else {
+            hintFrame = 0;
+            hintTimer = setTimeout(() => { hintIndex = (hintIndex + 1) % heroHints[hintMode].length; typeHint(); }, 2000);
+          }
+        };
+        hintFrame = requestAnimationFrame(draw);
+      };
+      const restartHint = (next) => {
+        if (heroHints[next]) hintMode = next;
+        hintIndex = 0;
+        typeHint();
+      };
+      keyword?.addEventListener('focus', () => { stopHint(); keyword.placeholder = heroHints[hintMode][hintIndex]; });
+      keyword?.addEventListener('blur', () => { if (!keyword.value) restartHint(hintMode); });
+      keyword?.addEventListener('input', () => { if (keyword.value) stopHint(); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopHint(); else restartHint(hintMode); });
+      hintMotion.addEventListener('change', () => restartHint(hintMode));
+      if (keyword && typeof IntersectionObserver !== 'undefined') {
+        const hintObserver = new IntersectionObserver(([entry]) => {
+          if (hintVisible === entry.isIntersecting) return;
+          hintVisible = entry.isIntersecting;
+          if (hintVisible) restartHint(hintMode); else { stopHint(); keyword.placeholder = heroHints[hintMode][hintIndex]; }
+        });
+        hintObserver.observe(keyword);
+      }
       const filterKeyword = document.getElementById('filter-keyword');
       const project = document.getElementById('filter-project');
       const bedrooms = document.getElementById('filter-bedrooms');
@@ -541,9 +593,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         const kindOptions=mode==='cho-thue'?[['can-ho','Căn hộ'],['nha-dat-tho-cu','Nhà đất']]:[['nha-rieng','Nhà riêng'],['dat-tho-cu','Đất thổ cư']];
         kindOptions.forEach(([v,t])=>kind.add(new Option(t,v)));
         if(kindOptions.some(([v])=>v===oldKind))kind.value=oldKind;
-        const hint = ({'can-ho':'Tìm tên dự án, khu vực, căn hộ...','cho-thue':'Thuê căn hộ, nhà Sơn Trà...','nha-dat-tho-cu':'Nhà 3 tỷ Sơn Trà, Hải Châu...'})[mode];
-        keyword.placeholder=hint;
-        filterKeyword.placeholder=hint;
+        filterKeyword.placeholder=heroHints[mode][0];
+        restartHint(mode);
         const max = priceLimit();
         priceMin.max = priceMax.max = String(max);
         priceMin.step = priceMax.step = mode === 'cho-thue' && term.value!=='cho-thue-ngay' ? '1' : '0.1';
