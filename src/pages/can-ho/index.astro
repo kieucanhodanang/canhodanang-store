@@ -4,6 +4,7 @@ import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import { collectionSchema } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
+import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import { getCollection } from 'astro:content';
 import { sortFeaturedFirst, paginateListings } from '../../utils/listingSort';
@@ -54,28 +55,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
 
     <section class="listing-section" aria-label="Danh sách căn hộ đang bán">
       <div class="listing-container">
-        <form id="apartment-search" class="apartment-search" role="search">
-          <label class="search-input"><span aria-hidden="true">⌕</span><input id="search-keyword" type="search" placeholder="Tìm tên dự án, khu vực, căn hộ..." aria-label="Từ khóa tìm kiếm căn hộ" autocomplete="off" /></label>
-          <button type="submit">Tìm kiếm</button>
-        </form>
-        <div class="quick-filters" data-mobile-collapse aria-label="Bộ lọc nhanh căn hộ">
-          <div class="mobile-quick-heading"><strong>Bộ lọc</strong><span class="mobile-filter-actions"><button type="button" data-mobile-toggle aria-expanded="true">Thu gọn</button><button type="button" class="quick-clear-mobile">Xóa lọc</button></span></div>
-          <label class="desktop-only-filter">Khu vực
-            <select id="quick-district"><option value="">Tất cả khu vực</option><option value="son tra">Sơn Trà</option><option value="hai chau">Hải Châu</option><option value="thanh khe">Thanh Khê</option><option value="ngu hanh son">Ngũ Hành Sơn</option></select>
-          </label>
-          <label>Khoảng giá
-            <select id="quick-price"><option value="">Tất cả mức giá</option><option value="0-1000">Dưới 1 tỷ</option><option value="1000-2000">1 tỷ – 2 tỷ</option><option value="2000-3000">2 tỷ – 3 tỷ</option><option value="3000-5000">3 tỷ – 5 tỷ</option><option value="5000-7000">5 tỷ – 7 tỷ</option><option value="7000+">Trên 7 tỷ</option></select>
-          </label>
-          <label>Diện tích
-            <select id="quick-area"><option value="">Tất cả diện tích</option><option value="30-45">30m² – 45m²</option><option value="45-60">45m² – 60m²</option><option value="60-80">60m² – 80m²</option><option value="80+">Trên 80m²</option></select>
-          </label>
-          <label>Dự án
-            <select id="quick-project"><option value="">Tất cả dự án</option>{projects.map(item => <option value={item.id}>{item.data.title}</option>)}</select>
-          </label>
-          <label>Phòng ngủ
-            <select id="quick-bedrooms"><option value="">Tất cả phòng ngủ</option><option value="0">Studio</option><option value="1">1 phòng ngủ</option><option value="2">2 phòng ngủ</option><option value="3">3 phòng ngủ</option><option value="4+">4+ phòng ngủ</option></select>
-          </label>
-        </div>
+        <CategorySearchFilter kind="apartment" isRegion={false} listings={apartments} projects={projects.map(item=>({id:item.id,name:item.data.title}))} />
         <div class="listing-layout">
           <div class="listing-primary">
             <div class="section-heading">
@@ -116,7 +96,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
             </nav>
             <button type="button" class="mobile-load-more" id="mobile-load-more" hidden>Xem thêm 20 sản phẩm</button>
             <p class="page-summary" id="apartment-page-summary" aria-live="polite"></p>
-            <p class="empty-filter" id="empty-filter" hidden>Không tìm thấy căn hộ phù hợp. Hãy thử thay đổi bộ lọc.</p>
+            <p class="empty-filter" id="empty-filter" hidden></p>
           </>
         ) : (
           <div class="empty-state"><h2>Đang cập nhật căn hộ</h2><p>Hiện chưa có căn hộ đang bán phù hợp. Anh/chị có thể liên hệ để được tư vấn.</p></div>
@@ -169,50 +149,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
     const cardNumber = (card,key) => { const v=card.dataset[key];return v === undefined || v === '' ? null : Number(v); };
 
     const empty = document.getElementById('empty-filter');
-    const form = document.getElementById('apartment-search');
-    const keyword = document.getElementById('search-keyword');
-    const project = document.getElementById('project-select');
-    const filterBox = document.querySelector('.filter-box');
-    const norm = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi,'d').toLowerCase().trim();
-    // Tìm không phân biệt dấu, dấu gạch nối, khoảng trắng và cách ghi giá.
-    const clean = value => norm(value).replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
-    const parsePrice = query => {
-      const q = norm(query).replace(/\s+/g, ' ').trim();
-      const match = q.match(/^(?:gia\s*)?(\d+(?:[.,]\d+)?)\s*(ty|ti|trieu|tr|trieu dong)$/);
-      if (!match) return null;
-      const amount = Number(match[1].replace(',', '.'));
-      return Number.isFinite(amount) ? amount * (['ty','ti'].includes(match[2]) ? 1000 : 1) : null;
-    };
-    const matchesKeyword = (card, rawQuery) => {
-      if (!rawQuery) return true;
-      const query = clean(rawQuery);
-      const haystack = clean(card.dataset.keywords || '');
-      if (query && haystack.includes(query)) return true;
-      // Cho phép nhập nhiều từ rời: ví dụ 'can ho capital square'.
-      if (query && query.split(' ').every(word => haystack.split(' ').includes(word))) return true;
-      const wanted = parsePrice(rawQuery);
-      const actual = card.dataset.price === '' ? NaN : Number(card.dataset.price);
-      return wanted !== null && Number.isFinite(actual) && Math.abs(wanted - actual) < 0.01;
-    };
-    // Danh sách dự án phụ thuộc khu vực của các căn hộ đang đăng bán.
-    const updateProjectOptions = () => {
-      const district = chosen('district');
-      const allowed = new Set(cards.filter(card => !district || clean(card.dataset.district).includes(district)).map(card => card.dataset.project).filter(Boolean));
-      [project, document.getElementById('quick-project')].forEach(select => {
-        [...select.options].forEach(option => { if (option.value) option.hidden = !allowed.has(option.value); });
-        if (select.value && !allowed.has(select.value)) select.value = '';
-      });
-      if (project.value !== document.getElementById('quick-project').value) document.getElementById('quick-project').value = project.value;
-    };
-    const chosen = name => filterBox.querySelector(`input[name="${name}"]:checked`)?.value || '';
-    const within = (value, range) => {
-      if (!range) return true;
-      if (value === '' || !Number.isFinite(Number(value))) return false;
-      const n = Number(value);
-      if (range.endsWith('+')) return n > Number(range.slice(0,-1));
-      const [low,high] = range.split('-').map(Number);
-      return n >= low && n < high;
-    };
     const size = 12;
     const isMobile=()=>matchMedia('(max-width:760px)').matches;
     const loadMore=document.getElementById('mobile-load-more');
@@ -248,8 +184,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
       if(scroll)grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
     };
     const apply = (resetPage=true) => {
-      const q=norm(document.querySelector('.listing-sidebar[data-unified-ready]') || ['duong','phuong-hien-tai','phuong-cu','khu-vuc'].some(k=>linkParams.get(k)) ? '' : keyword.value),district=chosen('district'),price=chosen('price'),area=chosen('area'),bedrooms=chosen('bedrooms'),proj=project.value;
-      filtered=cards.filter(card => card.dataset.unifiedMatch !== '0' && linkMatches(card) && matchesKeyword(card,q) && (!district||clean(card.dataset.district).includes(district)) && within(card.dataset.price,price) && within(card.dataset.area,area) && (!bedrooms || (bedrooms === '4+' ? Number(card.dataset.bedrooms) >= 4 : card.dataset.bedrooms === bedrooms)) && (!proj||card.dataset.project===proj));
+      filtered=cards.filter(card=>card.dataset.unifiedMatch!=='0'&&linkMatches(card));
       const sortMode = sort?.value || 'default';
       filtered.sort((left,right) => {
         if (sortMode === 'newest') return (cardNumber(right,'date') || 0)-(cardNumber(left,'date') || 0) || originalOrder.get(left)-originalOrder.get(right);
@@ -269,35 +204,12 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
     const go=n=>{page=n;const url=new URL(location.href);if(n===1)url.searchParams.delete('page');else url.searchParams.set('page',String(n));history.pushState(null,'',url);render(true);};
     document.addEventListener('listing-filter-change',()=>{linkParams=new URLSearchParams(location.search);showLinkBadge();apply();});
     sort?.addEventListener('change',()=>apply());
-    form.addEventListener('submit',e=>{e.preventDefault();apply();});
-    const quick = {
-      district: document.getElementById('quick-district'),
-      price: document.getElementById('quick-price'),
-      area: document.getElementById('quick-area'),
-      bedrooms: document.getElementById('quick-bedrooms'),
-      project: document.getElementById('quick-project')
-    };
-    const syncQuickFromSidebar = () => {
-      ['district','price','area','bedrooms'].forEach(name => { quick[name].value = chosen(name); });
-      quick.project.value = project.value;
-    };
-    const syncSidebarFromQuick = name => {
-      if (name === 'project') { project.value = quick.project.value; return; }
-      const selected = [...filterBox.querySelectorAll(`input[name="${name}"]`)].find(input => input.value === quick[name].value);
-      if (selected) selected.checked = true;
-    };
-    Object.entries(quick).forEach(([name,select]) => {
-      select.addEventListener('change', () => { syncSidebarFromQuick(name); if(name === 'district') updateProjectOptions(); apply(); });
-    });
-    filterBox.addEventListener('change',()=>{ updateProjectOptions(); syncQuickFromSidebar(); apply(); });
-    document.querySelector('.quick-clear-mobile')?.addEventListener('click',()=>document.getElementById('reset-filters')?.click());
     loadMore?.addEventListener('click',()=>{mobileLimit+=20;render();});
     matchMedia('(max-width:760px)').addEventListener('change',()=>{mobileLimit=20;render();});
-    document.getElementById('reset-filters').addEventListener('click',()=>{clearLinkFilters();form.reset();filterBox.querySelectorAll('input[type=radio][value=""]').forEach(x=>x.checked=true);project.value='';updateProjectOptions();syncQuickFromSidebar();apply();});
     pagination.querySelector('[data-action="prev"]').addEventListener('click',()=>go(page-1));
     pagination.querySelector('[data-action="next"]').addEventListener('click',()=>go(page+1));
     addEventListener('popstate',()=>{page=readPage();render();});
-    syncQuickFromSidebar();updateProjectOptions();page=readPage();apply(false);
+    page=readPage();apply(false);
   })();
 </script>
 

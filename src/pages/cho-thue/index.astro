@@ -4,6 +4,7 @@ import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import { collectionSchema } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
+import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import { getCollection } from 'astro:content';
 import { listingUrl } from '../../utils/listingUrl';
@@ -49,6 +50,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
 
     <section class="listing-section" aria-label="Danh sách bất động sản cho thuê">
       <div class="listing-container">
+        <CategorySearchFilter kind="rental" isRegion={false} listings={apartments} projects={[]} />
         <div class="rental-listing-layout"><div class="rental-listing-primary">
         <div class="section-heading">
           <div><p class="eyebrow">DANH SÁCH CHO THUÊ</p><h2>Bất động sản đang cho thuê</h2><p class="category-section-description">So sánh nhà nguyên căn và căn hộ theo cùng kỳ hạn thuê, số phòng ngủ và tình trạng nội thất trước khi liên hệ.</p></div>
@@ -87,7 +89,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
             )}
             <button type="button" id="rental-mobile-more" class="mobile-load-more" hidden>Xem thêm 20 sản phẩm</button>
             <p class="page-summary" id="rental-page-summary" aria-live="polite">Hiển thị {Math.min(pageSize, apartments.length)} / {apartments.length} bất động sản</p>
-            <p class="rental-empty-filter" id="rental-empty-filter" hidden>Không tìm thấy bất động sản cho thuê phù hợp. Hãy thử xóa bộ lọc.</p>
+            <p class="rental-empty-filter" id="rental-empty-filter" hidden></p>
           </>
         ) : (
           <div class="empty-state"><h2>Đang cập nhật căn hộ</h2><p>Hiện chưa có căn hộ cho thuê phù hợp. Anh/chị có thể liên hệ để được tư vấn.</p></div>
@@ -103,7 +105,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
   (() => {
     const grid=document.getElementById('rental-grid');if(!grid)return;
     const cards=[...grid.querySelectorAll('[data-listing-index]')];
-    const sidebar=document.querySelector('.rental-listing-layout .filter-box');
     const pagination=document.getElementById('rental-pagination');
     const numbers=document.getElementById('pagination-numbers');
     const sort=document.getElementById('sort-rentals');
@@ -137,26 +138,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
     showLinkBadge();
 
     const numeric=(card,key)=>{const raw=card.dataset[key];return raw===undefined||raw===''?null:Number(raw);};
-    const chosen=name=>sidebar?.querySelector(`input[name="${name}"]:checked`)?.value||'';
-    const monthlyInRange=(card,range)=>{
-      if(!range)return true;
-      const raw=card.dataset.monthlyPrice;
-      if(raw===undefined||raw==='')return false; // Loại giá thuê ngày khỏi lọc tháng
-      const value=Number(raw);
-      if(!Number.isFinite(value))return false;
-      if(range==='30+')return value>30;
-      const [low,high]=range.split('-').map(Number);
-      return value>=low&&(range==='20-30'?value<=30:value<high);
-    };
-    const inArea=(raw,range)=>{
-      if(!range)return true;
-      if(raw===undefined||raw==='')return false;
-      const value=Number(raw);
-      if(!Number.isFinite(value))return false;
-      if(range.endsWith('+'))return value>=Number(range.slice(0,-1));
-      const [low,high]=range.split('-').map(Number);
-      return value>=low&&value<high;
-    };
     const pageSize=12;
     const isMobile=()=>matchMedia('(max-width:760px)').matches;
     const more=document.getElementById('rental-mobile-more');
@@ -172,7 +153,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
       cards.forEach(card=>{card.hidden=!visible.has(card);});
       if(counter)counter.textContent=`${filtered.length} bất động sản`;
       if(summary)summary.textContent=filtered.length?`Hiển thị ${start+1}–${Math.min(start+(mobile?mobileLimit:pageSize),filtered.length)} / ${filtered.length} bất động sản`:'Không có bất động sản phù hợp';
-      if(empty)empty.hidden=filtered.length!==0;
+      if(empty)empty.hidden=filtered.length!==0; if(empty&&!empty.hidden)empty.textContent='Không tìm thấy bất động sản phù hợp. Hãy thử xóa lọc hoặc đổi từ khóa.';
       if(pagination)pagination.hidden=mobile||totalPages<=1;
       if(more){more.hidden=!mobile||mobileLimit>=filtered.length;more.textContent=`Xem thêm ${Math.min(20,Math.max(0,filtered.length-mobileLimit))} sản phẩm`;}
       numbers?.replaceChildren();
@@ -188,15 +169,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
       if(scroll)grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
     };
     const apply=(resetPage=true)=>{
-      const district=chosen('district'),price=chosen('price'),area=chosen('area'),bedrooms=chosen('bedrooms');
-      const type=isMobile()?document.querySelector('.mobile-listing-filter select[data-mobile-filter="type"]')?.value||'':'';
-      filtered=cards.filter(card=>
-        card.dataset.unifiedMatch!=='0'&&linkMatches(card)&&(!district||card.dataset.district===district)
-        &&monthlyInRange(card,price)
-        &&inArea(card.dataset.area,area)
-        &&(!type||card.dataset.rentalType===type)
-        &&(!bedrooms||(bedrooms==='4+'?Number(card.dataset.bedrooms)>3:card.dataset.bedrooms===bedrooms))
-      );
+      filtered=cards.filter(card=>card.dataset.unifiedMatch!=='0'&&linkMatches(card));
       const mode=sort?.value||'default';
       filtered.sort((a,b)=>{
         if(mode==='newest')return (numeric(b,'date')||0)-(numeric(a,'date')||0)||originalOrder.get(a)-originalOrder.get(b);
@@ -217,13 +190,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
       history.pushState(null,'',url);render(true);
     };
     document.addEventListener('listing-filter-change',()=>{linkParams=new URLSearchParams(location.search);showLinkBadge();apply();});
-    sidebar?.addEventListener('change',()=>apply());
-    document.querySelector('.mobile-clear-filter')?.addEventListener('click',()=>{clearLinkFilters();apply();});
-    document.getElementById('reset-filters')?.addEventListener('click',()=>{
-      clearLinkFilters();
-      sidebar?.querySelectorAll('input[type="radio"][value=""]').forEach(input=>{input.checked=true;});
-      apply();
-    });
     sort?.addEventListener('change',()=>apply());
     more?.addEventListener('click',()=>{mobileLimit+=20;render();});
     matchMedia('(max-width:760px)').addEventListener('change',()=>{mobileLimit=20;apply();});

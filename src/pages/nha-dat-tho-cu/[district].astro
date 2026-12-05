@@ -4,6 +4,7 @@ import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import { collectionSchema } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
+import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
 import RegionMarketGuide from '../../components/RegionMarketGuide.astro';
 import { regionLeads } from '../../data/regionGuides';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -56,7 +57,8 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
         <h1>Nhà đất thổ cư {area.name}, Đà Nẵng</h1>
         <p class="region-intro">{regionLeads[area.slug].house} Xem thêm <a href="/nha-dat-tho-cu/">nhà đất Đà Nẵng</a> để mở rộng phạm vi tìm kiếm.</p>
       </header>
-      <div class="region-listing-layout"><div class="region-listing-primary">
+      <CategorySearchFilter kind="house" isRegion={true} listings={properties} projects={[]} />
+        <div class="region-listing-layout"><div class="region-listing-primary">
         <h2 class="region-list-heading">Nhà đất {area.name} đang bán</h2>
       {totalItems > 0 ? (
         <>
@@ -86,7 +88,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
               );
             })}
           </div>
-          <p class="empty-filter" id="region-empty-filter" hidden>Không tìm thấy nhà đất phù hợp với bộ lọc đã chọn.</p>
+          <p class="empty-filter" id="region-empty-filter" hidden></p>
           <button type="button" id="region-mobile-more" class="mobile-load-more" hidden>Xem thêm 20 sản phẩm</button>
           {totalPages > 1 && (
             <nav class="pagination" id="pagination" aria-label="Phân trang nhà đất" data-total-pages={totalPages}>
@@ -108,19 +110,11 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
     if(grid){
       const cards=Array.from(grid.querySelectorAll<HTMLElement>('.property-card'));
       const order=new Map(cards.map((card,index)=>[card,index]));
-      const filters=document.querySelector<HTMLElement>('.filter-box');
       const sort=document.querySelector<HTMLSelectElement>('#sort-listings');
       const pagination=document.querySelector<HTMLElement>('#pagination');
       const prev=pagination?.querySelector<HTMLButtonElement>('[data-action="previous"]'),next=pagination?.querySelector<HTMLButtonElement>('[data-action="next"]');
       const status=document.querySelector<HTMLElement>('#page-status'),count=document.querySelector<HTMLElement>('#region-result-count'),empty=document.querySelector<HTMLElement>('#region-empty-filter');
       const number=(card:HTMLElement,key:string)=>{const value=card.dataset[key as keyof DOMStringMap];return value===undefined||value===''?null:Number(value);};
-      const choice=(name:string)=>filters?.querySelector<HTMLInputElement>(`input[name="region-${name}"]:checked`)?.value||'';
-      const range=(raw:string|undefined,filter:string)=>{
-        if(!filter)return true;if(raw===undefined||raw==='')return false;
-        const value=Number(raw);if(!Number.isFinite(value))return false;
-        if(filter.endsWith('+'))return value>=Number(filter.slice(0,-1));
-        const [low,high]=filter.split('-').map(Number);return value>=low&&value<high;
-      };
       const mobile=()=>matchMedia('(max-width:760px)').matches;
       const more=document.querySelector<HTMLButtonElement>('#region-mobile-more');
       let mobileLimit=20;
@@ -133,12 +127,11 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
         if(prev)prev.disabled=page===1;if(next)next.disabled=page===pages;
         if(status)status.textContent=`Trang ${page} / ${pages}`;
         if(count)count.textContent=`Có ${selected.length} bất động sản phù hợp`;
-        if(empty)empty.hidden=selected.length!==0;
+        if(empty)empty.hidden=selected.length!==0; if(empty&&!empty.hidden)empty.textContent='Không tìm thấy bất động sản phù hợp. Hãy thử xóa lọc hoặc đổi từ khóa.';
         if(scroll)grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
       };
       const apply=()=>{
-        const price=choice('price'),area=choice('area'),beds=choice('bedrooms'),floors=choice('floors');
-        selected=cards.filter(card=>card.dataset.unifiedMatch!=='0'&&range(card.dataset.price,price)&&range(card.dataset.area,area)&&(!beds||(beds==='4+'?Number(card.dataset.bedrooms)>=4:card.dataset.bedrooms===beds))&&(!floors||(card.dataset.floors!==''&&(floors==='4+'?Number(card.dataset.floors)>=4:Number(card.dataset.floors)===Number(floors)))));
+        selected=cards.filter(card=>card.dataset.unifiedMatch!=='0');
         const mode=sort?.value||'default';
         selected.sort((a,b)=>{
           if(mode==='newest')return (number(b,'date')||0)-(number(a,'date')||0)||order.get(a)!-order.get(b)!;
@@ -152,8 +145,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
         selected.forEach(card=>grid.appendChild(card));page=1;mobileLimit=20;pages=Math.max(1,Math.ceil(selected.length/12));show();
       };
       document.addEventListener('listing-filter-change',apply);
-      filters?.addEventListener('change',apply);sort?.addEventListener('change',apply);
-      document.querySelector('#region-reset-filters')?.addEventListener('click',()=>{filters?.querySelectorAll<HTMLInputElement>('input[type="radio"][value=""]').forEach(input=>{input.checked=true;});apply();});
+      sort?.addEventListener('change',apply);
       more?.addEventListener('click',()=>{mobileLimit+=20;show();});
       matchMedia('(max-width:760px)').addEventListener('change',()=>{mobileLimit=20;show();});
       prev?.addEventListener('click',()=>{if(page>1){page--;show(true);}});
