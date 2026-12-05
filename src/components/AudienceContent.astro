@@ -1,0 +1,33 @@
+---
+interface Props { content?: string | null }
+const content=Astro.props.content || '';
+const escape=(v:string)=>v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const inline=(value:string)=>{
+  const pattern=/(\*\*([^*\n]+)\*\*|__([^_\n]+)__|\*([^*\n]+)\*|\[([^\]\n]+)\]\(([^\s)]+)\)|<span\s+style=["']color:\s*(#[0-9a-fA-F]{3,8});?["']>([^<\n]*)<\/span>)/g;
+  let result='',last=0;
+  for(const match of value.matchAll(pattern)){
+    const at=match.index ?? 0;result+=escape(value.slice(last,at));
+    const [whole,,bold,under,italic,label,url,color,colored]=match;
+    if(bold||under)result+='<strong>'+escape(bold||under)+'</strong>';
+    else if(italic)result+='<em>'+escape(italic)+'</em>';
+    else if(label && url && (/^https:\/\//i.test(url)||/^\/(?!\/)/.test(url)) && !/[\\\u0000-\u0020]/.test(url))result+='<a href="'+escape(url)+'">'+escape(label)+'</a>';
+    else if(color && /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color))result+='<span style="color:'+color+'">'+escape(colored)+'</span>';
+    else result+=escape(whole);
+    last=at+whole.length;
+  }
+  return result+escape(value.slice(last));
+};
+const blocks: {type:'p'|'ul'|'ol';lines:string[]}[]=[];
+for(const line of content.replace(/\r\n?/g,'\n').split('\n')){
+  if(!line.trim()){blocks.push({type:'p',lines:[]});continue;}
+  const bullet=line.match(/^\s*[-*+]\s+(.+)$/), number=line.match(/^\s*\d+[.)]\s+(.+)$/);
+  const type=bullet?'ul':number?'ol':'p';
+  const value=bullet?.[1]??number?.[1]??line;
+  const prev=blocks.at(-1);
+  if(prev?.type===type)prev.lines.push(value);else blocks.push({type,lines:[value]});
+}
+---
+<div class="audience-content">{blocks.filter(b=>b.lines.length).map(b=>b.type==='ul'?<ul>{b.lines.map(l=><li set:html={inline(l)}/>)}</ul>:b.type==='ol'?<ol>{b.lines.map(l=><li set:html={inline(l)}/>)}</ol>:<p set:html={b.lines.map(inline).join('<br>')}/>)}</div>
+<style>
+.audience-content{line-height:1.7;overflow-wrap:anywhere}.audience-content p{margin:0 0 10px}.audience-content ul,.audience-content ol{margin:0 0 10px;padding-left:22px}.audience-content li{margin:5px 0}.audience-content :global(a){color:#175c92;text-decoration:underline}.audience-content :last-child{margin-bottom:0}
+</style>

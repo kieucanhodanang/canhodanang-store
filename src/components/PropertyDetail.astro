@@ -1,4 +1,5 @@
 ---
+import AudienceContent from './AudienceContent.astro';
 import LoanCalculator from './LoanCalculator.astro';
 import { getEntry } from 'astro:content';
 import ContentExtras from './ContentExtras.astro';
@@ -308,7 +309,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
   {isSale && property.listingStatus !== 'closed' && <LoanCalculator config={loanConfig} blankInputs />}
   <ContentExtras faq={property.faq} videoUrl={coverVideo ? undefined : property.contentVideoUrl} />
 
-  {property.suitableAudience?.trim() && <section class="suitable-audience"><h2>Ai phù hợp với bất động sản này?</h2><p>{property.suitableAudience}</p></section>}
+  {property.suitableAudience?.trim() && <section class="suitable-audience"><h2>Ai phù hợp với bất động sản này?</h2><AudienceContent content={property.suitableAudience} /></section>}
 
 </section>
 

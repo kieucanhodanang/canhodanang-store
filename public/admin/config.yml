@@ -69,7 +69,7 @@ collections:
   - &suitableAudienceV3
     label: Ai phù hợp với bất động sản này?
     name: suitableAudience
-    widget: text
+    widget: markdown-gfm
     required: false
     hint: 'Hiển thị riêng sau FAQ. Nếu bài cũ có mục này trong Nội dung chi tiết, chuyển sang đây để tránh lặp.'
   - &priceHistoryV3
