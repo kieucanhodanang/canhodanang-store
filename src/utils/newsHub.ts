@@ -33,3 +33,13 @@ export function cardAlt(alt:string|null|undefined,title:string) {
   const a=(alt||'').trim();
   return a.toLocaleLowerCase('vi')===title.trim().toLocaleLowerCase('vi')?'':a;
 }
+
+// Show the actual CMS-linked projects, primary first; never infer from article title.
+export function projectCategoryLabel(entry:NewsEntry, names:Record<string,string>) {
+  const label=categoryLabel(entry.data.category);
+  if(entry.data.category!=='du-an')return label;
+  const ids=[...new Set([entry.data.project,...(entry.data.relatedProjects||[])].filter((id):id is string=>typeof id==='string'&&id.length>0))];
+  const linked=ids.map(id=>names[id]).filter(Boolean);
+  if(!linked.length)return label;
+  return label+': '+linked.slice(0,2).join(' · ')+(linked.length>2?' +'+(linked.length-2)+' dự án':'');
+}

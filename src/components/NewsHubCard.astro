@@ -1,12 +1,12 @@
 ---
-import { articleUrl, categoryLabel, dateLabel, cardAlt, type NewsEntry } from '../utils/newsHub';
+import { articleUrl, projectCategoryLabel, dateLabel, cardAlt, type NewsEntry } from '../utils/newsHub';
 import optimizedAssets from '../data/optimized-assets.json';
-interface Props { entry:NewsEntry; layout?:'hero'|'row'|'tile'|'mini'; }
-const {entry,layout='row'}=Astro.props;
+interface Props { entry:NewsEntry; layout?:'hero'|'row'|'tile'|'mini'; projectNames?:Record<string,string>; }
+const {entry,layout='row',projectNames={}}=Astro.props;
 const d=entry.data;
 const assets=(optimizedAssets as Record<string,{small?:string;medium?:string;large?:string}>)[d.image];
 const image=(layout==='hero'?assets?.large:layout==='mini'?assets?.small:assets?.medium)||d.image;
-const srcset=assets ? [assets.small&&assets.small+' 320w',assets.medium&&assets.medium+' 640w',assets.large&&assets.large+' 960w'].filter(Boolean).join(', ') : undefined;
+const srcset=assets ? [assets.small&&assets.small+' 480w',assets.medium&&assets.medium+' 720w',assets.large&&assets.large+' 960w'].filter(Boolean).join(', ') : undefined;
 const sizes=layout==='hero'?'(max-width: 800px) 100vw, 800px':layout==='row'?'(max-width: 600px) 33vw, 200px':layout==='mini'?'84px':'(max-width: 600px) 48vw, 400px';
 ---
 <article class:list={['hub-card','hub-'+layout]} data-hub-article={entry.id}>
@@ -15,7 +15,7 @@ const sizes=layout==='hero'?'(max-width: 800px) 100vw, 800px':layout==='row'?'(m
     <div class="hub-body">
       <h3>{d.title}</h3>
       {(layout==='row'||layout==='tile')&&d.description&&<p>{d.description}</p>}
-      <div class="hub-meta"><span>{categoryLabel(d.category)}</span><time datetime={d.date.toISOString()}>{dateLabel(d.date)}</time></div>
+      <div class="hub-meta"><span>{projectCategoryLabel(entry,projectNames)}</span><time datetime={d.date.toISOString()}>{dateLabel(d.date)}</time></div>
     </div>
   </a>
 </article>

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import NewsHubCard from './NewsHubCard.astro';
 import { getCollection } from 'astro:content';
 import { collectionSchema } from '../utils/structuredData';
-import { publishedNews, activeCategories, categoryUrl, articleUrl, pageItems, pageCount, newsPageUrl, dateLabel, type NewsCategory } from '../utils/newsHub';
+import { publishedNews, activeCategories, categoryUrl, articleUrl, pageItems, pageCount, newsPageUrl, dateLabel, projectCategoryLabel, type NewsCategory } from '../utils/newsHub';
 import popularData from '../data/news-popular.json';
 interface Props { category?:NewsCategory|null; page?:number; }
 const {category=null,page=1}=Astro.props;
@@ -25,22 +25,45 @@ const active=activeCategories(articles);
 const curatedPrefixes=['cach-dinh-gia-nha-dat-da-nang-','luat-nha-o-2026-','gia-nha-dat-son-tra-','chinh-sach-vay-von-','bat-dong-san-da-nang-sau-ky-hop-','canh-bao-lua-dao-nha-o-xa-hoi-'];
 const pinned=articles.filter(a=>a.data.newsHubFeatured===true).sort((a,b)=>(a.data.newsHubOrder??999)-(b.data.newsHubOrder??999)||b.data.date.getTime()-a.data.date.getTime());
 const curated=curatedPrefixes.flatMap(prefix=>articles.filter(a=>a.id.startsWith(prefix)).slice(0,1));
-const featured=[...new Map([...pinned,...curated,...articles.filter(a=>a.data.featured)].map(a=>[a.id,a])).values()].slice(0,6);
-const featuredIds=new Set(featured.map(a=>a.id));
+// Reserve one appearance for the complete chronological feed (including load-more).
+// Every article can be used at most once across all secondary blocks.
+const used = new Set<string>();
+const take = (pool:typeof articles, limit:number) => {
+  const result:typeof articles=[];
+  for(const article of pool){
+    if(result.length>=limit)break;
+    if(used.has(article.id))continue;
+    used.add(article.id);result.push(article);
+  }
+  return result;
+};
+const projects=(await getCollection('du-an')).filter(p=>p.data.status==='published');
+const projectNames=Object.fromEntries(projects.map(p=>[p.id,p.data.title]));
+const featured=home?take([...pinned,...curated,...articles.filter(a=>a.data.featured),...articles],6):[];
+// Primary project is authoritative; secondary associations never displace a dedicated article.
+// If there is only shared news, keep a link to that project's news area without repeating a generic headline.
+const projectNews=home?projects.flatMap(project=>{
+  const related=articles.filter(a=>a.data.project===project.id||(a.data.relatedProjects||[]).includes(project.id));
+  if(!related.length)return [];
+  const primary=related.filter(a=>a.data.project===project.id&&a.data.category==='du-an');
+  const exclusive=related.filter(a=>a.data.category==='du-an'&&[...new Set([a.data.project,...(a.data.relatedProjects||[])].filter(Boolean))].length===1);
+  const dedicated=[...new Map([...primary,...exclusive].map(a=>[a.id,a])).values()];
+  return [{project,related,dedicated,count:related.length,updated:dedicated[0]?.data.date||related[0].data.date}];
+}).sort((a,b)=>Number(b.dedicated.length>0)-Number(a.dedicated.length>0)||b.updated.getTime()-a.updated.getTime())
+  .map(group=>({...group,latest:take(group.dedicated,1)[0]})):[];
+// Preserve topic sections with >=3 published entries, but use only fresh secondary placements.
+const sections=home?active.filter(c=>c.slug!=='du-an').map(c=>({category:c,pool:articles.filter(a=>a.data.category===c.slug)}))
+  .filter(s=>s.pool.length>=3).map(s=>({category:s.category,items:take(s.pool,4)})).filter(s=>s.items.length>0):[];
 const generated=Date.parse(popularData.generatedAt||'');
 const recent=Number.isFinite(generated)&&Date.now()-generated<7*86400000&&generated<=Date.now()+86400000;
 const ranked=recent?(popularData.rows as {path:string;views:number}[]).flatMap(row=>{
   const a=articles.find(item=>articleUrl(item.id)===row.path);
   return a&&Number.isFinite(row.views)&&row.views>0?[a]:[];
-}).filter((a,i,all)=>all.findIndex(b=>b.id===a.id)===i).slice(0,5):[];
-const hasRank=ranked.length>0;
-const recommended=(hasRank?ranked:[...articles.filter(a=>a.data.featured&&!featuredIds.has(a.id)),...articles.filter(a=>!featuredIds.has(a.id))].filter((a,i,all)=>all.findIndex(b=>b.id===a.id)===i).slice(0,5));
-const projects=home?(await getCollection('du-an')).filter(p=>p.data.status==='published'):[];
-const projectNews=projects.flatMap(project=>{
-  const news=articles.filter(a=>a.data.project===project.id||(a.data.relatedProjects||[]).includes(project.id));
-  return news.length?[{project,latest:news[0],count:news.length}]:[];
-}).sort((a,b)=>b.latest.data.date.getTime()-a.latest.data.date.getTime());
-const sections=home?active.filter(c=>c.slug!=='du-an').map(c=>({category:c,items:articles.filter(a=>a.data.category===c.slug).slice(0,4)})).filter(s=>s.items.length>=3):[];
+}):[];
+const popular=home?take(ranked,5):[];
+const hasRank=popular.length>0;
+const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featured),...articles],5)):[];
+
 ---
 <Base title={title} description={description+(first?'':' Trang '+page+'.')} schemaPage={schema.page} schemaNodes={schema.nodes}>
   <div class="news-hub">
@@ -58,7 +81,7 @@ const sections=home?active.filter(c=>c.slug!=='du-an').map(c=>({category:c,items
         <section class="hub-main" aria-labelledby="latest-heading">
           <div class="hub-section-heading"><h2 id="latest-heading">{home?'Tin tức bất động sản mới nhất':category?category.label+' – Bài viết mới nhất':'Tin tức đã đăng'}</h2><p>{home?'Cập nhật những thông tin mới về thị trường, dự án, hạ tầng và chính sách tại Đà Nẵng.':filtered.length+' bài viết trong danh sách.'}</p></div>
           <div class="hub-feed" data-news-list>
-            {items.map((entry,i)=><NewsHubCard entry={entry} layout={first?(i===0?'hero':i<=5?'row':'tile'):'row'}/>)}
+            {items.map((entry,i)=><NewsHubCard entry={entry} projectNames={projectNames} layout={first?(i===0?'hero':i<=5?'row':'tile'):'row'}/>)}
           </div>
           {!items.length&&<p>Đang cập nhật tin tức.</p>}
           <nav class="hub-pagination" aria-label="Phân trang tin tức">
@@ -69,17 +92,17 @@ const sections=home?active.filter(c=>c.slug!=='du-an').map(c=>({category:c,items
           <p class="hub-load-status" aria-live="polite" data-news-status></p>
         </section>
         {home&&<aside class="hub-sidebar" aria-label="Tin tức chọn lọc">
-          <section><h2>Tin tức bất động sản nổi bật</h2>{featured.map(entry=><NewsHubCard entry={entry} layout="mini"/>)}</section>
-          {recommended.length>0&&<section class="hub-popular"><h2>{hasRank?'Tin tức được xem nhiều nhất':'Bài viết đáng đọc'}</h2>{hasRank&&<p class="hub-period">Theo lượt xem GA4 trong 30 ngày đã kết thúc.</p>}<ol>{recommended.map((entry,i)=><li>{hasRank&&<span class="hub-rank" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}<div><a href={articleUrl(entry.id)}>{entry.data.title}</a><time datetime={entry.data.date.toISOString()}>{dateLabel(entry.data.date)}</time></div></li>)}</ol></section>}
+          <section><h2>Tin tức bất động sản nổi bật</h2>{featured.map(entry=><NewsHubCard entry={entry} projectNames={projectNames} layout="mini"/>)}</section>
+          {recommended.length>0&&<section class="hub-popular"><h2>{hasRank?'Tin tức được xem nhiều nhất':'Bài viết đáng đọc'}</h2>{hasRank&&<p class="hub-period">Theo lượt xem GA4 trong 30 ngày đã kết thúc, không lặp các tin đã giới thiệu ở khối khác.</p>}<ol>{recommended.map((entry,i)=><li>{hasRank&&<span class="hub-rank" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}<div><a href={articleUrl(entry.id)}>{entry.data.title}</a><time datetime={entry.data.date.toISOString()}>{projectCategoryLabel(entry,projectNames)} · {dateLabel(entry.data.date)}</time></div></li>)}</ol></section>}
         </aside>}
       </div>
       {home&&projectNews.length>0&&<section class="hub-topic">
         <div class="hub-topic-heading"><div><h2>Tin tức dự án cập nhật</h2><p>Theo dõi tiến độ và thông tin mới theo từng dự án.</p></div>{active.some(c=>c.slug==='du-an')&&<a href={categoryUrl('du-an',articles)}>Xem tất cả ›</a>}</div>
         <div class="hub-projects" tabindex="0" aria-label="Danh sách dự án có tin tức">
-          {projectNews.map(({project,latest,count})=><article class="hub-project"><a href={'/du-an/'+encodeURIComponent(project.id)+'/#tin-tuc-du-an'}><img src={project.data.image} alt={project.data.imageAlt||''} width="480" height="270" loading="lazy" decoding="async"/><h3>{project.data.title}</h3></a><a class="hub-project-latest" href={articleUrl(latest.id)}>{latest.data.title}</a><p>{count} bài viết · {dateLabel(latest.data.date)}</p></article>)}
+          {projectNews.map(({project,latest,count})=><article class="hub-project"><a href={'/du-an/'+encodeURIComponent(project.id)+'/#tin-tuc-du-an'}><img src={project.data.image} alt={project.data.imageAlt||''} width="480" height="270" loading="lazy" decoding="async"/><h3>{project.data.title}</h3></a>{latest?<a class="hub-project-latest" href={articleUrl(latest.id)}>{latest.data.title}</a>:<a class="hub-project-latest" href={'/du-an/'+encodeURIComponent(project.id)+'/#tin-tuc-du-an'}>Xem tin tức liên quan đến dự án</a>}<p>{count} bài viết{latest?' · '+dateLabel(latest.data.date):''}</p></article>)}
         </div>
       </section>}
-      {sections.map(s=><section class="hub-topic"><div class="hub-topic-heading"><div><h2>{s.category.heading}</h2><p>{s.category.description}</p></div><a href={categoryUrl(s.category.slug,articles)}>Xem tất cả ›</a></div><div class="hub-topic-grid">{s.items.map(entry=><NewsHubCard entry={entry} layout="tile"/>)}</div></section>)}
+      {sections.map(s=><section class="hub-topic"><div class="hub-topic-heading"><div><h2>{s.category.heading}</h2><p>{s.category.description}</p></div><a href={categoryUrl(s.category.slug,articles)}>Xem tất cả ›</a></div><div class="hub-topic-grid">{s.items.map(entry=><NewsHubCard entry={entry} projectNames={projectNames} layout="tile"/>)}</div></section>)}
       {home&&<section class="hub-budget"><div><h2>Tìm bất động sản phù hợp với ngân sách</h2><p>So sánh các lựa chọn căn hộ, nhà đất và nhu cầu đầu tư tại Đà Nẵng.</p></div><a href="/so-sanh-ngan-sach/">So sánh theo ngân sách ›</a></section>}
     </div>
   </div>

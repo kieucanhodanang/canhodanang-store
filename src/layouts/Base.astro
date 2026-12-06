@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import Analytics from '../components/Analytics.astro';
 import { getCollection } from 'astro:content';
 import homepage from '../data/homepage.json';
@@ -76,10 +78,15 @@ type FloatingBanner = { enabled?: boolean; image?: string; link?: string; alt?: 
 const bannerSettings = (homepage as typeof homepage & {
   floatingBanners?: { left?: FloatingBanner; right?: FloatingBanner };
 }).floatingBanners;
+const validBannerImage = (value?:string) => {
+  const source=value?.trim()||'';
+  if(/^\/uploads\/[^/\\?#]+\.(?:gif|png|jpe?g|webp|avif|svg)$/i.test(source) && !source.includes('..'))return existsSync(resolve('public',source.slice(1)));
+  return /^https:\/\/[^\s<>"']+$/i.test(source);
+};
 const floatingBanners = ([
   { side: 'left', config: bannerSettings?.left },
   { side: 'right', config: bannerSettings?.right },
-] as const).filter(({ config }) => config?.enabled === true && Boolean(config.image?.trim()));
+] as const).filter(({ config }) => config?.enabled === true && validBannerImage(config.image));
 const safeBannerLink = (value?: string) => {
   if (!value) return '#';
   const link = value.trim();
@@ -201,7 +208,10 @@ const structuredData = {
           <div class={`floating-ad floating-ad--${side}`} data-floating-ad>
             <button type="button" class="floating-ad-close" aria-label={`Đóng banner ${side === 'left' ? 'bên trái' : 'bên phải'}`} data-floating-close>×</button>
             <a href={safeBannerLink(config?.link)} aria-label={config?.alt || 'Xem thông tin dự án'} rel={safeBannerLink(config?.link).startsWith('https://') ? 'noopener noreferrer' : undefined}>
-              <img data-banner-src={config!.image} alt={config?.alt || 'Banner dự án'} width="210" height="500" loading="lazy" decoding="async" />
+              <picture>
+                <source media="(max-width:1599px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+                <img src={config!.image!.trim()} data-banner-image alt={config?.alt || 'Banner dự án'} width="210" height="500" loading="lazy" decoding="async" />
+              </picture>
             </a>
           </div>
         ))}
@@ -257,7 +267,7 @@ const structuredData = {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
         const hero = document.querySelector('.cms-hero, .hero');
         const footer = document.querySelector('.site-footer');
-         const contentCandidates = [...document.querySelectorAll('main .wrap, main .container, main .content-wrap, .site-header-inner')];
+         const contentCandidates = [...document.querySelectorAll('main .wrap, main .container, main .content-wrap, main .hub-container, .site-header-inner')];
          const bannerWidth = 210;
          const safeGap = 12;
          const edgeGap = 8;
@@ -290,9 +300,9 @@ const structuredData = {
           const fadeOut = Math.max(0, Math.min(1, (footerTop - viewport * 0.76) / 220));
           const opacity = desktop.matches && passedTop ? fadeOut : 0;
           ads.forEach((ad) => {
-            const value = isClosed(ad) ? 0 : opacity;
-            const image = ad.querySelector('img[data-banner-src]');
-            if (value > 0 && image && !image.getAttribute('src')) image.src = image.dataset.bannerSrc;
+            const image = ad.querySelector('img[data-banner-image]');
+            const loaded = image && image.complete && image.naturalWidth > 0 && !image.currentSrc.startsWith('data:');
+            const value = isClosed(ad) || !loaded ? 0 : opacity;
             ad.style.opacity = String(value);
             ad.style.transform = `translateY(-50%) translateX(${(1 - value) * (ad.classList.contains('floating-ad--left') ? -18 : 18)}px)`;
             ad.style.pointerEvents = value > 0.98 ? 'auto' : 'none';
@@ -313,6 +323,11 @@ const structuredData = {
           try { sessionStorage.setItem(closeKey(ad), '1'); } catch { /* vẫn đóng trong trang hiện tại */ }
           requestUpdate();
         }));
+        ads.forEach(ad=>{
+          const image=ad.querySelector('img[data-banner-image]');
+          image?.addEventListener('load',requestUpdate);
+          image?.addEventListener('error',requestUpdate);
+        });
         window.addEventListener('scroll', () => {if(desktop.matches)requestUpdate();}, { passive: true });
         window.addEventListener('resize', requestUpdate, { passive: true });
         desktop.addEventListener('change', requestUpdate);
@@ -478,6 +493,7 @@ const structuredData = {
       .floating-ad--left { left:8px; }
       .floating-ad--right { right:8px; }
       .floating-ad a { display:block; width:100%; height:100%; border-radius:9px; overflow:hidden; }
+       .floating-ad picture { display:block; width:100%; height:100%; }
       .floating-ad img { display:block; width:100%; height:100%; object-fit:cover; }
       .floating-ad-close {
         position:absolute; z-index:1; right:-9px; top:-10px; width:29px; height:29px;
