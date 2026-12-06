@@ -1,0 +1,11 @@
+---
+import NewsHub from '../../../../../components/NewsHub.astro';
+import { publishedNews, activeCategories, categoryUrl, pageCount } from '../../../../../utils/newsHub';
+export async function getStaticPaths() {
+  const articles=await publishedNews();
+  return activeCategories(articles).filter(c=>categoryUrl(c.slug,articles).startsWith('/tin-tuc/chuyen-muc/')).flatMap(category=>
+    Array.from({length:pageCount(articles.filter(a=>a.data.category===category.slug).length)-1},(_,i)=>({params:{category:category.slug,page:String(i+2)},props:{category,page:i+2}})));
+}
+const {category,page}=Astro.props;
+---
+<NewsHub category={category} page={page} />

@@ -266,6 +266,8 @@ const baiViet = defineCollection({
     ...seoFields,
     date: z.coerce.date(),
     articleAuthor: z.enum(['editorial','specialist']).nullish(),
+    newsHubFeatured: z.boolean().default(false),
+    newsHubOrder: optionalNumber,
     category: optionalText,
     project: optionalText,
     relatedProjects: z.array(z.string()).nullish(),

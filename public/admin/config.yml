@@ -1256,7 +1256,11 @@ collections:
       value: can-ho
     - label: Nhà đất thổ cư
       value: tho-cu
-    - label: Pháp lý BĐS
+    - label: Hạ tầng và quy hoạch
+      value: ha-tang-quy-hoach
+    - label: Phân tích và đầu tư
+      value: dau-tu
+    - label: Pháp lý và chính sách
       value: phap-ly
     - label: Kinh nghiệm mua bán
       value: kinh-nghiem
@@ -1305,6 +1309,19 @@ collections:
   - *id013
   - *id014
 
+  - label: Ghim tin nổi bật tại trang Tin tức
+    name: newsHubFeatured
+    widget: boolean
+    required: false
+    default: false
+    hint: Độc lập với ghim trang chủ. Tối đa 6 tin hiển thị tại cột bên phải.
+  - label: Thứ tự ghim tin nổi bật tại trang Tin tức
+    name: newsHubOrder
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+    hint: Số nhỏ ưu tiên trước.
   - label: Ghim bài kinh nghiệm theo danh mục
     name: sidebarCategories
     widget: select

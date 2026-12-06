@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsHubCard from './NewsHubCard.astro';
+import { getCollection } from 'astro:content';
+import { collectionSchema } from '../utils/structuredData';
+import { publishedNews, activeCategories, categoryUrl, articleUrl, pageItems, pageCount, newsPageUrl, dateLabel, type NewsCategory } from '../utils/newsHub';
+import popularData from '../data/news-popular.json';
+interface Props { category?:NewsCategory|null; page?:number; }
+const {category=null,page=1}=Astro.props;
+const articles=await publishedNews();
+const filtered=category?articles.filter(a=>a.data.category===category.slug):articles;
+const base=category?categoryUrl(category.slug,articles):'/tin-tuc/';
+const first=page===1;
+const home=!category&&first;
+const items=pageItems(filtered,page);
+const total=pageCount(filtered.length);
+const next=page<total?newsPageUrl(base,page+1):null;
+const previous=page>1?newsPageUrl(base,page-1):null;
+const headline=category?.heading||'Tin Tức Bất Động Sản Đà Nẵng';
+const description=category?.description||'Cập nhật thị trường bất động sản Đà Nẵng, tiến độ dự án, giá nhà đất, hạ tầng, chính sách và kinh nghiệm mua bán.';
+const title=(category?headline:'Tin Tức Bất Động Sản Đà Nẵng – Thị Trường & Kiến Thức')+(first?'':' – Trang '+page);
+const crumbs=[{name:'Tin tức',href:'/tin-tuc/'},...(category?[{name:category.label,href:base}]:[]),...(!first?[{name:'Trang '+page,href:newsPageUrl(base,page)}]:[])];
+const schema=collectionSchema(Astro.url.pathname,crumbs,items.map(a=>({name:a.data.title,href:articleUrl(a.id)})));
+const active=activeCategories(articles);
+const curatedPrefixes=['cach-dinh-gia-nha-dat-da-nang-','luat-nha-o-2026-','gia-nha-dat-son-tra-','chinh-sach-vay-von-','bat-dong-san-da-nang-sau-ky-hop-','canh-bao-lua-dao-nha-o-xa-hoi-'];
+const pinned=articles.filter(a=>a.data.newsHubFeatured===true).sort((a,b)=>(a.data.newsHubOrder??999)-(b.data.newsHubOrder??999)||b.data.date.getTime()-a.data.date.getTime());
+const curated=curatedPrefixes.flatMap(prefix=>articles.filter(a=>a.id.startsWith(prefix)).slice(0,1));
+const featured=[...new Map([...pinned,...curated,...articles.filter(a=>a.data.featured)].map(a=>[a.id,a])).values()].slice(0,6);
+const featuredIds=new Set(featured.map(a=>a.id));
+const generated=Date.parse(popularData.generatedAt||'');
+const recent=Number.isFinite(generated)&&Date.now()-generated<7*86400000&&generated<=Date.now()+86400000;
+const ranked=recent?(popularData.rows as {path:string;views:number}[]).flatMap(row=>{
+  const a=articles.find(item=>articleUrl(item.id)===row.path);
+  return a&&Number.isFinite(row.views)&&row.views>0?[a]:[];
+}).filter((a,i,all)=>all.findIndex(b=>b.id===a.id)===i).slice(0,5):[];
+const hasRank=ranked.length>0;
+const recommended=(hasRank?ranked:[...articles.filter(a=>a.data.featured&&!featuredIds.has(a.id)),...articles.filter(a=>!featuredIds.has(a.id))].filter((a,i,all)=>all.findIndex(b=>b.id===a.id)===i).slice(0,5));
+const projects=home?(await getCollection('du-an')).filter(p=>p.data.status==='published'):[];
+const projectNews=projects.flatMap(project=>{
+  const news=articles.filter(a=>a.data.project===project.id||(a.data.relatedProjects||[]).includes(project.id));
+  return news.length?[{project,latest:news[0],count:news.length}]:[];
+}).sort((a,b)=>b.latest.data.date.getTime()-a.latest.data.date.getTime());
+const sections=home?active.filter(c=>c.slug!=='du-an').map(c=>({category:c,items:articles.filter(a=>a.data.category===c.slug).slice(0,4)})).filter(s=>s.items.length>=3):[];
+---
+<Base title={title} description={description+(first?'':' Trang '+page+'.')} schemaPage={schema.page} schemaNodes={schema.nodes}>
+  <div class="news-hub">
+    <div class="hub-container">
+      <header class="hub-header">
+        <nav aria-label="Đường dẫn" class="hub-breadcrumb"><a href="/">Trang chủ</a>{crumbs.map((c,i)=><><span aria-hidden="true">/</span>{i===crumbs.length-1?<span aria-current="page">{c.name}</span>:<a href={c.href}>{c.name}</a>}</>)}</nav>
+        <h1>{headline}{!first?' – Trang '+page:''}</h1>
+        <p>{description} {!category&&first&&<>Khám phá thêm <a href="/du-an/">các dự án đang triển khai</a> để hiểu rõ từng khu vực. Khi cần đối chiếu ngân sách, tham khảo <a href="/can-ho/">căn hộ đang bán</a> hoặc <a href="/nha-dat-tho-cu/">nhà đất hiện có</a>.</>}</p>
+      </header>
+      <nav class="hub-tabs" aria-label="Chuyên mục tin tức">
+        <a href="/tin-tuc/" aria-current={!category?'page':undefined}>Tất cả</a>
+        {active.map(c=><a href={categoryUrl(c.slug,articles)} aria-current={category?.slug===c.slug?'page':undefined}>{c.label}</a>)}
+      </nav>
+      <div class:list={['hub-layout',!home&&'hub-archive']}>
+        <section class="hub-main" aria-labelledby="latest-heading">
+          <div class="hub-section-heading"><h2 id="latest-heading">{home?'Tin tức bất động sản mới nhất':category?category.label+' – Bài viết mới nhất':'Tin tức đã đăng'}</h2><p>{home?'Cập nhật những thông tin mới về thị trường, dự án, hạ tầng và chính sách tại Đà Nẵng.':filtered.length+' bài viết trong danh sách.'}</p></div>
+          <div class="hub-feed" data-news-list>
+            {items.map((entry,i)=><NewsHubCard entry={entry} layout={first?(i===0?'hero':i<=5?'row':'tile'):'row'}/>)}
+          </div>
+          {!items.length&&<p>Đang cập nhật tin tức.</p>}
+          <nav class="hub-pagination" aria-label="Phân trang tin tức">
+            {previous&&<a href={previous} class="hub-prev">← Trang trước</a>}
+            {next&&<a href={next} class="hub-more" data-news-more>Xem thêm {Math.min(5,filtered.length-(first?8:8+(page-1)*5))} tin <span aria-hidden="true">↓</span></a>}
+            {!first&&<span class="hub-page-count">Trang {page}/{total}</span>}
+          </nav>
+          <p class="hub-load-status" aria-live="polite" data-news-status></p>
+        </section>
+        {home&&<aside class="hub-sidebar" aria-label="Tin tức chọn lọc">
+          <section><h2>Tin tức bất động sản nổi bật</h2>{featured.map(entry=><NewsHubCard entry={entry} layout="mini"/>)}</section>
+          {recommended.length>0&&<section class="hub-popular"><h2>{hasRank?'Tin tức được xem nhiều nhất':'Bài viết đáng đọc'}</h2>{hasRank&&<p class="hub-period">Theo lượt xem GA4 trong 30 ngày đã kết thúc.</p>}<ol>{recommended.map((entry,i)=><li>{hasRank&&<span class="hub-rank" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}<div><a href={articleUrl(entry.id)}>{entry.data.title}</a><time datetime={entry.data.date.toISOString()}>{dateLabel(entry.data.date)}</time></div></li>)}</ol></section>}
+        </aside>}
+      </div>
+      {home&&projectNews.length>0&&<section class="hub-topic">
+        <div class="hub-topic-heading"><div><h2>Tin tức dự án cập nhật</h2><p>Theo dõi tiến độ và thông tin mới theo từng dự án.</p></div>{active.some(c=>c.slug==='du-an')&&<a href={categoryUrl('du-an',articles)}>Xem tất cả ›</a>}</div>
+        <div class="hub-projects" tabindex="0" aria-label="Danh sách dự án có tin tức">
+          {projectNews.map(({project,latest,count})=><article class="hub-project"><a href={'/du-an/'+encodeURIComponent(project.id)+'/#tin-tuc-du-an'}><img src={project.data.image} alt={project.data.imageAlt||''} width="480" height="270" loading="lazy" decoding="async"/><h3>{project.data.title}</h3></a><a class="hub-project-latest" href={articleUrl(latest.id)}>{latest.data.title}</a><p>{count} bài viết · {dateLabel(latest.data.date)}</p></article>)}
+        </div>
+      </section>}
+      {sections.map(s=><section class="hub-topic"><div class="hub-topic-heading"><div><h2>{s.category.heading}</h2><p>{s.category.description}</p></div><a href={categoryUrl(s.category.slug,articles)}>Xem tất cả ›</a></div><div class="hub-topic-grid">{s.items.map(entry=><NewsHubCard entry={entry} layout="tile"/>)}</div></section>)}
+      {home&&<section class="hub-budget"><div><h2>Tìm bất động sản phù hợp với ngân sách</h2><p>So sánh các lựa chọn căn hộ, nhà đất và nhu cầu đầu tư tại Đà Nẵng.</p></div><a href="/so-sanh-ngan-sach/">So sánh theo ngân sách ›</a></section>}
+    </div>
+  </div>
+  <script>
+    const list=document.querySelector<HTMLElement>('[data-news-list]');
+    const more=document.querySelector<HTMLAnchorElement>('[data-news-more]');
+    const status=document.querySelector<HTMLElement>('[data-news-status]');
+    let loading=false;
+    if(list&&more)more.addEventListener('click',async(event)=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+      event.preventDefault();
+      if(loading)return;
+      const url=more.href;
+      loading=true;more.setAttribute('aria-busy','true');
+      if(status)status.textContent='Đang tải thêm tin…';
+      try {
+        const res=await fetch(url,{credentials:'same-origin'});
+        if(!res.ok)throw Error('HTTP '+res.status);
+        const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+        const incoming=doc.querySelector('[data-news-list]');
+        if(!incoming||!incoming.children.length)throw Error('Không có tin');
+        const existing=new Set(Array.from(list.querySelectorAll('[data-hub-article]')).map(el=>el.getAttribute('data-hub-article')));
+        let added=0;
+        for(const card of Array.from(incoming.children)){
+          if(existing.has(card.getAttribute('data-hub-article')))continue;
+          list.append(document.importNode(card,true));added++;
+        }
+        const next=doc.querySelector<HTMLAnchorElement>('[data-news-more]');
+        if(next){more.href=new URL(next.getAttribute('href')||'',url).href;more.innerHTML=next.innerHTML;}
+        else{more.hidden=true;more.style.display='none';}
+        if(status)status.textContent=added?'Đã hiển thị thêm '+added+' tin.':'Đã hiển thị tất cả tin.';
+      }catch{window.location.assign(url);}
+      finally{loading=false;more.removeAttribute('aria-busy');}
+    });
+  </script>
+  <style>
+    .news-hub{color:#17364d;background:#fff}.hub-container{width:min(1200px,calc(100% - 40px));margin:0 auto;padding:22px 0 55px}.hub-breadcrumb{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#566979;margin:0 0 15px}.hub-breadcrumb a,.hub-header p a{color:#173d5b;text-decoration:underline;text-underline-offset:3px}.hub-header h1{font-size:clamp(27px,4vw,39px);line-height:1.22;margin:0 0 12px}.hub-header p,.hub-section-heading p,.hub-topic-heading p{font-size:14px;line-height:1.7;color:#526575;margin:0}.hub-header p{max-width:1000px}.hub-tabs{display:flex;overflow-x:auto;white-space:nowrap;gap:24px;border-bottom:1px solid #dce3e9;margin:18px 0 27px;scrollbar-width:thin}.hub-tabs a{padding:10px 0 12px;font-size:14px;font-weight:600;text-decoration:none;color:#30495c;flex:none;border-bottom:3px solid transparent}.hub-tabs a[aria-current="page"]{border-color:#a97935;color:#80571e}.hub-tabs a:hover{color:#80571e}.hub-layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:26px;align-items:start}.hub-archive{grid-template-columns:minmax(0,1fr);max-width:900px}.hub-main{min-width:0}.hub-section-heading{margin-bottom:17px}.hub-section-heading h2,.hub-topic-heading h2{font-size:clamp(21px,2.5vw,27px);line-height:1.3;margin:0 0 6px}.hub-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 19px}.hub-feed :global(.hub-hero){margin-bottom:9px}.hub-feed :global(.hub-tile){margin-top:18px}.hub-sidebar{position:sticky;top:90px;min-width:0;border-left:1px solid #e1e7ea;padding-left:22px;align-self:start}.hub-sidebar h2{font-size:19px;line-height:1.4;margin:0 0 3px;padding-bottom:9px;border-bottom:2px solid #b58a4b}.hub-popular{margin-top:27px}.hub-period{font-size:12px;color:#526575;margin:8px 0}.hub-popular ol{list-style:none;padding:0;margin:0}.hub-popular li{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #e1e7ea}.hub-popular a{color:#17364d;text-decoration:none;font-size:14px;font-weight:650;line-height:1.45}.hub-popular a:hover{color:#865b20}.hub-rank{font-size:25px;color:#677e8d;font-weight:750;font-variant-numeric:tabular-nums}.hub-popular time{display:block;font-size:11px;color:#526575;margin-top:5px}.hub-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin-top:25px}.hub-more,.hub-prev{display:inline-flex;gap:10px;align-items:center;justify-content:center;border:1px solid #23455e;color:#17364d;background:#fff;border-radius:3px;padding:10px 22px;font-size:14px;font-weight:650;text-decoration:none}.hub-more:hover,.hub-prev:hover{background:#f2f5f7}.hub-more[aria-busy=true]{opacity:.6;pointer-events:none}.hub-page-count,.hub-load-status{font-size:12px;color:#526575}.hub-load-status{min-height:0;margin:8px 0 0;text-align:center}.hub-load-status:empty{display:none}.hub-topic{border-top:1px solid #dbe3e8;margin-top:35px;padding-top:25px}.hub-topic-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.hub-topic-heading>a,.hub-budget>a{color:#173d5b;font-size:14px;font-weight:650;white-space:nowrap;text-decoration:none;padding-top:4px}.hub-topic-heading>a:hover,.hub-budget>a:hover{text-decoration:underline}.hub-projects{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);overflow-x:auto;gap:18px;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}.hub-project{min-width:0;scroll-snap-align:start}.hub-project img{width:100%;display:block;aspect-ratio:16/9;height:auto;object-fit:cover;background:#edf1f4}.hub-project a{color:#17364d;text-decoration:none}.hub-project a:hover{text-decoration:underline}.hub-project h3{font-size:17px;line-height:1.4;margin:10px 0 5px}.hub-project-latest{display:block;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hub-project p{font-size:12px;color:#526575;margin:8px 0}.hub-topic-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.hub-budget{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:38px;padding:22px 0;border-top:2px solid #b58a4b;border-bottom:1px solid #e1e7ea}.hub-budget h2{font-size:21px;margin:0 0 7px}.hub-budget p{font-size:14px;color:#526575;margin:0}.hub-budget>a{white-space:normal}
+    @media(max-width:850px){.hub-layout{grid-template-columns:1fr;gap:28px}.hub-sidebar{position:static;border-left:0;padding-left:0}.hub-projects{grid-auto-columns:calc((100% - 36px)/3)}.hub-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.hub-container{width:calc(100% - 28px);padding:16px 0 35px}.hub-tabs{gap:17px;margin:13px 0 21px}.hub-tabs a{font-size:13px}.hub-header p,.hub-section-heading p,.hub-topic-heading p{font-size:13px}.hub-feed{gap:0 12px}.hub-projects{grid-auto-columns:64%;gap:12px}.hub-topic-heading{flex-wrap:wrap;gap:6px}.hub-topic-grid{gap:12px}.hub-budget{align-items:start;flex-direction:column;gap:10px}.hub-topic{margin-top:26px;padding-top:20px}}
+  </style>
+</Base>

@@ -1,0 +1,5 @@
+# News hub
+- The first page contains 1 hero, 5 horizontal cards and 2 tiles. Archive pages contain 5 rows, linked with crawlable anchors. JS progressively loads the next static page.
+- Category pages only exist for categories with published entries. A slug collision uses /tin-tuc/chuyen-muc/<category>/ instead of replacing the article.
+- CMS fields newsHubFeatured and newsHubOrder are independent of home-page pins. Editorial suggestions fill unused slots. Existing articles and their URLs are preserved.
+- To enable GA4 ranking, enable the Analytics Data API in Google Cloud, create a read-only service account and grant it Viewer access in the GA4 property. Set GitHub Actions repository variable GA4_PROPERTY_ID (numeric property ID, not G- measurement ID) and repository secret GA4_SERVICE_ACCOUNT_JSON (service account JSON). On each deployment the script refreshes the last 30 complete days. Missing credentials, unavailable data or an API error display editorial recommendations instead. No private credentials enter the website build output.
