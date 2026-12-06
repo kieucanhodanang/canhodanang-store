@@ -76,31 +76,62 @@ jobs:
               console.log('Build verified: ' + next);
             }
           } else {
-            const get = path => fetch(site + path, {redirect:'manual', signal:AbortSignal.timeout(20000), headers:{'cache-control':'no-cache'}});
-            async function verify() {
-              const index = await get('/sitemap-index.xml');
+            const deploy = process.env.DEPLOYMENT_URL;
+            assert(deploy && /^https:\/\/[a-z0-9-]+\.canhodanang-store\.pages\.dev$/.test(deploy), 'Missing or invalid Cloudflare deployment URL');
+            class AccessDenied extends Error {}
+            const get = async (origin, path) => {
+              const r = await fetch(origin + path, {redirect:'manual', signal:AbortSignal.timeout(20000), headers:{'cache-control':'no-cache'}});
+              if ([403,429].includes(r.status)) throw new AccessDenied(origin + path + ' HTTP ' + r.status);
+              return r;
+            };
+            const redirectTarget = (location, origin) => {
+              if (!location) return '';
+              const u = new URL(location, origin);
+              return origin !== site && u.origin === origin ? site + u.pathname + u.search + u.hash : u.href;
+            };
+            async function verify(origin) {
+              const index = await get(origin,'/sitemap-index.xml');
               assert(index.status === 200, 'Sitemap index HTTP ' + index.status);
               const sitemapPaths = [...(await index.text()).matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m => new URL(m[1].trim()));
               assert(sitemapPaths.length && sitemapPaths.every(u => u.origin === site), 'Invalid sitemap index');
-              const xml = (await Promise.all(sitemapPaths.map(async u => {const r=await get(u.pathname);assert(r.status===200,'Sitemap HTTP '+r.status);return r.text();}))).join('\n');
+              const xml = (await Promise.all(sitemapPaths.map(async u => {const r=await get(origin,u.pathname);assert(r.status===200,'Sitemap HTTP '+r.status);return r.text();}))).join('\n');
               for (const slug of slugs) {
                 const {old,next}=paths(slug);
                 for(const from of [old,old+'/']) {
-                  const r=await get(from);
-                  assert(r.status===301 && new URL(r.headers.get('location') || '/',site).href===site+next,'Wrong live redirect '+from+' HTTP '+r.status+' Location '+r.headers.get('location'));
+                  const r=await get(origin,from);
+                  assert(r.status===301 && redirectTarget(r.headers.get('location'),origin)===site+next,'Wrong live redirect '+from+' HTTP '+r.status+' Location '+r.headers.get('location'));
                   assert(!xml.includes('<loc>'+site+from+'</loc>'),'Old live sitemap URL '+from);
                 }
-                const r=await get(next);
+                const r=await get(origin,next);
                 assert(r.status===200,'New URL HTTP '+r.status+' '+next);
                 assert(!/\bnoindex\b/i.test(r.headers.get('x-robots-tag')||''),'HTTP noindex '+next);
                 checkHtml(await r.text(),next);
                 assert(xml.includes('<loc>'+site+next+'</loc>'),'New URL missing from live sitemap '+next);
-                console.log('Live verified: '+next);
+                console.log('Live verified on '+origin+': '+next);
               }
             }
-            for(let attempt=1;;attempt++){
-              try{await verify();break;}catch(e){console.warn('Live check '+attempt+': '+e.message);if(attempt===4)throw e;await new Promise(r=>setTimeout(r,15000));}
+            async function retry(origin) {
+              for(let attempt=1;;attempt++){
+                try{await verify(origin);return;}catch(e){
+                  console.warn('Live check '+origin+' attempt '+attempt+': '+e.message);
+                  if(attempt===3)throw e;
+                  await new Promise(r=>setTimeout(r,5000));
+                }
+              }
             }
+            // Verify the actual public deployment, not merely the local dist.
+            // A denied custom-domain request does not prove that a published redirect is wrong.
+            let productionBlocked = false;
+            try { await retry(site); }
+            catch(e) {
+              if (!(e instanceof AccessDenied)) throw e;
+              productionBlocked = true;
+              console.log('::warning title=Production domain verification incomplete::'+e.message+'; checking the exact Wrangler deployment URL. Verify the custom domain separately in Search Console.');
+            }
+            if (productionBlocked) {
+              await retry(deploy);
+              console.log('Deployment URL verified. Custom domain remains unverified from this runner.');
+            } else console.log('Production domain verified.');
           }
           NODE
           node /tmp/check-rental-canonical.mjs
@@ -122,10 +153,15 @@ jobs:
           exit 1
 
       - name: Deploy to Cloudflare Pages
+        id: pages_deploy
         run: |
+          set -o pipefail
           npx --yes wrangler@4 pages deploy dist \
             --project-name=canhodanang-store \
-            --branch=main
+            --branch=main | tee /tmp/pages-deploy.log
+          deployment_url=$(grep -Eo 'https://[a-z0-9-]+\.canhodanang-store\.pages\.dev' /tmp/pages-deploy.log | head -n 1)
+          test -n "$deployment_url"
+          echo "url=$deployment_url" >> "$GITHUB_OUTPUT"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -133,4 +169,5 @@ jobs:
       - name: Verify production rental redirects and canonical URLs
         env:
           CHECK_LIVE: '1'
+          DEPLOYMENT_URL: ${{ steps.pages_deploy.outputs.url }}
         run: node /tmp/check-rental-canonical.mjs
