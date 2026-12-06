@@ -130,7 +130,7 @@ Chính sách hỗ trợ lãi suất đến 36 tháng cùng phương án cố đ�
 
 ### Newtown Diamond – Căn hộ cao cấp trên trục đường ven biển Trường Sa
 
-[Newtown Diamond Đà Nẵng](/du-an/newtown-diamond/) là dự án căn hộ cao cấp nằm trên trục đường Trường Sa, thuộc phường Ngũ Hành Sơn, kết nối khu vực nghỉ dưỡng ven biển Đà Nẵng với Hội An.
+[Newtown Diamond Đà Nẵng](/du-an/newtown-diamond-da-nang/) là dự án căn hộ cao cấp nằm trên trục đường Trường Sa, thuộc phường Ngũ Hành Sơn, kết nối khu vực nghỉ dưỡng ven biển Đà Nẵng với Hội An.
 
 Dự án gồm ba tòa tháp căn hộ Diamond, Ruby và Sapphire, nằm trong khu vực tập trung nhiều khách sạn, resort và sân golf cao cấp.
 
@@ -233,7 +233,7 @@ Chương trình được giới thiệu trong bài viết [SeABank ưu đãi lã
 
 Kết hợp với thời hạn vay lên đến 35 năm trong tài liệu tháng 12/2026, khách hàng có thể xây dựng phương án tài chính dài hạn, phù hợp với mục tiêu sở hữu và khai thác căn hộ.
 
-Xem thêm [thông tin dự án và bảng giá Newtown Diamond Đà Nẵng](/du-an/newtown-diamond/).
+Xem thêm [thông tin dự án và bảng giá Newtown Diamond Đà Nẵng](/du-an/newtown-diamond-da-nang/).
 
 ## SeABank ghi nhận nguồn thu nhập cho thuê tương lai đến 50 triệu đồng/tháng
 
@@ -469,7 +469,7 @@ Tùy từng mã căn hộ, tòa tháp và phương án thanh toán, khách hàng
 Canhodanang.store hỗ trợ khách hàng cập nhật bảng giá, danh sách căn hộ đang chào bán, chính sách thanh toán, thông tin vay vốn ngân hàng và tính toán phương án tài chính tham khảo theo từng sản phẩm.
 
 - [Khám phá Capital Square Đà Nẵng](/du-an/capital-square/).
-- [Khám phá Newtown Diamond Đà Nẵng](/du-an/newtown-diamond/).
+- [Khám phá Newtown Diamond Đà Nẵng](/du-an/newtown-diamond-da-nang/).
 - [Tính lãi suất vay mua nhà trực tuyến](/cong-cu/tinh-lai-suat-vay-mua-nha/).
 - [So sánh bất động sản theo ngân sách](/so-sanh-ngan-sach/#mua).
 

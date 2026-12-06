@@ -18,7 +18,7 @@ district: Ngũ Hành Sơn
 totalArea: 1,47 ha
 towerCount: 3 tòa
 unitCount: 1733 căn hộ
-handoverDate: 12/2026
+handoverDate: Cuối 2026 – đầu 2027 (chờ lịch chính thức từng tòa)
 introSlogan:
   firstLine: Tinh Hoa Nghỉ Dưỡng Bên Biển
   highlight: Giao Hòa Biển Xanh Và Sân Golf

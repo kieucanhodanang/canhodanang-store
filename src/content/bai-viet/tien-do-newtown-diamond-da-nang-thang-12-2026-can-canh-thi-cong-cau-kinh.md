@@ -139,11 +139,11 @@ Ba tòa The Ruby, The Sapphire và The Diamond mang đến nhiều lựa chọn 
 
 Các dòng căn hộ 1 phòng ngủ, 2 phòng ngủ và 3 phòng ngủ đáp ứng đa dạng nhu cầu, từ sở hữu căn hộ nghỉ dưỡng cá nhân đến không gian sinh hoạt cho gia đình.
 
-Khách hàng có thể xem chi tiết [mặt bằng và thiết kế căn hộ Newtown Diamond Đà Nẵng](https://canhodanang.store/du-an/newtown-diamond-da-nang/) để lựa chọn loại căn phù hợp.
+Khách hàng có thể xem chi tiết [mặt bằng và thiết kế căn hộ Newtown Diamond Đà Nẵng](/tin-tuc/mat-bang-newtown-diamond-da-nang-layout-can-ho-thiet-ke-va-cach-chon-can-dep/) để lựa chọn loại căn phù hợp.
 
 ### Chuẩn bị phương án tài chính
 
-Bên cạnh giá bán, người mua nên tính toán tiến độ thanh toán, nguồn vốn tự có, chi phí hoàn thiện nội thất và kế hoạch sử dụng hoặc khai thác cho thuê sau bàn giao.
+Bên cạnh giá bán, người mua nên tính toán tiến độ thanh toán, nguồn vốn tự có, chi phí hoàn thiện nội thất và kế hoạch sử dụng hoặc khai thác cho thuê sau bàn giao. Tham khảo [chính sách vay vốn Newtown Diamond và Capital Square tháng 12/2026](/tin-tuc/chinh-sach-vay-von-capital-square-newtown-diamond/) và xác nhận điều kiện áp dụng với ngân hàng trước khi lựa chọn phương án thanh toán.
 
 ## Sức Hút Của Newtown Diamond Tại Khu Vực Ven Biển Đà Nẵng
 
