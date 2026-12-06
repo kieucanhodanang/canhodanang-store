@@ -45,10 +45,10 @@ Bốn mẫu tin đăng có ngày đăng cụ thể được tổng hợp dưới
 
 | Loại căn | Diện tích | Giá chào | Triệu đồng/m² | Ngày đăng |
 |---|---:|---:|---:|---|
-| [1PN, hướng nhìn sân golf](https://bds68.com.vn/ban-chung-cu/da-nang/ngu-hanh-son/newtown-diamond-da-nang/can-1pn-new-town-diamond-view-golf-sat-bien-gia-chi-29-ty-pr31516060) | 44,88 m² | 2,9 tỷ | 64,62 | 02/12/2026 |
-| [2PN, hướng nhìn biển](https://bds68.com.vn/ban-chung-cu/da-nang/ngu-hanh-son/newtown-diamond-da-nang/can-ho-bien-2pn-newtown-diamond-view-bien-gia-chi-46-ty-pr31515878) | 73 m² | 4,6 tỷ | 63,01 | 02/12/2026 |
-| [2PN](https://bds68.com.vn/ban-chung-cu/da-nang/ngu-hanh-son/newtown-diamond-da-nang/ban-can-ho-2pn-7327m2-tai-newtown-diamond-da-nang-gia-uu-dai-59-ty--0905-007--pr31495536) | 73,27 m² | 5,9 tỷ | 80,52 | 27/11/2026 |
-| [3PN, căn góc hướng biển](https://bds68.com.vn/ban-chung-cu/da-nang/ngu-hanh-son/newtown-diamond-da-nang/newtown-diamond-can-goc-3pn-truc-dien-bien-so-huu-lau-dai-gia-tot-quy-i2027-ban-giao--da-nang-pr31516027) | 92,45 m² | 7,9 tỷ | 85,45 | 02/12/2026 |
+| 1PN, hướng nhìn sân golf | 44,88 m² | 2,9 tỷ | 64,62 | 02/12/2026 |
+| 2PN, hướng nhìn biển | 73 m² | 4,6 tỷ | 63,01 | 02/12/2026 |
+| 2PN | 73,27 m² | 5,9 tỷ | 80,52 | 27/11/2026 |
+| 3PN, căn góc hướng biển | 92,45 m² | 7,9 tỷ | 85,45 | 02/12/2026 |
 
 *Nguồn: BDS68, khảo sát ngày 06/12/2026 qua dữ liệu tin rao công khai được lập chỉ mục. Đơn giá tính lại từ giá chào và diện tích công bố. Bốn mẫu chưa đủ để tính trung vị đại diện cho dự án. Không phải bảng giá chính thức, giá giao dịch thành công hay xác nhận nguồn hàng còn bán.*
 
@@ -119,9 +119,9 @@ Canhodanang.store hỗ trợ so sánh các phương án mua theo tổng giá, kh
 
 ## Nguồn dữ liệu và phương pháp khảo sát
 
-- Bốn tin rao BDS68 có ngày đăng cụ thể, dẫn trực tiếp trong bảng.
-- [Tin 1PN 44,88 m² trên Nhà Tốt](https://www.nhatot.com/mua-ban-can-ho-chung-cu-quan-ngu-hanh-son-da-nang/135971470.htm) dùng để đối chiếu cách công bố giá sau chiết khấu, không tính thêm một mẫu riêng.
-- [Danh mục mua bán Newtown Diamond trên Batdongsan.com.vn](https://batdongsan.com.vn/ban-can-ho-chung-cu-newtown-diamond-da-nang) dùng để tham khảo bối cảnh nguồn hàng; không lấy khoảng giá tổng hợp làm giá giao dịch.
+- Bốn tin rao trên BDS68 có ngày đăng, diện tích và giá chào được ghi nhận trong bảng.
+- Tin 1PN 44,88 m² trên Nhà Tốt dùng để đối chiếu cách công bố giá sau chiết khấu, không tính thêm một mẫu riêng.
+- Danh mục mua bán Newtown Diamond trên Batdongsan.com.vn dùng để tham khảo bối cảnh nguồn hàng; không lấy khoảng giá tổng hợp làm giá giao dịch.
 - [Phương pháp thông tin của Canhodanang.store](/phuong-phap-thong-tin/).
 
 Dữ liệu khảo sát ngày 06/12/2026 từ kết quả lập chỉ mục công khai; một số trang đích không thể tải trực tiếp khi đối chiếu. Chưa có bảng hàng chính thức hoặc dữ liệu giao dịch thành công. Không xác định chắc chắn tất cả các mẫu là hàng sơ cấp hay chuyển nhượng thứ cấp; giá chào có thể thay đổi hoặc hết hiệu lực. Hình đại diện là phối cảnh minh họa dự án, không phải hình ảnh của các mã căn khảo sát.
