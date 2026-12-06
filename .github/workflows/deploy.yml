@@ -104,7 +104,10 @@ jobs:
                 }
                 const r=await get(origin,next);
                 assert(r.status===200,'New URL HTTP '+r.status+' '+next);
-                assert(!/\bnoindex\b/i.test(r.headers.get('x-robots-tag')||''),'HTTP noindex '+next);
+                // Cloudflare sets X-Robots-Tag: noindex on hashed deployment URLs.
+                // Only the real canonical domain must be indexable at the HTTP layer.
+                // checkHtml below still rejects a noindex meta tag on either host.
+                if (origin === site) assert(!/\bnoindex\b/i.test(r.headers.get('x-robots-tag')||''),'HTTP noindex '+next);
                 checkHtml(await r.text(),next);
                 assert(xml.includes('<loc>'+site+next+'</loc>'),'New URL missing from live sitemap '+next);
                 console.log('Live verified on '+origin+': '+next);
@@ -130,7 +133,7 @@ jobs:
             }
             if (productionBlocked) {
               await retry(deploy);
-              console.log('Deployment URL verified. Custom domain remains unverified from this runner.');
+              console.log('Deployment URL verified (redirects, sitemap and HTML canonical/robots). Custom-domain HTTP indexability remains unverified from this runner.');
             } else console.log('Production domain verified.');
           }
           NODE
