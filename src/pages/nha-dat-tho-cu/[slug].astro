@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { canonicalPath, listingOffer } from '../../utils/structuredData';
 import PropertyDetail from '../../components/PropertyDetail.astro';
 import RelatedProperties from '../../components/RelatedProperties.astro';
-import { relatedListings } from '../../utils/relatedListings';
+import { relatedListings, normalizePlace } from '../../utils/relatedListings';
 import { listingUrl } from '../../utils/listingUrl';
 import { getCollection, render } from 'astro:content';
 
@@ -43,6 +43,7 @@ const isAvailable = data.listingStatus === 'available';
 const statusLabel = isAvailable ? (isRent ? 'Đang trống' : 'Đang bán') : data.listingStatus === 'reserved' ? 'Đã nhận cọc' : data.listingStatus === 'paused' ? 'Tạm ngừng giao dịch' : (isRent ? 'Đã cho thuê' : 'Đã bán');
 // Phan loai theo du an da chon trong CMS, khong theo folder luu noi dung.
 const categoryHref = project ? `/du-an/${project.id}/` : (isRent ? '/cho-thue/' : '/nha-dat-tho-cu/');
+const sonTraParent = !project && !isRent && normalizePlace(data.district) === 'son tra';
 const categoryLabel = project?.data.title || (isRent ? 'Cho thuê' : 'Nhà đất thổ cư');
 const backLabel = project ? `← Xem sản phẩm tại ${project.data.title}` : (isRent ? '← Xem tất cả bất động sản cho thuê' : '← Xem các nhà đất khác');
 
@@ -127,7 +128,7 @@ const schemaNodes = [propertySchema, ...(offerSchema ? [offerSchema] : []), brea
           </section>}
         </aside>
       </div>
-      <p class="back-link"><a href={categoryHref}>{backLabel}</a></p>
+      <p class="back-link">{sonTraParent && <><a href="/nha-dat-tho-cu/son-tra/">Xem thêm nhà đất đang bán tại Sơn Trà, Đà Nẵng</a> · </>}<a href={categoryHref}>{backLabel}</a></p>
     </div>
   </div>
   <style>

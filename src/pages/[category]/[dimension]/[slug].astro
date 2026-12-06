@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ListingMeta from '../../../components/ListingMeta.astro';
 import { getCollection } from 'astro:content';
-import { locationGroups, groupUrl } from '../../../utils/locationGroups';
+import { locationGroups, groupUrl, placeKey } from '../../../utils/locationGroups';
 import { listingUrl } from '../../../utils/listingUrl';
 import { collectionSchema } from '../../../utils/structuredData';
 import { formatListingPrice } from '../../../utils/formatListingPrice';
@@ -33,6 +33,7 @@ const priceGroups=(group.category==='cho-thue'?['cho-thue','cho-thue-ngay']:['ba
  const values=items.map(x=>x.data.priceValue).filter(positive);
  return {term,values};
 }).filter(x=>x.values.length>=2);
+const sonTraParent=group.category==='nha-dat-tho-cu' && group.items.some(item=>!item.data.project && placeKey(item.data.district).replace(/^quan /,'')==='son tra');
 const nearby=groups.filter(g=>g.category===group.category&&groupUrl(g)!==groupUrl(group)&&g.items.length>0&&(g.items.some(x=>group.items.some(y=>x.id===y.id&&x.kind===y.kind))||(!group.items.length&&g.districts.some(d=>group.districts.includes(d))))).slice(0,12);
 ---
 <Base title={title} description={description} schemaPage={schema.page} schemaNodes={schema.nodes}>
@@ -45,6 +46,7 @@ const nearby=groups.filter(g=>g.category===group.category&&groupUrl(g)!==groupUr
   {group.items.length===0&&<div class="location-empty"><p>Hiện chưa có sản phẩm đang giao dịch tại {place}. Anh/chị có thể xem danh mục liên quan hoặc liên hệ để nhận thông tin khi có sản phẩm phù hợp.</p><a href="https://zalo.me/0869437415" rel="noopener noreferrer">Liên hệ Zalo →</a></div>}
   <div class="location-grid">{group.items.map(({kind,id,data})=><article><a class="location-photo" href={listingUrl(kind,id,data.transaction)} aria-label={`Xem ${data.title}`}>{data.image&&<img src={data.image} alt={data.imageAlt||data.title} loading="lazy" decoding="async"/>}{data.featured && <span class="location-highlight-tags" aria-label="Điểm nổi bật">{(listingHighlightTags(data.highlightTags).length ? listingHighlightTags(data.highlightTags) : ['Nổi bật']).map(tag => <span class="location-highlight-tag">{tag}</span>)}</span>}</a><div class="copy"><h3><a href={listingUrl(kind,id,data.transaction)}>{data.title}</a></h3><p>{kind === 'can-ho' && apartmentName(data) && <b>{apartmentName(data)}</b>}{kind === 'can-ho' && apartmentName(data) && (data.address || data.ward) ? ', ' : ''}{data.address}{data.ward&&!String(data.address||'').includes(data.ward)?(data.address?', ':'')+data.ward:''}</p><strong>{formatListingPrice(data.price,data.transaction,data.priceValue)}</strong><ListingMeta {...data} kind={kind} area={data.area||data.areaValue}/><a href={listingUrl(kind,id,data.transaction)}>Xem chi tiết →</a></div></article>)}</div>
   {nearby.length>0&&<section><h2>Khu vực và tuyến đường liên quan</h2><div class="location-links">{nearby.map(g=><a href={groupUrl(g)}>{g.dimension==='duong'?'Đường ':'Phường '}{g.name} ({g.items.length})</a>)}</div></section>}
+  {sonTraParent && <p><a href="/nha-dat-tho-cu/son-tra/">Xem toàn bộ nhà đất đang bán tại Sơn Trà →</a></p>}
   <p><a href={categoryUrl}>Xem toàn bộ {categoryLabel.toLowerCase()} tại Đà Nẵng →</a></p>
  </main>
 </Base>

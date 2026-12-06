@@ -80,7 +80,7 @@ const faqJson = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage
     {ranges.map(group => <div><dt>{group.name}</dt><dd>{group.value}</dd><small>{group.count} tin có giá số{group.median && <> · Trung vị: {group.median}</>}</small></div>)}
     {areaRange && <div><dt>Diện tích ghi nhận</dt><dd>{areaRange}</dd><small>{sizes.length} tin có diện tích số</small></div>}
   </dl>
-  <p class="market-note">Dữ liệu được tính từ tin đang công khai và còn giao dịch trên website khi xuất bản, không đại diện toàn thị trường. Chỉ tính giá số khớp giá hiển thị; trung vị chỉ công bố khi có ít nhất 5 tin phù hợp. Giá thuê ngày và tháng không gộp chung. Xem <a href="/gioi-thieu/">phương pháp thống kê</a>.</p>
+  <p class="market-note">Dữ liệu được tính từ tin đang công khai và còn giao dịch trên website khi xuất bản, không đại diện toàn thị trường. Chỉ tính giá số khớp giá hiển thị; trung vị chỉ công bố khi có ít nhất 5 tin phù hợp. Giá thuê ngày và tháng không gộp chung. Xem <a href="/phuong-phap-thong-tin/">phương pháp thống kê</a>.</p>
   {wardLinks.length > 0 && (
     <p>Phường hiện hành có tin: {wardLinks.map(item => (
       <span><a href={item.href}>{item.label}</a>{item.separator}</span>

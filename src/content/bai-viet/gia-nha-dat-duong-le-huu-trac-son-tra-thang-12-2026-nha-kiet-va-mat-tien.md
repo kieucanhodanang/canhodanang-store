@@ -189,7 +189,7 @@ Thay vì chỉ kỳ vọng vào khả năng tăng giá đất, nhà đầu tư c
 
 Canhodanang.store cung cấp thông tin nhà đất đang chào bán tại khu vực Sơn Trà, phường An Hải và các tuyến đường lân cận, giúp khách hàng dễ dàng so sánh diện tích, giá bán, vị trí và đặc điểm từng bất động sản.
 
-Quý khách đang tìm kiếm nhà đất đường Lê Hữu Trác để an cư, tích sản hoặc xây dựng căn hộ cho thuê có thể liên hệ Canhodanang.store để được tư vấn sản phẩm phù hợp với nhu cầu và ngân sách đầu tư.
+Quý khách đang tìm kiếm nhà đất đường Lê Hữu Trác để an cư, tích sản hoặc xây dựng căn hộ cho thuê có thể tham khảo [nhà đất đang bán tại Sơn Trà](https://canhodanang.store/nha-dat-tho-cu/son-tra/) và đối chiếu với [bài phân tích giá nhà đất Sơn Trà tháng 12/2026](https://canhodanang.store/tin-tuc/gia-nha-dat-son-tra-thang-12-2026-cap-nhat-gia-ban-theo-khu-vuc-va-phan-khuc/) trước khi liên hệ tư vấn sản phẩm phù hợp với nhu cầu và ngân sách đầu tư.
 
 ## Nguồn dữ liệu tham khảo
 
