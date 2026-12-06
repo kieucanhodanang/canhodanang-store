@@ -193,7 +193,7 @@ Quý khách đang tìm kiếm nhà đất đường Lê Hữu Trác để an cư
 
 ## Nguồn dữ liệu tham khảo
 
-- [Tin chào bán nhà đất đường Lê Hữu Trác – Batdongsan.com.vn](https://batdongsan.com.vn/nha-dat-ban-duong-le-huu-trac-49)
-- [Thông tin đất kiệt ô tô Lê Hữu Trác diện tích 148m² – BDS68](https://bds68.com.vn/ban-dat/da-nang/son-tra/duong-le-huu-trac/ban-dat-duong-le-huu-trac-148m2-ngang-87m-gia-re-chi-135-ty-khu-bien-my-khe-da-nang-pr30855288)
+- Tin chào bán nhà đất đường Lê Hữu Trác – Batdongsan.com.vn
+- Thông tin đất kiệt ô tô Lê Hữu Trác diện tích 148m² – BDS68
 
 Dữ liệu khảo sát ngày 06/12/2026.

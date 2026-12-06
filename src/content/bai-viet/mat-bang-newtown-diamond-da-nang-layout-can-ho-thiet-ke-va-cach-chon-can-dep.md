@@ -286,6 +286,8 @@ Mỗi loại căn hộ Newtown Diamond phục vụ một nhóm nhu cầu khác n
 
 Lựa chọn được căn hộ có thiết kế hợp lý và mức giá phù hợp sẽ giúp cân bằng giữa giá trị sử dụng thực tế và mục tiêu đầu tư dài hạn.
 
+Nếu mua để đầu tư, tham khảo [phân tích dòng tiền cho thuê căn hộ Newtown Diamond](/tin-tuc/dau-tu-can-ho-newtown-diamond-da-nang-cho-thue-dong-tien/) để xác định mức thuê cần đạt và ngân sách hoàn thiện.
+
 ## Nhận Mặt Bằng Chi Tiết Và Bảng Giá Newtown Diamond Đà Nẵng
 
 Căn Hộ Đà Nẵng cung cấp thông tin mặt bằng tổng thể, mặt bằng từng tòa tháp, layout căn hộ 1PN, 2PN, 3PN và hỗ trợ khách hàng lựa chọn sản phẩm theo nhu cầu sử dụng.

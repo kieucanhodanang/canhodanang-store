@@ -202,7 +202,7 @@ Người mua vẫn cần kiểm tra quy hoạch phân khu, quy hoạch chi tiế
 
 Trong khi các chính sách pháp luật mới tạo ra những kỳ vọng cho giai đoạn tiếp theo, diễn biến thực tế của thị trường bất động sản Đà Nẵng vẫn cho thấy áp lực về sức mua và thanh khoản.
 
-Theo [Bản tin thị trường bất động sản nhà ở TP. Đà Nẵng tháng 10/2026 của DKRA Consulting](https://dkra.vn/pdf/dkra-consultingban-tin-thi-truong-bat-dong-san-nha-o-tp-da-nang-t102026_vi_1794622906.pdf), phân khúc căn hộ ghi nhận 2.485 căn trong nguồn cung sơ cấp và 466 căn được tiêu thụ, tương ứng tỷ lệ khoảng 19%.
+Theo Bản tin thị trường bất động sản nhà ở TP. Đà Nẵng tháng 10/2026 của DKRA Consulting, phân khúc căn hộ ghi nhận 2.485 căn trong nguồn cung sơ cấp và 466 căn được tiêu thụ, tương ứng tỷ lệ khoảng 19%.
 
 Lượng tiêu thụ căn hộ giảm 22% so với tháng trước và giảm 35% so với cùng kỳ năm trước.
 

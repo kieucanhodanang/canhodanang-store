@@ -480,7 +480,7 @@ Canhodanang.store hỗ trợ khách hàng cập nhật bảng giá, danh sách c
 - Tài liệu giới thiệu chính sách ưu đãi vay vốn dự án Capital Square và Newtown Diamond – SeABank Đà Nẵng, ngày 03/12/2026.
 - [Ngân hàng TMCP Đông Nam Á – SeABank](https://www.seabank.com.vn/).
 - [Tập đoàn BRG Group](https://www.brggroup.vn/).
-- [Thông tin giới thiệu hồ sơ pháp lý Capital Square](https://capitalsquaretower.com/ho-so-phap-ly-capital-square-da-nang/).
-- [Thông tin phân phối Newtown Diamond](https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-truong-sa-newtown-diamond-da-nang/74-8-trieu-m2-doi-voi-3pn-95m2-co-view-truc-dien-bien-ks-sheraton-du-an-diamond-pr44642597).
+- Thông tin giới thiệu hồ sơ pháp lý Capital Square.
+- Thông tin phân phối Newtown Diamond.
 
 *Chính sách vay vốn được cập nhật theo tài liệu ngày 03/12/2026. Điều kiện áp dụng, mức lãi suất và quyền lợi bảo lãnh cụ thể phụ thuộc vào chương trình, hồ sơ tín dụng và hợp đồng của từng khách hàng.*

@@ -388,9 +388,9 @@ Nếu đang tìm kiếm bất động sản phù hợp với ngân sách, quý k
 
 ## Nguồn dữ liệu tham khảo
 
-- [Báo cáo thị trường bất động sản quý III/2026 – Batdongsan.com.vn](https://wiki.batdongsan.com.vn/tin-tuc/thi-truong-bat-dong-san-quy-32026-gia-ha-nhiet-chung-cu-tiep-tuc-dan-dat-nhu-cau-857618)
-- [Dữ liệu rao bán đất đường Nguyễn Công Trứ, phường An Hải](https://batdongsan.com.vn/ban-dat-duong-nguyen-cong-tru-phuong-an-hai-tp-da-nang)
-- [Dữ liệu nhà đất Nguyễn Công Trứ diện tích 50–80 m²](https://batdongsan.com.vn/nha-dat-ban-duong-nguyen-cong-tru-phuong-an-hai-tp-da-nang/dt-tu-50m2-den-80m2)
+- Báo cáo thị trường bất động sản quý III/2026 – Batdongsan.com.vn
+- Dữ liệu rao bán đất đường Nguyễn Công Trứ, phường An Hải
+- Dữ liệu nhà đất Nguyễn Công Trứ diện tích 50–80 m²
 - [Nghị định 71/2024/NĐ-CP quy định về giá đất](https://vanban.chinhphu.vn/?classid=1&docid=210523&orggroupid=2&pageid=27160)
 - [Nghị định 226/2025/NĐ-CP sửa đổi, bổ sung quy định về giá đất](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-226-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-gia-dat-119250817084727144.htm)
 

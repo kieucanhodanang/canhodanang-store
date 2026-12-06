@@ -117,6 +117,8 @@ Theo dõi [tiến độ Newtown Diamond tháng 12/2026](/tin-tuc/tien-do-newtown
 
 Canhodanang.store hỗ trợ so sánh các phương án mua theo tổng giá, khoản thanh toán ban đầu, diện tích, công năng và khả năng tài chính. Quý khách có thể xem [thông tin dự án Newtown Diamond](/du-an/newtown-diamond-da-nang/) hoặc liên hệ [Hotline/Zalo 0869 437 415](https://zalo.me/0869437415) để yêu cầu kiểm tra nguồn hàng và chính sách theo mã căn.
 
+Trước khi thanh toán, xem thêm [hướng dẫn kiểm tra pháp lý Newtown Diamond](/tin-tuc/phap-ly-newtown-diamond-da-nang-kiem-tra-truoc-khi-mua/) và [cách tính dòng tiền cho thuê Newtown Diamond](/tin-tuc/dau-tu-can-ho-newtown-diamond-da-nang-cho-thue-dong-tien/).
+
 ## Nguồn dữ liệu và phương pháp khảo sát
 
 - Bốn tin rao trên BDS68 có ngày đăng, diện tích và giá chào được ghi nhận trong bảng.
