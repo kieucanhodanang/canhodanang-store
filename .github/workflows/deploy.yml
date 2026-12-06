@@ -44,6 +44,67 @@ jobs:
         env:
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
 
+      - name: Verify six legacy rental URLs in build
+        run: |
+          cat > /tmp/check-rental-canonical.mjs <<'NODE'
+          import { readFile, readdir, access } from 'node:fs/promises';
+          const site = 'https://canhodanang.store';
+          const slugs = ["cho-thue-nha-3-tang-mat-tien-thanh-long-hai-chau-full-noi-that","cho-thue-nha-5-tang-kiet-o-to-ong-ich-khiem-thong-cao-thang-hai-chau","cho-thue-homestay-nha-3-tang-mat-tien-hoang-bat-dat-khu-fpt-da-nang","cho-thue-nha-4-tang-duong-nai-hung-son-tra-gan-song-han","cho-thue-nha-2-tang-mat-tien-ngo-quyen-son-tra-100m-4pn","cho-thue-nha-villa-3-tang-mat-tien-giap-van-cuong-sat-bien-nguyen-tat-thanh"];
+          const assert = (ok, message) => { if (!ok) throw new Error(message); };
+          const canonical = html => [...html.matchAll(/<link\b[^>]*>/gi)].filter(x => /\brel=["']canonical["']/i.test(x[0])).map(x => x[0].match(/\bhref=["']([^"']+)["']/i)?.[1]);
+          const isNoindex = html => [...html.matchAll(/<meta\b[^>]*>/gi)].some(x => /\bname=["']robots["']/i.test(x[0]) && /\bnoindex\b/i.test(x[0]));
+          const paths = slug => ({ old: '/nha-dat-tho-cu/' + slug, next: '/cho-thue/nha/' + slug + '/' });
+          const checkHtml = (html, next) => {
+            const urls = canonical(html);
+            assert(urls.length === 1 && urls[0] === site + next, 'Wrong canonical: ' + next + ' ' + urls);
+            assert(!isNoindex(html), 'Noindex: ' + next);
+          };
+          const exists = p => access(p).then(() => true, () => false);
+          if (process.env.CHECK_LIVE !== '1') {
+            const rules = (await readFile('dist/_redirects', 'utf8')).split(/\r?\n/).map(x => x.trim().split(/\s+/));
+            const xml = (await Promise.all((await readdir('dist')).filter(x => /^sitemap.*\.xml$/.test(x)).map(x => readFile('dist/' + x, 'utf8')))).join('\n');
+            for (const slug of slugs) {
+              const {old, next} = paths(slug);
+              for (const from of [old, old + '/']) {
+                const matched = rules.filter(x => x[0] === from);
+                assert(matched.length === 1 && matched[0][1] === next && matched[0][2] === '301', 'Wrong redirect: ' + from);
+                assert(!xml.includes('<loc>' + site + from + '</loc>'), 'Old URL in sitemap: ' + from);
+              }
+              assert(!(await exists('dist' + old + '/index.html')), 'Duplicate old HTML: ' + old);
+              assert(xml.includes('<loc>' + site + next + '</loc>'), 'Missing new URL in sitemap: ' + next);
+              checkHtml(await readFile('dist' + next + 'index.html', 'utf8'), next);
+              console.log('Build verified: ' + next);
+            }
+          } else {
+            const get = path => fetch(site + path, {redirect:'manual', signal:AbortSignal.timeout(20000), headers:{'cache-control':'no-cache'}});
+            async function verify() {
+              const index = await get('/sitemap-index.xml');
+              assert(index.status === 200, 'Sitemap index HTTP ' + index.status);
+              const sitemapPaths = [...(await index.text()).matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m => new URL(m[1].trim()));
+              assert(sitemapPaths.length && sitemapPaths.every(u => u.origin === site), 'Invalid sitemap index');
+              const xml = (await Promise.all(sitemapPaths.map(async u => {const r=await get(u.pathname);assert(r.status===200,'Sitemap HTTP '+r.status);return r.text();}))).join('\n');
+              for (const slug of slugs) {
+                const {old,next}=paths(slug);
+                for(const from of [old,old+'/']) {
+                  const r=await get(from);
+                  assert(r.status===301 && new URL(r.headers.get('location') || '/',site).href===site+next,'Wrong live redirect '+from+' HTTP '+r.status+' Location '+r.headers.get('location'));
+                  assert(!xml.includes('<loc>'+site+from+'</loc>'),'Old live sitemap URL '+from);
+                }
+                const r=await get(next);
+                assert(r.status===200,'New URL HTTP '+r.status+' '+next);
+                assert(!/\bnoindex\b/i.test(r.headers.get('x-robots-tag')||''),'HTTP noindex '+next);
+                checkHtml(await r.text(),next);
+                assert(xml.includes('<loc>'+site+next+'</loc>'),'New URL missing from live sitemap '+next);
+                console.log('Live verified: '+next);
+              }
+            }
+            for(let attempt=1;;attempt++){
+              try{await verify();break;}catch(e){console.warn('Live check '+attempt+': '+e.message);if(attempt===4)throw e;await new Promise(r=>setTimeout(r,15000));}
+            }
+          }
+          NODE
+          node /tmp/check-rental-canonical.mjs
+
       - name: Persist generated location URLs
         run: |
           cp dist/location-registry.json /tmp/location-registry-generated.json
@@ -68,3 +129,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify production rental redirects and canonical URLs
+        env:
+          CHECK_LIVE: '1'
+        run: node /tmp/check-rental-canonical.mjs
