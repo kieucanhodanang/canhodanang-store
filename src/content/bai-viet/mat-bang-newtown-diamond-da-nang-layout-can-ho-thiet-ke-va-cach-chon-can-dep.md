@@ -282,7 +282,7 @@ Mỗi loại căn hộ Newtown Diamond phục vụ một nhóm nhu cầu khác n
 | Nghỉ dưỡng cao cấp | Căn hộ có hướng nhìn biển hoặc sân gôn |
 | Không gian sống rộng rãi | Căn góc 2PN hoặc căn 3PN |
 
-Đối với khách hàng đầu tư, nên đánh giá đồng thời giá mua, chi phí hoàn thiện, chi phí vận hành, khả năng cho thuê và thời gian dự kiến nắm giữ tài sản.
+Đối với khách hàng đầu tư, nên đánh giá đồng thời giá mua, chi phí hoàn thiện, chi phí vận hành, khả năng cho thuê và thời gian dự kiến nắm giữ tài sản. Tham khảo [giá bán và cách tính giá chuyển nhượng Newtown Diamond tháng 12/2026](/tin-tuc/gia-ban-chuyen-nhuong-newtown-diamond-da-nang-thang-12-2026/) trước khi so sánh các loại căn.
 
 Lựa chọn được căn hộ có thiết kế hợp lý và mức giá phù hợp sẽ giúp cân bằng giữa giá trị sử dụng thực tế và mục tiêu đầu tư dài hạn.
 

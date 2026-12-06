@@ -416,7 +416,7 @@ faq:
   - question: "Newtown Diamond có bao nhiêu tòa và căn hộ?"
     answer: "Dự án có diện tích khoảng 1,47 ha, gồm 3 tòa với 1.733 căn hộ."
   - question: "Giá căn hộ Newtown Diamond bao nhiêu?"
-    answer: "Giá chào tham khảo khoảng 2,8–11,6 tỷ đồng tùy diện tích và hướng nhìn. Tin rao tháng 12/2026 có căn 1PN 45,7 m² khoảng 3,8 tỷ; đơn giá phổ biến được giới thiệu khoảng 60–85 triệu/m²."
+    answer: "Bốn mẫu tin rao khảo sát ngày 06/12/2026 có giá chào 2,9 tỷ (1PN 44,88 m²), 4,6–5,9 tỷ (hai mẫu 2PN) và 7,9 tỷ (3PN 92,45 m²). Đây là các mẫu tham khảo, không đại diện toàn dự án hoặc bảng giá chính thức."
   - question: "Newtown Diamond bàn giao khi nào?"
     answer: "Các nguồn công bố mốc bàn giao khác nhau, từ cuối năm 2026 đến đầu năm 2027. Hiện chưa xác nhận một thời điểm bàn giao chung cho toàn dự án."
   - question: "Newtown Diamond có sở hữu lâu dài không?"
