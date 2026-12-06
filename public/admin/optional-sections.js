@@ -5,24 +5,19 @@
   if (!window.CMS || !window.h || !window.createClass) return;
   const h = window.h;
   const projectOnly = ['subdivision','projectPropertyType','productCode'];
+  // SEO, FAQ and audience are native, always-visible fields on product forms.
+  // News author, SEO, FAQ, project relations and category pins are also native.
+  // Only genuinely optional UI groups remain in the add/compact panel.
   const common = [
-    ['seo','SEO nâng cao',['seoTitle','seoDescription','focusKeyword','secondaryKeywords']],
-    ['faq','Câu hỏi thường gặp (FAQ)',['faq']],
     ['social','Ảnh chia sẻ riêng',['ogImage']]
   ];
   const product = [
     ...common,
-    ['audience','Ai phù hợp với bất động sản này?',['suitableAudience']],
     ['history','Lịch sử điều chỉnh giá chào',['priceHistory']],
     ['market','Dữ liệu giá thị trường tham khảo',['marketPrices']],
     ['confirmed','Ngày xác nhận giá và giao dịch',['priceConfirmedAt','listingConfirmedAt']]
   ];
-  const news = [
-    ...common,
-    ['author','Thông tin tác giả',['articleAuthor']],
-    ['projects','Dự án liên quan',['project','relatedProjects']],
-    ['pin','Ghim bài kinh nghiệm theo danh mục',['sidebarCategories','sidebarPinOrder']]
-  ];
+  const news = [...common];
   const hasData = v => {
     if (v && typeof v.toJS === 'function') v = v.toJS();
     if (v == null || v === false) return false;
@@ -92,7 +87,7 @@
       const groups = this.state.groups, active = this.state.active;
       const available = groups.filter(g=>!active.includes(g[0]));
       return h('div',{ref:el=>{this.node=el},className:'cnd-optional-panel'},
-        h('p',{},'Chỉ thêm các nhóm cần dùng. Thu gọn không xóa dữ liệu.'),
+        h('p',{},'Các mục mặc định đã hiển thị trong biểu mẫu. Chỉ thêm chức năng bổ sung khi cần; thu gọn không xóa dữ liệu.'),
         h('div',{className:'cnd-optional-row'},
           h('select',{value:this.state.chosen,onChange:e=>this.setState({chosen:e.target.value}), 'aria-label':'Chọn chức năng bổ sung'},
             h('option',{value:''},'+ Thêm chức năng'), ...available.map(g=>h('option',{key:g[0],value:g[0]},g[1]))),

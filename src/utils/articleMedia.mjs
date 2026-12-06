@@ -58,12 +58,14 @@ function articleCover(data,body){
 }
 function slugifyTitle(s){return String(s||'').toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 function publicationProblems(collection,data,slug){
-  const seo=['title','description','seoTitle','focusKeyword','secondaryKeywords','faq','seoDescription'];
+  const seo=['title','description','seoTitle','focusKeyword','secondaryKeywords','seoDescription'];
   const required={'can-ho':seo,'nha-dat-tho-cu':seo,'du-an':[...seo,'slug','location','image'],'bai-viet':[...seo,'date']}[collection];
   if(!required)return [];
   const labels={title:'Tiêu đề',description:'Mô tả ngắn',seoTitle:'SEO Title',focusKeyword:'Từ khóa SEO chính',secondaryKeywords:'Từ khóa SEO phụ',faq:'Câu hỏi thường gặp (FAQ)',seoDescription:'Meta Description',slug:'Slug dự án',location:'Vị trí dự án',image:'Ảnh đại diện',date:'Ngày đăng'};
-  const present=k=>k==='secondaryKeywords'?Array.isArray(data[k])&&data[k].some(x=>typeof x==='string'&&x.trim()):k==='faq'?Array.isArray(data[k])&&data[k].length>0&&data[k].every(x=>x&&typeof x.question==='string'&&x.question.trim()&&typeof x.answer==='string'&&x.answer.trim()):k==='date'?!!data.date&&Number.isFinite(new Date(data.date).getTime()):k==='image'?!!imageSource(data.image):typeof data[k]==='string'&&!!data[k].trim();
+  const present=k=>k==='secondaryKeywords'?Array.isArray(data[k])&&data[k].some(x=>typeof x==='string'&&x.trim()):k==='date'?!!data.date&&Number.isFinite(new Date(data.date).getTime()):k==='image'?!!imageSource(data.image):typeof data[k]==='string'&&!!data[k].trim();
   const problems=required.filter(k=>!present(k)).map(k=>labels[k]);
+  // FAQ is optional. If a question was added, it must have both fields.
+  if(data.faq!=null&&(!Array.isArray(data.faq)||data.faq.some(x=>!x||typeof x.question!=='string'||!x.question.trim()||typeof x.answer!=='string'||!x.answer.trim())))problems.push(labels.faq+' (đã thêm câu hỏi thì cần đủ câu hỏi và câu trả lời; nếu không dùng, xóa dòng trống)');
   if(collection==='bai-viet'&&!articleCover(data,data.body).hasMedia)problems.push('Ảnh đại diện hoặc ít nhất một ảnh trong nội dung (hoặc video YouTube hợp lệ)');
   const actual=String(slug||'').trim();
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(actual))problems.push('Đường dẫn URL (slug) chưa hợp lệ');

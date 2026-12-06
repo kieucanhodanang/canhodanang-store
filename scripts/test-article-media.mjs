@@ -24,4 +24,41 @@ assert.ok(publicationProblems('du-an',{...data,slug:'du-an-moi',location:'Đà N
 const ctx={window:{},URL};vm.runInNewContext(await readFile('public/admin/article-media.js','utf8'),ctx);
 assert.equal(ctx.window.CNDArticleMedia.articleCover({title:'Tin'},body).src,img);
 assert.equal(ctx.window.CNDArticleMedia.publicationProblems('bai-viet',data,'tin-thu').length,0);
-console.log('Article media and publishing validation tests passed.');
+// All collections may publish without FAQ, but incomplete entries remain invalid.
+const browserProblems=ctx.window.CNDArticleMedia.publicationProblems;
+for(const collection of ['can-ho','nha-dat-tho-cu','du-an','bai-viet']){
+  const slug=collection==='du-an'?'du-an-moi':'tin-thu';
+  const base={...data,...(collection==='du-an'?{slug,location:'Đà Nẵng',image:img}:{})};
+  for(const faq of [undefined,null,[]]){
+    const input={...base,faq};
+    assert.deepEqual(publicationProblems(collection,input,slug),[]);
+    assert.equal(browserProblems(collection,input,slug).length,0);
+  }
+  for(const faq of [[{question:'Q',answer:''}],[{question:'',answer:'A'}],[null]]){
+    const input={...base,faq};
+    assert.ok(publicationProblems(collection,input,slug).some(s=>s.includes('FAQ')));
+    assert.ok(browserProblems(collection,input,slug).some(s=>s.includes('FAQ')));
+  }
+  assert.ok(browserProblems(collection,{...base,faq:[],seoTitle:''},slug).includes('SEO Title'));
+}
+// Simulate the Decap optional-section control to check which groups it can hide.
+let control;
+const cmsCtx={window:{CMS:{registerWidget:(name,value)=>{if(name==='cnd-optional-sections')control=value;}},h:()=>null,createClass:spec=>spec},location:{hash:'#/collections/test/new'},document:{documentElement:{classList:{toggle(){},remove(){}}},querySelectorAll:()=>[]},URL};
+vm.runInNewContext(await readFile('public/admin/optional-sections.js','utf8'),cmsCtx);
+assert.ok(control);
+for(const [kind,defaults,optional] of [
+  ['can-ho',['seoTitle','seoDescription','focusKeyword','secondaryKeywords','faq','suitableAudience'],['ogImage','priceHistory','marketPrices']],
+  ['nha-dat-tho-cu',['seoTitle','seoDescription','focusKeyword','secondaryKeywords','faq','suitableAudience'],['ogImage','priceHistory','marketPrices']],
+  ['bai-viet',['articleAuthor','seoTitle','seoDescription','focusKeyword','secondaryKeywords','faq','project','relatedProjects','sidebarCategories','sidebarPinOrder'],['ogImage']]
+]){
+  const all=[...defaults,...optional];
+  const children=all.map(name=>({name,querySelector:()=>({htmlFor:name+'-field-test'}),classList:{add(){},remove(){}}}));
+  const own={parentElement:{children},classList:{remove(){}}};
+  const entry={get:key=>key==='collection'?kind:key==='data'?{get:()=>undefined}:undefined};
+  const instance={...control,props:{getEntry:()=>entry},node:{closest:()=>own},manual:new Map(),hidden:new Set(),state:{groups:[],active:[],chosen:''},setState(next){Object.assign(this.state,next);}};
+  instance.tick();
+  const hidden=[...instance.hidden].map(el=>el.name);
+  for(const key of defaults)assert.ok(!hidden.includes(key),kind+' default hidden: '+key);
+  for(const key of optional)assert.ok(hidden.includes(key),kind+' optional visible: '+key);
+}
+console.log('Article media, optional FAQ and CMS default field tests passed.');

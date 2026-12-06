@@ -62,6 +62,7 @@ collections:
     widget: list
     required: false
     collapsed: true
+    hint: 'Không bắt buộc. Để trống vẫn đăng được; nếu thêm FAQ, nhập đủ câu hỏi và câu trả lời.'
     summary: '{{fields.question}}'
     fields:
     - { label: Câu hỏi, name: question, widget: string }
@@ -526,6 +527,7 @@ collections:
     widget: list
     required: false
     collapsed: true
+    hint: 'Không bắt buộc. Để trống vẫn đăng được; nếu thêm FAQ, nhập đủ câu hỏi và câu trả lời.'
     summary: '{{fields.question}}'
     fields:
     - { label: Câu hỏi, name: question, widget: string }
@@ -1046,6 +1048,7 @@ collections:
     widget: list
     required: false
     collapsed: true
+    hint: 'Không bắt buộc. Để trống vẫn đăng được; nếu thêm FAQ, nhập đủ câu hỏi và câu trả lời.'
     summary: '{{fields.question}}'
     fields:
     - { label: Câu hỏi, name: question, widget: string }
@@ -1234,6 +1237,7 @@ collections:
     widget: list
     required: false
     collapsed: true
+    hint: 'Không bắt buộc. Để trống vẫn đăng được; nếu thêm FAQ, nhập đủ câu hỏi và câu trả lời.'
     summary: '{{fields.question}}'
     fields:
     - { label: Câu hỏi, name: question, widget: string }
