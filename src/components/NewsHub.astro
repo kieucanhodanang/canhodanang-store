@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { categorySeoImage } from '../utils/seoImage';
 import NewsHubCard from './NewsHubCard.astro';
 import { getCollection } from 'astro:content';
 import { collectionSchema } from '../utils/structuredData';
@@ -65,7 +66,7 @@ const hasRank=popular.length>0;
 const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featured),...articles],5)):[];
 
 ---
-<Base title={title} description={description+(first?'':' Trang '+page+'.')} schemaPage={schema.page} schemaNodes={schema.nodes}>
+<Base {...categorySeoImage("news", [...featured, ...items], headline, undefined, home)} title={title} description={description+(first?'':' Trang '+page+'.')} schemaPage={schema.page} schemaNodes={schema.nodes}>
   <div class="news-hub">
     <div class="hub-container">
       <header class="hub-header">

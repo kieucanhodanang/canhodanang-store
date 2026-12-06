@@ -112,6 +112,14 @@ for(const file of html){
   if(tag.content)await localAsset(tag.content,rel,tag.property||tag.name);
  }
  const og=metas.find(x=>x.property==='og:image')?.content;
+ if (og) {
+  if(!metas.some(x=>x.name?.toLowerCase()==='robots'&&/max-image-preview:\s*large/i.test(x.content||''))) warnings.push(rel+': missing max-image-preview:large');
+  const nodes=documents.flatMap(doc=>doc['@graph']||[doc]);
+  const pageNode=nodes.find(n=>n['@id']===url+'#webpage');
+  const primary=pageNode?.primaryImageOfPage?.url;
+  if(pageNode&&(!primary||primary!==decode(og))) schemaIssues.push(rel+': primaryImageOfPage differs from og:image');
+  if(primary) await localAsset(primary,rel,'primaryImageOfPage');
+ }
  const twitter=metas.find(x=>x.name==='twitter:image')?.content;
  if(og&&twitter&&og!==twitter)schemaIssues.push(rel+': social preview URLs differ');
 }

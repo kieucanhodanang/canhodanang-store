@@ -40,6 +40,7 @@ const seoFields = {
   image: optionalText,
   imageAlt: optionalText,
   ogImage: optionalText,
+  ogImageAlt: optionalText,
   date: optionalDate,
   updatedAt: optionalDate,
   status: z.enum(['published', 'draft']).default('published'),

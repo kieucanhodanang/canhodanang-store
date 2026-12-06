@@ -91,7 +91,7 @@ const breadcrumbSchema = {
 const schemaPage = {'@type':'RealEstateListing',mainEntity:{'@id':pageUrl+'#property'},breadcrumb:{'@id':pageUrl+'#breadcrumb'},...(offerSchema?{offers:{'@id':offerSchema['@id']}}:{})};
 const schemaNodes = [propertySchema, ...(offerSchema ? [offerSchema] : []), breadcrumbSchema];
 ---
-<Base socialDescription={data.description} schemaPage={schemaPage} schemaNodes={schemaNodes} noindex={isRent && !Astro.url.pathname.startsWith('/cho-thue/')} title={seoTitle} description={seoDescription} image={data.ogImage || data.image || undefined} imageAlt={data.imageAlt || data.title} type="article" publishedTime={data.date instanceof Date ? data.date.toISOString() : undefined} modifiedTime={data.updatedAt instanceof Date ? data.updatedAt.toISOString() : (data.date instanceof Date ? data.date.toISOString() : undefined)}>
+<Base socialDescription={data.description} schemaPage={schemaPage} schemaNodes={schemaNodes} noindex={isRent && !Astro.url.pathname.startsWith('/cho-thue/')} title={seoTitle} description={seoDescription} image={data.ogImage || data.image || undefined} imageAlt={data.ogImage ? (data.ogImageAlt || data.title) : (data.imageAlt || data.title)} type="article" publishedTime={data.date instanceof Date ? data.date.toISOString() : undefined} modifiedTime={data.updatedAt instanceof Date ? data.updatedAt.toISOString() : (data.date instanceof Date ? data.date.toISOString() : undefined)}>
   <div class="property-page">
     <div class="property-wrap">
       <nav class="breadcrumbs" aria-label="Đường dẫn">

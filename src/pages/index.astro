@@ -1,6 +1,7 @@
 ---
 import { getNewsCollection } from '../utils/newsCollection';
 import Base from '../layouts/Base.astro';
+import { categorySeoImage } from '../utils/seoImage';
 import ListingMeta from '../components/ListingMeta.astro';
 import ListingLocation from '../components/ListingLocation.astro';
 import { formatListingPrice } from '../utils/formatListingPrice';
@@ -286,11 +287,11 @@ const haiVanCards = homeHaiVanSale.map(item => ({
 const seoTitle = 'Căn Hộ Đà Nẵng | Mua Bán, Cho Thuê & Dự Án Nổi Bật';
 const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view biển, các dự án nổi bật, nhà đất và bất động sản cho thuê. Tham khảo tin đăng và thông tin thị trường.';
 ---
-<Base title={seoTitle} description={seoDescription}>
+<Base title={seoTitle} description={seoDescription} {...categorySeoImage("home", [{data:{image:heroPoster,imageAlt:slides.find(s => s.image === heroPoster)?.imageAlt}}], "Căn hộ và bất động sản Đà Nẵng")}>
   <section class="hero cms-hero" data-interval={slideSeconds} aria-label="Giới thiệu bất động sản Đà Nẵng"
     style={`--cms-hero-height:${bannerHeight}px;--cms-title-size:${titleSize}px;--cms-content-width:${contentWidth}px;--cms-text-align:${textAlign};--cms-image-position:${imagePosition};--cms-button-color:${buttonColor};--cms-overlay:${overlay};`}>
     <div class="hero-media" aria-hidden="true">
-      <picture class="hero-poster">{heroMobileSrc && <source media="(max-width:767px)" srcset={heroMobileSrc} />}{heroDesktopSrc ? <img src={heroDesktopSrc} alt="" loading="eager" fetchpriority="high" decoding="async" /> : <span class="hero-fallback"></span>}</picture>
+      <picture class="hero-poster">{heroMobileSrc && <source media="(max-width:767px)" srcset={heroMobileSrc} />}{heroDesktopSrc ? <img src={heroDesktopSrc} alt={slides.find(s => s.image === heroPoster)?.imageAlt || "Căn hộ và bất động sản Đà Nẵng"} loading="eager" fetchpriority="high" decoding="async" /> : <span class="hero-fallback"></span>}</picture>
       {heroVideo && <video class="hero-video" muted loop playsinline preload="none"><source data-src={heroVideo} type={heroVideo.endsWith('.webm') ? 'video/webm' : 'video/mp4'} /></video>}
     </div>
     <div class="hero-overlay"></div>

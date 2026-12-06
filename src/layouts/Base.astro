@@ -144,7 +144,7 @@ const structuredData = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={optimizedLogo(siteFavicon, 'favicon')} />
-    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta name="robots" content={noindex ? "noindex,follow" : "max-image-preview:large"} />
 
     <meta property="og:type" content={type} />
     <meta property="og:locale" content="vi_VN" />

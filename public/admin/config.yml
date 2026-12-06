@@ -400,10 +400,17 @@ collections:
       widget: string
       hint: 'Mô tả đúng nội dung ảnh, kèm tên đường hoặc tên dự án và khu vực khi phù hợp, không nhồi từ khóa. Ví dụ: Phòng khách villa mini kiệt Lương Thế Vinh Sơn Trà.'
   - &id006
-    label: Ảnh chia sẻ mạng xã hội
+    label: Ảnh SEO / chia sẻ mạng xã hội (tùy chọn)
     name: ogImage
     widget: image
     required: false
+    hint: Ưu tiên ảnh thực tế rõ nét, có trong nội dung; để trống sẽ dùng ảnh đại diện hiện có.
+  - &seoPreviewAlt
+    label: ALT ảnh SEO / chia sẻ (tùy chọn)
+    name: ogImageAlt
+    widget: string
+    required: false
+    hint: Mô tả đúng ảnh SEO riêng. Để trống dùng tiêu đề nếu đã chọn ảnh SEO riêng.
   - label: Video đại diện (URL HTTPS)
     name: contentVideoUrl
     widget: string
@@ -974,6 +981,7 @@ collections:
       name: image
       widget: image
   - *id006
+  - *seoPreviewAlt
   - *id007
   - *id008
   - label: Logo dự án (hiển thị trong dải logo Footer)
@@ -1183,6 +1191,7 @@ collections:
   - *id005
   - *richGalleryV2
   - *id006
+  - *seoPreviewAlt
   - label: Video đại diện (URL HTTPS)
     name: contentVideoUrl
     widget: string
@@ -1288,6 +1297,7 @@ collections:
     display_fields: *id029
     hint: Bài viết xuất hiện trong Tin tức của tất cả dự án đã chọn. Không cần chọn lại dự án chính.
   - *id006
+  - *seoPreviewAlt
   - label: Video đại diện (URL HTTPS)
     name: contentVideoUrl
     widget: string
@@ -1367,6 +1377,54 @@ collections:
       widget: image
       required: false
       hint: Ưu tiên PNG vuông 512x512 hoặc SVG. Nếu để trống dùng favicon mặc định.
+    - label: Ảnh SEO trang chủ và danh mục (tùy chọn)
+      name: seoImages
+      widget: object
+      required: false
+      hint: Để trống hệ thống tự chọn ảnh đang có trong trang. Nên chọn ảnh thực tế đã xuất hiện trên trang tương ứng.
+      fields:
+      - label: Trang chủ
+        name: home
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Căn hộ
+        name: apartments
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Nhà đất thổ cư
+        name: land
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Cho thuê
+        name: rentals
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Dự án
+        name: projects
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Tin tức
+        name: news
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
     - label: Ảnh đại diện căn hộ theo khu vực
       name: areaImages
       widget: object

@@ -209,7 +209,7 @@ const schemaPage = regionCollection ? regionCollection.page : {
 };
 const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema, ...(offerSchema ? [offerSchema] : []), breadcrumbSchema];
 ---
-<Base socialDescription={region ? undefined : data.description} schemaPage={schemaPage} schemaNodes={schemaNodes} noindex={isRent && !region && !Astro.url.pathname.startsWith('/cho-thue/')} title={seoTitle} description={seoDescription} image={region ? undefined : (data.ogImage || data.image || undefined)} imageAlt={data.imageAlt || data.title} publishedTime={!region && data.date instanceof Date ? data.date.toISOString() : undefined} modifiedTime={!region && data.updatedAt instanceof Date ? data.updatedAt.toISOString() : (!region && data.date instanceof Date ? data.date.toISOString() : undefined)}>
+<Base socialDescription={region ? undefined : data.description} schemaPage={schemaPage} schemaNodes={schemaNodes} noindex={isRent && !region && !Astro.url.pathname.startsWith('/cho-thue/')} title={seoTitle} description={seoDescription} image={region ? undefined : (data.ogImage || data.image || undefined)} imageAlt={!region && data.ogImage ? (data.ogImageAlt || data.title) : (data.imageAlt || data.title)} publishedTime={!region && data.date instanceof Date ? data.date.toISOString() : undefined} modifiedTime={!region && data.updatedAt instanceof Date ? data.updatedAt.toISOString() : (!region && data.date instanceof Date ? data.date.toISOString() : undefined)}>
   {region ? (
     <section class="region-page">
       <div class="property-wrap">

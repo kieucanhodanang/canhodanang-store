@@ -3,6 +3,7 @@ import ListingHighlightLabels from '../../components/ListingHighlightLabels.astr
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
+import { categorySeoImage } from '../../utils/seoImage';
 import { collectionSchema } from '../../utils/structuredData';
 import ContentExtras from '../../components/ContentExtras.astro';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
@@ -55,7 +56,7 @@ const landFaq = [
 ];
 const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất thổ cư",href:"/nha-dat-tho-cu/"}], properties.map(item => ({name:item.data.title,href:'/nha-dat-tho-cu/'+encodeURIComponent(item.id)+'/'})));
 ---
-<Base schemaPage={collection.page} schemaNodes={collection.nodes} title="Mua Bán Nhà Đất Đà Nẵng – Nhà Phố, Nhà Kiệt, Đất Thổ Cư" description={description}>
+<Base {...categorySeoImage("land", properties.slice(0, 12), "Nhà đất Đà Nẵng đang bán")} schemaPage={collection.page} schemaNodes={collection.nodes} title="Mua Bán Nhà Đất Đà Nẵng – Nhà Phố, Nhà Kiệt, Đất Thổ Cư" description={description}>
   <main class="listing-page">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Nhà đất thổ cư</span></nav>

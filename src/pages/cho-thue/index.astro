@@ -3,6 +3,7 @@ import ListingHighlightLabels from '../../components/ListingHighlightLabels.astr
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
+import { categorySeoImage } from '../../utils/seoImage';
 import { collectionSchema } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
@@ -37,7 +38,7 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
 };
 const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động sản cho thuê",href:"/cho-thue/"}], apartments.map(item => ({name:item.data.title,href:listingUrl(item.rentalType,item.id,item.data.transaction)})));
 ---
-<Base schemaPage={collection.page} schemaNodes={collection.nodes} title="Cho Thuê Nhà & Căn Hộ Đà Nẵng – Giá Thuê, Vị Trí" description={description}>
+<Base {...categorySeoImage("rentals", apartments.slice(0, pageSize), "Nhà và căn hộ cho thuê Đà Nẵng", imageFor)} schemaPage={collection.page} schemaNodes={collection.nodes} title="Cho Thuê Nhà & Căn Hộ Đà Nẵng – Giá Thuê, Vị Trí" description={description}>
   <main>
     <section class="listing-hero">
       <div class="listing-container">
