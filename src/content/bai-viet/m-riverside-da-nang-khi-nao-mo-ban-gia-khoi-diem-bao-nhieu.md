@@ -18,7 +18,7 @@ contentMode: markdown
 focusKeyword: "M Riverside khi nào mở bán"
 secondaryKeywords: ["lịch mở bán M Riverside","giá khởi điểm M Riverside"]
 ---
-**Dự án M Riverside Đà Nẵng đang bước vào giai đoạn triển khai kinh doanh với mức giá chào bán từ 2,7 tỷ đồng/căn. Sau các sự kiện ra mắt và công bố chính sách trong tháng 9–11/2026, thị trường tiếp tục ghi nhận hoạt động nhận booking ưu tiên, trong khi lịch mở bán chính thức được một số đơn vị phân phối dự kiến vào tháng 12/2026.**
+**[Dự án M Riverside Đà Nẵng](/du-an/m-riverside-da-nang/) đang bước vào giai đoạn triển khai kinh doanh với mức giá chào bán từ 2,7 tỷ đồng/căn. Sau các sự kiện ra mắt và công bố chính sách trong tháng 9–11/2026, thị trường tiếp tục ghi nhận hoạt động nhận booking ưu tiên, trong khi lịch mở bán chính thức được một số đơn vị phân phối dự kiến vào tháng 12/2026.**
 
 Nằm tại khu vực trung tâm Hải Châu, gần sông Hàn và cầu Rồng, M Riverside Danang đang thu hút sự quan tâm của người mua nhờ vị trí ba mặt tiền đường, thiết kế căn hộ đa chức năng và chính sách thanh toán được giới thiệu trong giai đoạn đầu.
 
@@ -101,6 +101,8 @@ Tuy nhiên, trước khi chuyển tiền booking hoặc đặt cọc, cần làm
 * Chính sách tín dụng, thời hạn hỗ trợ lãi suất và các nghĩa vụ sau thời gian ưu đãi.
 
 Với sản phẩm căn hộ thương mại dịch vụ, việc xác định đúng công năng, quyền sở hữu và điều kiện khai thác là yếu tố đặc biệt quan trọng khi đánh giá kế hoạch sử dụng lâu dài.
+
+Nếu cần lập kế hoạch vốn trước khi có bảng giá chính thức, sử dụng [công cụ tính khoản vay mua nhà](/cong-cu/tinh-lai-suat-vay-mua-nha/) và [so sánh bất động sản cùng ngân sách](/so-sanh-ngan-sach/#mua). Không coi khoản booking là xác nhận đủ điều kiện mở bán.
 
 ## Khi nào có bảng giá chính thức M Riverside Đà Nẵng?
 

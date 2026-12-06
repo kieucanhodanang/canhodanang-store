@@ -739,6 +739,8 @@ Khách hàng nên so sánh đồng thời tổng giá trị sản phẩm, diện
 
 Đặc biệt, với những sản phẩm có chức năng thương mại dịch vụ, cần làm rõ điều kiện khai thác, quyền sở hữu và các nghĩa vụ tài chính trước khi quyết định.
 
+Đọc thêm [M Riverside khi nào mở bán, giá khởi điểm bao nhiêu?](/tin-tuc/m-riverside-da-nang-khi-nao-mo-ban-gia-khoi-diem-bao-nhieu/) để phân biệt thông tin chào bán dự kiến và lịch mở bán đã xác nhận.
+
 ## Tìm hiểu M Riverside cùng Căn Hộ Đà Nẵng
 
 Căn Hộ Đà Nẵng hỗ trợ khách hàng tìm hiểu dự án M Riverside, so sánh các dòng căn hộ Studio, một phòng ngủ và hai phòng ngủ theo diện tích, tầng cao, hướng nhìn và tổng giá trị sản phẩm.

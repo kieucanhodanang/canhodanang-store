@@ -74,3 +74,5 @@ Cần phân biệt tiến độ xây dựng của từng tòa với tiến độ
 Với sự tham gia của KTG Group trong vai trò nhà thầu và TEXO trong vai trò tư vấn giám sát, hạng mục LAT 4,5 đã chính thức ghi nhận cột mốc khởi công trong tháng 11/2026.
 
 Những diễn biến tiếp theo tại công trường sẽ tiếp tục phản ánh quá trình hiện thực hóa quy hoạch của Capital Square 3, góp phần hình thành diện mạo đô thị mới tại khu vực phía Đông sông Hàn, Đà Nẵng.
+
+Người mua có thể tham khảo [so sánh các dòng căn hộ Capital Square 2PN, 3PN và Dual Key](/tin-tuc/so-sanh-can-ho-capital-square-2pn-3pn-dual-key/) và [chính sách vay vốn Capital Square](/tin-tuc/chinh-sach-vay-von-capital-square-newtown-diamond/) để lựa chọn theo công năng và ngân sách. Tiến độ của một hạng mục không đại diện cho lịch bàn giao của mọi tòa.

@@ -752,6 +752,8 @@ Khi lựa chọn căn hộ, khách hàng nên so sánh đồng thời các yếu
 
 Đối với khách hàng sử dụng vốn vay, nên tính toán khả năng trả nợ sau thời gian ưu đãi lãi suất, thay vì chỉ dựa trên khoản thanh toán ban đầu.
 
+Tham khảo [so sánh căn hộ 2PN, 3PN và Dual Key tại Capital Square](/tin-tuc/so-sanh-can-ho-capital-square-2pn-3pn-dual-key/) để đối chiếu các mã căn và tổng giá đang giới thiệu trên website.
+
 ## Pháp lý và quyền sở hữu căn hộ Capital Square
 
 Capital Square được giới thiệu với dòng sản phẩm căn hộ sở hữu lâu dài dành cho người Việt Nam đủ điều kiện theo quy định.

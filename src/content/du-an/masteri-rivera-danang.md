@@ -128,7 +128,7 @@ contentLayers:
           | 3PN | 79,4 m² | 6,65 tỷ | 83,75 triệu/m² |
           | Dual Key | 113,2 m² | 7,8 tỷ | 68,90 triệu/m² |
 
-          Đây là các tin chào tham khảo, không phải bảng giá chủ đầu tư hay mức giá giao dịch thành công. Diện tích, mã căn, thuế phí và tình trạng còn hàng cần được xác nhận trước giao dịch. [Nguồn khảo sát giá](https://batdongsan.com.vn/ban-can-ho-chung-cu-masteri-rivera-danang).
+          Đây là các tin chào tham khảo, không phải bảng giá chủ đầu tư hay mức giá giao dịch thành công. Diện tích, mã căn, thuế phí và tình trạng còn hàng cần được xác nhận trước giao dịch. Nguồn khảo sát giá (Batdongsan.com.vn).
       - heading: Tiềm năng khai thác cho thuê sau bàn giao
         text: Khu vực Hòa Cường có hệ thống tiện ích đô thị và khả năng kết nối đến nhiều nơi làm việc. Căn hộ được bàn giao có thể giúp người mua chủ động kế hoạch trang bị nội thất và tìm khách thuê. Một tin rao đầu tháng 12/2026 chào thuê căn 1PN+ chưa có nội thất rời ở mức 14 triệu đồng/tháng. Đây không phải hợp đồng thuê đã ký hay cam kết lợi nhuận.
       - heading: Pháp lý và hình thức sở hữu
@@ -150,7 +150,7 @@ contentLayers:
           - [Cập nhật bàn giao ngày 04/12/2026 – VnExpress](https://vnexpress.net/masterise-homes-ban-giao-can-ho-tai-da-nang-5151364.html)
           - [Thông tin tổng thầu CENTRAL](https://www.centralcons.vn/central-cap-nhat-tien-do-du-an-masteri-rivera-danang/)
           - [Thông tin dự án được bán cho người nước ngoài – VnExpress](https://vnexpress.net/them-du-an-chung-cu-o-da-nang-duoc-ban-cho-nguoi-nuoc-ngoai-5042668.html)
-          - [Tin rao bán](https://batdongsan.com.vn/ban-can-ho-chung-cu-masteri-rivera-danang) và [tin rao cho thuê](https://batdongsan.com.vn/cho-thue-can-ho-chung-cu-masteri-rivera-danang).
+          - Tin rao bán (Batdongsan.com.vn) và tin rao cho thuê (Batdongsan.com.vn).
 image: ""
 imageAlt: Masteri Rivera Danang – hai tòa căn hộ cao cấp tại phường Hòa Cường Đà Nẵng
 gallery: []

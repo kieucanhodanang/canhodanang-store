@@ -123,6 +123,8 @@ Khi các hạng mục được hoàn thiện và đưa vào vận hành, hệ si
 
 Khách hàng quan tâm đến dự án có thể tìm hiểu thêm vị trí, mặt bằng, các dòng căn hộ và danh sách sản phẩm đang phân phối tại **Căn Hộ Đà Nẵng**.
 
+Tham khảo [so sánh căn hộ 2PN, 3PN và Dual Key Capital Square](/tin-tuc/so-sanh-can-ho-capital-square-2pn-3pn-dual-key/) và [tiến độ khởi công LAT 4,5](/tin-tuc/capital-square-3-khoi-cong-hang-muc-lat-4-5-ngay-17-11-2026/) để lựa chọn theo công năng và giai đoạn xây dựng.
+
 **Hotline/Zalo: 0869 437 415**
 
 **Website: <https://canhodanang.store/du-an/capital-square/>**
