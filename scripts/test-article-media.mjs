@@ -133,3 +133,38 @@ console.log('Article media, optional FAQ and CMS default field tests passed.');
    assert.ok(check('bai-viet',{...data,body:'![ALT](blob:https://canhodanang.store/abc)'},'tin-thu').some(s=>s.includes('URL xem trước')));
  }
  console.log('Draft state fallback and temporary URL rejection tests passed.');
+
+
+// Gallery uses the real published file list, independently of Decap's preview URL.
+{
+  const nodes=new Map();
+  function element(){
+    return {value:'',textContent:'',hidden:true,children:[],style:{},setAttribute(k,v){this[k]=v;},getAttribute(k){return this[k];},removeAttribute(k){delete this[k];},focus(){},append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;}};
+  }
+  const doc={createElement:()=>element()};
+  const panel={querySelector(key){if(!nodes.has(key))nodes.set(key,{...element(),ownerDocument:doc});return nodes.get(key);}};
+  markdownCtx.window.fetch=async()=>({ok:true,json:async()=>[
+    {name:'tien-do-legend.jpg',path:'/uploads/tien-do-legend.jpg'},
+    {name:'bluehouse.webp',path:'/uploads/bluehouse.webp'},
+    {name:'bad.jpg',path:'https://canhodanang.store/237a9db4-9459-41f0-823d-ad1867c31437'}
+  ]});
+  const instance={...markdownControl,props:{field:{}},panel};
+  instance.getInitialState();
+  await instance.openGallery();
+  assert.equal(instance.galleryItems.length,2);
+  panel.querySelector('[data-cnd-gallery-search]').value='legend';
+  instance.renderGallery();
+  const list=panel.querySelector('[data-cnd-gallery-list]');
+  assert.equal(list.children.length,1);
+  list.children[0].onclick();
+  assert.equal(panel.querySelector('[data-cnd-url]').value,'/uploads/tien-do-legend.jpg');
+  assert.equal(panel.querySelector('[data-cnd-gallery]').hidden,true);
+  assert.equal(panel.querySelector('[data-cnd-alt]').value,'tien do legend');
+  instance.source={value:'Intro',focus(){},setRangeText(t,a,b){this.value=this.value.slice(0,a)+t+this.value.slice(b);},dispatchEvent(){}};
+  instance.frame={contentWindow:{Event:class{}}};
+  instance.insertOriginalValue='Intro';
+  instance.insertRange=[5,5];
+  instance.insertImage();
+  assert.match(instance.source.value,/!\[tien do legend\]\(\/uploads\/tien-do-legend\.jpg\)/);
+}
+console.log('Real-file gallery selection and insertion regression passed.');
