@@ -336,10 +336,12 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
           <div class="results-sortbar">
             <label for="results-sort">Sắp xếp theo</label>
             <select id="results-sort" aria-label="Sắp xếp kết quả tìm kiếm">
+              <option value="featured-newest" selected>Nổi bật / Mới nhất</option>
               <option value="newest">Tin mới nhất</option>
               <option value="price-asc">Giá thấp đến cao</option>
               <option value="price-desc">Giá cao đến thấp</option>
               <option value="area-desc">Diện tích lớn nhất</option>
+              <option value="area-asc">Diện tích nhỏ nhất</option>
             </select>
           </div>
           <div class="search-results-list" id="search-results-list" aria-live="polite"></div>
@@ -652,16 +654,17 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
           || a.title.localeCompare(b.title, 'vi');
         const sortMode = sortSelect.value;
         matched.sort((a, b) => {
+          if (sortMode === 'featured-newest') return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || newestFirst(a, b);
           if (sortMode === 'price-asc' || sortMode === 'price-desc') {
             const pa = priceForSort(a), pb = priceForSort(b);
             if (pa === null && pb !== null) return 1;
             if (pb === null && pa !== null) return -1;
             if (pa !== null && pb !== null && pa !== pb) return sortMode === 'price-asc' ? pa - pb : pb - pa;
           }
-          if (sortMode === 'area-desc') {
+          if (sortMode === 'area-desc' || sortMode === 'area-asc') {
             if (a.area === null && b.area !== null) return 1;
             if (b.area === null && a.area !== null) return -1;
-            if (a.area !== null && b.area !== null && a.area !== b.area) return b.area - a.area;
+            if (a.area !== null && b.area !== null && a.area !== b.area) return sortMode === 'area-asc' ? a.area - b.area : b.area - a.area;
           }
           return newestFirst(a, b);
         });
@@ -745,7 +748,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       form?.querySelectorAll('input[name="search-type"]').forEach(r=>r.addEventListener('change',()=>{
         setMode(r.value); if (!section.hidden) { render(); }
       }));
-      sortSelect?.addEventListener('change', () => render());
+      sortSelect?.addEventListener('change', () => { currentPage = 1; render(); });
       [filterKeyword,project,bedrooms,direction,ward,kind].forEach(el=>el?.addEventListener('input',()=>{render();}));
       term.addEventListener('change',()=>{setMode(mode);render();});
       [priceMin,priceMax].forEach(el=>el?.addEventListener('input',()=>{priceTouched=true;syncRanges();render();}));
