@@ -53,13 +53,13 @@ marketPrices:
     area: The Panoma – Sun Cosmo Residence Đà Nẵng
     min: "22"
     note: Tham khảo 5 căn hộ 1PN+ có diện tích từ 48,6–50,2 m² thuộc hai tòa Panoma
-      1 và Panoma 2 trong bảng giá thuê tháng 12/2026 của FIR HOUSE. Mức giá
-      chào dao động từ 22–25 triệu đồng/tháng, trung bình nhóm mẫu là 23,8 triệu
-      đồng/tháng. Căn hộ đang giới thiệu có giá chào thuê 20 triệu đồng/tháng,
-      thấp hơn khoảng 16% so với trung bình nhóm mẫu này. Dữ liệu mang tính tham
-      khảo, chưa xác minh độc lập từng căn và không đại diện cho giá giao dịch
-      thực tế. Giá thuê phụ thuộc vào tầng, tầm nhìn, diện tích, nội thất và
-      điều kiện hợp đồng.
+      1 và Panoma 2 trong bảng giá thuê tháng 12/2026. Mức giá chào dao động từ
+      22–25 triệu đồng/tháng, trung bình nhóm mẫu là 23,8 triệu đồng/tháng. Căn
+      hộ đang giới thiệu có giá chào thuê 20 triệu đồng/tháng, thấp hơn khoảng
+      16% so với trung bình nhóm mẫu này. Dữ liệu mang tính tham khảo, chưa xác
+      minh độc lập từng căn và không đại diện cho giá giao dịch thực tế. Giá
+      thuê phụ thuộc vào tầng, tầm nhìn, diện tích, nội thất và điều kiện hợp
+      đồng.
     sourceUrl: https://www.facebook.com/groups/2034571607302777
     kind: apartment
     source: Facebook Group
