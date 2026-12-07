@@ -1,6 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { withVideoCover } from './utils/coverVideo';
+import { withVideoCover, withListingVideoCover } from './utils/coverVideo';
 
 // Cấu hình tương ứng với public/admin/config.yml.
 // Các trường không bắt buộc có thể để trống trong Decap CMS.
@@ -116,7 +116,7 @@ const canHo = defineCollection({
     apartmentFloor: optionalText,
     balconyDirection: optionalText,
     interior: optionalText,
-  }).transform(withVideoCover),
+  }).transform(withListingVideoCover),
 });
 
 const duAn = defineCollection({
@@ -258,7 +258,7 @@ const thoCu = defineCollection({
     roadWidth: z.union([z.string(), z.number()]).transform(String).nullish(),
     interior: optionalText,
     bathrooms: optionalNumber,
-  }).transform(withVideoCover),
+  }).transform(withListingVideoCover),
 });
 
 const baiViet = defineCollection({

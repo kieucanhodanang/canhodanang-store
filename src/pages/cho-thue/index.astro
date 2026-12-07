@@ -73,6 +73,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
                     </a>
                     <div class="listing-body">
                       <h3><a href={href}>{d.title}</a></h3>
+                      {d.hasVideo && <span class="listing-video-label">Có Video</span>}
                       <strong class="price">{formatListingPrice(plain(d.price), d.transaction || 'cho-thue', d.priceValue)}</strong>
                       <ListingMeta {...d} kind={item.rentalType} area={d.area || d.areaValue} />
                       {((item.rentalType === "can-ho" && (d.project || d.manualProjectName)) || d.ward || d.oldWard || d.district) && <p class="address"><ListingLocation data={d} kind={item.rentalType} showProject /></p>}

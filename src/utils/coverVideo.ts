@@ -21,3 +21,26 @@ export function withVideoCover<T extends { contentVideoUrl?: string | null; imag
   if (video?.kind !== 'youtube') return { ...data, originalCoverImage: data.image, originalCoverAlt: data.imageAlt, image: data.image || '/images/property-placeholder.svg' };
   return { ...data, originalCoverImage: data.image, originalCoverAlt: data.imageAlt, image: video.thumbnail, imageAlt: data.imageAlt?.trim() || 'Video: ' + data.title, ogImage: video.thumbnail };
 }
+
+// Listing cards prefer a real gallery photo when a video exists. Keep the
+// YouTube thumbnail for video playback and social sharing, not card availability.
+type ListingCoverData = Parameters<typeof withVideoCover>[0] & {
+  gallery?: string[] | null;
+  galleryItems?: { image?: string | null; imageAlt?: string | null }[] | null;
+};
+export function withListingVideoCover<T extends ListingCoverData>(data: T) {
+  const cover = withVideoCover(data);
+  const hasVideo = Boolean(parseCoverVideo(data.contentVideoUrl));
+  const validPhoto = (src?: string | null): src is string =>
+    Boolean(src && (/^\/uploads\//i.test(src) || /^https:\/\//i.test(src)) && !/placeholder\.svg/i.test(src));
+  const first = (data.galleryItems ?? []).find(item => validPhoto(item.image));
+  const legacy = (data.gallery ?? []).find(validPhoto);
+  const photo = first?.image || legacy || (validPhoto(data.image) ? data.image : undefined);
+  const usePhoto = Boolean(photo && (hasVideo || !validPhoto(data.image)));
+  return {
+    ...cover,
+    hasVideo,
+    image: usePhoto ? photo! : cover.image,
+    imageAlt: usePhoto ? (first?.imageAlt?.trim() || data.title) : cover.imageAlt,
+  };
+}

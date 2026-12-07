@@ -55,7 +55,8 @@ const searchableListings = listingCollections.flatMap((entries, index) =>
         showOnHome: d.showOnHome !== false,
         apartmentType: 'apartmentType' in d ? d.apartmentType || '' : '',
         direction: d.direction || '',
-        image: typeof d.image === 'string' && d.image.startsWith('/') ? optimizedCardSrc(d.image) : '',
+        hasVideo: d.hasVideo,
+        image: typeof d.image === 'string' && (d.image.startsWith('/') || d.image.startsWith('https://')) && !d.image.includes('property-placeholder.svg') ? optimizedCardSrc(d.image) : '',
       };
     })
 );

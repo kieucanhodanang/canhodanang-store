@@ -856,3 +856,6 @@ footer a:hover {
 }
 .property-contact-cta:focus-visible{outline:3px solid #b88b41;outline-offset:3px}
 @media(max-width:640px){.property-intro .property-posted-date{font-size:12px}}
+
+/* A compact text label, independent of featured status. */
+.listing-video-label{display:inline-block;color:#166b52;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}
