@@ -78,6 +78,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "phuong",
+    "slug": "ngu-hanh-son",
+    "name": "Ngũ Hành Sơn",
+    "districts": [
+      "Ngũ Hành Sơn"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
     "slug": "son-tra",
     "name": "Sơn Trà",
     "districts": []
