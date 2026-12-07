@@ -831,3 +831,28 @@ footer a:hover {
 .article-body .md-color-purple a[href], .cms-body .md-color-purple a[href]{color:inherit}
 .article-body .md-color-gray, .cms-body .md-color-gray{color:#475569}
 .article-body .md-color-gray a[href], .cms-body .md-color-gray a[href]{color:inherit}
+
+/* Property detail only: readable posted date and subtle contact emphasis. */
+.property-intro .property-posted-date{
+  color:#526575;font-size:13px;font-weight:500;line-height:1.4;white-space:nowrap;
+}
+.property-contact-cta{
+  position:relative;isolation:isolate;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+  box-shadow:0 3px 9px rgba(16,43,71,.14);
+}
+.property-contact-cta::after{
+  content:"";position:absolute;inset:0;border:2px solid currentColor;border-radius:inherit;
+  pointer-events:none;opacity:0;
+}
+@media(prefers-reduced-motion:no-preference){
+  .property-contact-cta::after{animation:property-contact-glow 2.8s ease-out 3}
+  .contact-zalo.property-contact-cta::after,.consultant-zalo.property-contact-cta::after{animation-delay:.7s}
+  @keyframes property-contact-glow{
+    0%,18%{opacity:.65;transform:scale(1)}
+    65%,100%{opacity:0;transform:scale(1.045)}
+  }
+  .property-contact-cta:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(16,43,71,.20)}
+}
+.property-contact-cta:focus-visible{outline:3px solid #b88b41;outline-offset:3px}
+@media(max-width:640px){.property-intro .property-posted-date{font-size:12px}}

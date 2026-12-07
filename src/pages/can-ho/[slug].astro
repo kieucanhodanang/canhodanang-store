@@ -293,6 +293,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
       </nav>
 
       <div class="property-intro">
+        {data.date instanceof Date && Number.isFinite(data.date.getTime()) && <time class="property-posted-date" datetime={data.date.toISOString()}>Ngày đăng: {new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(data.date)}</time>}
         <span class:list={['status', { inactive: !isAvailable }]}>{statusLabel}</span>
       </div>
       <div class="property-layout">
@@ -311,8 +312,8 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
             <div class="consultant-body">
               <div class="consultant-avatar"><img src="/uploads/tu-van-vien-vest.jpg" alt="Chuyên viên tư vấn bất động sản Đà Nẵng" loading="lazy" /></div>
               <h2>Liên hệ tư vấn</h2><p>Hỗ trợ tìm căn hộ và xem nhà thực tế</p>
-              <a class="consultant-zalo" href="https://zalo.me/0869437415" target="_blank" rel="noopener noreferrer">Chat qua Zalo</a>
-              <a class="consultant-call" href="tel:0869437415">☎ 0869 437 415</a>
+              <a class="consultant-zalo property-contact-cta" href="https://zalo.me/0869437415" target="_blank" rel="noopener noreferrer">Chat qua Zalo</a>
+              <a class="consultant-call property-contact-cta" href="tel:0869437415">☎ 0869 437 415</a>
             </div>
           </section>
           {!isRent && <section class="sidebar-list"><h2>Dự án đang bán</h2>
@@ -420,13 +421,13 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
     @media(max-width:900px) { .region-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:600px) { .region-grid { grid-template-columns:1fr; } .region-toolbar{justify-content:flex-end}.region-count{display:none}.region-sort-label{gap:14px}.region-sort-label select{max-width:calc(100vw - 145px)} }
     .property-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}.property-primary{min-width:0}.property-sidebar{min-width:0;position:sticky;top:88px;display:grid;gap:16px}
-    .consultant-card,.sidebar-list{background:#fff;border:1px solid #e0e7ef;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px #102c4915}.consultant-heading{background:linear-gradient(125deg,#10365e,#185d8c);color:#fff;padding:17px 14px;text-align:center;display:grid;gap:5px;font-size:16px}.consultant-heading strong{font-size:20px;color:#f4c16b;line-height:1.35}.consultant-body{padding:20px 16px;text-align:center}.consultant-avatar{width:150px;height:150px;margin:0 auto 14px;border:2px solid #b88b41;border-radius:50%;overflow:hidden;background:#edf3f8}.consultant-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}.consultant-body h2{font-size:17px;margin:0 0 7px;color:#17334d}.consultant-body p{font-size:13px;color:#718092;margin:0 0 16px}.consultant-zalo,.consultant-call{display:block;padding:12px;border-radius:9px;font-weight:700;text-decoration:none;margin-top:9px}.consultant-zalo{border:1px solid #b9c9dc;color:#135c99}.consultant-call{background:#009d9f;color:#fff}.sidebar-list h2{margin:0;padding:15px;background:#eff5fa;color:#173d62;font-size:18px}.sidebar-list ul{list-style:none;padding:5px 14px;margin:0}.sidebar-list li{padding:12px 0;border-bottom:1px solid #e6edf2;display:flex;justify-content:space-between;align-items:center;gap:8px}.sidebar-list li:last-child{border:0}.sidebar-list li a{display:flex;flex-direction:column;gap:4px;color:#173d62;text-decoration:none;font-size:13px;font-weight:650}.sidebar-list li a:hover{color:#a87831}.sidebar-list small{font-size:12px;color:#6a7c8c;font-weight:500;white-space:nowrap}.sidebar-list .ward-label{font-size:13px;color:#173d62}.sidebar-list p{padding:0 14px;font-size:13px;color:#718092}
+    .consultant-card,.sidebar-list{background:#fff;border:1px solid #e0e7ef;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px #102c4915}.consultant-heading{background:linear-gradient(125deg,#10365e,#185d8c);color:#fff;padding:17px 14px;text-align:center;display:grid;gap:5px;font-size:16px}.consultant-heading strong{font-size:20px;color:#f4c16b;line-height:1.35}.consultant-body{padding:20px 16px;text-align:center}.consultant-avatar{width:150px;height:150px;margin:0 auto 14px;border:2px solid #b88b41;border-radius:50%;overflow:hidden;background:#edf3f8}.consultant-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}.consultant-body h2{font-size:17px;margin:0 0 7px;color:#17334d}.consultant-body p{font-size:13px;color:#718092;margin:0 0 16px}.consultant-zalo,.consultant-call{display:block;padding:12px;border-radius:9px;font-weight:700;text-decoration:none;margin-top:9px}.consultant-zalo{border:1px solid #125ba2;background:#125ba2;color:#fff}.consultant-call{background:#009d9f;color:#fff}.sidebar-list h2{margin:0;padding:15px;background:#eff5fa;color:#173d62;font-size:18px}.sidebar-list ul{list-style:none;padding:5px 14px;margin:0}.sidebar-list li{padding:12px 0;border-bottom:1px solid #e6edf2;display:flex;justify-content:space-between;align-items:center;gap:8px}.sidebar-list li:last-child{border:0}.sidebar-list li a{display:flex;flex-direction:column;gap:4px;color:#173d62;text-decoration:none;font-size:13px;font-weight:650}.sidebar-list li a:hover{color:#a87831}.sidebar-list small{font-size:12px;color:#6a7c8c;font-weight:500;white-space:nowrap}.sidebar-list .ward-label{font-size:13px;color:#173d62}.sidebar-list p{padding:0 14px;font-size:13px;color:#718092}
     @media(max-width:980px){.property-layout{grid-template-columns:minmax(0,1fr)}.property-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.consultant-card{grid-row:span 2}}@media(max-width:640px){.property-sidebar{grid-template-columns:1fr}.consultant-card{grid-row:auto}}
     .property-page { background:#f5f8fb; color:#19334d; padding:30px 0 65px; }
     .property-wrap { max-width:1160px; margin:0 auto; padding:0 20px; }
     .breadcrumbs { display:flex; flex-wrap:wrap; gap:9px; font-size:13px; color:#68798a; margin-bottom:20px; overflow-wrap:anywhere; }
     .breadcrumbs a, .back-link a { color:#1a5d8c; }
-    .property-intro { display:flex; justify-content:flex-end; align-items:center; margin-bottom:12px; }
+    .property-intro { display:flex; justify-content:flex-end; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
     .intro-text { min-width:0; }
     .transaction-label { color:#996e2d; font-weight:700; font-size:13px; text-transform:uppercase; }
     .property-address { color:#62788b; margin:7px 0 0; line-height:1.5; }
@@ -452,7 +453,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
     .back-link { margin-top:28px; }
     @media(max-width:767px) {
       .property-wrap { padding:0 14px; }
-      .property-intro { flex-direction:column; gap:10px; }
+      .property-intro { flex-direction:row; gap:8px; }
     }
   
   .listing-grid .listing-body h3,.property-grid .card-content h3,.region-grid .region-info h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;max-height:2.8em;overflow-wrap:anywhere}
