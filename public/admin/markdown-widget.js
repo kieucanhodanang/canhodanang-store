@@ -100,6 +100,7 @@
       if (!this.panel || !this.source) return;
       if (this.uploading) return;
       this.insertRange = [this.source.selectionStart, this.source.selectionEnd];
+      this.insertOriginalValue = this.source.value;
       this.panel.hidden = false;
       this.panel.querySelector('[data-cnd-alt]').value = this.source.value.slice(...this.insertRange).replace(/\n/g, ' ').slice(0, 250);
       this.panel.querySelector('[data-cnd-url]').value = '';
@@ -110,6 +111,7 @@
       this.panel.scrollIntoView({ block: 'nearest' });
     },
     async openLibrary() {
+      if (this.uploading || !this.panel) return;
       if (typeof this.props.onOpenMediaLibrary !== 'function') {
         this.panel.querySelector('[data-cnd-status]').textContent = 'Thư viện chưa khả dụng. Hãy dùng trình soạn thảo cũ hoặc nhập URL.';
         return;
@@ -151,6 +153,10 @@
       const size = this.panel.querySelector('[data-cnd-size]').value;
       const title = size === '50' || size === '75' ? ' "cnd-width-' + size + '"' : '';
       const text = '\n\n![' + alt + '](' + path + title + ')' + (caption ? '\n\n*' + caption + '*' : '') + '\n\n';
+      if (this.insertOriginalValue !== this.source.value) {
+        status.textContent = 'Nội dung đã thay đổi. Hãy hủy và chọn lại vị trí chèn ảnh.';
+        return;
+      }
       const start = Math.min(this.insertRange[0], this.source.value.length);
       const end = Math.min(this.insertRange[1], this.source.value.length);
       this.source.setRangeText(text, start, end, 'end');
