@@ -30,6 +30,9 @@
         this.lastMedia = selected;
         const value = typeof selected === 'string' ? selected : selected.get?.(0) || selected[0];
         this.clearPendingPreview();
+        this.pendingFile = null;
+        this.panel.querySelector('[data-cnd-file]').value = '';
+        this.panel.querySelector('[data-cnd-retry]').hidden = true;
         this.setImagePath(value);
         this.props.onRemoveInsertedMedia?.(this.mediaID);
       } else if (!selected) this.lastMedia = null;
@@ -49,10 +52,26 @@
       for (const url of this.assetURLs.values()) { if (url.startsWith('blob:')) window.URL.revokeObjectURL(url); }
       this.assetURLs.clear();
       this.clearPendingPreview();
+      this.pendingFile = null;
     },
     clearPendingPreview() {
       if (this.pendingPreview) window.URL.revokeObjectURL(this.pendingPreview);
       this.pendingPreview = '';
+    },
+    resolveAssetURL(path) {
+      if (this.assetURLs.has(path)) return this.assetURLs.get(path);
+      if (!this.props.getAsset || !path.startsWith('/uploads/')) return '';
+      // Some Decap versions index draft assets by repository path, not public URL.
+      let fallback = '';
+      for (const candidate of [path, 'public' + path]) {
+        try {
+          const asset = this.props.getAsset(candidate, this.props.field);
+          const url = String(asset?.url || asset || '');
+          if (/^blob:/i.test(url)) return url;
+          if (/^(?:https?:\/\/|\/uploads\/)/i.test(url) && !fallback) fallback = url;
+        } catch (_) {}
+      }
+      return fallback;
     },
     refreshImages() {
       const doc = this.frame?.contentDocument;
@@ -69,14 +88,7 @@
           image.style.margin = '0 auto';
         }
         if (!path.startsWith('/uploads/')) continue;
-        let url = this.assetURLs.get(path);
-        if (!url && this.props.getAsset) {
-          try {
-            const asset = this.props.getAsset(path, this.props.field);
-            const resolved = String(asset || '');
-            if (/^(?:blob:|https?:\/\/|\/uploads\/)/i.test(resolved)) url = resolved;
-          } catch (_) {}
-        }
+        const url = this.resolveAssetURL(path);
         if (url && image.getAttribute('src') !== url) image.setAttribute('src', url);
       }
       if (this.panel && !this.panel.hidden) this.updateImagePreview();
@@ -93,13 +105,7 @@
       if (!this.panel) return;
       const img = this.panel.querySelector('[data-cnd-preview]');
       const path = publicPath(this.panel.querySelector('[data-cnd-url]').value);
-      let src = this.assetURLs.get(path) || path || this.pendingPreview;
-      if (path.startsWith('/uploads/') && this.props.getAsset && !this.assetURLs.has(path)) {
-        try {
-          const asset = String(this.props.getAsset(path, this.props.field) || '');
-          if (/^(?:blob:|https?:\/\/|\/uploads\/)/i.test(asset)) src = asset;
-        } catch (_) {}
-      }
+      const src = this.resolveAssetURL(path) || path || this.pendingPreview;
       img.hidden = !src;
       if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
       if (!src) img.removeAttribute('src');
@@ -153,8 +159,10 @@
         return;
       }
       // File selected in the editor iframe is converted into the parent realm for Decap.
-      const upload = typeof window.File === 'function' && !(file instanceof window.File)
-        ? new window.File([file], file.name, { type: file.type, lastModified: file.lastModified }) : file;
+      let upload = file;
+      try {
+        if (typeof window.File === 'function' && !(file instanceof window.File)) upload = new window.File([file], file.name, { type: file.type, lastModified: file.lastModified });
+      } catch (_) { /* Native Decap can also process the original iframe File. */ }
       this.pendingFile = upload;
       try { this.pendingPreview = window.URL.createObjectURL(upload); } catch (_) {}
       this.updateImagePreview();
