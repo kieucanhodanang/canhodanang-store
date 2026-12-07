@@ -6,26 +6,50 @@
   const native = typeof CMS.getWidget === 'function' ? CMS.getWidget('markdown') : null;
   const fieldValue = props => String(props.value ?? '');
   const allowedImage = /\.(?:jpe?g|jfif|png|webp|gif|avif|svg|bmp|tiff?)(?:[?#].*)?$/i;
+  const read = (obj,key) => obj?.[key] ?? obj?.get?.(key);
   const publicPath = value => {
-    let s = String(value || '').trim();
+    let s = typeof value === 'string' ? value.trim() : '';
     if (/^(?:\/)?public\/uploads\//.test(s)) s = '/' + s.replace(/^\/?public\//, '');
     else if (/^uploads\//.test(s)) s = '/' + s;
     if (!/^\/uploads\/(?!\/)/.test(s) && !/^https?:\/\//i.test(s)) return '';
-    if (/[\u0000-\u0020<>"'\\]/.test(s) || s.split(/[/?#]/).includes('..')) return '';
-    try { const url = new URL(s, window.location.origin); if (url.username || url.password) return ''; } catch { return ''; }
-    return s.replace(/\(/g, '%28').replace(/\)/g, '%29');
+    if (/[\u0000-\u001f<>"'\\]/.test(s)) return '';
+    try {
+      const url = new URL(s, window.location.origin);
+      if (url.username || url.password || s.split(/[/?#]/).includes('..')) return '';
+      if (url.origin === window.location.origin) {
+        if (!/^\/uploads\/(?!\/)/.test(url.pathname) || !allowedImage.test(url.pathname)) return '';
+        return url.pathname.replace(/\(/g,'%28').replace(/\)/g,'%29');
+      }
+      return url.href.replace(/\(/g,'%28').replace(/\)/g,'%29');
+    } catch { return ''; }
   };
-  // Draft media action payload is the media object itself, with a File in
-  // payload.file. Published media action payload wraps the media object in file.
   const mediaResultPath = result => {
     if (!result || /FAIL(?:URE|ED)?/i.test(String(result.type || ''))) return '';
-    const read = (obj, key) => obj?.[key] ?? obj?.get?.(key);
     const payload = read(result, 'payload');
     for (const candidate of [payload, read(payload, 'file'), result]) {
       const path = publicPath(read(candidate, 'path'));
       if (path && allowedImage.test(path)) return path;
     }
     return '';
+  };
+  const draftMedia = props => {
+    try {
+      const entry = props.getEntry?.() || props.entry;
+      const files = read(entry,'mediaFiles');
+      return files?.toArray?.() || (Array.isArray(files) ? files : []);
+    } catch (_) { return []; }
+  };
+  const mediaKey = item => String(read(item,'id') || read(item,'path') || '');
+  const normalizeName = name => String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9.]+/g,'-');
+  const findNewDraftPath = (props,file,before) => {
+    const matches = draftMedia(props).filter(item => {
+      if (before.has(mediaKey(item))) return false;
+      const original = read(item,'file');
+      const path = publicPath(read(item,'path'));
+      if (!path || !allowedImage.test(path)) return false;
+      return original === file || (normalizeName(read(item,'name') || path.split('/').pop()) === normalizeName(file.name));
+    });
+    return matches.length === 1 ? publicPath(read(matches[0],'path')) : '';
   };
   const markdownText = s => String(s || '').replace(/[\r\n]+/g, ' ').replace(/[\\[\]<>*_~]/g, '\\$&').trim();
   const Control = createClass({
@@ -37,10 +61,11 @@
     },
     componentDidUpdate(previous) {
       if (previous.value !== this.props.value && this.api && this.api.getValue() !== fieldValue(this.props)) this.api.setValue(fieldValue(this.props));
-      const selected = this.props.mediaPaths?.get?.(this.mediaID);
+      const selected = this.props.mediaPaths?.get?.(this.mediaID) ?? this.props.mediaPaths?.[this.mediaID];
       if (selected && this.panel && selected !== this.lastMedia) {
         this.lastMedia = selected;
-        const value = typeof selected === 'string' ? selected : selected.get?.(0) || selected[0];
+        const first = typeof selected === 'string' ? selected : selected.get?.(0) || selected[0] || selected;
+        const value = typeof first === 'string' ? first : read(first,'path');
         this.clearPendingPreview();
         this.pendingFile = null;
         this.panel.querySelector('[data-cnd-file]').value = '';
@@ -150,7 +175,7 @@
       const doc = this.frame?.contentDocument;
       if (doc?.fullscreenElement) { try { await doc.exitFullscreen(); } catch (_) {} }
       if (!this.panel) return;
-      this.props.onOpenMediaLibrary({ controlID: this.mediaID, forImage: true, allowMultiple: false, value: '', field: this.props.field });
+      this.props.onOpenMediaLibrary({ controlID: this.mediaID, forImage: true, allowMultiple: false, value: [], field: this.props.field });
     },
     async uploadImage(file) {
       const panel = this.panel;
@@ -185,11 +210,12 @@
       this.uploading = true;
       input.disabled = insert.disabled = retry.disabled = true;
       status.textContent = 'Đang tải ' + upload.name + ' qua Decap CMS…';
+      const before = new Set(draftMedia(this.props).map(mediaKey));
       try {
         const result = await this.props.onPersistMedia(upload, { field: this.props.field });
         // Decap returns different Redux action shapes for draft and published media.
-        if (!result || /FAIL(?:URE|ED)?/i.test(String(result.type || ''))) throw new Error('Decap không xác nhận tải lên (có thể bị hủy hoặc lỗi kết nối).');
-        const path = mediaResultPath(result);
+        if (result && /FAIL(?:URE|ED)?/i.test(String(result.type || ''))) throw new Error('Decap báo tải ảnh thất bại.');
+        const path = mediaResultPath(result) || findNewDraftPath(this.props, upload, before);
         if (!path || !allowedImage.test(path)) throw new Error('Decap chưa trả về đường dẫn ảnh hợp lệ.');
         if (this.panel !== panel) return;
         const previousURL = this.assetURLs.get(path);
@@ -211,13 +237,14 @@
     insertImage() {
       if (!this.panel || !this.source || this.uploading) return;
       const status = this.panel.querySelector('[data-cnd-status]');
-      const path = publicPath(this.panel.querySelector('[data-cnd-url]').value);
+      const rawURL = this.panel.querySelector('[data-cnd-url]').value;
+      const path = publicPath(rawURL);
       const alt = markdownText(this.panel.querySelector('[data-cnd-alt]').value);
       if (!path) {
         if (this.pendingFile && !this.panel.querySelector('[data-cnd-retry]').hidden) {
           status.textContent = 'Ảnh chưa có đường dẫn lưu hợp lệ. Hãy dùng Thư viện ảnh / Tải lên để chọn ảnh đã tải, hoặc thử tải lại nếu ảnh chưa có trong thư viện.';
         } else {
-          status.textContent = 'Chưa có URL ảnh hợp lệ. Chọn ảnh từ thư viện hoặc tải ảnh lên trước.';
+          status.textContent = rawURL.trim() ? 'URL ảnh không hợp lệ. Ảnh trên website phải nằm trong /uploads/ và có tên tệp ảnh, không dùng mã UUID của ảnh xem trước.' : 'Chưa có URL ảnh hợp lệ. Chọn ảnh từ thư viện hoặc tải ảnh lên trước.';
         }
         this.panel.querySelector('[data-cnd-url]').focus();
         return;
@@ -255,7 +282,7 @@
         '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"><button type="button" data-cnd-library>Thư viện ảnh / Tải lên</button><label style="cursor:pointer">Tải ảnh từ máy tính <input type="file" accept="image/*" data-cnd-file></label></div>' +
         '<div data-cnd-file-name role="status" style="font-weight:600;overflow-wrap:anywhere;margin-bottom:6px"></div>' +
         '<div data-cnd-drop style="padding:10px;border:1px dashed #9aaab8;margin-bottom:8px;text-align:center">Kéo thả một ảnh vào đây</div>' +
-        '<label style="display:block">URL ảnh<input data-cnd-url type="text" placeholder="/uploads/ten-anh.webp hoặc https://..." style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
+        '<label style="display:block">URL ảnh (tự điền khi chọn ảnh)<input data-cnd-url type="text" placeholder="/uploads/ten-anh.webp hoặc https://..." style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
         '<label style="display:block">ALT mô tả ảnh (SEO)<input data-cnd-alt type="text" style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
         '<label style="display:block">Chú thích dưới ảnh (tùy chọn)<input data-cnd-caption type="text" style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
         '<label>Kích thước <select data-cnd-size><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option></select></label>' +

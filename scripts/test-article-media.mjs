@@ -106,3 +106,30 @@ console.log('Article media, optional FAQ and CMS default field tests passed.');
    }
  }
  console.log('Markdown media regression tests passed.');
+
+ // Regression: uploaded image may already be registered in the draft even when
+ // the Decap persist callback returns no action.
+ {
+   const nodes=new Map();
+   const panel={querySelector(key){
+     if(!nodes.has(key))nodes.set(key,{value:'',textContent:'',hidden:false,disabled:false,setAttribute(k,v){this[k]=v;},getAttribute(k){return this[k];},removeAttribute(k){delete this[k];},focus(){}});
+     return nodes.get(key);
+   }};
+   let draftFiles=[];
+   const instance={...markdownControl,props:{field:{},getEntry:()=>({get:key=>key==='mediaFiles'?{toArray:()=>draftFiles}:undefined}),onPersistMedia:async file=>{draftFiles=[{id:'new-media',name:file.name,path:'public/uploads/'+file.name,file}];}},panel};
+   instance.getInitialState();
+   await instance.uploadImage(testFile);
+   assert.equal(panel.querySelector('[data-cnd-url]').value,'/uploads/tien-do.webp');
+   instance.setImagePath('https://canhodanang.store/237a9db4-9459-41f0-823d-ad1867c31437');
+   assert.equal(panel.querySelector('[data-cnd-url]').value,'');
+   instance.setImagePath('https://canhodanang.store/uploads/tien-do.webp');
+   assert.equal(panel.querySelector('[data-cnd-url]').value,'/uploads/tien-do.webp');
+   instance.setImagePath('public/uploads/anh tien do.jpg');
+   assert.equal(panel.querySelector('[data-cnd-url]').value,'/uploads/anh%20tien%20do.jpg');
+ }
+ const brokenBody='![ALT](https://canhodanang.store/237a9db4-9459-41f0-823d-ad1867c31437)';
+ for(const check of [publicationProblems,browserProblems]){
+   assert.ok(check('bai-viet',{...data,body:brokenBody},'tin-thu').some(s=>s.includes('URL xem trước')));
+   assert.ok(check('bai-viet',{...data,body:'![ALT](blob:https://canhodanang.store/abc)'},'tin-thu').some(s=>s.includes('URL xem trước')));
+ }
+ console.log('Draft state fallback and temporary URL rejection tests passed.');

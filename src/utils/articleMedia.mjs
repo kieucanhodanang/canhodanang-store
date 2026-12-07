@@ -66,6 +66,9 @@ function publicationProblems(collection,data,slug){
   const problems=required.filter(k=>!present(k)).map(k=>labels[k]);
   // FAQ is optional. If a question was added, it must have both fields.
   if(data.faq!=null&&(!Array.isArray(data.faq)||data.faq.some(x=>!x||typeof x.question!=='string'||!x.question.trim()||typeof x.answer!=='string'||!x.answer.trim())))problems.push(labels.faq+' (đã thêm câu hỏi thì cần đủ câu hỏi và câu trả lời; nếu không dùng, xóa dòng trống)');
+  // Reject copied browser blob IDs disguised as same-site image URLs.
+  const invalidPreview = /!\[[^\]\n]*\]\(\s*<?(?:blob:|(?:https?:\/\/(?:www\.)?canhodanang\.store)?\/(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?=[>)\s?#]|$))/i;
+  if(invalidPreview.test(String(data.body||'')))problems.push('Ảnh trong nội dung dùng URL xem trước tạm thời. Chọn lại ảnh từ thư viện để lấy đường dẫn /uploads/ hợp lệ.');
   if(collection==='bai-viet'&&!articleCover(data,data.body).hasMedia)problems.push('Ảnh đại diện hoặc ít nhất một ảnh trong nội dung (hoặc video YouTube hợp lệ)');
   const actual=String(slug||'').trim();
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(actual))problems.push('Đường dẫn URL (slug) chưa hợp lệ');

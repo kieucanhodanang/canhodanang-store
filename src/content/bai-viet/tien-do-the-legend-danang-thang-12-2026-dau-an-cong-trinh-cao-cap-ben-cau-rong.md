@@ -88,7 +88,7 @@ Thông tin tầng 14 hiện được ghi nhận từ nguồn cập nhật của 
 
 Theo thông tin được dự án công bố, The Legend Danang sử dụng hệ thống cốp pha nhôm trong quá trình thi công kết cấu phần thân, với chu kỳ thi công được tối ưu khoảng 7 ngày mỗi tầng trong giai đoạn được báo cáo.
 
-![Tiến độ tháng 12 của The Legend Danang với công nghệ thi công mới](https://canhodanang.store/237a9db4-9459-41f0-823d-ad1867c31437)
+![Toàn cảnh công trường The Legend Danang bên cầu Rồng và sông Hàn](/uploads/tien-do-thang-12-cua-the-legend-city-danang.jpg)
 
 Giải pháp này hỗ trợ nâng cao tính đồng nhất của kết cấu, độ chính xác khi thi công và chất lượng bề mặt bê tông.
 
