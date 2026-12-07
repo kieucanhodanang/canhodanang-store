@@ -20,6 +20,7 @@
     getInitialState() {
       this.mediaID = 'cnd-markdown-' + (window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2));
       this.assetURLs = new Map();
+      this.pendingPreview = '';
       return { ready: false, legacy: false, failed: false };
     },
     componentDidUpdate(previous) {
@@ -27,9 +28,10 @@
       const selected = this.props.mediaPaths?.get?.(this.mediaID);
       if (selected && this.panel && selected !== this.lastMedia) {
         this.lastMedia = selected;
-        this.props.onRemoveInsertedMedia?.(this.mediaID);
         const value = typeof selected === 'string' ? selected : selected.get?.(0) || selected[0];
+        this.clearPendingPreview();
         this.setImagePath(value);
+        this.props.onRemoveInsertedMedia?.(this.mediaID);
       } else if (!selected) this.lastMedia = null;
       if (previous.getAsset !== this.props.getAsset) this.refreshImages();
     },
@@ -46,6 +48,11 @@
       this.source = this.onInput = this.observer = this.previewObserver = this.api = this.panel = null;
       for (const url of this.assetURLs.values()) { if (url.startsWith('blob:')) window.URL.revokeObjectURL(url); }
       this.assetURLs.clear();
+      this.clearPendingPreview();
+    },
+    clearPendingPreview() {
+      if (this.pendingPreview) window.URL.revokeObjectURL(this.pendingPreview);
+      this.pendingPreview = '';
     },
     refreshImages() {
       const doc = this.frame?.contentDocument;
@@ -78,14 +85,15 @@
       if (!this.panel) return;
       const path = publicPath(value);
       this.panel.querySelector('[data-cnd-url]').value = path;
-      this.panel.querySelector('[data-cnd-status]').textContent = path ? 'Đã chọn ảnh. Nhập ALT và bấm Chèn ảnh.' : 'Đường dẫn ảnh không hợp lệ.';
+      this.panel.querySelector('[data-cnd-file-name]').textContent = path ? 'Ảnh đã chọn: ' + path.split('/').pop() : '';
+      this.panel.querySelector('[data-cnd-status]').textContent = path ? 'Đã nhận đường dẫn ảnh. Nhập ALT và bấm Chèn ảnh.' : 'Đường dẫn ảnh không hợp lệ.';
       this.updateImagePreview();
     },
     updateImagePreview() {
       if (!this.panel) return;
       const img = this.panel.querySelector('[data-cnd-preview]');
       const path = publicPath(this.panel.querySelector('[data-cnd-url]').value);
-      let src = this.assetURLs.get(path) || path;
+      let src = this.assetURLs.get(path) || path || this.pendingPreview;
       if (path.startsWith('/uploads/') && this.props.getAsset && !this.assetURLs.has(path)) {
         try {
           const asset = String(this.props.getAsset(path, this.props.field) || '');
@@ -103,6 +111,11 @@
       this.insertOriginalValue = this.source.value;
       this.panel.hidden = false;
       this.panel.querySelector('[data-cnd-alt]').value = this.source.value.slice(...this.insertRange).replace(/\n/g, ' ').slice(0, 250);
+      this.clearPendingPreview();
+      this.panel.querySelector('[data-cnd-file]').value = '';
+      this.panel.querySelector('[data-cnd-file-name]').textContent = '';
+      this.panel.querySelector('[data-cnd-retry]').hidden = true;
+      this.pendingFile = null;
       this.panel.querySelector('[data-cnd-url]').value = '';
       this.panel.querySelector('[data-cnd-caption]').value = '';
       this.panel.querySelector('[data-cnd-size]').value = '100';
@@ -125,30 +138,65 @@
       const panel = this.panel;
       if (!panel || this.uploading) return;
       const status = panel.querySelector('[data-cnd-status]');
-      if (!file || !allowedImage.test(file.name) || (file.type && !file.type.startsWith('image/'))) { status.textContent = 'Chỉ chọn tệp hình ảnh hợp lệ.'; return; }
-      if (typeof this.props.onPersistMedia !== 'function') { status.textContent = 'Hãy tải ảnh bằng nút Thư viện ảnh.'; return; }
+      const name = panel.querySelector('[data-cnd-file-name]');
+      const retry = panel.querySelector('[data-cnd-retry]');
+      const input = panel.querySelector('[data-cnd-file]');
+      const insert = panel.querySelector('[data-cnd-insert]');
+      this.clearPendingPreview();
+      this.pendingFile = null;
+      panel.querySelector('[data-cnd-url]').value = '';
+      retry.hidden = true;
+      name.textContent = file ? 'Tệp đã chọn: ' + file.name : '';
+      if (!file || !allowedImage.test(file.name) || (file.type && !file.type.startsWith('image/')) || !file.size) {
+        status.textContent = 'Tệp không hợp lệ hoặc rỗng. Hãy chọn ảnh JPG, PNG, WebP hoặc định dạng ảnh được hỗ trợ.';
+        this.updateImagePreview();
+        return;
+      }
+      // File selected in the editor iframe is converted into the parent realm for Decap.
+      const upload = typeof window.File === 'function' && !(file instanceof window.File)
+        ? new window.File([file], file.name, { type: file.type, lastModified: file.lastModified }) : file;
+      this.pendingFile = upload;
+      try { this.pendingPreview = window.URL.createObjectURL(upload); } catch (_) {}
+      this.updateImagePreview();
+      if (typeof this.props.onPersistMedia !== 'function') {
+        status.textContent = 'Đã chọn tệp, nhưng Decap không cung cấp API tải trực tiếp. Hãy mở Thư viện ảnh / Tải lên.';
+        return;
+      }
       this.uploading = true;
-      status.textContent = 'Đang tải ảnh qua Decap CMS…';
+      input.disabled = insert.disabled = retry.disabled = true;
+      status.textContent = 'Đang tải ' + upload.name + ' qua Decap CMS…';
       try {
-        const result = await this.props.onPersistMedia(file, { field: this.props.field });
-        const saved = result?.payload?.file || result?.payload;
-        const path = publicPath(saved?.path || saved?.get?.('path'));
-        if (!path || !allowedImage.test(path)) throw new Error('Decap chưa xác nhận đường dẫn ảnh.');
+        const result = await this.props.onPersistMedia(upload, { field: this.props.field });
+        // Decap returns different Redux action shapes for draft and published media.
+        if (!result || /FAIL(?:URE|ED)?/i.test(String(result.type || ''))) throw new Error('Decap không xác nhận tải lên (có thể bị hủy hoặc lỗi kết nối).');
+        const payload = result.payload;
+        const saved = payload?.file || payload?.get?.('file') || payload;
+        const rawPath = saved?.path || saved?.get?.('path') || result.path;
+        const path = publicPath(rawPath);
+        if (!path || !allowedImage.test(path)) throw new Error('Decap chưa trả về đường dẫn ảnh hợp lệ.');
         if (this.panel !== panel) return;
         const previousURL = this.assetURLs.get(path);
         if (previousURL?.startsWith('blob:')) window.URL.revokeObjectURL(previousURL);
-        this.assetURLs.set(path, window.URL.createObjectURL(file));
+        if (this.pendingPreview) this.assetURLs.set(path, this.pendingPreview);
+        this.pendingPreview = '';
+        this.pendingFile = null;
         this.setImagePath(path);
-      } catch (_) {
-        if (this.panel === panel) status.textContent = 'Chưa xác nhận tải ảnh thành công. Mở Thư viện ảnh để kiểm tra và chọn ảnh.';
-      } finally { this.uploading = false; }
+      } catch (error) {
+        if (this.panel === panel) {
+          status.textContent = 'Tệp đã chọn nhưng chưa xác nhận lưu ảnh: ' + (error?.message || 'Lỗi tải ảnh') + ' Hãy kiểm tra Thư viện ảnh trước khi thử lại.';
+          retry.hidden = false;
+        }
+      } finally {
+        this.uploading = false;
+        if (this.panel === panel) input.disabled = insert.disabled = retry.disabled = false;
+      }
     },
     insertImage() {
       if (!this.panel || !this.source || this.uploading) return;
       const status = this.panel.querySelector('[data-cnd-status]');
       const path = publicPath(this.panel.querySelector('[data-cnd-url]').value);
       const alt = markdownText(this.panel.querySelector('[data-cnd-alt]').value);
-      if (!path || !alt) { status.textContent = 'Nhập URL hợp lệ và ALT mô tả ảnh.'; return; }
+      if (!path || !alt) { status.textContent = 'Cần ảnh đã tải thành công hoặc URL hợp lệ, cùng ALT mô tả ảnh.'; return; }
       const caption = markdownText(this.panel.querySelector('[data-cnd-caption]').value);
       const size = this.panel.querySelector('[data-cnd-size]').value;
       const title = size === '50' || size === '75' ? ' "cnd-width-' + size + '"' : '';
@@ -160,6 +208,8 @@
       const start = Math.min(this.insertRange[0], this.source.value.length);
       const end = Math.min(this.insertRange[1], this.source.value.length);
       this.source.setRangeText(text, start, end, 'end');
+      this.clearPendingPreview();
+      this.pendingFile = null;
       this.panel.hidden = true;
       this.source.focus();
       this.source.dispatchEvent(new this.frame.contentWindow.Event('input', { bubbles: true }));
@@ -173,6 +223,7 @@
       panel.style.cssText = 'padding:12px 16px;border-bottom:1px solid #dce4ea;background:#f8fafc;';
       panel.innerHTML = '<div style="font-weight:700;margin-bottom:8px">Chèn hình ảnh</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"><button type="button" data-cnd-library>Thư viện ảnh / Tải lên</button><label style="cursor:pointer">Tải ảnh từ máy tính <input type="file" accept="image/*" data-cnd-file></label></div>' +
+        '<div data-cnd-file-name role="status" style="font-weight:600;overflow-wrap:anywhere;margin-bottom:6px"></div>' +
         '<div data-cnd-drop style="padding:10px;border:1px dashed #9aaab8;margin-bottom:8px;text-align:center">Kéo thả một ảnh vào đây</div>' +
         '<label style="display:block">URL ảnh<input data-cnd-url type="text" placeholder="/uploads/ten-anh.webp hoặc https://..." style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
         '<label style="display:block">ALT mô tả ảnh (SEO)<input data-cnd-alt type="text" style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
@@ -180,16 +231,17 @@
         '<label>Kích thước <select data-cnd-size><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option></select></label>' +
         '<div><img data-cnd-preview hidden alt="Xem trước ảnh" style="max-width:100%;max-height:180px;object-fit:contain;margin:8px 0"></div>' +
         '<div data-cnd-status role="status" style="color:#475569;margin:6px 0"></div>' +
-        '<div style="display:flex;gap:8px"><button type="button" data-cnd-insert>Chèn ảnh</button><button type="button" data-cnd-cancel>Hủy</button></div>';
+        '<div style="display:flex;gap:8px"><button type="button" data-cnd-retry hidden>Thử tải lại</button><button type="button" data-cnd-insert>Chèn ảnh</button><button type="button" data-cnd-cancel>Hủy</button></div>';
       toolbar.after(panel);
       this.panel = panel;
       panel.querySelectorAll('button').forEach(b => b.style.cssText = 'padding:7px 12px;border:1px solid #b8c7d2;border-radius:4px;background:white;cursor:pointer;');
       imageButton.onclick = () => this.openImagePanel();
       panel.querySelector('[data-cnd-library]').onclick = () => this.openLibrary();
-      panel.querySelector('[data-cnd-url]').oninput = () => this.updateImagePreview();
+      panel.querySelector('[data-cnd-url]').oninput = () => { this.clearPendingPreview(); this.pendingFile = null; panel.querySelector('[data-cnd-retry]').hidden = true; this.updateImagePreview(); };
       panel.querySelector('[data-cnd-insert]').onclick = () => this.insertImage();
-      panel.querySelector('[data-cnd-cancel]').onclick = () => { if (!this.uploading) panel.hidden = true; };
-      panel.querySelector('[data-cnd-file]').onchange = e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) this.uploadImage(file); };
+      panel.querySelector('[data-cnd-cancel]').onclick = () => { if (!this.uploading) { this.clearPendingPreview(); this.pendingFile = null; panel.hidden = true; } };
+      panel.querySelector('[data-cnd-retry]').onclick = () => { if (this.pendingFile) this.uploadImage(this.pendingFile); };
+      panel.querySelector('[data-cnd-file]').onchange = e => { const file = e.target.files?.[0]; if (file) this.uploadImage(file); };
       const handleDrop = e => {
         if (!e.dataTransfer?.files?.length) return;
         e.preventDefault();
