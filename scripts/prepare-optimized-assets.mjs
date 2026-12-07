@@ -88,3 +88,13 @@ const queue=[...entries];const workers=Array.from({length:3},async()=>{while(que
 await Promise.all(workers);
 await writeFile(manifestPath,JSON.stringify(manifest,null,2)+'\n');
 console.log('Optimized CMS images:',Object.keys(manifest).length,'/',entries.size);
+
+
+// Public image catalog for the CMS. Use real repository filenames, never preview blob URLs.
+const gallery = (await readdir(uploadRoot,{withFileTypes:true}))
+  .filter(file=>file.isFile() && /\.(?:jpe?g|jfif|png|webp|gif|avif|svg|bmp|tiff?)$/i.test(file.name))
+  .map(file=>({name:file.name,path:'/uploads/'+encodeURIComponent(file.name)}))
+  .sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+await mkdir(join(root,'public','admin'),{recursive:true});
+await writeFile(join(root,'public','admin','media-catalog.json'),JSON.stringify(gallery)+'\n');
+console.log('CMS image catalog:',gallery.length);

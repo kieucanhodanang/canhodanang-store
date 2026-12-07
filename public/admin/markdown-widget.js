@@ -160,11 +160,77 @@
       this.panel.querySelector('[data-cnd-retry]').hidden = true;
       this.pendingFile = null;
       this.panel.querySelector('[data-cnd-url]').value = '';
+      this.panel.querySelector('[data-cnd-gallery]').hidden = true;
+      this.panel.querySelector('[data-cnd-gallery-search]').value = '';
       this.panel.querySelector('[data-cnd-caption]').value = '';
       this.panel.querySelector('[data-cnd-size]').value = '100';
       this.panel.querySelector('[data-cnd-status]').textContent = '';
       this.updateImagePreview();
       this.panel.scrollIntoView({ block: 'nearest' });
+    },
+    async openGallery() {
+      const panel = this.panel;
+      if (!panel || this.uploading) return;
+      const gallery = panel.querySelector('[data-cnd-gallery]');
+      gallery.hidden = false;
+      const status = panel.querySelector('[data-cnd-gallery-status]');
+      status.textContent = 'Đang lấy danh sách tệp ảnh…';
+      try {
+        const response = await window.fetch('/admin/media-catalog.json', {cache:'no-store'});
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const published = await response.json();
+        if (!Array.isArray(published)) throw new Error('Danh sách ảnh không hợp lệ');
+        if (this.panel !== panel) return;
+        const map = new Map();
+        for (const item of [...published,...draftMedia(this.props).map(item=>({name:read(item,'name'),path:read(item,'path')}))]) {
+          const path = publicPath(item.path);
+          if (!path || !path.startsWith('/uploads/')) continue;
+          map.set(path,{path,name:String(item.name || decodeURIComponent(path.split('/').pop()))});
+        }
+        this.galleryItems = Array.from(map.values()).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+        this.galleryLimit = 24;
+        this.renderGallery();
+      } catch(error) {
+        if (this.panel === panel) status.textContent = 'Không tải được danh sách ảnh: ' + (error.message || 'Lỗi kết nối') + '. Bấm chọn ảnh có sẵn để thử lại.';
+      }
+    },
+    renderGallery() {
+      const panel = this.panel;
+      if (!panel) return;
+      const list = panel.querySelector('[data-cnd-gallery-list]');
+      const status = panel.querySelector('[data-cnd-gallery-status]');
+      const query = normalizeName(panel.querySelector('[data-cnd-gallery-search]').value);
+      const filtered = (this.galleryItems || []).filter(item=>normalizeName(item.name).includes(query));
+      list.replaceChildren();
+      const doc = list.ownerDocument;
+      for (const item of filtered.slice(0,this.galleryLimit || 24)) {
+        const button = doc.createElement('button');
+        button.type = 'button';
+        button.style.cssText = 'text-align:left;border:1px solid #b8c7d2;border-radius:4px;padding:6px;background:white;min-width:0;cursor:pointer;';
+        const img = doc.createElement('img');
+        img.src = this.resolveAssetURL(item.path) || item.path;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.style.cssText = 'width:100%;height:90px;object-fit:contain;background:#edf2f7;display:block;';
+        const name = doc.createElement('span');
+        name.textContent = item.name;
+        name.style.cssText = 'display:block;font-size:12px;overflow-wrap:anywhere;margin-top:5px;';
+        button.append(img,name);
+        button.onclick = () => {
+          this.clearPendingPreview();
+          this.pendingFile = null;
+          panel.querySelector('[data-cnd-retry]').hidden = true;
+          this.setImagePath(item.path);
+          if (!panel.querySelector('[data-cnd-alt]').value.trim()) {
+            panel.querySelector('[data-cnd-alt]').value = item.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+          }
+          panel.querySelector('[data-cnd-gallery]').hidden = true;
+          panel.querySelector('[data-cnd-alt]').focus();
+        };
+        list.append(button);
+      }
+      status.textContent = filtered.length ? 'Hiển thị ' + Math.min(filtered.length,this.galleryLimit || 24) + '/' + filtered.length + ' ảnh. Bấm ảnh để chọn.' : 'Không tìm thấy ảnh phù hợp.';
+      panel.querySelector('[data-cnd-gallery-more]').hidden = filtered.length <= (this.galleryLimit || 24);
     },
     async openLibrary() {
       if (this.uploading || !this.panel) return;
@@ -279,10 +345,11 @@
       panel.hidden = true;
       panel.style.cssText = 'padding:12px 16px;border-bottom:1px solid #dce4ea;background:#f8fafc;';
       panel.innerHTML = '<div style="font-weight:700;margin-bottom:8px">Chèn hình ảnh</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"><button type="button" data-cnd-library>Thư viện ảnh / Tải lên</button><label style="cursor:pointer">Tải ảnh từ máy tính <input type="file" accept="image/*" data-cnd-file></label></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"><button type="button" data-cnd-gallery-open>Chọn ảnh có sẵn</button><button type="button" data-cnd-library>Thư viện Decap / Tải lên</button><label style="cursor:pointer">Tải ảnh từ máy tính <input type="file" accept="image/*" data-cnd-file></label></div>' +
         '<div data-cnd-file-name role="status" style="font-weight:600;overflow-wrap:anywhere;margin-bottom:6px"></div>' +
+        '<div data-cnd-gallery hidden style="margin:8px 0;padding:10px;border:1px solid #cbd5e1;border-radius:5px;background:white"><label>Tìm ảnh theo tên<input type="search" data-cnd-gallery-search placeholder="Ví dụ: legend, newtown, bluehouse" style="display:block;width:100%;margin:4px 0;padding:7px"></label><div data-cnd-gallery-status role="status" style="margin:6px 0"></div><div data-cnd-gallery-list style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;max-height:420px;overflow:auto"></div><button type="button" data-cnd-gallery-more hidden>Xem thêm ảnh</button></div>' +
         '<div data-cnd-drop style="padding:10px;border:1px dashed #9aaab8;margin-bottom:8px;text-align:center">Kéo thả một ảnh vào đây</div>' +
-        '<label style="display:block">URL ảnh (tự điền khi chọn ảnh)<input data-cnd-url type="text" placeholder="/uploads/ten-anh.webp hoặc https://..." style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
+        '<label style="display:block">URL ảnh (tự điền; chỉ nhập nếu dùng ảnh ngoài)<input data-cnd-url type="text" placeholder="/uploads/ten-anh.webp hoặc https://..." style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
         '<label style="display:block">ALT mô tả ảnh (SEO)<input data-cnd-alt type="text" style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
         '<label style="display:block">Chú thích dưới ảnh (tùy chọn)<input data-cnd-caption type="text" style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
         '<label>Kích thước <select data-cnd-size><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option></select></label>' +
@@ -294,6 +361,9 @@
       panel.querySelectorAll('button').forEach(b => b.style.cssText = 'padding:7px 12px;border:1px solid #b8c7d2;border-radius:4px;background:white;cursor:pointer;');
       imageButton.onclick = () => this.openImagePanel();
       panel.querySelector('[data-cnd-library]').onclick = () => this.openLibrary();
+      panel.querySelector('[data-cnd-gallery-open]').onclick = () => this.openGallery();
+      panel.querySelector('[data-cnd-gallery-search]').oninput = () => { this.galleryLimit = 24; this.renderGallery(); };
+      panel.querySelector('[data-cnd-gallery-more]').onclick = () => { this.galleryLimit += 24; this.renderGallery(); };
       panel.querySelector('[data-cnd-url]').oninput = () => { this.clearPendingPreview(); this.pendingFile = null; panel.querySelector('[data-cnd-retry]').hidden = true; this.updateImagePreview(); };
       panel.querySelector('[data-cnd-insert]').onclick = () => this.insertImage();
       panel.querySelector('[data-cnd-cancel]').onclick = () => { if (!this.uploading) { this.clearPendingPreview(); this.pendingFile = null; panel.hidden = true; } };
