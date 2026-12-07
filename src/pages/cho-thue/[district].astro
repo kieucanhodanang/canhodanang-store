@@ -3,6 +3,7 @@ import ListingHighlightLabels from '../../components/ListingHighlightLabels.astr
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
+import { categorySeoImage } from '../../utils/seoImage';
 import { collectionSchema } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
@@ -51,7 +52,7 @@ const formatCardArea = (value: unknown, fallback?: number | null) => {
 const description = `Cho thuê căn hộ, nhà đất tại ${area.name}, Đà Nẵng. Tìm bất động sản cho thuê theo giá, diện tích và vị trí. Liên hệ 0869 437 415.`;
 const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:"/cho-thue/"},{name:area.name,href:Astro.url.pathname}], properties.map(item => ({name:item.data.title,href:listingUrl(item.rentalType,item.id,item.data.transaction)})));
 ---
-<Base schemaPage={collection.page} schemaNodes={collection.nodes} title={`Cho Thuê Căn Hộ, Nhà Đất ${area.name}, Đà Nẵng`} description={description}>
+<Base {...categorySeoImage('rentals', properties.slice(0,12), `Nhà và căn hộ cho thuê tại ${area.name}, Đà Nẵng`, undefined, false)} schemaPage={collection.page} schemaNodes={collection.nodes} title={`Cho Thuê Căn Hộ, Nhà Đất ${area.name}, Đà Nẵng`} description={description}>
   <main class="listing-page">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/cho-thue/">Cho thuê</a><span aria-hidden="true">/</span><span aria-current="page">{area.name}</span></nav>

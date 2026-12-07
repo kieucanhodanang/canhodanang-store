@@ -123,7 +123,7 @@ for(const file of html){
  const twitter=metas.find(x=>x.name==='twitter:image')?.content;
  if(og&&twitter&&og!==twitter)schemaIssues.push(rel+': social preview URLs differ');
 }
-const sitemapFiles=files.filter(p=>/\/sitemap[^/]*\.xml$/.test(p));
+const sitemapFiles=files.filter(p=>/\/sitemap[^/]*\.xml$/.test(p)&&!p.endsWith('/sitemap-images.xml'));
 const sitemapUrls=new Set();
 for(const file of sitemapFiles){const xml=await read(file);if(!/<urlset\b/.test(xml))continue;for(const m of xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)){const url=decode(m[1].trim());if(sitemapUrls.has(url))warnings.push('Duplicate sitemap URL '+url);sitemapUrls.add(url);const page=pages.get(url);if(!page)warnings.push('Sitemap target not found '+url);else if(page.noindex||page.excluded)warnings.push('Sitemap includes excluded page '+url);}}
 if(!sitemapUrls.size)errors.push('No sitemap page URLs found');

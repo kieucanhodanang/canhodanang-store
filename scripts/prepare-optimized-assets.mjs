@@ -30,16 +30,16 @@ for (const group of ['du-an', 'can-ho', 'nha-dat-tho-cu', 'bai-viet']) {
     const body = await readFile(join(folder, file.name), 'utf8');
     const meta = body.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
     if (!meta) continue;
-    if (group === 'bai-viet') {
-      const doc = parseDocument(meta[1]);
-      if (!doc.errors.length) {
-        const data = doc.toJS() || {};
+    const doc = parseDocument(meta[1]);
+    if (!doc.errors.length) {
+      const data = doc.toJS() || {};
+      collect(data.ogImage);
+      if (group === 'bai-viet') {
         const cover = articleCover(data,body.slice(meta[0].length));
         collect(cover.src);
-        collect(data.ogImage);
       }
     }
-    for (const match of meta[1].matchAll(/^(?:image|coverImage|thumbnail|logo):\s*(.+)$/gm)) {
+    for (const match of meta[1].matchAll(/^(?:image|ogImage|coverImage|thumbnail|logo):\s*(.+)$/gm)) {
       const value = match[1].trim().replace(/^["']|["']$/g, '');
       collect(value);
       if (match[0].startsWith('logo:') && supported.test(value)) logoEntries.add(value);

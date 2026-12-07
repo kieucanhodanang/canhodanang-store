@@ -4,6 +4,7 @@ import { getNewsCollection } from '../../utils/newsCollection';
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
+import { categorySeoImage } from '../../utils/seoImage';
 import { canonicalPath, collectionSchema, listingOffer } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
@@ -209,7 +210,7 @@ const schemaPage = regionCollection ? regionCollection.page : {
 };
 const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema, ...(offerSchema ? [offerSchema] : []), breadcrumbSchema];
 ---
-<Base socialDescription={region ? undefined : data.description} schemaPage={schemaPage} schemaNodes={schemaNodes} noindex={isRent && !region && !Astro.url.pathname.startsWith('/cho-thue/')} title={seoTitle} description={seoDescription} image={region ? undefined : (data.ogImage || data.image || undefined)} imageAlt={!region && data.ogImage ? (data.ogImageAlt || data.title) : (data.imageAlt || data.title)} publishedTime={!region && data.date instanceof Date ? data.date.toISOString() : undefined} modifiedTime={!region && data.updatedAt instanceof Date ? data.updatedAt.toISOString() : (!region && data.date instanceof Date ? data.date.toISOString() : undefined)}>
+<Base socialDescription={region ? undefined : data.description} schemaPage={schemaPage} schemaNodes={schemaNodes} noindex={isRent && !region && !Astro.url.pathname.startsWith('/cho-thue/')} title={seoTitle} description={seoDescription} {...(region ? categorySeoImage('apartments', regionApartments, `Căn hộ tại ${region.name}, Đà Nẵng`, undefined, false) : {image:data.ogImage || data.image || undefined,imageAlt:data.ogImage ? (data.ogImageAlt || data.title) : (data.imageAlt || data.title)})} publishedTime={!region && data.date instanceof Date ? data.date.toISOString() : undefined} modifiedTime={!region && data.updatedAt instanceof Date ? data.updatedAt.toISOString() : (!region && data.date instanceof Date ? data.date.toISOString() : undefined)}>
   {region ? (
     <section class="region-page">
       <div class="property-wrap">

@@ -6,13 +6,13 @@
       "enabled": true,
       "image": "/uploads/capital-square-da-nang-glow-animation.gif",
       "link": "https://canhodanang.store/du-an/capital-square/",
-      "alt": "Banner quảng cáo bên trái"
+      "alt": "Banner giới thiệu dự án Capital Square Đà Nẵng"
     },
     "right": {
       "enabled": false,
       "image": "/uploads/can-ho-capital-square.jpg",
       "link": "https://canhodanang.store/du-an/capital-square/",
-      "alt": "Banner quảng cáo bên phải"
+      "alt": "Hình ảnh giới thiệu căn hộ Capital Square Đà Nẵng"
     }
   },
   "bannerOverlay": 45,
@@ -39,14 +39,14 @@
       "enabled": true,
       "image": "/uploads/can-ho-da-nang-cap-nhat-moi-nhat.png",
       "mobileImage": "/uploads/can-ho-da-nang-cap-nhat-moi-nhat.png",
-      "imageAlt": "Căn hộ đà nẵng",
+      "imageAlt": "Hình ảnh giới thiệu căn hộ và dự án bất động sản Đà Nẵng",
       "title": "Căn hộ Đà Nẵng giá tốt 2026"
     },
     {
       "enabled": true,
       "image": "/uploads/can-ho-cao-cap-view-bien-da-nang.webp",
       "mobileImage": "/uploads/can-ho-cao-cap-view-bien-da-nang.webp",
-      "imageAlt": "Căn hộ Đà Nẵng view biển cao cấp",
+      "imageAlt": "Căn hộ cao cấp Đà Nẵng có tầm nhìn ra biển",
       "title": "Căn hộ cao cấp Đà Nẵng"
     }
   ],

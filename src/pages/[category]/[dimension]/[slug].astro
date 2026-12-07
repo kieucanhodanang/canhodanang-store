@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { categorySeoImage } from '../../../utils/seoImage';
 import ListingMeta from '../../../components/ListingMeta.astro';
 import { getCollection } from 'astro:content';
 import { locationGroups, groupUrl, placeKey } from '../../../utils/locationGroups';
@@ -36,7 +37,7 @@ const priceGroups=(group.category==='cho-thue'?['cho-thue','cho-thue-ngay']:['ba
 const sonTraParent=group.category==='nha-dat-tho-cu' && group.items.some(item=>!item.data.project && placeKey(item.data.district).replace(/^quan /,'')==='son tra');
 const nearby=groups.filter(g=>g.category===group.category&&groupUrl(g)!==groupUrl(group)&&g.items.length>0&&(g.items.some(x=>group.items.some(y=>x.id===y.id&&x.kind===y.kind))||(!group.items.length&&g.districts.some(d=>group.districts.includes(d))))).slice(0,12);
 ---
-<Base title={title} description={description} schemaPage={schema.page} schemaNodes={schema.nodes}>
+<Base {...categorySeoImage(group.category === 'can-ho' ? 'apartments' : group.category === 'cho-thue' ? 'rentals' : 'land', group.items, title, undefined, false)} title={title} description={description} schemaPage={schema.page} schemaNodes={schema.nodes}>
  <main class="location-page">
   <nav aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href={categoryUrl}>{categoryLabel}</a> / {place}</nav>
   <h1>{title}</h1><p>{description}</p>

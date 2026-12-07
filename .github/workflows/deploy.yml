@@ -95,6 +95,30 @@ jobs:
               const sitemapPaths = [...(await index.text()).matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m => new URL(m[1].trim()));
               assert(sitemapPaths.length && sitemapPaths.every(u => u.origin === site), 'Invalid sitemap index');
               const xml = (await Promise.all(sitemapPaths.map(async u => {const r=await get(origin,u.pathname);assert(r.status===200,'Sitemap HTTP '+r.status);return r.text();}))).join('\n');
+              const imageMap = await get(origin,'/sitemap-images.xml');
+              assert(imageMap.status===200,'Image sitemap HTTP '+imageMap.status);
+              const imageXml=await imageMap.text();
+              assert(imageXml.includes('http://www.google.com/schemas/sitemap-image/1.1') && imageXml.includes('<image:loc>'),'Invalid image sitemap');
+              const robots=await get(origin,'/robots.txt');
+              assert(robots.status===200 && (await robots.text()).includes(site+'/sitemap-images.xml'),'Image sitemap absent from robots.txt');
+              for(const path of ['/','/can-ho/','/nha-dat-tho-cu/','/cho-thue/','/du-an/','/tin-tuc/']){
+                const page=await get(origin,path);
+                assert(page.status===200,'Image SEO page HTTP '+page.status+' '+path);
+                if(origin===site)assert(!/\bnoindex\b/i.test(page.headers.get('x-robots-tag')||''),'HTTP noindex '+path);
+                const html=await page.text();
+                const tags=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>Object.fromEntries([...m[0].matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(a=>[a[1].toLowerCase(),a[2]??a[3]])));
+                const og=tags.find(t=>t.property==='og:image')?.content;
+                assert(og && tags.find(t=>t.property==='og:image:alt')?.content,'Missing preview metadata '+path);
+                assert(tags.some(t=>t.name==='robots'&&/max-image-preview:\s*large/i.test(t.content||'')),'Missing large preview permission '+path);
+                const image=new URL(og.replace(/&amp;/g,'&'));
+                if(image.origin===site){
+                  const response=await get(origin,image.pathname+image.search);
+                  assert(response.status===200 && /^image\//i.test(response.headers.get('content-type')||''),'Invalid preview HTTP response '+path);
+                  if(origin===site)assert(!/\b(?:noindex|noimageindex)\b/i.test(response.headers.get('x-robots-tag')||''),'Image robots restriction '+path);
+                  assert((await response.arrayBuffer()).byteLength>0,'Empty preview '+path);
+                }
+                console.log('Image preview verified on '+origin+': '+path+' '+og);
+              }
               for (const slug of slugs) {
                 const {old,next}=paths(slug);
                 for(const from of [old,old+'/']) {
