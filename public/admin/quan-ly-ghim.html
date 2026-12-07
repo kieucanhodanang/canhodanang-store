@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Quản lý ghim & thứ tự | Căn Hộ Đà Nẵng</title>
 <style>
@@ -54,7 +55,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
 <header><div class="wrap"><h1>📌 Quản lý ghim trang chủ</h1><a href="/admin/">← Quay lại CMS</a></div></header>
 <main class="wrap">
 <p class="intro">Quản lý vị trí hiển thị, ghim thêm và gỡ ghim cho <strong>Dự án, Căn hộ, Nhà đất thổ cư và Cho thuê</strong>. Mỗi lần bấm Lưu, tất cả thay đổi được gộp vào <strong>một commit GitHub</strong>.</p>
-<p class="note">Trang đọc dữ liệu GitHub công khai. Chỉ tài khoản GitHub có quyền ghi repository mới được lưu. Thứ tự là thứ tự ưu tiên <strong>trong từng nhóm trang chủ</strong>; tối đa 6 sản phẩm mỗi nhóm xuất hiện trên trang chủ. Sản phẩm bản nháp, ngừng giao dịch hoặc tắt hiển thị trang chủ sẽ không xuất hiện dù được ghim. <strong>Chỉ thay đổi ghim trang chủ</strong>, không ảnh hưởng ghim trong trang Dự án.</p>
+<p class="note">Trang đọc danh mục từ bản triển khai website, không dùng hạn mức GitHub API khi chưa đăng nhập. Đăng nhập để cập nhật từ GitHub và lưu. Chỉ tài khoản có quyền ghi repository mới được lưu. Thứ tự là thứ tự ưu tiên <strong>trong từng nhóm trang chủ</strong>; tối đa 6 sản phẩm mỗi nhóm xuất hiện trên trang chủ. Sản phẩm bản nháp, ngừng giao dịch hoặc tắt hiển thị trang chủ sẽ không xuất hiện dù được ghim. <strong>Chỉ thay đổi ghim trang chủ</strong>, không ảnh hưởng ghim trong trang Dự án.</p>
 <div class="toolbar">
 <input class="search" id="search" type="search" placeholder="Tìm tên hoặc mã sản phẩm để ghim…" aria-label="Tìm sản phẩm">
 <button class="secondary" type="button" id="refresh">Tải lại</button>
@@ -111,6 +112,9 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       if (res.status === 401) state.token = '';
+      if ((res.status === 403 || res.status === 429) && (!state.token || res.headers.get('x-ratelimit-remaining') === '0' || res.status === 429)) {
+        throw new Error('GitHub giới hạn truy cập. Đăng nhập hoặc kiểm tra hạn mức tài khoản rồi tải lại.');
+      }
       const msg = typeof data.message === 'string' ? data.message : 'Yêu cầu thất bại';
       throw new Error('GitHub HTTP ' + res.status + ': ' + msg);
     }
@@ -125,13 +129,16 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     const match = raw.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---(?:\s*\r?\n|$)/);
     return match ? match[1] : null;
   }
-  async function readEntry(blob) {
-    const data = await gh('/git/blobs/' + encodeURIComponent(blob.sha));
-    const raw = data.encoding === 'base64' ? decodedBase64(data.content) : data.content;
-    const source = frontmatter(raw);
-    if (source === null) return null;
-    const d = window.jsyaml.load(source) || {};
-    const path = blob.path;
+  const encodedPath = path => path.split('/').map(encodeURIComponent).join('/');
+  const isListing = path => /^src\/content\/(du-an|can-ho|nha-dat-tho-cu)\/.+\.md$/i.test(path);
+  async function readEntry(blob, head) {
+    const response = await fetch('https://raw.githubusercontent.com/' + owner + '/' + repo + '/' + head + '/' + encodedPath(blob.path));
+    if (!response.ok) throw new Error('Không đọc được ' + blob.path + ' (HTTP ' + response.status + ')');
+    const raw = await response.text(), source = frontmatter(raw);
+    if (source === null) throw new Error('Thiếu frontmatter: ' + blob.path);
+    return record(blob.path, window.jsyaml.load(source, {schema: window.jsyaml.CORE_SCHEMA}) || {}, raw);
+  }
+  function record(path, d, raw = null) {
     const segments = path.split('/');
     const collection = segments[2], slug = segments.slice(3).join('/').replace(/\.md$/i, '');
     const pin = truth(d.featured), position = pin ? order(d.featuredOrder) : null;
@@ -266,36 +273,54 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     login.hidden = !!state.token;
     logout.hidden = !state.token;
   }
+  async function readSnapshot() {
+    const response = await fetch('/admin/content-index.json', {cache:'no-store'});
+    if (!response.ok) throw new Error('Chưa tải được danh mục website (HTTP ' + response.status + ')');
+    const index = await response.json();
+    if (index.version !== 1 || !Array.isArray(index.entries) || !Array.isArray(index.errors)) throw new Error('Danh mục không hợp lệ.');
+    const errors = index.errors.filter(x => isListing(x.path));
+    if (errors.length) throw new Error('Danh mục có ' + errors.length + ' file lỗi. Đăng nhập để kiểm tra trực tiếp.');
+    return index;
+  }
   async function load() {
     if (state.busy) return;
-    if (dirty().length && !window.confirm('Các thay đổi chưa lưu sẽ mất. Tải lại danh sách từ GitHub?')) return;
-    state.busy = true; render(); show('Đang đọc danh sách CMS từ GitHub…');
+    if (dirty().length && !window.confirm('Các thay đổi chưa lưu sẽ mất. Tải lại danh sách?')) return;
+    state.busy = true; render(); show('Đang tải danh mục sản phẩm…');
     try {
-      if (!window.jsyaml) throw new Error('Không tải được thư viện js-yaml.');
-      const ref = await gh('/git/ref/heads/' + branch);
-      const head = ref.object.sha;
-      const commit = await gh('/git/commits/' + head);
-      const tree = await gh('/git/trees/' + commit.tree.sha + '?recursive=1');
-      if (tree.truncated) throw new Error('GitHub trả về danh sách file bị cắt ngắn.');
-      const files = (tree.tree || []).filter(x => x.type === 'blob' &&
-        /^src\/content\/(du-an|can-ho|nha-dat-tho-cu)\/.+\.md$/i.test(x.path));
-      const results = [];
-      let index = 0;
-      const concurrency = Math.min(5, files.length);
-      async function worker() {
-        while (index < files.length) {
-          const file = files[index++];
-          try { const row = await readEntry(file); if (row) results.push(row); }
-          catch (e) { throw new Error('Không đọc được ' + file.path + ': ' + e.message); }
+      let snapshot;
+      try { snapshot = await readSnapshot(); }
+      catch (error) { if (!state.token) throw error; }
+      let head = snapshot?.head || '', results, live = false;
+      if (state.token) {
+        if (!window.jsyaml) throw new Error('Không tải được thư viện YAML.');
+        const ref = await gh('/git/ref/heads/' + branch);
+        head = ref.object.sha;
+        if (!snapshot || head !== snapshot.head) {
+          const commit = await gh('/git/commits/' + head);
+          const tree = await gh('/git/trees/' + commit.tree.sha + '?recursive=1');
+          if (tree.truncated) throw new Error('GitHub trả về danh sách file bị cắt ngắn.');
+          const files = (tree.tree || []).filter(x => x.type === 'blob' && isListing(x.path));
+          results = [];
+          let cursor = 0, failure = null;
+          await Promise.all(Array.from({length: Math.min(6, files.length)}, async () => {
+            while (!failure && cursor < files.length) {
+              const file = files[cursor++];
+              try { results.push(await readEntry(file, head)); }
+              catch (error) { failure = error; }
+            }
+          }));
+          if (failure) throw failure;
+          live = true;
         }
       }
-      await Promise.all(Array.from({ length: concurrency }, worker));
+      if (!results) results = snapshot.entries.filter(x => isListing(x.path)).map(x => record(x.path, x.d));
+      if (!/^[a-f0-9]{40}$/i.test(head)) throw new Error('Không xác định được phiên bản GitHub; hãy đăng nhập và tải lại.');
       state.head = head; state.entries = results;
       search.value = ''; state.query = '';
-      show('Đã tải ' + results.length + ' nội dung từ ' + files.length +
-        ' file CMS. Tìm kiếm, ghim và sắp xếp trước khi lưu.', 'ok');
+      show('Đã tải ' + results.length + ' nội dung ' + (live ? 'từ GitHub mới nhất' : 'từ bản triển khai website') +
+        (state.token ? ' · Đã xác thực GitHub.' : ' · Đăng nhập để cập nhật mới nhất và lưu.'), 'ok');
     } catch (e) {
-      show('Lỗi tải dữ liệu: ' + e.message, 'error');
+      show('Lỗi tải dữ liệu: ' + e.message + (state.token ? '' : ' · Hãy đăng nhập GitHub rồi tải lại.'), 'error');
     } finally {
       state.busy = false; render();
     }
@@ -339,9 +364,16 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
       const latest = await gh('/git/ref/heads/' + branch);
       if (latest.object.sha !== state.head) throw new Error(
         'Nhánh main đã có commit mới (ví dụ anh vừa lưu bài CMS). Chưa lưu gì. Tải lại danh sách rồi thực hiện lại thay đổi để tránh ghi đè.');
-      const newContent = edited.map(r => ({
-        record: r, text: editFrontmatter(r.raw, r.pinned, r.position)
-      }));
+      const newContent = [];
+      for (const r of edited) {
+        let raw = r.raw;
+        if (raw == null) {
+          const file = await gh('/contents/' + encodedPath(r.path) + '?ref=' + encodeURIComponent(state.head));
+          if (file.encoding !== 'base64' || typeof file.content !== 'string') throw new Error('Không đọc được file gốc: ' + r.path);
+          raw = decodedBase64(file.content);
+        }
+        newContent.push({record: r, text: editFrontmatter(raw, r.pinned, r.position)});
+      }
       const headCommit = await gh('/git/commits/' + state.head);
       const tree = await gh('/git/trees', {
         method: 'POST', body: JSON.stringify({
@@ -399,6 +431,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
         throw new Error('Tài khoản GitHub này chưa có quyền ghi vào repository.');
       }
       show('Đã đăng nhập GitHub. Anh có thể lưu nhiều thay đổi trong một commit.', 'ok');
+      if (!dirty().length) await load();
     } catch (e) {
       state.token = '';
       show('Đăng nhập thất bại: ' + e.message, 'error');
