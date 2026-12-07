@@ -30,6 +30,15 @@
   {
     "category": "cho-thue",
     "dimension": "phuong",
+    "slug": "ngu-hanh-son",
+    "name": "Ngũ Hành Sơn",
+    "districts": [
+      "Ngũ Hành Sơn"
+    ]
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "phuong",
     "slug": "son-tra",
     "name": "Sơn Trà",
     "districts": []
