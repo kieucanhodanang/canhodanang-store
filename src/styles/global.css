@@ -859,3 +859,8 @@ footer a:hover {
 
 /* A compact text label, independent of featured status. */
 .listing-video-label{display:inline-block;color:#166b52;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}
+
+/* Markdown image sizes, stored as standard Markdown image titles. */
+img[title="cnd-width-50"], img[title="cnd-width-75"]{display:block;height:auto;max-width:100%;margin-inline:auto}
+img[title="cnd-width-50"]{width:50%}
+img[title="cnd-width-75"]{width:75%}

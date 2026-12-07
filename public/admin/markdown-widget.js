@@ -1,22 +1,212 @@
-/* Decap bridge for the Markdown editor, using the documented custom-widget API. */
+/* Decap bridge for the Markdown editor, including the native media library. */
 (function () {
   'use strict';
   const CMS = window.CMS, h = window.h, createClass = window.createClass;
   if (!CMS || !h || !createClass) return;
   const native = typeof CMS.getWidget === 'function' ? CMS.getWidget('markdown') : null;
   const fieldValue = props => String(props.value ?? '');
+  const allowedImage = /\.(?:jpe?g|jfif|png|webp|gif|avif|svg|bmp|tiff?)(?:[?#].*)?$/i;
+  const publicPath = value => {
+    let s = String(value || '').trim();
+    if (/^(?:\/)?public\/uploads\//.test(s)) s = '/' + s.replace(/^\/?public\//, '');
+    else if (/^uploads\//.test(s)) s = '/' + s;
+    if (!/^\/uploads\/(?!\/)/.test(s) && !/^https?:\/\//i.test(s)) return '';
+    if (/[\u0000-\u0020<>"'\\]/.test(s) || s.split(/[/?#]/).includes('..')) return '';
+    try { const url = new URL(s, window.location.origin); if (url.username || url.password) return ''; } catch { return ''; }
+    return s.replace(/\(/g, '%28').replace(/\)/g, '%29');
+  };
+  const markdownText = s => String(s || '').replace(/[\r\n]+/g, ' ').replace(/[\\[\]<>*_~]/g, '\\$&').trim();
   const Control = createClass({
-    getInitialState() { return { ready: false, legacy: false, failed: false }; },
-    componentDidUpdate(previous) {
-      if (previous.value !== this.props.value && this.api && this.api.getValue() !== fieldValue(this.props)) {
-        this.api.setValue(fieldValue(this.props));
-      }
+    getInitialState() {
+      this.mediaID = 'cnd-markdown-' + (window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2));
+      this.assetURLs = new Map();
+      return { ready: false, legacy: false, failed: false };
     },
-    componentWillUnmount() { this.detach(); },
+    componentDidUpdate(previous) {
+      if (previous.value !== this.props.value && this.api && this.api.getValue() !== fieldValue(this.props)) this.api.setValue(fieldValue(this.props));
+      const selected = this.props.mediaPaths?.get?.(this.mediaID);
+      if (selected && this.panel && selected !== this.lastMedia) {
+        this.lastMedia = selected;
+        this.props.onRemoveInsertedMedia?.(this.mediaID);
+        const value = typeof selected === 'string' ? selected : selected.get?.(0) || selected[0];
+        this.setImagePath(value);
+      } else if (!selected) this.lastMedia = null;
+      if (previous.getAsset !== this.props.getAsset) this.refreshImages();
+    },
+    componentWillUnmount() {
+      this.detach();
+      this.props.onRemoveInsertedMedia?.(this.mediaID);
+      this.props.onRemoveMediaControl?.(this.mediaID);
+    },
     detach() {
       if (this.source && this.onInput) this.source.removeEventListener('input', this.onInput);
       if (this.observer) this.observer.disconnect();
-      this.source = this.onInput = this.observer = this.api = null;
+      if (this.previewObserver) this.previewObserver.disconnect();
+      this.panel?.remove();
+      this.source = this.onInput = this.observer = this.previewObserver = this.api = this.panel = null;
+      for (const url of this.assetURLs.values()) { if (url.startsWith('blob:')) window.URL.revokeObjectURL(url); }
+      this.assetURLs.clear();
+    },
+    refreshImages() {
+      const doc = this.frame?.contentDocument;
+      if (!doc || !this.api) return;
+      for (const image of doc.querySelectorAll('#preview img')) {
+        const path = image.dataset.cndPath || image.getAttribute('src');
+        if (!path) continue;
+        image.dataset.cndPath = path;
+        if (/^cnd-width-(50|75|100)$/.test(image.title)) {
+          image.style.width = image.title.slice(10) + '%';
+          image.style.maxWidth = '100%';
+          image.style.height = 'auto';
+          image.style.display = 'block';
+          image.style.margin = '0 auto';
+        }
+        if (!path.startsWith('/uploads/')) continue;
+        let url = this.assetURLs.get(path);
+        if (!url && this.props.getAsset) {
+          try {
+            const asset = this.props.getAsset(path, this.props.field);
+            const resolved = String(asset || '');
+            if (/^(?:blob:|https?:\/\/|\/uploads\/)/i.test(resolved)) url = resolved;
+          } catch (_) {}
+        }
+        if (url && image.getAttribute('src') !== url) image.setAttribute('src', url);
+      }
+      if (this.panel && !this.panel.hidden) this.updateImagePreview();
+    },
+    setImagePath(value) {
+      if (!this.panel) return;
+      const path = publicPath(value);
+      this.panel.querySelector('[data-cnd-url]').value = path;
+      this.panel.querySelector('[data-cnd-status]').textContent = path ? 'Đã chọn ảnh. Nhập ALT và bấm Chèn ảnh.' : 'Đường dẫn ảnh không hợp lệ.';
+      this.updateImagePreview();
+    },
+    updateImagePreview() {
+      if (!this.panel) return;
+      const img = this.panel.querySelector('[data-cnd-preview]');
+      const path = publicPath(this.panel.querySelector('[data-cnd-url]').value);
+      let src = this.assetURLs.get(path) || path;
+      if (path.startsWith('/uploads/') && this.props.getAsset && !this.assetURLs.has(path)) {
+        try {
+          const asset = String(this.props.getAsset(path, this.props.field) || '');
+          if (/^(?:blob:|https?:\/\/|\/uploads\/)/i.test(asset)) src = asset;
+        } catch (_) {}
+      }
+      img.hidden = !src;
+      if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
+      if (!src) img.removeAttribute('src');
+    },
+    openImagePanel() {
+      if (!this.panel || !this.source) return;
+      if (this.uploading) return;
+      this.insertRange = [this.source.selectionStart, this.source.selectionEnd];
+      this.insertOriginalValue = this.source.value;
+      this.panel.hidden = false;
+      this.panel.querySelector('[data-cnd-alt]').value = this.source.value.slice(...this.insertRange).replace(/\n/g, ' ').slice(0, 250);
+      this.panel.querySelector('[data-cnd-url]').value = '';
+      this.panel.querySelector('[data-cnd-caption]').value = '';
+      this.panel.querySelector('[data-cnd-size]').value = '100';
+      this.panel.querySelector('[data-cnd-status]').textContent = '';
+      this.updateImagePreview();
+      this.panel.scrollIntoView({ block: 'nearest' });
+    },
+    async openLibrary() {
+      if (this.uploading || !this.panel) return;
+      if (typeof this.props.onOpenMediaLibrary !== 'function') {
+        this.panel.querySelector('[data-cnd-status]').textContent = 'Thư viện chưa khả dụng. Hãy dùng trình soạn thảo cũ hoặc nhập URL.';
+        return;
+      }
+      const doc = this.frame?.contentDocument;
+      if (doc?.fullscreenElement) { try { await doc.exitFullscreen(); } catch (_) {} }
+      if (!this.panel) return;
+      this.props.onOpenMediaLibrary({ controlID: this.mediaID, forImage: true, allowMultiple: false, value: '', field: this.props.field });
+    },
+    async uploadImage(file) {
+      const panel = this.panel;
+      if (!panel || this.uploading) return;
+      const status = panel.querySelector('[data-cnd-status]');
+      if (!file || !allowedImage.test(file.name) || (file.type && !file.type.startsWith('image/'))) { status.textContent = 'Chỉ chọn tệp hình ảnh hợp lệ.'; return; }
+      if (typeof this.props.onPersistMedia !== 'function') { status.textContent = 'Hãy tải ảnh bằng nút Thư viện ảnh.'; return; }
+      this.uploading = true;
+      status.textContent = 'Đang tải ảnh qua Decap CMS…';
+      try {
+        const result = await this.props.onPersistMedia(file, { field: this.props.field });
+        const saved = result?.payload?.file || result?.payload;
+        const path = publicPath(saved?.path || saved?.get?.('path'));
+        if (!path || !allowedImage.test(path)) throw new Error('Decap chưa xác nhận đường dẫn ảnh.');
+        if (this.panel !== panel) return;
+        const previousURL = this.assetURLs.get(path);
+        if (previousURL?.startsWith('blob:')) window.URL.revokeObjectURL(previousURL);
+        this.assetURLs.set(path, window.URL.createObjectURL(file));
+        this.setImagePath(path);
+      } catch (_) {
+        if (this.panel === panel) status.textContent = 'Chưa xác nhận tải ảnh thành công. Mở Thư viện ảnh để kiểm tra và chọn ảnh.';
+      } finally { this.uploading = false; }
+    },
+    insertImage() {
+      if (!this.panel || !this.source || this.uploading) return;
+      const status = this.panel.querySelector('[data-cnd-status]');
+      const path = publicPath(this.panel.querySelector('[data-cnd-url]').value);
+      const alt = markdownText(this.panel.querySelector('[data-cnd-alt]').value);
+      if (!path || !alt) { status.textContent = 'Nhập URL hợp lệ và ALT mô tả ảnh.'; return; }
+      const caption = markdownText(this.panel.querySelector('[data-cnd-caption]').value);
+      const size = this.panel.querySelector('[data-cnd-size]').value;
+      const title = size === '50' || size === '75' ? ' "cnd-width-' + size + '"' : '';
+      const text = '\n\n![' + alt + '](' + path + title + ')' + (caption ? '\n\n*' + caption + '*' : '') + '\n\n';
+      if (this.insertOriginalValue !== this.source.value) {
+        status.textContent = 'Nội dung đã thay đổi. Hãy hủy và chọn lại vị trí chèn ảnh.';
+        return;
+      }
+      const start = Math.min(this.insertRange[0], this.source.value.length);
+      const end = Math.min(this.insertRange[1], this.source.value.length);
+      this.source.setRangeText(text, start, end, 'end');
+      this.panel.hidden = true;
+      this.source.focus();
+      this.source.dispatchEvent(new this.frame.contentWindow.Event('input', { bubbles: true }));
+    },
+    installImagePanel(doc) {
+      const toolbar = doc.querySelector('.md-toolbar');
+      const imageButton = toolbar?.querySelector('[data-action="image"]');
+      if (!toolbar || !imageButton) return;
+      const panel = doc.createElement('section');
+      panel.hidden = true;
+      panel.style.cssText = 'padding:12px 16px;border-bottom:1px solid #dce4ea;background:#f8fafc;';
+      panel.innerHTML = '<div style="font-weight:700;margin-bottom:8px">Chèn hình ảnh</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"><button type="button" data-cnd-library>Thư viện ảnh / Tải lên</button><label style="cursor:pointer">Tải ảnh từ máy tính <input type="file" accept="image/*" data-cnd-file></label></div>' +
+        '<div data-cnd-drop style="padding:10px;border:1px dashed #9aaab8;margin-bottom:8px;text-align:center">Kéo thả một ảnh vào đây</div>' +
+        '<label style="display:block">URL ảnh<input data-cnd-url type="text" placeholder="/uploads/ten-anh.webp hoặc https://..." style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
+        '<label style="display:block">ALT mô tả ảnh (SEO)<input data-cnd-alt type="text" style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
+        '<label style="display:block">Chú thích dưới ảnh (tùy chọn)<input data-cnd-caption type="text" style="display:block;width:100%;margin:4px 0 8px;padding:7px"></label>' +
+        '<label>Kích thước <select data-cnd-size><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option></select></label>' +
+        '<div><img data-cnd-preview hidden alt="Xem trước ảnh" style="max-width:100%;max-height:180px;object-fit:contain;margin:8px 0"></div>' +
+        '<div data-cnd-status role="status" style="color:#475569;margin:6px 0"></div>' +
+        '<div style="display:flex;gap:8px"><button type="button" data-cnd-insert>Chèn ảnh</button><button type="button" data-cnd-cancel>Hủy</button></div>';
+      toolbar.after(panel);
+      this.panel = panel;
+      panel.querySelectorAll('button').forEach(b => b.style.cssText = 'padding:7px 12px;border:1px solid #b8c7d2;border-radius:4px;background:white;cursor:pointer;');
+      imageButton.onclick = () => this.openImagePanel();
+      panel.querySelector('[data-cnd-library]').onclick = () => this.openLibrary();
+      panel.querySelector('[data-cnd-url]').oninput = () => this.updateImagePreview();
+      panel.querySelector('[data-cnd-insert]').onclick = () => this.insertImage();
+      panel.querySelector('[data-cnd-cancel]').onclick = () => { if (!this.uploading) panel.hidden = true; };
+      panel.querySelector('[data-cnd-file]').onchange = e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) this.uploadImage(file); };
+      const handleDrop = e => {
+        if (!e.dataTransfer?.files?.length) return;
+        e.preventDefault();
+        if (panel.hidden) this.openImagePanel();
+        if (e.dataTransfer.files.length !== 1) { panel.querySelector('[data-cnd-status]').textContent = 'Vui lòng kéo thả từng ảnh.'; return; }
+        this.uploadImage(e.dataTransfer.files[0]);
+      };
+      for (const target of [panel.querySelector('[data-cnd-drop]'), this.source]) {
+        target.addEventListener('dragover', e => { if (Array.from(e.dataTransfer?.types || []).includes('Files')) e.preventDefault(); });
+        target.addEventListener('drop', handleDrop);
+      }
+      const preview = doc.getElementById('preview');
+      if (preview && typeof MutationObserver === 'function') {
+        this.previewObserver = new MutationObserver(() => this.refreshImages());
+        this.previewObserver.observe(preview, { childList: true, subtree: true });
+      }
+      this.refreshImages();
     },
     onLoad() {
       this.detach();
@@ -30,6 +220,7 @@
         this.source = source;
         this.onInput = () => this.props.onChange(api.getValue());
         source.addEventListener('input', this.onInput);
+        this.installImagePanel(frame.contentDocument);
         const size = () => {
           if (this.frame !== frame || frame.contentDocument.fullscreenElement) return;
           const doc = frame.contentDocument, root = doc.getElementById('editor');
@@ -42,6 +233,7 @@
       } catch (e) { this.detach(); this.setState({ ready: false, failed: true }); }
     },
     toggle() {
+      if (this.uploading) return;
       this.detach();
       this.setState(state => ({ legacy: !state.legacy, ready: false, failed: false }));
     },
