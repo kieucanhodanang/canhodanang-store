@@ -62,3 +62,47 @@ for(const [kind,defaults,optional] of [
   for(const key of optional)assert.ok(hidden.includes(key),kind+' optional visible: '+key);
 }
 console.log('Article media, optional FAQ and CMS default field tests passed.');
+
+
+ // Regression: Decap 3.19 draft media payload contains a raw browser File
+ // in payload.file AND the repository path on payload itself.
+ let markdownControl;
+ const testURL = class extends URL {
+   static createObjectURL() { return 'blob:local-test'; }
+   static revokeObjectURL() {}
+ };
+ const markdownCtx = {URL:testURL,window:{
+   URL:testURL,location:{origin:'https://canhodanang.store'},
+   CMS:{registerWidget:(name,value)=>{if(name==='markdown-gfm')markdownControl=value;}},
+   h:()=>null,createClass:spec=>spec
+ }};
+ vm.runInNewContext(await readFile('public/admin/markdown-widget.js','utf8'),markdownCtx);
+ assert.ok(markdownControl);
+ const testFile={name:'tien-do.webp',type:'image/webp',size:123,lastModified:1};
+ const testMedia={id:'123',name:testFile.name,path:'public/uploads/tien-do.webp',file:testFile,draft:true,displayURL:'blob:decap'};
+ const actionCases=[
+   [{type:'ADD_DRAFT_ENTRY_MEDIA_FILE',payload:testMedia},true],
+   [{type:'MEDIA_PERSIST_SUCCESS',payload:{file:{...testMedia,draft:false}}},true],
+   [{type:'MEDIA_PERSIST_FAILURE',payload:{file:testMedia}},false],
+   [undefined,false],
+   [{type:'ADD_DRAFT_ENTRY_MEDIA_FILE',payload:{get:key=>testMedia[key]}},true],
+ ];
+ for(const [result,ok] of actionCases){
+   const nodes=new Map();
+   const panel={querySelector(key){
+     if(!nodes.has(key))nodes.set(key,{value:'',textContent:'',hidden:false,disabled:false,setAttribute(k,v){this[k]=v;},getAttribute(k){return this[k];},removeAttribute(k){delete this[k];},focus(){}});
+     return nodes.get(key);
+   }};
+   const instance={...markdownControl,props:{field:{},onPersistMedia:async()=>result},panel};
+   instance.getInitialState();
+   await instance.uploadImage(testFile);
+   assert.equal(panel.querySelector('[data-cnd-url]').value,ok?'/uploads/tien-do.webp':'');
+   assert.equal(instance.uploading,false);
+   if(ok){
+     assert.equal(panel.querySelector('[data-cnd-preview]').src,'blob:local-test');
+     instance.source={value:''};
+     instance.insertImage();
+     assert.match(panel.querySelector('[data-cnd-status]').textContent,/chỉ cần nhập ALT/);
+   }
+ }
+ console.log('Markdown media regression tests passed.');

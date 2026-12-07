@@ -15,6 +15,18 @@
     try { const url = new URL(s, window.location.origin); if (url.username || url.password) return ''; } catch { return ''; }
     return s.replace(/\(/g, '%28').replace(/\)/g, '%29');
   };
+  // Draft media action payload is the media object itself, with a File in
+  // payload.file. Published media action payload wraps the media object in file.
+  const mediaResultPath = result => {
+    if (!result || /FAIL(?:URE|ED)?/i.test(String(result.type || ''))) return '';
+    const read = (obj, key) => obj?.[key] ?? obj?.get?.(key);
+    const payload = read(result, 'payload');
+    for (const candidate of [payload, read(payload, 'file'), result]) {
+      const path = publicPath(read(candidate, 'path'));
+      if (path && allowedImage.test(path)) return path;
+    }
+    return '';
+  };
   const markdownText = s => String(s || '').replace(/[\r\n]+/g, ' ').replace(/[\\[\]<>*_~]/g, '\\$&').trim();
   const Control = createClass({
     getInitialState() {
@@ -177,10 +189,7 @@
         const result = await this.props.onPersistMedia(upload, { field: this.props.field });
         // Decap returns different Redux action shapes for draft and published media.
         if (!result || /FAIL(?:URE|ED)?/i.test(String(result.type || ''))) throw new Error('Decap không xác nhận tải lên (có thể bị hủy hoặc lỗi kết nối).');
-        const payload = result.payload;
-        const saved = payload?.file || payload?.get?.('file') || payload;
-        const rawPath = saved?.path || saved?.get?.('path') || result.path;
-        const path = publicPath(rawPath);
+        const path = mediaResultPath(result);
         if (!path || !allowedImage.test(path)) throw new Error('Decap chưa trả về đường dẫn ảnh hợp lệ.');
         if (this.panel !== panel) return;
         const previousURL = this.assetURLs.get(path);
@@ -204,7 +213,20 @@
       const status = this.panel.querySelector('[data-cnd-status]');
       const path = publicPath(this.panel.querySelector('[data-cnd-url]').value);
       const alt = markdownText(this.panel.querySelector('[data-cnd-alt]').value);
-      if (!path || !alt) { status.textContent = 'Cần ảnh đã tải thành công hoặc URL hợp lệ, cùng ALT mô tả ảnh.'; return; }
+      if (!path) {
+        if (this.pendingFile && !this.panel.querySelector('[data-cnd-retry]').hidden) {
+          status.textContent = 'Ảnh chưa có đường dẫn lưu hợp lệ. Hãy dùng Thư viện ảnh / Tải lên để chọn ảnh đã tải, hoặc thử tải lại nếu ảnh chưa có trong thư viện.';
+        } else {
+          status.textContent = 'Chưa có URL ảnh hợp lệ. Chọn ảnh từ thư viện hoặc tải ảnh lên trước.';
+        }
+        this.panel.querySelector('[data-cnd-url]').focus();
+        return;
+      }
+      if (!alt) {
+        status.textContent = 'Ảnh đã có URL. Anh/chị chỉ cần nhập ALT mô tả ảnh rồi bấm Chèn ảnh.';
+        this.panel.querySelector('[data-cnd-alt]').focus();
+        return;
+      }
       const caption = markdownText(this.panel.querySelector('[data-cnd-caption]').value);
       const size = this.panel.querySelector('[data-cnd-size]').value;
       const title = size === '50' || size === '75' ? ' "cnd-width-' + size + '"' : '';
