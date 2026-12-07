@@ -44,6 +44,7 @@
       if (this.previewObserver) this.previewObserver.disconnect();
       this.panel?.remove();
       this.source = this.onInput = this.observer = this.previewObserver = this.api = this.panel = null;
+      for (const url of this.assetURLs.values()) { if (url.startsWith('blob:')) window.URL.revokeObjectURL(url); }
       this.assetURLs.clear();
     },
     refreshImages() {
@@ -97,6 +98,7 @@
     },
     openImagePanel() {
       if (!this.panel || !this.source) return;
+      if (this.uploading) return;
       this.insertRange = [this.source.selectionStart, this.source.selectionEnd];
       this.panel.hidden = false;
       this.panel.querySelector('[data-cnd-alt]').value = this.source.value.slice(...this.insertRange).replace(/\n/g, ' ').slice(0, 250);
@@ -131,6 +133,9 @@
         const path = publicPath(saved?.path || saved?.get?.('path'));
         if (!path || !allowedImage.test(path)) throw new Error('Decap chưa xác nhận đường dẫn ảnh.');
         if (this.panel !== panel) return;
+        const previousURL = this.assetURLs.get(path);
+        if (previousURL?.startsWith('blob:')) window.URL.revokeObjectURL(previousURL);
+        this.assetURLs.set(path, window.URL.createObjectURL(file));
         this.setImagePath(path);
       } catch (_) {
         if (this.panel === panel) status.textContent = 'Chưa xác nhận tải ảnh thành công. Mở Thư viện ảnh để kiểm tra và chọn ảnh.';
