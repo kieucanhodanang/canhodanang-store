@@ -81,7 +81,7 @@ listingStatus: available
 priceConfirmedAt: ""
 listingConfirmedAt: ""
 price: 3,153 Tỷ
-priceValue: 3,153
+priceValue: "3153"
 area: 44,88
 areaValue: 44,88
 apartmentType: 1PN
