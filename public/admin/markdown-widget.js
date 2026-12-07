@@ -5,7 +5,7 @@
   if (!CMS || !h || !createClass) return;
   const native = typeof CMS.getWidget === 'function' ? CMS.getWidget('markdown') : null;
   const fieldValue = props => String(props.value ?? '');
-  const allowedImage = /\.(?:jpe?g|png|webp|gif|avif|svg|bmp|tiff?)(?:[?#].*)?$/i;
+  const allowedImage = /\.(?:jpe?g|jfif|png|webp|gif|avif|svg|bmp|tiff?)(?:[?#].*)?$/i;
   const publicPath = value => {
     let s = String(value || '').trim();
     if (/^(?:\/)?public\/uploads\//.test(s)) s = '/' + s.replace(/^\/?public\//, '');
@@ -107,11 +107,14 @@
       this.updateImagePreview();
       this.panel.scrollIntoView({ block: 'nearest' });
     },
-    openLibrary() {
+    async openLibrary() {
       if (typeof this.props.onOpenMediaLibrary !== 'function') {
         this.panel.querySelector('[data-cnd-status]').textContent = 'Thư viện chưa khả dụng. Hãy dùng trình soạn thảo cũ hoặc nhập URL.';
         return;
       }
+      const doc = this.frame?.contentDocument;
+      if (doc?.fullscreenElement) { try { await doc.exitFullscreen(); } catch (_) {} }
+      if (!this.panel) return;
       this.props.onOpenMediaLibrary({ controlID: this.mediaID, forImage: true, allowMultiple: false, value: '', field: this.props.field });
     },
     async uploadImage(file) {
