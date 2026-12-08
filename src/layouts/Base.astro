@@ -416,25 +416,16 @@ const structuredData = {
         const track = carousel.querySelector('.footer-logo-track');
         const originals = [...track.querySelectorAll('.footer-logo-item')];
         if (originals.length <= 1) return;
-        originals.forEach(item => {
-          const clone = item.cloneNode(true);
-          clone.setAttribute('aria-hidden', 'true');
-          clone.tabIndex = -1;
-          track.appendChild(clone);
-        });
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let index = 0;
         let timer;
         const step = () => {
-          index++;
-          const target = track.children[index];
-          if (!target) return;
-          track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
-          if (index === originals.length) {
-            window.setTimeout(() => {
-              track.scrollTo({ left: 0, behavior: 'instant' });
-              index = 0;
-            }, 800);
+          const max = track.scrollWidth - track.clientWidth;
+          if (max <= 1) return;
+          if (track.scrollLeft >= max - 2) {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            track.scrollTo({ left: Math.min(max, track.scrollLeft + originals[0].getBoundingClientRect().width + gap), behavior: 'smooth' });
           }
         };
         const stop = () => { window.clearInterval(timer); timer = undefined; };
