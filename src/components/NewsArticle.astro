@@ -1,6 +1,6 @@
 ---
 import { getNewsCollection } from '../utils/newsCollection';
-import { projectCategoryLabel } from '../utils/newsHub';
+import { projectCategoryLabel, categories, categoryUrl } from '../utils/newsHub';
 import ListingMeta from '../components/ListingMeta.astro';
 import LoanCalculator from '../components/LoanCalculator.astro';
 import ContentExtras from '../components/ContentExtras.astro';
@@ -21,6 +21,9 @@ const { Content, headings: markdownHeadings } = await render(entry);
 const projects = (await getCollection('du-an')).filter(item => item.data.status === 'published');
 const projectNames = Object.fromEntries(projects.map(p=>[p.id,p.data.title]));
 const articles = (await getNewsCollection()).filter(item => item.data.status === 'published' && item.id !== entry.id);
+const articleCategory=categories.find(c=>c.slug===data.category);
+const articleCategoryUrl=articleCategory?categoryUrl(articleCategory.slug,[entry,...articles]):null;
+const verificationNote=data.category==='phap-ly'?'Đối chiếu văn bản pháp luật còn hiệu lực, phạm vi áp dụng và hồ sơ giao dịch với cơ quan có thẩm quyền hoặc chuyên gia trước khi ký hợp đồng.':data.category==='du-an'?'Kiểm tra hồ sơ pháp lý, tiến độ, điều kiện thanh toán và chính sách bán hàng với chủ đầu tư hoặc đơn vị có thẩm quyền. Giá và ưu đãi có thể thay đổi.':['thi-truong','tho-cu','can-ho','dau-tu'].includes(data.category||'')?'Giá chào bán không đồng nghĩa với giá giao dịch. Hãy đối chiếu thời điểm khảo sát, thông tin pháp lý, chi phí và điều kiện vay thực tế trước khi quyết định.':null;
 // Trường project cũ vẫn là dự án chính; relatedProjects bổ sung nhiều dự án, không làm mất bài cũ.
 const linkedProjectIds = [...new Set([data.project, ...(data.relatedProjects ?? [])].filter((id): id is string => typeof id === 'string' && id.length > 0))];
 const relatedArticles = (linkedProjectIds.length
@@ -89,7 +92,7 @@ const description = data.description?.trim() || `Tin tức bất động sản �
 const image = data.ogImage || data.image || undefined;
 const dateText = data.date instanceof Date && !Number.isNaN(data.date.getTime())
   ? data.date.toISOString() : undefined;
-const updatedText = data.updatedAt instanceof Date && !Number.isNaN(data.updatedAt.getTime())
+const updatedText = data.updatedAt instanceof Date && data.updatedAt.getTime() > data.date.getTime()
   ? data.updatedAt.toISOString() : dateText;
 const author = data.articleAuthor === 'specialist' && person ? {id:person['@id'],name:brand.personName,url:'/gioi-thieu/#chuyen-vien'} : data.articleAuthor === 'editorial' ? {id:siteUrl+'/#organization',name:brand.name,url:'/gioi-thieu/'} : null;
 const schemaNodes = [
@@ -112,7 +115,8 @@ const schemaNodes = [
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Tin tức', item: `${siteUrl}/tin-tuc/` },
-        { '@type': 'ListItem', position: 3, name: data.title, item: pageUrl },
+        ...(articleCategory&&articleCategoryUrl?[{ '@type': 'ListItem', position: 3, name: articleCategory.label, item: canonicalPath(articleCategoryUrl) }]:[]),
+        { '@type': 'ListItem', position: articleCategoryUrl?4:3, name: data.title, item: pageUrl },
       ],
     },
   ];
@@ -124,6 +128,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
       <nav class="breadcrumbs" aria-label="Đường dẫn">
         <a href="/">Trang chủ</a><span aria-hidden="true">/</span>
         <a href="/tin-tuc/">Tin tức</a><span aria-hidden="true">/</span>
+        {articleCategory&&articleCategoryUrl&&<><a href={articleCategoryUrl}>{articleCategory.label}</a><span aria-hidden="true">/</span></>}
         <span aria-current="page">{data.title}</span>
       </nav>
       <header class="news-header">
@@ -175,6 +180,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
           </section>)}
         </div> : <Content />}
       </div>
+      {verificationNote&&<aside class="news-verification" aria-label="Lưu ý kiểm chứng thông tin"><strong>Lưu ý kiểm chứng thông tin</strong><p>{verificationNote} <a href="/phuong-phap-thong-tin/">Xem phương pháp thông tin của website.</a></p></aside>}
       {showLoanCalculator && <LoanCalculator config={data.loanCalculator} inline={true} blankInputs />}
       <ContentExtras faq={data.faq} videoUrl={coverVideo ? undefined : data.contentVideoUrl} />
       <!-- CMS shortcode: place [[FORM_TU_VAN]] on its own line in article Markdown. -->
@@ -338,6 +344,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
     .news-cover-video{margin:0 0 28px}
     .cover{display:block;width:100%;max-height:490px;object-fit:cover;border-radius:12px;margin-bottom:28px}
     .article-body{font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+    .news-verification{margin:24px 0;padding:14px 16px;border-left:3px solid #b58a4b;background:#f8f6f2;font-size:14px;line-height:1.65;color:#526575}.news-verification strong{color:#173b60}.news-verification p{margin:5px 0 0}.news-verification a{color:#17628e}
 
     .news-toc{border:1px solid #d6e5f2;background:#f5faff;border-radius:12px;margin:0 0 26px;overflow:hidden}
     .news-toc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;color:#17476d}
