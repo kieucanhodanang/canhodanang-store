@@ -1,9 +1,54 @@
 ---
 title: Newtown Diamond Đà Nẵng
-seoTitle: Newtown Diamond Đà Nẵng | Mặt Bằng, Giá Bán, Tiến Độ 2026
-seoDescription: Newtown Diamond Đà Nẵng gồm 3 tòa tháp, 1.733 căn hộ trên đường
-  Trường Sa. Cập nhật vị trí, mặt bằng, tiện ích, pháp lý, giá bán và tiến độ
-  mới nhất.
+focusKeyword: Newtown Diamond Đà Nẵng
+secondaryKeywords:
+  - Newtown Diamond
+  - Newtown Diamond Danang
+  - New Town Đà Nẵng
+  - Dự án Newtown Diamond
+  - Căn hộ Newtown Diamond
+  - Mua căn hộ Newtown Diamond
+  - Bán căn hộ Newtown Diamond
+  - Newtown Diamond apartments for sale
+  - Giá bán Newtown Diamond
+  - Mặt bằng Newtown Diamond
+  - Tiến độ Newtown Diamond
+  - Newtown Diamond khi nào bàn giao
+  - Pháp lý Newtown Diamond
+  - The Ruby Newtown Diamond
+  - Bán chung cư Ngũ Hành Sơn
+  - Căn hộ ven biển sở hữu lâu dài
+  - Căn hộ BRG Đà Nẵng
+faq:
+  - question: Newtown Diamond nằm ở đâu?
+    answer: Dự án nằm tại giao điểm Trường Sa – Nam Kỳ Khởi Nghĩa, phường Ngũ Hành
+      Sơn, gần bãi biển Non Nước, sân golf BRG và tuyến kết nối Hội An.
+  - question: Newtown Diamond do đơn vị nào phát triển?
+    answer: Newtown Diamond thuộc hệ sinh thái BRG Group, tập đoàn thành lập năm
+      1993 với hoạt động bất động sản, khách sạn và golf; tại Đà Nẵng còn có
+      Capital Square và BRG Danang Golf Resort.
+  - question: Newtown Diamond có bao nhiêu tòa và căn hộ?
+    answer: Dự án có diện tích khoảng 1,47 ha, gồm 3 tòa với 1.733 căn hộ.
+  - question: Giá căn hộ Newtown Diamond bao nhiêu?
+    answer: Bốn mẫu tin rao khảo sát ngày 06/12/2026 có giá chào 2,9 tỷ (1PN 44,88
+      m²), 4,6–5,9 tỷ (hai mẫu 2PN) và 7,9 tỷ (3PN 92,45 m²). Đây là các mẫu
+      tham khảo, không đại diện toàn dự án hoặc bảng giá chính thức.
+  - question: Newtown Diamond bàn giao khi nào?
+    answer: Các nguồn công bố mốc bàn giao khác nhau, từ cuối năm 2026 đến đầu năm
+      2027. Hiện chưa xác nhận một thời điểm bàn giao chung cho toàn dự án.
+  - question: Newtown Diamond có sở hữu lâu dài không?
+    answer: Căn hộ chung cư thương mại được giới thiệu với hình thức sở hữu lâu dài
+      đối với người mua Việt Nam đủ điều kiện.
+  - question: Nên chọn căn Newtown Diamond theo tiêu chí nào?
+    answer: Căn 1PN phù hợp người độc thân hoặc cặp đôi, căn 2–3PN đáp ứng nhu cầu
+      gia đình; căn hướng biển và sân golf có lợi thế cảnh quan riêng.
+  - question: Newtown Diamond có lợi thế đầu tư gì?
+    answer: Vị trí trên trục du lịch ven biển Đà Nẵng – Hội An giúp dự án tiếp cận
+      nhu cầu ở và thuê tại khu vực Non Nước. Hiệu quả đầu tư phụ thuộc giá mua,
+      chi phí và nhu cầu thuê.
+seoTitle: Newtown Diamond Đà Nẵng – Giá Bán, Mặt Bằng, Tiến Độ
+seoDescription: Newtown Diamond Đà Nẵng gồm 3 tòa tháp, 1.733 căn hộ ven biển
+  Trường Sa. Cập nhật giá bán, mặt bằng, pháp lý, tiến độ và chính sách vay vốn.
 slug: newtown-diamond-da-nang
 description: >-
   Newtown Diamond là tổ hợp căn hộ cao cấp tại giao lộ Trường Sa – Nam Kỳ Khởi
@@ -15,6 +60,9 @@ developer: BRG Group
 location: Trường Sa – Nam Kỳ Khởi Nghĩa
 ownership: Sở hữu lâu dài
 district: Ngũ Hành Sơn
+oldDistrict: Ngũ Hành Sơn
+oldWard: Hòa Hải
+ward: Ngũ Hành Sơn
 totalArea: 1,47 ha
 towerCount: 3 tòa
 unitCount: 1733 căn hộ
@@ -28,11 +76,11 @@ contentLayers:
     navTarget: gallery
     heading: Bốn Giá Trị Khác Biệt Trên Trục Biển Đà Nẵng – Hội An
     adminLabel: 4 điểm nhấn
-    text: Tọa lạc tại khu vực giao thoa giữa biển Đà Nẵng, sông Cổ Cò và sân gôn
-      quốc tế, Newtown Diamond sở hữu những lợi thế riêng về vị trí, cảnh quan
-      và quy hoạch. Dự án kết hợp ba tòa căn hộ hiện đại, hệ sinh thái nghỉ
-      dưỡng cao cấp cùng định hướng sở hữu lâu dài, tạo nên lựa chọn đáng chú ý
-      cho nhu cầu an cư và đầu tư bất động sản ven biển.
+    text: Nằm giữa hệ sinh thái biển Non Nước, sân gôn quốc tế và dòng sông Cổ Cò,
+      Newtown Diamond hội tụ những giá trị đặc trưng của bất động sản ven biển.
+      Vị trí kết nối, tầm nhìn đa dạng, dấu ấn kiến trúc cầu kính và hình thức
+      sở hữu lâu dài tạo nên sự khác biệt trong trải nghiệm sống và giá trị sử
+      dụng của dự án.
     images:
       - image: /uploads/newtown-diamond-da-nang-ke-song-can-san-golf.webp
         captionTitle: Mặt Tiền Đại Lộ Trường Sa – Kề Sân Golf, Cận Biển
@@ -70,20 +118,14 @@ contentLayers:
         imageAlt: Thiết kế không gian nội thất căn hộ cao cấp Newtown Diamond Đà Nẵng
         image: /uploads/can-ho-newtown-diamond-view-bien-san-golf-va-song.webp
   - enabled: true
-    heading: Vị Trí Newtown Diamond – Kết Nối Trục Nghỉ Dưỡng Ven Biển
+    heading: Vị Trí Newtown Diamond – Tâm Điểm Trục Biển Đà Nẵng – Hội An
     subheading: Giao Lộ Trường Sa – Nam Kỳ Khởi Nghĩa, Phường Ngũ Hành Sơn
     adminLabel: Vị trí dự án
-    text: >-
-      Newtown Diamond tọa lạc tại giao lộ Trường Sa – Nam Kỳ Khởi Nghĩa, phường
-      Ngũ Hành Sơn, thành phố Đà Nẵng. Đây là vị trí nằm trên cung đường ven
-      biển kết nối trung tâm Đà Nẵng với Hội An, đồng thời liên kết với các khu
-      đô thị và trục giao thông phía Nam thành phố.
-
-
-      Dự án nằm gần bãi biển Non Nước, liền kề sân gôn quốc tế Legend Danang Golf Resort và khu nghỉ dưỡng Sheraton Grand Danang Beach Resort & Spa. Vị trí này tạo điều kiện tiếp cận hệ thống dịch vụ nghỉ dưỡng, thể thao, giáo dục và các điểm tham quan nổi tiếng.
-
-
-      Thông qua đường Nam Kỳ Khởi Nghĩa, cư dân có thể di chuyển về khu đô thị FPT City và mạng lưới giao thông hướng Tây. Trong khi đó, trục Trường Sa mang đến khả năng kết nối liên tục với dải du lịch biển Đà Nẵng – Hội An, đáp ứng nhu cầu sinh hoạt, nghỉ dưỡng và khai thác căn hộ cho thuê.
+    text: Tọa lạc tại giao lộ Trường Sa – Nam Kỳ Khởi Nghĩa, phường Ngũ Hành Sơn, dự
+      án nằm trên tuyến giao thông kết nối hai trung tâm du lịch Đà Nẵng và Hội
+      An. Vị trí gần biển Non Nước, Legend Danang Golf Resort, Sheraton Grand và
+      khu đô thị FPT City tạo điều kiện tiếp cận hệ thống dịch vụ, giáo dục, thể
+      thao và nghỉ dưỡng đã hình thành tại khu vực.
     navTarget: location
     amenities:
       - name: Bãi tắm Non Nước
@@ -115,16 +157,12 @@ contentLayers:
     enabled: true
     navTarget: floorplan
     adminLabel: Mặt bằng
-    heading: Mặt Bằng Ba Tòa Tháp Và Thiết Kế Căn Hộ Từ 1 Đến 3 Phòng Ngủ
-    text: >-
-      Mặt bằng Newtown Diamond được tổ chức thành ba tòa tháp The Ruby, The
-      Sapphire và The Diamond, cao 36 tầng nổi với hệ thống 3 tầng hầm liên
-      thông. Tổng cộng 1.733 căn hộ được phát triển với nhiều diện tích và
-      phương án bố trí, hướng đến sự hài hòa giữa công năng sinh hoạt, ánh sáng
-      tự nhiên và cảnh quan ven biển.
-
-
-      Thiết kế các tầng căn hộ chú trọng hướng nhìn, hệ thống giao thông đứng và khả năng tiếp cận các tiện ích chung. Mỗi tòa tháp có đặc điểm mặt bằng riêng, mang đến nhiều lựa chọn về vị trí, tầng cao và loại căn hộ.
+    heading: Mặt Bằng Newtown Diamond – The Ruby, The Sapphire Và The Diamond
+    text: Ba tòa tháp The Ruby, The Sapphire và The Diamond được tổ chức trong tổng
+      thể quy hoạch khoảng 1,47 ha, cung cấp 1.733 căn hộ với thiết kế từ một
+      đến ba phòng ngủ. Hệ thống mặt bằng giúp khách hàng xác định vị trí mã
+      căn, diện tích sử dụng, hướng ban công, tầm nhìn và khả năng tiếp cận các
+      không gian tiện ích trước khi lựa chọn sản phẩm.
     tabs:
       - tabLabel: Tổng thể
         title: Quy Hoạch Tổng Thể Ba Tòa Tháp Căn Hộ
@@ -399,30 +437,9 @@ distributionStatus: dang-phan-phoi
 showLogoInFooter: true
 showInMenu: true
 date: 2026-11-20T09:11:00
+updatedAt: 2026-12-08T14:50:00
 status: published
 showOnHome: true
 featured: true
 featuredOrder: 2
-oldDistrict: "Ngũ Hành Sơn"
-oldWard: "Hòa Hải"
-ward: "Ngũ Hành Sơn"
-focusKeyword: "Newtown Diamond Đà Nẵng"
-secondaryKeywords: ["căn hộ Newtown Diamond","dự án Newtown Diamond"]
-faq:
-  - question: "Newtown Diamond nằm ở đâu?"
-    answer: "Dự án nằm tại giao điểm Trường Sa – Nam Kỳ Khởi Nghĩa, phường Ngũ Hành Sơn, gần bãi biển Non Nước, sân golf BRG và tuyến kết nối Hội An."
-  - question: "Newtown Diamond do đơn vị nào phát triển?"
-    answer: "Newtown Diamond thuộc hệ sinh thái BRG Group, tập đoàn thành lập năm 1993 với hoạt động bất động sản, khách sạn và golf; tại Đà Nẵng còn có Capital Square và BRG Danang Golf Resort."
-  - question: "Newtown Diamond có bao nhiêu tòa và căn hộ?"
-    answer: "Dự án có diện tích khoảng 1,47 ha, gồm 3 tòa với 1.733 căn hộ."
-  - question: "Giá căn hộ Newtown Diamond bao nhiêu?"
-    answer: "Bốn mẫu tin rao khảo sát ngày 06/12/2026 có giá chào 2,9 tỷ (1PN 44,88 m²), 4,6–5,9 tỷ (hai mẫu 2PN) và 7,9 tỷ (3PN 92,45 m²). Đây là các mẫu tham khảo, không đại diện toàn dự án hoặc bảng giá chính thức."
-  - question: "Newtown Diamond bàn giao khi nào?"
-    answer: "Các nguồn công bố mốc bàn giao khác nhau, từ cuối năm 2026 đến đầu năm 2027. Hiện chưa xác nhận một thời điểm bàn giao chung cho toàn dự án."
-  - question: "Newtown Diamond có sở hữu lâu dài không?"
-    answer: "Căn hộ chung cư thương mại được giới thiệu với hình thức sở hữu lâu dài đối với người mua Việt Nam đủ điều kiện."
-  - question: "Nên chọn căn Newtown Diamond theo tiêu chí nào?"
-    answer: "Căn 1PN phù hợp người độc thân hoặc cặp đôi, căn 2–3PN đáp ứng nhu cầu gia đình; căn hướng biển và sân golf có lợi thế cảnh quan riêng."
-  - question: "Newtown Diamond có lợi thế đầu tư gì?"
-    answer: "Vị trí trên trục du lịch ven biển Đà Nẵng – Hội An giúp dự án tiếp cận nhu cầu ở và thuê tại khu vực Non Nước. Hiệu quả đầu tư phụ thuộc giá mua, chi phí và nhu cầu thuê."
 ---
