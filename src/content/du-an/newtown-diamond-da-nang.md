@@ -395,6 +395,33 @@ contentLayers:
 
 
           Việc lựa chọn đúng căn hộ theo nhu cầu sử dụng và khả năng tài chính là nền tảng quan trọng để khai thác giá trị bất động sản lâu dài.
+
+
+          ### Chính sách vay vốn SeABank – Xét duyệt thu nhập từ căn hộ cho thuê
+
+
+          Một trong những giải pháp tài chính đáng chú ý khi mua căn hộ Newtown Diamond là khả năng sử dụng nguồn thu nhập dự kiến từ việc cho thuê chính căn hộ đang mua để bổ sung vào hồ sơ thẩm định vay vốn tại SeABank.
+
+
+          Theo thông tin tư vấn bán hàng, ngân hàng có thể xem xét nguồn thu nhập cho thuê trong tương lai bên cạnh thu nhập từ lương, kinh doanh và các nguồn thu nhập hợp lệ khác của khách hàng.
+
+
+          Phương án này mang đến thêm những cơ hội cho người mua:
+
+
+          * Bổ sung nguồn thu nhập khi chứng minh khả năng trả nợ.
+
+          * Tăng tính linh hoạt trong việc xây dựng phương án tài chính.
+
+          * Chủ động kế hoạch đầu tư căn hộ kết hợp khai thác dòng tiền sau bàn giao.
+
+          * Cân đối nguồn vốn tự có và vốn vay ngân hàng.
+
+
+          Đây là giải pháp đáng cân nhắc đối với nhà đầu tư có nguồn vốn tự có nhưng cần bổ sung khả năng chứng minh thu nhập để vay mua căn hộ.
+
+
+          Hạn mức vay, tỷ lệ thu nhập cho thuê được công nhận, lãi suất và điều kiện giải ngân phụ thuộc vào kết quả thẩm định của SeABank đối với từng khách hàng. Người mua cần xác nhận trực tiếp với ngân hàng trước khi quyết định giao dịch.
     adminLabel: Chi tiết
   - type: text-gallery
     enabled: true
