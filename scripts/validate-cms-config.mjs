@@ -36,17 +36,17 @@ for (const name of ['can-ho','nha-dat-tho-cu','du-an','bai-viet']) {
     if (!collection?.fields?.some(f => f.name === field)) throw new Error('CMS: missing ' + name + '.' + field);
   }
 }
-// Every apartment area option must match a district option and a supported Astro enum.
+// District is the only editable apartment region; retain areaSlug for legacy entries.
 const apartments = collections.find(c => c.name === 'can-ho');
-const areaOptions = apartments.fields.find(f => f.name === 'areaSlug').options;
-const districtOptions = apartments.fields.find(f => f.name === 'district').options;
+const legacyArea = apartments.fields.find(f => f.name === 'areaSlug');
+if (legacyArea?.widget !== 'hidden' || legacyArea.required !== false) throw new Error('CMS: legacy areaSlug must remain hidden and optional');
+const districtField = apartments.fields.find(f => f.name === 'district');
+if (districtField?.widget !== 'select' || !Array.isArray(districtField.options)) throw new Error('CMS: district must be the editable region selector');
 const slugify = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, '-');
-const expectedAreas = districtOptions.map(o => slugify(o.value)).sort();
-const configuredAreas = areaOptions.map(o => o.value).sort();
-if (JSON.stringify(expectedAreas) !== JSON.stringify(configuredAreas)) throw new Error('CMS: apartment area options must match district options');
+const expectedAreas = districtField.options.map(o => slugify(o.value)).sort();
 const contentSchema = await readFile('src/content.config.ts', 'utf8');
 const enumMatch = contentSchema.match(/areaSlug:\s*z\.preprocess\([^\n]*\n\s*z\.enum\(\[([^\]]+)\]/);
 const schemaAreas = [...(enumMatch?.[1] || '').matchAll(/'([^']+)'/g)].map(m => m[1]).sort();
-if (JSON.stringify(schemaAreas) !== JSON.stringify(configuredAreas)) throw new Error('CMS: apartment area options must match Astro schema');
-console.log('CMS apartment areas OK: ' + configuredAreas.length + ' options.');
+if (JSON.stringify(schemaAreas) !== JSON.stringify(expectedAreas)) throw new Error('CMS: district options must match legacy Astro region support');
+console.log('CMS district selector OK: ' + expectedAreas.length + ' options; areaSlug hidden.');
 console.log('CMS YAML OK: ' + collections.length + ' collections parsed and validated.');

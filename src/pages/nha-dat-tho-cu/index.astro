@@ -25,7 +25,7 @@ const { totalItems } = paginateListings(properties, 1, 12);
 const areas = ['Sơn Trà', 'Hải Châu', 'Thanh Khê', 'Ngũ Hành Sơn'];
 const areaSlugs=[{name:'Sơn Trà',slug:'son-tra'},{name:'Hải Châu',slug:'hai-chau'},{name:'Thanh Khê',slug:'thanh-khe'},{name:'Ngũ Hành Sơn',slug:'ngu-hanh-son'}];
 const normalizeListingArea=(value:unknown)=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
-const areaLinks=areaSlugs.map(area=>({...area,count:properties.filter(item=>normalizeListingArea(item.data.district||item.data.ward)===normalizeListingArea(area.name)).length}));
+const areaLinks=areaSlugs.map(area=>({...area,count:properties.filter(item=>normalizeListingArea(item.data.district)===normalizeListingArea(area.name)).length}));
 const formatArea = (value: unknown, fallback?: number | null) => {
   const raw = String(value ?? fallback ?? '').trim();
   return raw ? (/m²|m2|mét vuông/i.test(raw) ? raw : `${raw} m²`) : '';

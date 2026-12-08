@@ -25,7 +25,7 @@ const projects = (await getCollection('du-an')).filter((item) => item.data.statu
 const projectNames = new Map(projects.map(item => [item.id, item.data.title]));
 const areaSlugs=[{name:'Sơn Trà',slug:'son-tra'},{name:'Hải Châu',slug:'hai-chau'},{name:'Thanh Khê',slug:'thanh-khe'},{name:'Ngũ Hành Sơn',slug:'ngu-hanh-son'}];
 const normalizeListingArea=(value:unknown)=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
-const areaLinks=areaSlugs.map(area=>({...area,count:apartments.filter(item=>normalizeListingArea(item.data.district||item.data.ward)===normalizeListingArea(area.name)).length}));
+const areaLinks=areaSlugs.map(area=>({...area,count:apartments.filter(item=>normalizeListingArea(item.data.district)===normalizeListingArea(area.name)).length}));
 const description = 'Tìm mua căn hộ Đà Nẵng đang bán theo khu vực Sơn Trà, Hải Châu, Thanh Khê, Ngũ Hành Sơn. Xem giá chào bán, diện tích, phòng ngủ và thông tin dự án.';
 const plain = (value: unknown) => typeof value === 'string' ? value.replace(/<[^>]*>/g, '').trim() : '';
 const formatArea = (value: string | null | undefined, fallback?: number | null) => {
