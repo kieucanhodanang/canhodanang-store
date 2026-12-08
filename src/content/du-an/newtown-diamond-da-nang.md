@@ -275,13 +275,13 @@ contentLayers:
     navTarget: none
     heading: ""
     richTextRegions:
-      - heading: Kiến Trúc Hiện Đại Lấy Cảm Hứng Từ Sóng Biển Và Thiên Nhiên
+      - heading: Kiến Trúc Đương Đại Và Chất Lượng Không Gian Sống
         text: >-
-          Kiến trúc Newtown Diamond được phát triển theo ngôn ngữ hiện đại, lấy
-          cảm hứng từ những đường cong của sóng biển, cảnh quan núi và sân gôn.
-          Tổng thể ba tòa tháp được tổ chức nhằm khai thác lợi thế vị trí ven
-          biển, đồng thời tạo nên diện mạo cao tầng nổi bật trên trục đường
-          Trường Sa.
+          Ngôn ngữ kiến trúc lấy cảm hứng từ cảnh quan biển và thiên nhiên được
+          thể hiện thông qua hình khối công trình, hệ cửa kính và cách tổ chức
+          không gian căn hộ. Bên cạnh giá trị thẩm mỹ, thiết kế cần đáp ứng
+          những yêu cầu sử dụng thực tế như khả năng đón sáng, thông gió, bố trí
+          nội thất và duy trì sự riêng tư trong sinh hoạt lâu dài.
 
 
           ### Thiết kế tòa tháp chú trọng tầm nhìn và ánh sáng
@@ -303,14 +303,13 @@ contentLayers:
 
 
           Việc lựa chọn căn hộ cần dựa trên mặt bằng thực tế, diện tích sử dụng, hướng ban công và sự hợp lý trong tổ chức phòng khách, phòng ngủ, bếp và khu vực vệ sinh.
-      - heading: Pháp Lý Sở Hữu Lâu Dài Và Những Giá Trị Cần Xem Xét
+      - heading: Pháp Lý Newtown Diamond Và Quyền Sở Hữu Căn Hộ
         text: >-
-          Newtown Diamond là tổ hợp căn hộ chung cư thuộc Khu đô thị thương mại
-          và dịch vụ thể thao cao cấp New Town, do Công ty TNHH Phát triển New
-          Town làm chủ đầu tư.
-
-
-          Khác với sản phẩm căn hộ du lịch trên đất thương mại dịch vụ có thời hạn, dự án được phát triển theo loại hình nhà ở chung cư, với định hướng sở hữu lâu dài dành cho người mua trong nước theo quy định pháp luật.
+          Một trong những yếu tố quan trọng khi đánh giá bất động sản ven biển
+          là sự khác biệt giữa căn hộ nhà ở chung cư và sản phẩm lưu trú du
+          lịch. Việc xác định đúng loại hình pháp lý, quyền sở hữu, điều kiện
+          giao dịch và hồ sơ bàn giao giúp khách hàng xây dựng kế hoạch sử dụng
+          tài sản phù hợp với mục tiêu an cư hoặc đầu tư dài hạn.
 
 
           ### Điều kiện giao dịch căn hộ hình thành trong tương lai
@@ -332,13 +331,14 @@ contentLayers:
 
 
           Việc xem xét đầy đủ các điều khoản giúp khách hàng xác định chính xác giá trị sử dụng, quyền lợi và trách nhiệm trong quá trình sở hữu căn hộ.
-      - heading: Lợi Thế Từ Hệ Sinh Thái Biển, Sân Gôn Và Hạ Tầng Phía Nam Đà Nẵng
+      - heading: Triển Vọng Bất Động Sản Ven Biển Nam Đà Nẵng
         text: >-
-          Vị trí của Newtown Diamond không chỉ có lợi thế tiếp cận biển mà còn
-          nằm giữa khu vực tập trung nhiều công trình nghỉ dưỡng và thể thao cao
-          cấp. Sự hiện diện của sân gôn Legend Danang Golf Resort, Sheraton
-          Grand và các điểm du lịch nổi tiếng tạo nên môi trường phù hợp với nhu
-          cầu sống kết hợp nghỉ dưỡng.
+          Khu vực phía Nam Đà Nẵng đang hình thành không gian phát triển kết hợp
+          du lịch, dịch vụ, giáo dục, công nghệ và nhà ở. Sự hiện diện của các
+          khu đô thị, sân gôn và chuỗi nghỉ dưỡng quốc tế là cơ sở để nghiên cứu
+          nhu cầu sở hữu và khai thác căn hộ dài hạn. Tuy nhiên, triển vọng giá
+          trị bất động sản cần được đánh giá dựa trên tiến độ hoàn thiện hạ
+          tầng, sức mua và nhu cầu sử dụng thực tế.
 
 
           ### Kết nối các trung tâm du lịch và dịch vụ
@@ -360,13 +360,14 @@ contentLayers:
 
 
           Đối với bất động sản, giá trị dài hạn cần được đánh giá dựa trên tiến độ hoàn thiện hạ tầng thực tế, chất lượng môi trường sống và nhu cầu sử dụng tại từng thời điểm.
-      - heading: Lựa Chọn Căn Hộ Phù Hợp Với Nhu Cầu An Cư Và Khai Thác Cho Thuê
+      - heading: Giá Bán, Lựa Chọn Căn Hộ Và Hiệu Quả Đầu Tư
         text: >-
-          Newtown Diamond cung cấp các dòng căn hộ từ một đến ba phòng ngủ, phù
-          hợp với nhiều nhu cầu sử dụng và khả năng tài chính. Lợi thế về vị trí
-          ven biển và hệ thống tiện ích nghỉ dưỡng tạo điều kiện để khách hàng
-          cân nhắc giữa mục đích sở hữu để ở, sử dụng làm nơi nghỉ dưỡng hoặc
-          khai thác cho thuê.
+          Mỗi dòng căn hộ có đặc điểm riêng về tổng mức đầu tư, công năng, tầm
+          nhìn và khả năng khai thác. Người mua cần so sánh giá bán theo diện
+          tích thông thủy, chính sách thanh toán, chi phí hoàn thiện nội thất và
+          phương án vay vốn để lựa chọn sản phẩm phù hợp. Đối với mục tiêu cho
+          thuê, hiệu quả tài chính cần được tính toán trên cơ sở doanh thu và
+          chi phí thực tế thay vì chỉ dựa vào mức lợi nhuận kỳ vọng.
 
 
           ### Lựa chọn loại căn hộ theo mục đích sử dụng
@@ -394,6 +395,33 @@ contentLayers:
 
 
           Việc lựa chọn đúng căn hộ theo nhu cầu sử dụng và khả năng tài chính là nền tảng quan trọng để khai thác giá trị bất động sản lâu dài.
+
+
+          ### Chính sách vay vốn SeABank – Xét duyệt thu nhập từ căn hộ cho thuê
+
+
+          Một trong những giải pháp tài chính đáng chú ý khi mua căn hộ Newtown Diamond là khả năng sử dụng nguồn thu nhập dự kiến từ việc cho thuê chính căn hộ đang mua để bổ sung vào hồ sơ thẩm định vay vốn tại SeABank.
+
+
+          Theo thông tin tư vấn bán hàng, ngân hàng có thể xem xét nguồn thu nhập cho thuê trong tương lai bên cạnh thu nhập từ lương, kinh doanh và các nguồn thu nhập hợp lệ khác của khách hàng.
+
+
+          Phương án này mang đến thêm những cơ hội cho người mua:
+
+
+          * Bổ sung nguồn thu nhập khi chứng minh khả năng trả nợ.
+
+          * Tăng tính linh hoạt trong việc xây dựng phương án tài chính.
+
+          * Chủ động kế hoạch đầu tư căn hộ kết hợp khai thác dòng tiền sau bàn giao.
+
+          * Cân đối nguồn vốn tự có và vốn vay ngân hàng.
+
+
+          Đây là giải pháp đáng cân nhắc đối với nhà đầu tư có nguồn vốn tự có nhưng cần bổ sung khả năng chứng minh thu nhập để vay mua căn hộ.
+
+
+          Hạn mức vay, tỷ lệ thu nhập cho thuê được công nhận, lãi suất và điều kiện giải ngân phụ thuộc vào kết quả thẩm định của SeABank đối với từng khách hàng. Người mua cần xác nhận trực tiếp với ngân hàng trước khi quyết định giao dịch.
     adminLabel: Chi tiết
   - type: text-gallery
     enabled: true
