@@ -1,6 +1,56 @@
 ---
 title: Capital Square Đà Nẵng
-seoTitle: Capital Square Đà Nẵng – Vị trí, mặt bằng, căn hộ
+focusKeyword: Capital Square Đà Nẵng
+secondaryKeywords:
+  - Dự án Capital Square Đà Nẵng
+  - Capital Square
+  - Căn hộ Capital Square
+  - Chung cư Capital Square Đà Nẵng
+  - BRG Capital Square
+  - Giá bán Capital Square
+  - Bán căn hộ Capital Square Đà Nẵng
+  - Mặt bằng Capital Square
+  - Layout Capital Square
+  - Tiến độ Capital Square
+  - Căn hộ view sông Hàn
+  - Căn hộ đường Nguyễn Công Trứ
+  - Căn hộ đường Trần Hưng Đạo Đà Nẵng
+  - Căn hộ cao cấp phường An Hải
+  - Chung cư cao cấp Sơn Trà
+faq:
+  - question: Capital Square Đà Nẵng nằm ở đâu?
+    answer: Dự án nằm bên bờ Đông sông Hàn, giữa các tuyến Trần Hưng Đạo, Nguyễn
+      Công Trứ và Ngô Quyền, phường An Hải. Từ đây dễ dàng kết nối cầu Sông Hàn,
+      cầu Rồng, Vincom Plaza và biển Mỹ Khê.
+  - question: Chủ đầu tư Capital Square là ai?
+    answer: Capital Square được phát triển bởi BRG Group, tập đoàn thành lập năm
+      1993, hoạt động trong lĩnh vực bất động sản, khách sạn, golf và dịch vụ.
+      Các dự án tiêu biểu tại Đà Nẵng gồm Newtown Diamond và BRG Danang Golf
+      Resort.
+  - question: Capital Square có bao nhiêu căn hộ?
+    answer: Dự án rộng khoảng 6,14 ha, gồm 14 tòa cao 24–29 tầng với 3.391 căn hộ,
+      chia thành Capital State và Square District.
+  - question: Giá căn hộ Capital Square bao nhiêu?
+    answer: Giá chào tham khảo cuối năm 2026 khoảng 4,3–13,9 tỷ đồng trong một số
+      giỏ hàng. Khảo sát tháng 10/2026 ghi nhận căn 1PN khoảng 3,3–4,5 tỷ, 2PN
+      khoảng 4,7–7,8 tỷ và 3PN khoảng 9,5–12,6 tỷ; giá thay đổi theo tòa, tầng
+      và ưu đãi.
+  - question: Hudson Place có những loại căn nào?
+    answer: Hudson Place có các dòng căn 2PN, 3PN và Dual Key, phù hợp gia đình hoặc
+      khách hàng cần không gian sinh hoạt linh hoạt.
+  - question: Capital Square có sở hữu lâu dài không?
+    answer: Căn hộ chung cư thương mại Capital Square được giới thiệu với hình thức
+      sở hữu lâu dài đối với người mua Việt Nam đủ điều kiện.
+  - question: Khi nào Capital Square bàn giao?
+    answer: Mốc bàn giao dự kiến được giới thiệu là tháng 3/2027, tùy tiến độ từng
+      tòa và phân kỳ.
+  - question: Capital Square có tiện ích gì nổi bật?
+    answer: Dự án được giới thiệu với hơn 88 tiện ích, trung tâm thương mại Grand
+      Central Mall, cảnh quan nội khu và hai tầng hầm liên thông.
+seoTitle: Capital Square Đà Nẵng – Giá Bán, Mặt Bằng, Tiến Độ
+seoDescription: Capital Square Đà Nẵng bên bờ Đông sông Hàn, gồm 14 tòa căn hộ
+  cao cấp. Cập nhật giá bán, mặt bằng, pháp lý, tiến độ và sản phẩm đang giao
+  dịch.
 slug: capital-square
 description: Capital Square Đà Nẵng là tổ hợp căn hộ cao cấp và thương mại dịch
   vụ tọa lạc tại khu vực ven sông Hàn, trên các trục đường Trần Hưng Đạo, Nguyễn
@@ -12,6 +62,9 @@ developer: BRG Group
 location: Trần Hưng Đạo – Nguyễn Công Trứ – Ngô Quyền, phường An Hải, Đà Nẵng
 ownership: Sở hữu lâu dài
 district: Sơn Trà
+oldDistrict: Sơn Trà
+oldWard: An Hải
+ward: An Hải
 totalArea: 6,14 ha
 towerCount: "14"
 unitCount: 3391 căn hộ
@@ -58,16 +111,21 @@ contentLayers:
           luyện sức khỏe đến mua sắm và gặp gỡ, góp phần hình thành môi trường
           sống thuận tiện, đa trải nghiệm.
     tabs: []
+    text: Hội tụ lợi thế vị trí bên bờ sông Hàn, không gian căn hộ hạng sang, khả
+      năng kết nối trung tâm và mô hình City in City, Capital Square hướng đến
+      một chuẩn sống mới tại Đà Nẵng. Bốn giá trị khác biệt không chỉ định hình
+      trải nghiệm cư trú mà còn là cơ sở để khách hàng đánh giá giá trị sử dụng
+      và sở hữu bất động sản trong dài hạn.
   - enabled: true
     navTarget: location
     adminLabel: Vị trí
     type: map-amenities
     heading: Vị trí Capital Square Đà Nẵng – Tâm điểm kết nối bên bờ sông Hàn
-    text: Capital Square tọa lạc tại giao điểm các tuyến đường Trần Hưng Đạo, Nguyễn
-      Công Trứ và Ngô Quyền, bên bờ Đông sông Hàn. Vị trí thuận tiện kết nối
-      trung tâm Hải Châu, cầu Sông Hàn, cầu Rồng và bãi biển Mỹ Khê, đồng thời
-      mang đến lợi thế về cảnh quan, giao thông và khả năng khai thác căn hộ tại
-      Đà Nẵng.
+    text: Tọa lạc tại khu vực giao điểm các tuyến đường Trần Hưng Đạo, Nguyễn Công
+      Trứ và Ngô Quyền, phường An Hải, dự án sở hữu vị trí kết nối giữa trung
+      tâm Hải Châu và khu vực ven biển Sơn Trà. Từ đây, cư dân có thể tiếp cận
+      thuận tiện cầu Sông Hàn, cầu Rồng, biển Mỹ Khê cùng hệ thống thương mại,
+      dịch vụ và tiện ích đô thị hiện hữu
     mapEmbed: <iframe
       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.943211236969!2d108.22904957576046!3d16.068436439458452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752bfbfff66083%3A0xb8cb8a1e16de6f11!2zQ2FwaXRhbCBTcXVhcmUgxJDDoCBO4bq1bmc!5e0!3m2!1sen!2s!4v1794566309537!5m2!1sen!2s"
       width="600" height="450" style="border:0;" allowfullscreen=""
@@ -348,30 +406,49 @@ contentLayers:
     adminLabel: Tiến độ
     type: text-gallery
     heading: Tiến độ Capital Square Đà Nẵng – Cập nhật thi công mới nhất 2026
-    text: >-
-      Tiến độ Capital Square Đà Nẵng là một trong những yếu tố quan trọng được
-      khách hàng quan tâm khi lựa chọn căn hộ bên sông Hàn. Dự án được phát
-      triển với quy mô 14 tòa tháp, kết hợp hệ thống tiện ích nội khu, hai tầng
-      hầm liên thông và trung tâm thương mại Grand Central Mall.
-
-
-      Các hạng mục xây dựng được triển khai theo kế hoạch của từng phân khu và tòa tháp. Tiến độ thực tế cần được đánh giá thông qua hình ảnh công trường, mức độ hoàn thiện kết cấu, các hạng mục kỹ thuật và thông báo từ chủ đầu tư.
-
-
-      Căn Hộ Đà Nẵng cập nhật hình ảnh thi công Capital Square nhằm giúp khách hàng theo dõi quá trình xây dựng, đối chiếu tiến độ từng tòa và chủ động kế hoạch tài chính trước các đợt thanh toán.
-
-
-      **Thời gian bàn giao dự kiến:** Quý I/2027 theo dữ liệu dự án đang công bố. Mốc bàn giao cụ thể cần đối chiếu với hợp đồng mua bán và tiến độ từng tòa.
+    text: Tiến độ thi công được theo dõi thông qua quá trình hoàn thiện kết cấu, hạ
+      tầng kỹ thuật và các hạng mục xây dựng tại từng phân khu. Những hình ảnh
+      công trường được cập nhật theo từng thời điểm giúp khách hàng đánh giá quá
+      trình triển khai dự án và chủ động kế hoạch tài chính trước thời gian bàn
+      giao dự kiến.
     images:
       - image: /uploads/cap-nhat-tien-do-capital-square-thang-8-2026.webp
         captionTitle: Tiến độ thi công Capital Square tháng 08/2026
         imageAlt: Tiến độ thi công tòa căn hộ Capital Square tháng 08/2026
+        caption: Quá trình thi công đang từng bước định hình diện mạo tổ hợp căn hộ cao
+          cấp bên bờ Đông sông Hàn. Những hình ảnh công trường được cập nhật
+          định kỳ giúp khách hàng theo dõi mức độ hoàn thiện kết cấu, tiến độ
+          triển khai từng tòa tháp và chủ động kế hoạch tài chính trước thời
+          điểm bàn giao.
       - image: /uploads/cap-nhat-tien-do-capital-square-thang-9.webp
         captionTitle: Tiến độ thi công Capital Square tháng 09/2026
         imageAlt: Tiến độ thi công tòa căn hộ Capital Square tháng 09/2026
+        caption: Các tòa C đang hình thành lên cao tầng, tòa S đang thi công phần hầm
       - image: /uploads/cap-nhat-tien-do-capital-square-thang-10.webp
         captionTitle: Tiến độ thi công Capital Square tháng 10/2026
         imageAlt: Tiến độ thi công tòa căn hộ Capital Square tháng 10/2026
+        caption: Tòa C đẩy mạnh kết cấu cao tầng, tiến độ đang được đẩy mạnh
+      - image: /uploads/tien-do-thi-cong-capital-square-thang-11.png
+        captionTitle: Tiến Độ Capital Square Tháng 11/2026 – Đẩy Mạnh Thi Công Kết Cấu
+        caption: Trong tháng 11/2026, công trường Capital Square tiếp tục tập trung
+          triển khai các hạng mục kết cấu thân công trình. Các tòa tháp từng
+          bước được nâng cao, góp phần định hình quy mô của tổ hợp căn hộ và
+          thương mại dịch vụ bên bờ Đông sông Hàn. Đây là giai đoạn quan trọng
+          trong quá trình xây dựng, hướng tới kế hoạch hoàn thiện và bàn giao
+          theo từng phân kỳ.
+        imageAlt: Tiến độ thi công kết cấu các tòa tháp Capital Square Đà Nẵng tháng
+          11/2026
+      - image: /uploads/tien-do-thang-12-capital-square.jpg
+        caption: Bước sang tháng 12/2026, diện mạo Capital Square ngày càng rõ nét với
+          các khối công trình cao tầng đang dần hình thành. Hình ảnh thực tế ghi
+          nhận nhiều tòa tháp đã hoàn thiện kết cấu bê tông tại các tầng phía
+          dưới, đồng thời tiếp tục thi công phần thân phía trên. Hệ thống cần
+          cẩu tháp, giàn giáo và lưới bảo vệ được bố trí tại nhiều khu vực, cho
+          thấy các hạng mục xây dựng đang được triển khai song song trong quần
+          thể dự án bên bờ Đông sông Hàn.
+        captionTitle: Tiến Độ Capital Square Tháng 12/2026 – Diện Mạo Đô Thị Dần Hình Thành
+        imageAlt: Toàn cảnh tiến độ xây dựng các tòa tháp Capital Square Đà Nẵng tháng
+          12/2026
   - type: rich-text
     enabled: true
     navTarget: none
@@ -528,9 +605,8 @@ googleMapsEmbed: <iframe
 logoAlt: logo dự án Capital Square
 distributionStatus: dang-phan-phoi
 date: 2026-11-05T11:12:00
-updatedAt: 2026-11-10T16:12:00
+updatedAt: 2026-12-08T14:17:00
 status: published
-showOnHome: true
 featured: true
 progressItems: []
 progressText: >-
@@ -539,28 +615,7 @@ progressText: >-
 
 
   ![Cập nhật tiến độ Capital Square tháng 11/2026](/uploads/tien-do-thi-cong-capital-square-thang-11.png "Cập nhật tiến độ Capital Square tháng 11/2026")
-oldDistrict: "Sơn Trà"
-oldWard: "An Hải"
-ward: "An Hải"
-focusKeyword: "Capital Square Đà Nẵng"
-secondaryKeywords: ["Capital Đà Nẵng","Hudson Place"]
-faq:
-  - question: "Capital Square Đà Nẵng nằm ở đâu?"
-    answer: "Dự án nằm bên bờ Đông sông Hàn, giữa các tuyến Trần Hưng Đạo, Nguyễn Công Trứ và Ngô Quyền, phường An Hải. Từ đây dễ dàng kết nối cầu Sông Hàn, cầu Rồng, Vincom Plaza và biển Mỹ Khê."
-  - question: "Chủ đầu tư Capital Square là ai?"
-    answer: "Capital Square được phát triển bởi BRG Group, tập đoàn thành lập năm 1993, hoạt động trong lĩnh vực bất động sản, khách sạn, golf và dịch vụ. Các dự án tiêu biểu tại Đà Nẵng gồm Newtown Diamond và BRG Danang Golf Resort."
-  - question: "Capital Square có bao nhiêu căn hộ?"
-    answer: "Dự án rộng khoảng 6,14 ha, gồm 14 tòa cao 24–29 tầng với 3.391 căn hộ, chia thành Capital State và Square District."
-  - question: "Giá căn hộ Capital Square bao nhiêu?"
-    answer: "Giá chào tham khảo cuối năm 2026 khoảng 4,3–13,9 tỷ đồng trong một số giỏ hàng. Khảo sát tháng 10/2026 ghi nhận căn 1PN khoảng 3,3–4,5 tỷ, 2PN khoảng 4,7–7,8 tỷ và 3PN khoảng 9,5–12,6 tỷ; giá thay đổi theo tòa, tầng và ưu đãi."
-  - question: "Hudson Place có những loại căn nào?"
-    answer: "Hudson Place có các dòng căn 2PN, 3PN và Dual Key, phù hợp gia đình hoặc khách hàng cần không gian sinh hoạt linh hoạt."
-  - question: "Capital Square có sở hữu lâu dài không?"
-    answer: "Căn hộ chung cư thương mại Capital Square được giới thiệu với hình thức sở hữu lâu dài đối với người mua Việt Nam đủ điều kiện."
-  - question: "Khi nào Capital Square bàn giao?"
-    answer: "Mốc bàn giao dự kiến được giới thiệu là tháng 3/2027, tùy tiến độ từng tòa và phân kỳ."
-  - question: "Capital Square có tiện ích gì nổi bật?"
-    answer: "Dự án được giới thiệu với hơn 88 tiện ích, trung tâm thương mại Grand Central Mall, cảnh quan nội khu và hai tầng hầm liên thông."
+showOnHome: true
 ---
 Capital Square Đà Nẵng là tổ hợp căn hộ cao cấp và thương mại dịch vụ tọa lạc bên bờ Đông sông Hàn, tại khu vực giao thoa giữa các tuyến đường Trần Hưng Đạo, Nguyễn Công Trứ và Ngô Quyền. Dự án mang đến một lựa chọn nhà ở đô thị hiện đại ngay khu vực trung tâm, nơi cư dân có thể tận hưởng nhịp sống sôi động của Đà Nẵng nhưng vẫn gần gũi với cảnh quan sông nước.
 
