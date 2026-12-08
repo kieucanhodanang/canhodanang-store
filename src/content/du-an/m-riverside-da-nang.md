@@ -1,61 +1,53 @@
 ---
-ogImage: /uploads/m-riverside-da-nang-phoi-canh-du-an.webp
-showInMenu: true
-featuredOrder: 3
-floorPlanText: >-
-  Theo thông tin giới thiệu dự án, M Riverside có quy mô 25 tầng nổi và 3 tầng
-  hầm, với các sản phẩm căn hộ Studio, 1 phòng ngủ và 2 phòng ngủ.
-
-
-  Các dòng căn hộ được phát triển nhằm phục vụ nhiều nhu cầu sử dụng khác nhau, từ cá nhân, cặp đôi đến gia đình nhỏ.
-
-
-  ### Căn hộ Studio
-
-
-  Studio có không gian sinh hoạt được bố trí trên mặt bằng gọn, kết hợp khu vực nghỉ ngơi và các công năng thiết yếu.
-
-
-  Dòng sản phẩm này phù hợp với người độc thân, chuyên gia làm việc tại Đà Nẵng hoặc khách hàng có nhu cầu sử dụng căn hộ diện tích nhỏ.
-
-
-  ![mặt bằng thiết kế STU của M Riverside](/uploads/mat-bang-layout-can-stu-mriverside.jfif "Mặt bằng layout thiết kế STU của M Riverside")
-
-
-  ### Căn hộ 1 phòng ngủ
-
-
-  Căn hộ 1 phòng ngủ có khu vực nghỉ ngơi riêng biệt, phù hợp với khách hàng mong muốn sự riêng tư và tiện nghi trong sinh hoạt.
-
-
-  Đây là loại hình có thể đáp ứng nhu cầu của cặp đôi, người đi làm hoặc khách hàng sử dụng căn hộ thường xuyên.
-
-
-  ![Mặt bằng Layout thiết kế 1BR của M Riverside](/uploads/mat-bang-layout-can-1pn-mriverside.jfif "Mặt bằng Layout thiết kế 1BR của M Riverside")
-
-
-  ### Căn hộ 2 phòng ngủ
-
-
-  Căn hộ 2 phòng ngủ hướng đến gia đình nhỏ hoặc khách hàng cần thêm không gian sinh hoạt.
-
-
-  Tùy vị trí và mã căn, sản phẩm có thể sở hữu các hướng nhìn về sông Hàn, cảnh quan thành phố hoặc những công trình biểu tượng lân cận.
-
-
-  Khách hàng nên tham khảo sơ đồ mặt bằng và layout chi tiết để lựa chọn diện tích, vị trí, hướng nhìn phù hợp.
-
-
-  ![Mặt bằng Layout thiết kế 2BR của M Riverside](/uploads/mat-bang-thiet-ke-2pn-cua-m-riverside.png "Mặt bằng Layout thiết kế 2BR của M Riverside")
-propertyTypes:
-  - can-ho
-  - shophouse
-showGoogleMap: true
 title: M Riverside Đà Nẵng
-seoTitle: M Riverside Đà Nẵng – Căn Hộ Cao Cấp Bên Sông Hàn
-seoDescription: M Riverside Đà Nẵng tại số 6 đường 2 Tháng 9, Hải Châu. Tòa tháp
-  25 tầng, 312 sản phẩm; cập nhật tiện ích, pháp lý, giá bán và tiến độ năm
-  2026.
+focusKeyword: M Riverside Đà Nẵng
+secondaryKeywords:
+  - M Riverside
+  - M Riverside Danang
+  - Dự án M Riverside Đà Nẵng
+  - Căn hộ M Riverside
+  - M Riverside 2 Tháng 9
+  - Căn hộ view cầu Rồng
+  - The One Tower Đà Nẵng
+  - Giá bán M Riverside
+  - M Riverside khi nào mở bán
+  - Mặt bằng M Riverside
+  - Layout M Riverside
+  - Tiến độ M Riverside
+  - Pháp lý M Riverside
+  - Chính sách thanh toán M Riverside
+  - Chủ đầu tư M Riverside
+faq:
+  - question: M Riverside Đà Nẵng nằm ở đâu?
+    answer: Dự án nằm trên đường 2 Tháng 9, khu vực ven sông Hàn, phường Hải Châu,
+      gần cầu Rồng và công viên APEC.
+  - question: Chủ đầu tư M Riverside là ai?
+    answer: Dự án do Kyoritsu Maintenance Việt Nam đầu tư, gắn với doanh nghiệp Nhật
+      Bản hoạt động trong lĩnh vực quản lý lưu trú và khách sạn.
+  - question: M Riverside có bao nhiêu căn hộ?
+    answer: "Quy mô được giới thiệu gồm một tòa với 312 sản phẩm: 89 Studio, 129 căn
+      1PN, 89 căn 2PN và 5 căn đặc biệt."
+  - question: M Riverside khi nào mở bán?
+    answer: Các thông tin phân phối tháng 10–12/2026 đã giới thiệu giỏ hàng Studio,
+      1PN và 2PN. Lịch từng đợt bán phụ thuộc chương trình phân phối.
+  - question: Giá căn hộ M Riverside bao nhiêu?
+    answer: Giá chào tham khảo khoảng 2,7–7,02 tỷ đồng. Tin rao căn 1PN ghi nhận
+      khoảng 2,7–3,96 tỷ; bảng giá tham khảo khác ghi Studio 117 triệu/m², 1PN
+      126 triệu/m² và 2PN 128 triệu/m².
+  - question: M Riverside phù hợp mua để ở hay cho thuê?
+    answer: Vị trí gần cầu Rồng, công viên APEC và trung tâm Hải Châu tạo lợi thế
+      tiếp cận khách thuê công tác và du lịch; khả năng khai thác phụ thuộc công
+      năng được phép và chi phí vận hành.
+  - question: M Riverside dự kiến bàn giao khi nào?
+    answer: Mốc bàn giao được giới thiệu là tháng 6/2028.
+  - question: M Riverside có loại hình pháp lý nào?
+    answer: Dự án được giới thiệu với chức năng thương mại dịch vụ và căn hộ du
+      lịch. Thời hạn sở hữu của từng loại sản phẩm hiện chưa có thông tin chính
+      thức thống nhất.
+seoTitle: M Riverside Đà Nẵng – Giá Bán, Mặt Bằng, Pháp Lý
+seoDescription: M Riverside Danang tại số 6 đường 2 Tháng 9, Hải Châu, gồm 312
+  sản phẩm. Tìm hiểu giá bán, mặt bằng, pháp lý, chính sách thanh toán và tiến
+  độ.
 slug: m-riverside-da-nang
 description: M Riverside Đà Nẵng là tổ hợp căn hộ thương mại dịch vụ và không
   gian làm việc tại số 6 đường 2 Tháng 9, phường Hải Châu, sở hữu ba mặt tiền 2
@@ -65,33 +57,29 @@ description: M Riverside Đà Nẵng là tổ hợp căn hộ thương mại d�
   Hàn.
 developer: KYORITSU Maintenance Vietnam
 location: Đường 2-9 ven sông Hàn, Hải Châu
-ownership: Sở hữu lâu dài
+ownership: Khác / Theo pháp lý dự án
 district: Hải Châu
-totalArea: 1.853 ha
+oldDistrict: Hải Châu
+oldWard: Phước Ninh
+ward: Hải Châu
+totalArea: 1853,25 m²
 towerCount: "1"
 unitCount: 312 căn hộ
+handoverDate: 6/2028
+buildingDensity: 57%
 introSlogan:
   firstLine: Kiệt tác kiến trúc Chăm Pa
   highlight: giao thoa thời thượng
-imageAlt: M Riverside Đà Nẵng cập nhật mới nhất
-showLogoInFooter: true
-googleMapsEmbed: <iframe
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.121914563066!2d108.22041907576013!3d16.05916213970618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219005d03e299%3A0x1a16f7fb5335687d!2sM%20Riverside%20Da%20Nang!5e0!3m2!1sen!2s!4v1794305395478!5m2!1sen!2s"
-  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-  referrerpolicy="strict-origin-when-cross-origin"></iframe>
-handoverDate: 6/2028
-buildingDensity: 57%
 contentLayers:
   - type: four-images
     enabled: true
     navTarget: gallery
     adminLabel: 4 chủ đề M Riverside
     heading: Bốn dấu ấn kiến tạo phong cách sống khác biệt
-    text: Từ ngôn ngữ kiến trúc mang cảm hứng Chăm Pa, cảnh quan sông Hàn đến triết
-      lý Work – Live – Resort và hệ thống tiện ích nghỉ dưỡng, bốn góc nhìn thể
-      hiện những giá trị đặc trưng trong định hướng phát triển M Riverside. Mỗi
-      yếu tố góp phần hình thành trải nghiệm sử dụng linh hoạt, kết hợp nhịp
-      sống đô thị với nhu cầu làm việc và thư giãn tại trung tâm Đà Nẵng.
+    text: Lấy cảm hứng từ di sản văn hóa Chăm Pa và nhịp sống hiện đại bên sông Hàn,
+      dự án kết hợp kiến trúc đặc trưng, tầm nhìn đô thị, không gian làm việc
+      linh hoạt và tiện ích nghỉ dưỡng trên cao. Bốn dấu ấn tạo nên bản sắc
+      riêng cho một tổ hợp đa chức năng giữa trung tâm Hải Châu.
     images:
       - image: /uploads/dau-an-kien-truc-cham-pa-giua-long-da-nang.webp
         captionTitle: Kiến trúc đương đại mang dấu ấn văn hóa Chăm Pa
@@ -130,16 +118,14 @@ contentLayers:
         imageAlt: Phối cảnh tiện ích hồ bơi vô cực và không gian thư giãn trên cao tại M
           Riverside Đà Nẵng
   - enabled: true
-    heading: Vị trí trung tâm Hải Châu và kết nối tiện ích
+    heading: Vị Trí M Riverside – Ba Mặt Tiền Giữa Trung Tâm Hải Châu
     subheading: Ba mặt tiền đường 2 Tháng 9 – Bình Hiên – Đào Tấn
     adminLabel: Vị trí M Riverside
-    text: M Riverside tọa lạc tại số 6 đường 2 Tháng 9, phường Hải Châu, ngay khu
-      vực trung tâm Đà Nẵng và gần không gian cảnh quan sông Hàn. Dự án sở hữu
-      ba mặt tiền đường 2 Tháng 9 – Bình Hiên – Đào Tấn, thuận tiện tiếp cận cầu
-      Rồng, sân bay quốc tế, các khu thương mại dịch vụ, bệnh viện và bãi biển
-      phía Đông. Bản đồ giúp khách hàng xác định vị trí công trình cũng như đánh
-      giá khả năng di chuyển đến những điểm đến thiết yếu trong sinh hoạt và
-      công việc.
+    text: Tọa lạc tại số 6 đường 2 Tháng 9, sở hữu ba mặt tiền 2 Tháng 9 – Bình Hiên
+      – Đào Tấn, dự án nằm gần cầu Rồng và công viên APEC, giữa khu vực tập
+      trung các hoạt động thương mại, hành chính và dịch vụ của Đà Nẵng. Vị trí
+      thuận tiện kết nối sân bay quốc tế, trung tâm thành phố và khu vực ven
+      biển phía Đông.
     navTarget: location
     amenities:
       - name: Cầu Rồng
@@ -171,12 +157,11 @@ contentLayers:
     enabled: true
     navTarget: floorplan
     adminLabel: Mặt bằng dự án M Riverside
-    heading: Khám phá mặt bằng và không gian sử dụng
-    text: Hệ thống mặt bằng giúp khách hàng hình dung cách tổ chức công trình từ
-      tổng thể đến từng tầng và từng loại sản phẩm. Bên cạnh diện tích sử dụng,
-      những yếu tố như giao thông nội bộ, vị trí thang máy, hành lang, cửa sổ và
-      công năng từng khu vực đều có ý nghĩa quan trọng khi lựa chọn sản phẩm phù
-      hợp.
+    heading: Mặt Bằng M Riverside – Thiết Kế Và Công Năng Căn Hộ
+    text: Tòa tháp được quy hoạch với 25 tầng nổi, ba tầng hầm và 312 sản phẩm thuộc
+      nhiều nhóm diện tích. Hệ thống mặt bằng tổng thể, mặt bằng tầng điển hình
+      và layout Studio, 1PN, 2PN giúp khách hàng đánh giá công năng, hướng nhìn,
+      mức độ riêng tư và khả năng sử dụng của từng mã căn.
     tabs:
       - tabLabel: Tổng thể
         title: Quy hoạch tổng thể tổ hợp đa chức năng
@@ -227,13 +212,12 @@ contentLayers:
     enabled: true
     navTarget: none
     adminLabel: Tiện ích nổi bật trong tòa
-    heading: Bốn trải nghiệm tiện ích nổi bật giữa lòng đô thị
-    text: Hệ thống tiện ích nội khu M Riverside được phát triển theo định hướng kết
-      hợp chăm sóc sức khỏe, làm việc và nghỉ dưỡng trong cùng một công trình.
-      Từ hồ bơi vô cực trên cao, khu Gym & Yoga đến không gian tiếp khách, ẩm
-      thực và làm việc chuyên nghiệp, mỗi khu vực đáp ứng một nhu cầu sử dụng
-      riêng, góp phần hình thành môi trường sống và lưu trú linh hoạt giữa trung
-      tâm Hải Châu.
+    heading: Hệ Tiện Ích Work – Live – Resort Giữa Lòng Đô Thị
+    text: Hệ thống tiện ích được tổ chức theo định hướng kết hợp công việc, chăm sóc
+      sức khỏe và nghỉ dưỡng ngay trong tòa nhà. Hồ bơi vô cực, Gym & Yoga,
+      Rooftop Lounge và Co-working Space tạo nên những không gian chức năng đa
+      dạng, hướng đến nhu cầu sử dụng của chuyên gia, doanh nhân và khách lưu
+      trú tại trung tâm Đà Nẵng.
     images:
       - captionTitle: Hồ bơi vô cực – Thư giãn giữa tầng không
         image: /uploads/m-riverside-ho-boi-vo-cuc.webp
@@ -345,45 +329,21 @@ contentLayers:
 
 
           Mức giá quảng bá là cơ sở tham khảo thị trường, không phải xác nhận rằng mọi loại căn hộ đều đang được chào bán tại mức giá khởi điểm.
-      - heading: Hiệu quả khai thác và chiến lược tài chính dài hạn
-        text: >-
-          Đánh giá hiệu quả của một bất động sản khai thác cho thuê cần bắt đầu
-          từ tổng vốn đầu tư thực tế, thay vì chỉ dựa trên giá bán ban đầu hoặc
-          mức ưu đãi tài chính.
-
-
-          Với M Riverside, những khoản chi phí cần tính toán bao gồm giá mua, chi phí hoàn thiện nội thất, thuế phí, chi phí vay vốn, phí quản lý và các khoản bảo dưỡng trong quá trình sử dụng.
-
-
-          Đối với khách hàng sử dụng vốn vay, cần xây dựng kế hoạch trả nợ sau khi thời gian hỗ trợ lãi suất kết thúc. Mức lãi suất thực tế tại thời điểm đó có thể ảnh hưởng đáng kể đến dòng tiền.
-
-
-          Nếu khai thác cho thuê, doanh thu cần được đánh giá theo nhóm khách thuê mục tiêu, công suất sử dụng, mức giá có thể đạt được và thời gian trống phòng. Các chi phí vận hành, môi giới, bảo trì và nghĩa vụ thuế cũng cần được đưa vào bài toán lợi nhuận.
-
-
-          Khả năng khai thác thực tế phải phù hợp với chức năng pháp lý của sản phẩm và quy định vận hành của công trình.
-
-
-          Đối với mục tiêu tích lũy tài sản dài hạn, các yếu tố như chất lượng xây dựng, hồ sơ pháp lý, khả năng duy trì công năng sử dụng và tính thanh khoản cần được cân nhắc cùng diễn biến thị trường.
-
-
-          Một quyết định đầu tư hợp lý là quyết định được xây dựng trên quyền lợi rõ ràng, khả năng tài chính phù hợp và mức rủi ro mà người mua có thể kiểm soát.
+      - heading: Khả Năng Khai Thác Dòng Tiền Và Chiến Lược Đầu Tư
+        text: Đặc thù của bất động sản thương mại dịch vụ là hiệu quả đầu tư phụ thuộc
+          nhiều vào khả năng vận hành và nhu cầu sử dụng thực tế. Việc xác định
+          nhóm khách thuê mục tiêu, mô hình khai thác được phép, công suất lưu
+          trú và tổng chi phí sở hữu là cơ sở quan trọng để xây dựng chiến lược
+          tài chính dài hạn.
   - type: text-gallery
     enabled: true
     navTarget: none
-    heading: Tiến độ thi công – Cập nhật công trường
+    heading: Tiến Độ Xây Dựng M Riverside Năm 2026
     adminLabel: Tiến độ thi công
-    text: >-
-      M Riverside Đà Nẵng đang trong quá trình triển khai xây dựng công trình
-      cao 25 tầng nổi và ba tầng hầm. Theo nội dung tiến độ mới nhất, đến cuối
-      tháng 10/2026 dự án ghi nhận hoàn thành công tác đào đất tầng hầm B1 và
-      tiếp tục triển khai các hạng mục thuộc phần ngầm.
-
-
-      Việc thi công tầng hầm là giai đoạn kỹ thuật quan trọng, liên quan đến kết cấu, chống thấm, thoát nước và hệ thống hạ tầng của công trình. Sau phần ngầm, các hạng mục tiếp theo bao gồm kết cấu thân tòa tháp, hệ thống kỹ thuật, mặt ngoài và hoàn thiện không gian sử dụng.
-
-
-      Cập nhật ngày 16/11/2026: Chưa có tư liệu hiện trường mới đủ cơ sở xác nhận khối lượng thi công vượt mốc đã ghi nhận trong tháng 10. Hình ảnh và tình trạng thực tế sẽ được bổ sung khi có nguồn cập nhật mới.
+    text: Quá trình xây dựng tòa tháp được triển khai theo từng giai đoạn, từ kết
+      cấu phần ngầm đến phần thân và hoàn thiện công trình. Hình ảnh công trường
+      được cập nhật định kỳ nhằm giúp khách hàng theo dõi tiến độ thực tế và chủ
+      động kế hoạch tài chính trước thời điểm bàn giao dự kiến tháng 6/2028.
     images:
       - image: /uploads/tien-do-thi-cong-m-riverside.webp
         captionTitle: Cập nhật thi công tổng thể tháng 10/2026
@@ -400,21 +360,11 @@ contentLayers:
     enabled: true
     navTarget: none
     richTextRegions:
-      - heading: Quy mô tòa tháp và tổ chức các khối chức năng
-        text: >-
-          M Riverside được phát triển theo mô hình công trình cao tầng đa chức
-          năng, gồm một tòa tháp 25 tầng nổi, ba tầng hầm và tổng cộng 312 sản
-          phẩm. Đây là quy mô phù hợp với định hướng kết hợp các hoạt động
-          thương mại dịch vụ, văn phòng và lưu trú trong cùng một quần thể.
-
-
-          Diện tích dự án được giới thiệu khoảng 1.853,25 m², với mật độ xây dựng khoảng 57,29%. Một số tài liệu hồ sơ pháp lý ghi nhận diện tích đất thực hiện sau điều chỉnh là 1.516,25 m², liên quan đến việc dành quỹ đất cho quy hoạch mở rộng đường. Hai số liệu cần được phân biệt khi đánh giá các chỉ tiêu quy hoạch.
-
-
-          Điểm đáng chú ý của tổ hợp đa chức năng không chỉ nằm ở chiều cao hay số lượng sản phẩm mà còn ở cách tổ chức các khu vực sử dụng. Hệ thống sảnh, hành lang, thang máy, khu kỹ thuật và không gian chung cần phục vụ những nhóm người sử dụng có thời gian và mục đích khác nhau.
-
-
-          Ba tầng hầm cũng đặt ra yêu cầu về khả năng tổ chức đỗ xe, phân luồng giao thông, thoát nước, thông gió và phòng cháy chữa cháy. Khi tìm hiểu dự án, khách hàng nên đánh giá đồng thời quy mô công trình và năng lực phục vụ thực tế của hệ thống hạ tầng này.
+      - heading: Quy Hoạch Tòa Tháp Và Hạ Tầng Kỹ Thuật
+        text: Việc tích hợp thương mại dịch vụ, văn phòng và lưu trú trong một tòa tháp
+          đặt ra yêu cầu riêng về tổ chức giao thông nội bộ, hệ thống thang máy,
+          bãi đỗ xe và hạ tầng kỹ thuật. Đây là những yếu tố ảnh hưởng trực tiếp
+          đến khả năng sử dụng công trình và chất lượng vận hành sau bàn giao.
       - heading: Cơ cấu 312 sản phẩm và nhu cầu sử dụng thực tế
         text: >-
           Tổng nguồn cung được giới thiệu của dự án gồm 312 sản phẩm, phân chia
@@ -483,13 +433,72 @@ contentLayers:
 
 
           Trong dài hạn, hiệu quả quản lý có thể ảnh hưởng trực tiếp đến mức độ hài lòng của người sử dụng, khả năng duy trì chất lượng công trình và sức hấp dẫn của sản phẩm trên thị trường cho thuê.
-image: /uploads/m-riverside-da-nang-phoi-canh-du-an.webp
+ogImage: /uploads/m-riverside-da-nang-phoi-canh-du-an.webp
+imageAlt: M Riverside Đà Nẵng cập nhật mới nhất
 logo: /uploads/logo-m-riverside-da-nang.png
+showLogoInFooter: true
+showInMenu: true
+featuredOrder: 3
+floorPlanText: >-
+  Theo thông tin giới thiệu dự án, M Riverside có quy mô 25 tầng nổi và 3 tầng
+  hầm, với các sản phẩm căn hộ Studio, 1 phòng ngủ và 2 phòng ngủ.
+
+
+  Các dòng căn hộ được phát triển nhằm phục vụ nhiều nhu cầu sử dụng khác nhau, từ cá nhân, cặp đôi đến gia đình nhỏ.
+
+
+  ### Căn hộ Studio
+
+
+  Studio có không gian sinh hoạt được bố trí trên mặt bằng gọn, kết hợp khu vực nghỉ ngơi và các công năng thiết yếu.
+
+
+  Dòng sản phẩm này phù hợp với người độc thân, chuyên gia làm việc tại Đà Nẵng hoặc khách hàng có nhu cầu sử dụng căn hộ diện tích nhỏ.
+
+
+  ![mặt bằng thiết kế STU của M Riverside](/uploads/mat-bang-layout-can-stu-mriverside.jfif "Mặt bằng layout thiết kế STU của M Riverside")
+
+
+  ### Căn hộ 1 phòng ngủ
+
+
+  Căn hộ 1 phòng ngủ có khu vực nghỉ ngơi riêng biệt, phù hợp với khách hàng mong muốn sự riêng tư và tiện nghi trong sinh hoạt.
+
+
+  Đây là loại hình có thể đáp ứng nhu cầu của cặp đôi, người đi làm hoặc khách hàng sử dụng căn hộ thường xuyên.
+
+
+  ![Mặt bằng Layout thiết kế 1BR của M Riverside](/uploads/mat-bang-layout-can-1pn-mriverside.jfif "Mặt bằng Layout thiết kế 1BR của M Riverside")
+
+
+  ### Căn hộ 2 phòng ngủ
+
+
+  Căn hộ 2 phòng ngủ hướng đến gia đình nhỏ hoặc khách hàng cần thêm không gian sinh hoạt.
+
+
+  Tùy vị trí và mã căn, sản phẩm có thể sở hữu các hướng nhìn về sông Hàn, cảnh quan thành phố hoặc những công trình biểu tượng lân cận.
+
+
+  Khách hàng nên tham khảo sơ đồ mặt bằng và layout chi tiết để lựa chọn diện tích, vị trí, hướng nhìn phù hợp.
+
+
+  ![Mặt bằng Layout thiết kế 2BR của M Riverside](/uploads/mat-bang-thiet-ke-2pn-cua-m-riverside.png "Mặt bằng Layout thiết kế 2BR của M Riverside")
+propertyTypes:
+  - can-ho
+  - shophouse
+showGoogleMap: true
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.121914563066!2d108.22041907576013!3d16.05916213970618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219005d03e299%3A0x1a16f7fb5335687d!2sM%20Riverside%20Da%20Nang!5e0!3m2!1sen!2s!4v1794305395478!5m2!1sen!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+image: /uploads/m-riverside-da-nang-phoi-canh-du-an.webp
 logoAlt: logo M Riverside Đà Nẵng
 distributionStatus: dang-phan-phoi
 date: 2026-11-09T16:08:00
-updatedAt: 2026-11-16T11:20:00
+updatedAt: 2026-12-08T14:30:00
 status: published
+showOnHome: true
 featured: true
 progressText: >-
   Dự án **M Riverside Đà Nẵng** đã được cấp phép xây dựng và hiện đang trong quá
@@ -503,29 +512,6 @@ progressText: >-
   \
 
   Tiến độ thi công sẽ được cập nhật liên tục từ canhodanang.store
-showOnHome: true
-oldDistrict: "Hải Châu"
-oldWard: "Phước Ninh"
-ward: "Hải Châu"
-focusKeyword: "M Riverside Đà Nẵng"
-secondaryKeywords: ["căn hộ M Riverside","dự án M Riverside ven sông Hàn"]
-faq:
-  - question: "M Riverside Đà Nẵng nằm ở đâu?"
-    answer: "Dự án nằm trên đường 2 Tháng 9, khu vực ven sông Hàn, phường Hải Châu, gần cầu Rồng và công viên APEC."
-  - question: "Chủ đầu tư M Riverside là ai?"
-    answer: "Dự án do Kyoritsu Maintenance Việt Nam đầu tư, gắn với doanh nghiệp Nhật Bản hoạt động trong lĩnh vực quản lý lưu trú và khách sạn."
-  - question: "M Riverside có bao nhiêu căn hộ?"
-    answer: "Quy mô được giới thiệu gồm một tòa với 312 sản phẩm: 89 Studio, 129 căn 1PN, 89 căn 2PN và 5 căn đặc biệt."
-  - question: "M Riverside khi nào mở bán?"
-    answer: "Các thông tin phân phối tháng 10–12/2026 đã giới thiệu giỏ hàng Studio, 1PN và 2PN. Lịch từng đợt bán phụ thuộc chương trình phân phối."
-  - question: "Giá căn hộ M Riverside bao nhiêu?"
-    answer: "Giá chào tham khảo khoảng 2,7–7,02 tỷ đồng. Tin rao căn 1PN ghi nhận khoảng 2,7–3,96 tỷ; bảng giá tham khảo khác ghi Studio 117 triệu/m², 1PN 126 triệu/m² và 2PN 128 triệu/m²."
-  - question: "M Riverside phù hợp mua để ở hay cho thuê?"
-    answer: "Vị trí gần cầu Rồng, công viên APEC và trung tâm Hải Châu tạo lợi thế tiếp cận khách thuê công tác và du lịch; khả năng khai thác phụ thuộc công năng được phép và chi phí vận hành."
-  - question: "M Riverside dự kiến bàn giao khi nào?"
-    answer: "Mốc bàn giao được giới thiệu là tháng 6/2028."
-  - question: "M Riverside có loại hình pháp lý nào?"
-    answer: "Dự án được giới thiệu với chức năng thương mại dịch vụ và căn hộ du lịch. Thời hạn sở hữu của từng loại sản phẩm hiện chưa có thông tin chính thức thống nhất."
 ---
 M Riverside Đà Nẵng là tổ hợp căn hộ và thương mại dịch vụ cao cấp tọa lạc tại trung tâm Hải Châu, sở hữu vị trí ba mặt tiền đường 2 Tháng 9 – Bình Hiên – Đào Tấn, liền kề không gian cảnh quan sông Hàn.
 
