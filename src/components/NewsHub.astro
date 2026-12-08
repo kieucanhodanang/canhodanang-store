@@ -74,10 +74,24 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
         <h1>{headline}{!first?' – Trang '+page:''}</h1>
         <p>{description} {home&&<>Tham khảo <a href="/du-an/">các dự án bất động sản</a>, <a href="/can-ho/">căn hộ đang bán</a> và <a href="/nha-dat-tho-cu/">nhà đất hiện có</a>. Giá chào và chính sách có thể thay đổi; xem <a href="/phuong-phap-thong-tin/">phương pháp thông tin và kiểm chứng</a> trước khi quyết định.</>}</p>
       </header>
-      <nav class="hub-tabs" aria-label="Chuyên mục tin tức">
-        <a href="/tin-tuc/" aria-current={!category?'page':undefined}>Tất cả</a>
-        {active.map(c=><a href={categoryUrl(c.slug,articles)} aria-current={category?.slug===c.slug?'page':undefined}>{c.label}</a>)}
-      </nav>
+      <div class="hub-toolbar">
+        <nav class="hub-tabs" aria-label="Chuyên mục tin tức">
+          <a href="/tin-tuc/" aria-current={!category?'page':undefined}>Tất cả</a>
+          {active.map(c=><a href={categoryUrl(c.slug,articles)} aria-current={category?.slug===c.slug?'page':undefined}>{c.label}</a>)}
+        </nav>
+        <form class="hub-search-form" role="search" data-news-search hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input type="search" name="q" placeholder="Tìm kiếm tin tức" aria-label="Tìm kiếm tin tức" aria-controls="hub-search-results" autocomplete="off" />
+        </form>
+      </div>
+      <section id="hub-search-results" class="hub-search-results" aria-labelledby="hub-search-heading" hidden>
+        <div class="hub-section-heading">
+          <h2 id="hub-search-heading">Kết quả tìm kiếm tin tức</h2>
+          <p data-news-search-status role="status"></p>
+        </div>
+        <div class="hub-feed" data-news-search-list></div>
+      </section>
+      {articles.map(entry=><template data-news-search-item data-search={[entry.data.title,entry.data.description,entry.id.replace(/-/g,' '),active.find(c=>c.slug===entry.data.category)?.label,...[entry.data.project,...(entry.data.relatedProjects||[])].map(id=>id?projectNames[id]:'')].filter(Boolean).join(' ')}><NewsHubCard entry={entry} projectNames={projectNames} layout="row"/></template>)}
       <div class:list={['hub-layout',!home&&'hub-archive']}>
         <section class="hub-main" aria-labelledby="latest-heading">
           <div class="hub-section-heading"><h2 id="latest-heading">{home?'Tin tức bất động sản mới nhất':category?category.label+' – Bài viết mới nhất':'Tin tức đã đăng'}</h2><p>{home?filtered.length+' bài viết về thị trường, dự án, hạ tầng và chính sách tại Đà Nẵng.':filtered.length+' bài viết trong danh sách.'}</p></div>
@@ -111,7 +125,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
     (() => {
       const hub=document.querySelector('.news-hub');
       const header=document.querySelector('.site-gold-header');
-      const tabs=hub?.querySelector('.hub-tabs');
+      const tabs=hub?.querySelector('.hub-toolbar');
       if(!hub||!header||!tabs)return;
       const sync=()=>{
         hub.style.setProperty('--news-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
@@ -129,6 +143,36 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
     const list=document.querySelector<HTMLElement>('[data-news-list]');
     const more=document.querySelector<HTMLAnchorElement>('[data-news-more]');
     const status=document.querySelector<HTMLElement>('[data-news-status]');
+    const hub=document.querySelector<HTMLElement>('.news-hub');
+    const searchForm=hub?.querySelector<HTMLFormElement>('[data-news-search]');
+    const searchInput=searchForm?.querySelector<HTMLInputElement>('input');
+    const searchSection=hub?.querySelector<HTMLElement>('#hub-search-results');
+    const searchList=hub?.querySelector<HTMLElement>('[data-news-search-list]');
+    const searchStatus=hub?.querySelector<HTMLElement>('[data-news-search-status]');
+    const normalizeSearch=(value:string)=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+    if(hub&&searchForm&&searchInput&&searchSection&&searchList&&searchStatus){
+      const searchItems=Array.from(hub.querySelectorAll<HTMLTemplateElement>('template[data-news-search-item]')).map(template=>({template,text:normalizeSearch(template.dataset.search||'')}));
+      const updateSearch=()=>{
+        const query=searchInput.value.trim();
+        const terms=normalizeSearch(query).split(' ').filter(Boolean);
+        const searching=query.length>0;
+        hub.classList.toggle('is-searching',searching);
+        searchSection.hidden=!searching;
+        searchList.replaceChildren();
+        if(!searching){searchStatus.textContent='';return;}
+        const matches=terms.length?searchItems.filter(item=>terms.every(term=>item.text.includes(term))):[];
+        const fragment=document.createDocumentFragment();
+        for(const item of matches)fragment.append(item.template.content.cloneNode(true));
+        searchList.append(fragment);
+        searchStatus.textContent=matches.length?'Tìm thấy '+matches.length+' bài viết.':'Không tìm thấy tin tức phù hợp.';
+      };
+      searchForm.hidden=false;
+      searchForm.addEventListener('submit',event=>{event.preventDefault();updateSearch();});
+      searchInput.addEventListener('input',updateSearch);
+      searchInput.addEventListener('search',updateSearch);
+      searchInput.addEventListener('keydown',event=>{if(event.key==='Escape'){searchInput.value='';updateSearch();}});
+      updateSearch();
+    }
     let loading=false;
     if(list&&more)more.addEventListener('click',async(event)=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
@@ -162,5 +206,16 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
     .hub-header h1,.hub-section-heading h2,.hub-sidebar h2,.hub-topic-heading h2,.hub-project h3,.hub-budget h2{font-weight:600}.hub-project h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hub-project-latest{font-weight:500}
     @media(max-width:850px){.hub-layout{grid-template-columns:1fr;gap:28px}.hub-sidebar{position:static;border-left:0;padding-left:0}.hub-projects{grid-auto-columns:calc((100% - 36px)/3)}.hub-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.hub-container{width:calc(100% - 28px);padding:16px 0 35px}.hub-tabs{gap:17px;margin:13px 0 21px}.hub-tabs a{font-size:13px}.hub-header p,.hub-section-heading p,.hub-topic-heading p{font-size:13px}.hub-feed{gap:0 12px}.hub-projects{grid-auto-columns:64%;gap:12px}.hub-topic-heading{flex-wrap:wrap;gap:6px}.hub-topic-grid{gap:12px}.hub-budget{align-items:start;flex-direction:column;gap:10px}.hub-topic{margin-top:26px;padding-top:20px}}
+    .hub-toolbar{position:sticky;top:var(--news-header-height,85px);z-index:80;display:flex;align-items:center;gap:28px;background:#fff;border-bottom:1px solid #dce3e9;margin:18px 0 27px;box-shadow:0 4px 8px -8px #17364d66;min-width:0}
+    .hub-toolbar .hub-tabs{position:static;flex:0 1 auto;min-width:0;margin:0;border-bottom:0;box-shadow:none;background:transparent}
+    .hub-search-form{display:flex;align-items:center;gap:8px;flex:0 0 clamp(190px,24vw,260px);min-width:0;box-sizing:border-box;height:36px;padding:0 13px;border:1px solid #d5dde3;border-radius:999px;color:#566979;background:#fff}
+    .hub-search-form[hidden],.hub-search-results[hidden]{display:none}
+    .hub-search-form:focus-within{border-color:#a97935;outline:2px solid #a9793526;outline-offset:1px}
+    .hub-search-form svg{flex:none}
+    .hub-search-form input{display:block;flex:1;min-width:0;width:100%;padding:0;border:0;outline:0;box-shadow:none;background:transparent;font:inherit;font-size:14px;color:#17364d}
+    .hub-search-form input::placeholder{color:#687884;opacity:1}
+    .hub-search-results{max-width:900px}
+    .news-hub.is-searching .hub-layout,.news-hub.is-searching .hub-topic,.news-hub.is-searching .hub-budget{display:none}
+    @media(max-width:600px){.hub-toolbar{gap:18px;margin:13px 0 21px}.hub-search-form{flex-basis:clamp(145px,44vw,185px);height:34px;gap:6px;padding:0 10px}.hub-search-form input{font-size:13px}}
   </style>
 </Base>
