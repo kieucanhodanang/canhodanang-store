@@ -77,6 +77,7 @@ areaValue: "120"
 apartmentType: 3PN
 bedrooms: 3
 bathrooms: 2
+areaSlug: thanh-khe
 district: Thanh Khê
 ward: Thanh Khê
 oldWard: Thạc Gián
