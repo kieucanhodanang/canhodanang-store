@@ -18,12 +18,47 @@ floorPlanText: >-
 
 
   Hình ảnh mặt bằng phía dưới giúp khách hàng đối chiếu vị trí và lựa chọn căn hộ phù hợp với nhu cầu sử dụng.
-ogImage: /uploads/anh-hoan-thien.webp
-propertyTypes:
-  - can-ho
-  - shophouse
-showGoogleMap: true
 title: FourS Tower Đà Nẵng – Căn Hộ Sun Group
+focusKeyword: FourS Tower Đà Nẵng
+secondaryKeywords:
+  - căn hộ FourS
+  - Sun Riverpolis
+  - FourS Tower
+  - Sun FourS Tower Đà Nẵng
+  - Tháp Bốn Mùa Đà Nẵng
+  - Giá bán FourS Tower Đà Nẵng
+  - Tiến độ FourS Tower
+  - Căn hộ sân vườn FourS Tower
+  - Bán chung cư Ngũ Hành Sơn
+  - Căn hộ Hòa Xuân Đà Nẵng
+  - Chung cư Nam Đà Nẵng
+faq:
+  - question: FourS Tower nằm ở đâu?
+    answer: Dự án nằm trên trục Nguyễn Phước Lan – Minh Mạng, khu đô thị Sun
+      Riverpolis, phường Ngũ Hành Sơn, thuận tiện kết nối khu Nam Đà Nẵng và
+      vùng ven biển.
+  - question: FourS Tower thuộc đơn vị phát triển nào?
+    answer: FourS Tower được phát triển bởi Sun Property, thương hiệu bất động sản
+      thuộc Sun Group, tập đoàn phát triển du lịch, nghỉ dưỡng và đô thị với
+      những công trình tiêu biểu như Sun World Ba Na Hills và Sun World Asia
+      Park.
+  - question: FourS Tower có quy mô bao nhiêu?
+    answer: Dự án gồm 4 tòa căn hộ với khoảng 2.394 sản phẩm.
+  - question: Căn hộ sân vườn FourS Tower khác căn thường thế nào?
+    answer: Căn sân vườn có thêm không gian ngoài trời theo thiết kế từng mã căn,
+      thích hợp bố trí góc thư giãn và cây xanh.
+  - question: Giá căn hộ FourS Tower bao nhiêu?
+    answer: Khoảng giá tham khảo từ 1,99–5,3 tỷ đồng. Một số mã từng được chào bán
+      gồm F2.0906 loại 1PN+ khoảng 2,612 tỷ, F5.0721 sân vườn 63,5 m² khoảng
+      2,688 tỷ và F1.03A22 sân vườn 79 m² khoảng 4,196 tỷ.
+  - question: FourS Tower có sở hữu lâu dài không?
+    answer: Dự án được giới thiệu là căn hộ sở hữu lâu dài đối với người mua Việt
+      Nam đủ điều kiện.
+  - question: FourS Tower dự kiến bàn giao khi nào?
+    answer: Mốc bàn giao dự kiến là năm 2028.
+  - question: FourS Tower phù hợp với ai?
+    answer: Các căn nhỏ phù hợp người trẻ và khách thuê dài hạn; căn nhiều phòng ngủ
+      hoặc sân vườn phù hợp gia đình cần thêm không gian sinh hoạt.
 seoTitle: FourS Tower Đà Nẵng | Giá Bán, Mặt Bằng, Tiến Độ 2026
 seoDescription: FourS Tower Đà Nẵng thuộc Sun Riverpolis, gồm 4 tòa căn hộ do
   Sun Property phát triển. Cập nhật vị trí, thiết kế, tiện ích, giá bán, mặt
@@ -37,6 +72,14 @@ description: FourS Tower (Tháp Bốn Mùa) là tổ hợp căn hộ cao tầng 
 location: Nguyễn Phước Lan – Minh Mạng, KĐT Sun Riverpolis
 ownership: Sở hữu lâu dài
 district: Ngũ Hành Sơn
+oldDistrict: Ngũ Hành Sơn
+oldWard: Hòa Quý
+ogImage: /uploads/anh-hoan-thien.webp
+propertyTypes:
+  - can-ho
+  - shophouse
+showGoogleMap: true
+ward: Ngũ Hành Sơn
 towerCount: "4"
 handoverDate: "2028"
 contentLayers:
@@ -44,7 +87,7 @@ contentLayers:
     enabled: true
     navTarget: gallery
     adminLabel: 4 điểm nhấn
-    heading: FourS Tower - Điểm nhấn giữa lòng Hòa Xuân
+    heading: Bốn Giá Trị Kiến Tạo Không Gian Sống Xanh
     images:
       - image: /uploads/818695217_122119809879303072_6218288284657193543_n.jpg
         captionTitle: Căn hộ có sân vườn riêng – Đặc quyền sống xanh
@@ -80,6 +123,11 @@ contentLayers:
           nhiên, đáp ứng nhu cầu an cư cũng như sở hữu tài sản dài hạn.
         imageAlt: Phối cảnh 4 tòa tháp căn hộ FourS Tower Đà Nẵng cao 20 tầng nổi, quy
           hoạch 2 tầng hầm
+    text: Được phát triển trong tổng thể khu đô thị sinh thái Sun Riverpolis, FourS
+      Tower hội tụ bốn giá trị khác biệt về kiến trúc, không gian sân vườn
+      riêng, cảnh quan thiên nhiên và quy hoạch đô thị đồng bộ. Sự kết hợp này
+      hướng đến một môi trường sống cân bằng, nơi cư dân có thể tận hưởng sự
+      tiện nghi của đô thị hiện đại mà vẫn duy trì kết nối với thiên nhiên.
   - type: map-amenities
     enabled: true
     navTarget: location
@@ -110,15 +158,16 @@ contentLayers:
         distance: 8km
         travelTime: 10 phút
         note: Kết nối giao thông
-    text: FourS Tower tọa lạc tại giao lộ **Nguyễn Phước Lan – Minh Mạng**, thuộc
-      khu đô thị sinh thái Sun Riverpolis, khu vực phía Nam Đà Nẵng. Dự án sở
-      hữu vị trí kết nối thuận tiện đến biển Sơn Thủy, danh thắng Ngũ Hành Sơn,
-      trung tâm thành phố và các tuyến giao thông hướng về Hội An.
+    text: Tọa lạc tại giao lộ Nguyễn Phước Lan – Minh Mạng, trong khu đô thị Sun
+      Riverpolis, dự án nằm trên trục kết nối giữa Hòa Xuân, Ngũ Hành Sơn và khu
+      vực ven biển phía Nam Đà Nẵng. Vị trí này tạo điều kiện tiếp cận hệ thống
+      thương mại, giáo dục, y tế, các bãi biển và những tuyến giao thông kết nối
+      trung tâm thành phố với Hội An.
   - type: rich-text
     enabled: true
     navTarget: none
     richTextRegions:
-      - heading: Vị trí FourS Tower Đà Nẵng – Giao điểm kết nối sông, biển và đô thị
+      - heading: Lợi Thế Từ Hệ Sinh Thái Đô Thị Sun Riverpolis
         text: >-
           FourS Tower tọa lạc tại giao lộ Nguyễn Phước Lan – Minh Mạng, thuộc
           khu đô thị sinh thái Sun Riverpolis, phía Nam thành phố Đà Nẵng. Vị
@@ -157,8 +206,7 @@ contentLayers:
 
 
           Giá trị vị trí cần được nhìn nhận trong dài hạn, thông qua tiến độ hoàn thiện khu đô thị, khả năng kết nối giữa các phân khu và mức độ hình thành các tiện ích phục vụ đời sống cư dân.
-      - heading: Kiến trúc FourS Tower – Bốn tòa tháp lấy cảm hứng từ thiên nhiên bốn
-          mùa
+      - heading: Kiến Trúc Bốn Mùa – Cảm Hứng Từ Thiên Nhiên
         text: >-
           FourS Tower, còn được biết đến với tên gọi Tháp Bốn Mùa, được phát
           triển theo ý tưởng kiến trúc gắn với bốn mùa Xuân – Hạ – Thu – Đông.
@@ -200,8 +248,7 @@ contentLayers:
 
 
           Đây là các yếu tố góp phần quyết định sự thuận tiện trong quá trình sinh sống lâu dài.
-      - heading: Mặt bằng căn hộ FourS Tower – Đa dạng lựa chọn từ Studio đến căn hộ sân
-          vườn
+      - heading: Đa Dạng Không Gian Sống Từ Studio Đến Căn Hộ Sân Vườn
         text: >-
           FourS Tower phát triển nhiều dòng căn hộ phục vụ các nhu cầu sử dụng
           khác nhau, từ không gian sống tinh gọn dành cho người trẻ đến những
@@ -248,7 +295,7 @@ contentLayers:
 
 
           Khách hàng có thể đối chiếu hai phương án đang giao dịch tại dự án: [căn góc F1.03A22 – 2 phòng ngủ có sân vườn](https://canhodanang.store/can-ho/ban-can-goc-f1-03a22-fours-tower-da-nang-2pn-san-vuon-rieng-79m-view-song/) và [căn F5.0721 – 1PN+ có sân vườn](https://canhodanang.store/can-ho/ban-can-ho-f5-0721-fours-tower-da-nang-tang-7-san-vuon-rieng-63-5m-1pn/).
-      - heading: Hệ thống tiện ích FourS Tower – Hướng đến trải nghiệm sống đồng bộ
+      - heading: Hệ Tiện Ích Kiến Tạo Phong Cách Sống Cân Bằng
         text: >-
           FourS Tower được định hướng phát triển không gian sống kết hợp các
           chức năng thư giãn, vận động, sinh hoạt gia đình và kết nối cộng đồng.
@@ -294,12 +341,15 @@ contentLayers:
     enabled: true
     navTarget: floorplan
     adminLabel: "Mặt bằng "
-    heading: Mặt bằng FourS Tower Đà Nẵng – Quy hoạch 4 tòa tháp và thiết kế căn hộ
-      tối ưu
-    text: ""
+    heading: Mặt Bằng FourS Tower – Quy Hoạch Và Layout Căn Hộ
+    text: Với quy hoạch bốn tòa tháp F1, F2, F3 và F5, dự án mang đến nhiều phương
+      án thiết kế từ căn hộ Studio đến căn hộ ba phòng ngủ và các dòng sản phẩm
+      có sân vườn riêng. Hệ thống bản vẽ mặt bằng tổng thể, mặt bằng từng tầng
+      và layout căn hộ giúp khách hàng dễ dàng đối chiếu diện tích, công năng,
+      hướng ban công và vị trí mã căn trước khi lựa chọn sản phẩm phù hợp.
     tabs:
       - tabLabel: Tổng Thể
-        title: Mặt bằng tổng thể FourS Tower
+        title: Mặt Bằng Tổng Thể
         image: /uploads/layout-tong-the-sun-fours-tower.jpg
         text: Mặt bằng FourS Tower Đà Nẵng được quy hoạch với **4 tòa tháp cao 20 tầng
           nổi, 2 tầng hầm**, cung cấp khoảng **2.394 căn hộ** trong khu đô thị
@@ -308,7 +358,7 @@ contentLayers:
           gió tự nhiên.
         imageAlt: Mặt bằng tổng thể 4 tòa F1, F2, F3, F5 của Sun FourS Tower
       - tabLabel: Từng Tòa
-        title: Mặt bằng tòa điển hình F2 - Mai
+        title: Mặt Bằng Tòa Điển Hình
         image: /uploads/mat-bang-toa-f2-tang-3-co-san-vuon.png
         imageAlt: Mặt bằng tầng 3 có sân vườn của F2 FourS Tower
         text: "**Khám phá mặt bằng từng tòa FourS Tower** giúp khách hàng xác định vị
@@ -316,7 +366,7 @@ contentLayers:
           tầm nhìn, từ đó lựa chọn sản phẩm phù hợp với nhu cầu an cư hoặc đầu
           tư lâu dài."
       - tabLabel: Căn Hộ
-        title: Mặt bằng Layout căn hộ 1PN có sân vườn của FourS Tower
+        title: Mặt Bằng Căn Hộ Điển Hình
         image: /uploads/layout-can-ho-1pn-co-san-vuon-fours-tower.jpg
         imageAlt: "Mặt bằng Layout căn hộ 1PN có sân vườn của FourS Tower "
         text: Dự án phát triển đa dạng loại hình căn hộ từ Studio, 1PN, 1PN+, 2PN, 2PN+,
@@ -328,7 +378,7 @@ contentLayers:
     navTarget: none
     adminLabel: Văn bản 2
     richTextRegions:
-      - heading: FourS Tower phù hợp với khách hàng an cư và đầu tư như thế nào?
+      - heading: Lựa Chọn Không Gian Sống Theo Nhu Cầu Sở Hữu
         text: >-
           FourS Tower hướng đến nhiều nhóm khách hàng nhờ sự đa dạng về loại
           hình căn hộ và vị trí trong khu đô thị sinh thái Sun Riverpolis. Tuy
@@ -372,7 +422,7 @@ contentLayers:
 
 
           Việc lựa chọn sản phẩm nên dựa trên khả năng tài chính và mức độ phù hợp với chiến lược sở hữu dài hạn của từng khách hàng.
-      - heading: Giá bán FourS Tower Đà Nẵng – Những yếu tố quyết định giá trị căn hộ
+      - heading: Giá Bán FourS Tower Và Các Yếu Tố Định Giá
         text: >-
           Giá bán căn hộ FourS Tower có sự khác biệt tùy theo tòa tháp, tầng
           cao, loại hình sản phẩm, diện tích, hướng ban công, tầm nhìn và chính
@@ -419,8 +469,7 @@ contentLayers:
 
 
           Một phương án mua phù hợp cần cân bằng giữa giá trị căn hộ và mức độ an toàn của dòng tiền.
-      - heading: Pháp lý FourS Tower và tiến độ bàn giao – Những thông tin người mua cần
-          quan tâm
+      - heading: Pháp Lý Sở Hữu Và Kế Hoạch Bàn Giao
         text: >-
           FourS Tower thuộc khu đô thị Sun Riverpolis, do Sun Property – thành
           viên Sun Group phát triển. Dữ liệu dự án hiện ghi nhận thời gian bàn
@@ -464,8 +513,7 @@ contentLayers:
 
 
           Những yếu tố này ảnh hưởng đến quyền lợi người mua, chi phí sử dụng và chất lượng sinh hoạt trong suốt quá trình sở hữu căn hộ.
-      - heading: Kinh nghiệm lựa chọn căn hộ FourS Tower – Tối ưu công năng và kế hoạch
-          tài chính
+      - heading: Kinh Nghiệm Chọn Căn Và Tối Ưu Kế Hoạch Tài Chính
         text: >-
           Việc lựa chọn căn hộ FourS Tower cần xuất phát từ nhu cầu sử dụng thực
           tế, ngân sách và mục tiêu sở hữu. Một quyết định phù hợp không chỉ dựa
@@ -517,13 +565,17 @@ contentLayers:
     enabled: true
     navTarget: none
     adminLabel: Tiến Độ
-    heading: Cập nhật thi công 4 tòa tháp FourS Tower mới nhất
+    heading: Tiến Độ Xây Dựng FourS Tower Năm 2026
     galleryStyle: progress-three
     images:
       - image: /uploads/tien-do-thi-cong-fours-tower.jpg
         captionTitle: Tiến độ FourS Tower Đà Nẵng tháng 11/2026
         imageAlt: Tiến độ FourS Tower Đà Nẵng tháng 11/2026
-image: /uploads/toa-s2-fours-tower.jpg
+    text: Tiến độ thi công là cơ sở quan trọng để khách hàng theo dõi quá trình hình
+      thành công trình và chủ động kế hoạch tài chính trước thời điểm bàn giao
+      dự kiến năm 2028. Hình ảnh thực tế tại công trường được cập nhật theo từng
+      giai đoạn, giúp người mua theo dõi quá trình triển khai các tòa tháp, đối
+      chiếu tiến độ xây dựng và đánh giá mức độ hoàn thiện của dự án
 imageAlt: dự án fours tower cập nhật mới nhất
 showLogoInFooter: true
 googleMapsEmbed: <iframe
@@ -538,6 +590,7 @@ introSlogan:
 logo: /uploads/logo-fours-tower.png
 floorPlanImages:
   - /uploads/mat-bang-du-an-fours-tower.jpg
+image: /uploads/toa-s2-fours-tower.jpg
 logoAlt: logo fours tower
 distributionStatus: dang-phan-phoi
 date: 2026-11-08T10:35:00
@@ -556,28 +609,6 @@ progressText: >-
 
   ![Tiến độ thi công tháng 10/2026 của FourS Tower](/uploads/tien-do-thi-cong-fours-tower.jpg "Tiến độ thi công tháng 10/2026 của FourS Tower")
 showOnHome: true
-oldDistrict: "Ngũ Hành Sơn"
-oldWard: "Hòa Quý"
-ward: "Ngũ Hành Sơn"
-focusKeyword: "FourS Tower Đà Nẵng"
-secondaryKeywords: ["căn hộ FourS","Sun Riverpolis"]
-faq:
-  - question: "FourS Tower nằm ở đâu?"
-    answer: "Dự án nằm trên trục Nguyễn Phước Lan – Minh Mạng, khu đô thị Sun Riverpolis, phường Ngũ Hành Sơn, thuận tiện kết nối khu Nam Đà Nẵng và vùng ven biển."
-  - question: "FourS Tower thuộc đơn vị phát triển nào?"
-    answer: "FourS Tower được phát triển bởi Sun Property, thương hiệu bất động sản thuộc Sun Group, tập đoàn phát triển du lịch, nghỉ dưỡng và đô thị với những công trình tiêu biểu như Sun World Ba Na Hills và Sun World Asia Park."
-  - question: "FourS Tower có quy mô bao nhiêu?"
-    answer: "Dự án gồm 4 tòa căn hộ với khoảng 2.394 sản phẩm."
-  - question: "Căn hộ sân vườn FourS Tower khác căn thường thế nào?"
-    answer: "Căn sân vườn có thêm không gian ngoài trời theo thiết kế từng mã căn, thích hợp bố trí góc thư giãn và cây xanh."
-  - question: "Giá căn hộ FourS Tower bao nhiêu?"
-    answer: "Khoảng giá tham khảo từ 1,99–5,3 tỷ đồng. Một số mã từng được chào bán gồm F2.0906 loại 1PN+ khoảng 2,612 tỷ, F5.0721 sân vườn 63,5 m² khoảng 2,688 tỷ và F1.03A22 sân vườn 79 m² khoảng 4,196 tỷ."
-  - question: "FourS Tower có sở hữu lâu dài không?"
-    answer: "Dự án được giới thiệu là căn hộ sở hữu lâu dài đối với người mua Việt Nam đủ điều kiện."
-  - question: "FourS Tower dự kiến bàn giao khi nào?"
-    answer: "Mốc bàn giao dự kiến là năm 2028."
-  - question: "FourS Tower phù hợp với ai?"
-    answer: "Các căn nhỏ phù hợp người trẻ và khách thuê dài hạn; căn nhiều phòng ngủ hoặc sân vườn phù hợp gia đình cần thêm không gian sinh hoạt."
 ---
 FourS Tower Đà Nẵng, còn được biết đến với tên gọi Tháp Bốn Mùa, là tổ hợp căn hộ cao tầng thuộc khu đô thị sinh thái Sun Riverpolis tại phía Nam thành phố. Dự án được phát triển bởi Sun Property – thành viên Tập đoàn Sun Group, hướng đến mô hình sống hiện đại, kết hợp kiến trúc căn hộ, hệ thống tiện ích nội khu và không gian cảnh quan sinh thái.
 
