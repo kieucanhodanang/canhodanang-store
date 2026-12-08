@@ -291,8 +291,7 @@ collections:
     name: areaSlug
     widget: select
     required: false
-    hint: Chọn khu vực để phân loại căn hộ trên website. Giữ nguyên Quận / Khu vực và Phường / Xã bên dưới để ghi địa chỉ
-      thực tế.
+    hint: 'Chọn theo quận / khu vực cũ thực tế của căn hộ. Nếu đã nhập Quận / Khu vực cũ bên dưới, hệ thống ưu tiên trường đó khi phân loại. Không thay thế phường hiện hành hoặc phường cũ.'
     options:
     - label: Sơn Trà
       value: son-tra
@@ -300,6 +299,16 @@ collections:
       value: ngu-hanh-son
     - label: Hải Châu
       value: hai-chau
+    - label: Thanh Khê
+      value: thanh-khe
+    - label: Liên Chiểu
+      value: lien-chieu
+    - label: Cẩm Lệ
+      value: cam-le
+    - label: Hòa Vang
+      value: hoa-vang
+    - label: Khu vực khác
+      value: khu-vuc-khac
   - label: Quận / Khu vực cũ
     name: district
     widget: select

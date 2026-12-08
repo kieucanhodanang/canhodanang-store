@@ -101,11 +101,24 @@ const propertyFields = {
   })).nullish(),
 };
 
+// Keep existing district data authoritative; areaSlug only fills a missing district.
+const apartmentAreaDistricts = {
+  'son-tra': 'Sơn Trà',
+  'ngu-hanh-son': 'Ngũ Hành Sơn',
+  'hai-chau': 'Hải Châu',
+  'thanh-khe': 'Thanh Khê',
+  'lien-chieu': 'Liên Chiểu',
+  'cam-le': 'Cẩm Lệ',
+  'hoa-vang': 'Hòa Vang',
+  'khu-vuc-khac': 'Khu vực khác',
+} as const;
+
 const canHo = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/can-ho' }),
   schema: z.object({
     ...propertyFields,
-    areaSlug: z.enum(['son-tra', 'ngu-hanh-son', 'hai-chau']).nullish(),
+    areaSlug: z.preprocess(value => value === '' ? null : value,
+      z.enum(['son-tra', 'ngu-hanh-son', 'hai-chau', 'thanh-khe', 'lien-chieu', 'cam-le', 'hoa-vang', 'khu-vuc-khac']).nullish()),
     price: z.string().nullish().transform(v => v || ''),
     area: z.string().nullish().transform(v => v || ''),
     address: z.string().nullish().transform(v => v || ''),
@@ -116,7 +129,10 @@ const canHo = defineCollection({
     apartmentFloor: optionalText,
     balconyDirection: optionalText,
     interior: optionalText,
-  }).transform(withListingVideoCover),
+  }).transform(data => withListingVideoCover({
+    ...data,
+    district: data.district?.trim() ? data.district : data.areaSlug ? apartmentAreaDistricts[data.areaSlug] : data.district,
+  })),
 });
 
 const duAn = defineCollection({
