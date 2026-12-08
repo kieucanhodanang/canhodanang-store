@@ -18,8 +18,8 @@ const total=pageCount(filtered.length);
 const next=page<total?newsPageUrl(base,page+1):null;
 const previous=page>1?newsPageUrl(base,page-1):null;
 const headline=category?.heading||'Tin Tức Bất Động Sản Đà Nẵng';
-const description=category?.description||'Cập nhật thị trường bất động sản Đà Nẵng, tiến độ dự án, giá nhà đất, hạ tầng, chính sách và kinh nghiệm mua bán.';
-const title=(category?headline:'Tin Tức Bất Động Sản Đà Nẵng – Thị Trường & Kiến Thức')+(first?'':' – Trang '+page);
+const description=category?.description||'Cập nhật tin tức bất động sản Đà Nẵng: giá nhà đất theo khu vực, tiến độ và mặt bằng dự án, pháp lý, chính sách vay vốn và kinh nghiệm mua bán, cho thuê.';
+const title=(category?headline:'Tin Tức Bất Động Sản Đà Nẵng: Giá, Tiến Độ & Pháp Lý')+(first?'':' – Trang '+page);
 const crumbs=[{name:'Tin tức',href:'/tin-tuc/'},...(category?[{name:category.label,href:base}]:[]),...(!first?[{name:'Trang '+page,href:newsPageUrl(base,page)}]:[])];
 const schema=collectionSchema(Astro.url.pathname,crumbs,items.map(a=>({name:a.data.title,href:articleUrl(a.id)})));
 const active=activeCategories(articles);
@@ -72,7 +72,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
       <header class="hub-header">
         <nav aria-label="Đường dẫn" class="hub-breadcrumb"><a href="/">Trang chủ</a>{crumbs.map((c,i)=><><span aria-hidden="true">/</span>{i===crumbs.length-1?<span aria-current="page">{c.name}</span>:<a href={c.href}>{c.name}</a>}</>)}</nav>
         <h1>{headline}{!first?' – Trang '+page:''}</h1>
-        <p>{description} {!category&&first&&<>Khám phá thêm <a href="/du-an/">các dự án đang triển khai</a> để hiểu rõ từng khu vực. Khi cần đối chiếu ngân sách, tham khảo <a href="/can-ho/">căn hộ đang bán</a> hoặc <a href="/nha-dat-tho-cu/">nhà đất hiện có</a>.</>}</p>
+        <p>{description} {home&&<>Tham khảo <a href="/du-an/">các dự án bất động sản</a>, <a href="/can-ho/">căn hộ đang bán</a> và <a href="/nha-dat-tho-cu/">nhà đất hiện có</a>. Giá chào và chính sách có thể thay đổi; xem <a href="/phuong-phap-thong-tin/">phương pháp thông tin và kiểm chứng</a> trước khi quyết định.</>}</p>
       </header>
       <nav class="hub-tabs" aria-label="Chuyên mục tin tức">
         <a href="/tin-tuc/" aria-current={!category?'page':undefined}>Tất cả</a>
@@ -80,7 +80,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
       </nav>
       <div class:list={['hub-layout',!home&&'hub-archive']}>
         <section class="hub-main" aria-labelledby="latest-heading">
-          <div class="hub-section-heading"><h2 id="latest-heading">{home?'Tin tức bất động sản mới nhất':category?category.label+' – Bài viết mới nhất':'Tin tức đã đăng'}</h2><p>{home?'Cập nhật những thông tin mới về thị trường, dự án, hạ tầng và chính sách tại Đà Nẵng.':filtered.length+' bài viết trong danh sách.'}</p></div>
+          <div class="hub-section-heading"><h2 id="latest-heading">{home?'Tin tức bất động sản mới nhất':category?category.label+' – Bài viết mới nhất':'Tin tức đã đăng'}</h2><p>{home?filtered.length+' bài viết về thị trường, dự án, hạ tầng và chính sách tại Đà Nẵng.':filtered.length+' bài viết trong danh sách.'}</p></div>
           <div class="hub-feed" data-news-list>
             {items.map((entry,i)=><NewsHubCard entry={entry} projectNames={projectNames} layout={first?(i===0?'hero':i<=5?'row':'tile'):'row'}/>)}
           </div>
