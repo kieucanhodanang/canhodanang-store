@@ -47,6 +47,12 @@ faq:
   - question: Capital Square có tiện ích gì nổi bật?
     answer: Dự án được giới thiệu với hơn 88 tiện ích, trung tâm thương mại Grand
       Central Mall, cảnh quan nội khu và hai tầng hầm liên thông.
+  - question: Capital Square có chính sách hỗ trợ vay vốn ngân hàng như thế nào?
+    answer: Capital Square có các chương trình hỗ trợ vay vốn thông qua SeABank với
+      tỷ lệ vay lên đến 70% giá trị căn hộ, thời hạn vay có thể lên đến 35 năm
+      và chính sách hỗ trợ lãi suất tùy từng giỏ hàng. Theo thông tin tư vấn bán
+      hàng, ngân hàng có thể xem xét nguồn thu nhập cho thuê căn hộ trong tương
+      lai khi thẩm định khả năng trả nợ của khách hàng.
 seoTitle: Capital Square Đà Nẵng – Giá Bán, Mặt Bằng, Tiến Độ
 seoDescription: Capital Square Đà Nẵng bên bờ Đông sông Hàn, gồm 14 tòa căn hộ
   cao cấp. Cập nhật giá bán, mặt bằng, pháp lý, tiến độ và sản phẩm đang giao
@@ -541,16 +547,36 @@ contentLayers:
           Một phương án tài chính được chuẩn bị kỹ lưỡng sẽ giúp người mua lựa chọn loại căn hộ, diện tích và mức giá phù hợp mà vẫn duy trì sự ổn định cho các nhu cầu sinh hoạt khác.
 
 
-          **Đánh giá tiến độ thanh toán và phương án sử dụng vốn vay**
+          ### Chính Sách Vay Vốn SeABank – Linh Hoạt Nguồn Vốn Và Thu Nhập Cho Thuê
 
 
-          Đối với căn hộ hình thành trong tương lai, tiến độ thanh toán là yếu tố quan trọng ảnh hưởng trực tiếp đến khả năng cân đối dòng tiền. Người mua nên đối chiếu các mốc thanh toán trong hợp đồng với kế hoạch thu nhập, tích lũy và các nghĩa vụ tài chính hiện có.
+          Một trong những lợi thế tài chính đáng quan tâm khi sở hữu căn hộ Capital Square là các chương trình hỗ trợ vay vốn thông qua SeABank, giúp khách hàng chủ động phân bổ nguồn vốn tự có và xây dựng kế hoạch thanh toán dài hạn.
 
 
-          Trường hợp sử dụng vốn vay, cần đánh giá cả lãi suất trong thời gian ưu đãi và phương án trả nợ sau khi kết thúc ưu đãi. Việc dự trù những tình huống thay đổi về thu nhập hoặc chi phí sinh hoạt sẽ giúp hạn chế rủi ro tài chính.
+          Tùy theo tòa tháp, mã căn và chương trình bán hàng tại từng thời điểm, khách hàng có thể tham khảo những chính sách tài chính như:
 
 
-          Các chương trình hỗ trợ lãi suất, giãn tiến độ thanh toán hoặc chính sách ưu đãi, nếu được áp dụng, cần được xem xét dựa trên điều kiện cụ thể của từng đợt bán hàng và hợp đồng giao dịch.
+          * **Hỗ trợ vay vốn lên đến 70% giá trị căn hộ.**
+
+          * **Hỗ trợ lãi suất 0% lên đến 36 tháng đối với phần dư nợ đủ điều kiện.**
+
+          * **Thời hạn vay có thể lên đến 35 năm.**
+
+          * **Ân hạn nợ gốc theo chương trình áp dụng.**
+
+          * **Phương án hỗ trợ tài chính với thông điệp 5 năm không lo lãi suất đối với một số giỏ hàng.**
+
+
+          Đặc biệt, theo thông tin tư vấn bán hàng, SeABank có thể xem xét nguồn thu nhập dự kiến từ việc cho thuê chính căn hộ đang mua để bổ sung vào hồ sơ chứng minh khả năng trả nợ của khách hàng.
+
+
+          Với vị trí bên bờ Đông sông Hàn, gần các trung tâm thương mại, khu vực hành chính và dịch vụ của Đà Nẵng, người mua có thể nghiên cứu phương án khai thác căn hộ cho thuê sau bàn giao nhằm bổ sung dòng tiền phục vụ kế hoạch trả nợ ngân hàng.
+
+
+          Giải pháp này đáng cân nhắc đối với nhà đầu tư muốn sử dụng đòn bẩy tài chính, khách hàng có nguồn vốn tự có nhưng cần bổ sung thu nhập chứng minh hoặc người mua muốn duy trì nguồn vốn cho hoạt động kinh doanh khác.
+
+
+          Hạn mức vay, thời gian hỗ trợ lãi suất, tỷ lệ thu nhập cho thuê được công nhận và điều kiện giải ngân phụ thuộc vào chính sách bán hàng, hồ sơ tín dụng và kết quả thẩm định của SeABank. Khách hàng cần xác nhận phương án tài chính cụ thể trước khi ký kết hợp đồng.
 
 
           **Cân nhắc giá trị sử dụng và khả năng khai thác tài sản**
