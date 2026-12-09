@@ -1,4 +1,9 @@
 ---
+title: Cho Thuê Nhà 2 Tầng Kiệt Tôn Đản, An Khê – Sân Vườn Hồ Cá, Nội Thất Cao
+  Cấp, Thương Lượng Chính Chủ
+description: Nhà 2 tầng kiệt rộng đường Tôn Đản, diện tích 80m², ngang 5m, gồm 3
+  phòng ngủ, 2 WC, nội thất gỗ cao cấp, sân vườn hồ cá, gần đường Trường Chinh.
+seoTitle: Cho Thuê Nhà 2 Tầng Kiệt Tôn Đản An Khê, 3PN, Sân Vườn Hồ Cá
 focusKeyword: cho thuê nhà kiệt Tôn Đản An Khê Đà Nẵng
 secondaryKeywords:
   - Cho thuê nhà nguyên căn đường Tôn Đản
@@ -35,24 +40,20 @@ faq:
 seoDescription: Cho thuê nhà 2 tầng kiệt Tôn Đản, An Khê, 80m², ngang 5m, 3PN,
   2WC, nội thất cao cấp, sân vườn hồ cá, gần sân bay. Thương lượng trực tiếp với
   chủ.
-title: Cho Thuê Nhà 2 Tầng Kiệt Tôn Đản, An Khê – Sân Vườn Hồ Cá, Nội Thất Cao
-  Cấp, Thương Lượng Chính Chủ
-description: Nhà 2 tầng kiệt rộng đường Tôn Đản, diện tích 80m², ngang 5m, gồm 3
-  phòng ngủ, 2 WC, nội thất gỗ cao cấp, sân vườn hồ cá, gần đường Trường Chinh.
-seoTitle: Cho Thuê Nhà 2 Tầng Kiệt Tôn Đản An Khê, 3PN, Sân Vườn Hồ Cá
 pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
-listingStatus: available
+listingStatus: closed
 priceConfirmedAt: 2026-11-30
 listingConfirmedAt: ""
-district: "Thanh Khê"
+district: Thanh Khê
 address: Tôn Đản
 price: 20 triệu/tháng
 priceValue: "20"
 area: "80"
 areaValue: "80"
-ward: "An Khê"
+ward: An Khê
+oldWard: An Khê
 frontage: 5 m
 roadWidth: 4
 interior: Đầy đủ nội thất cao cấp
@@ -92,7 +93,6 @@ highlightTags:
   - Nhận Khách Nước Ngoài
   - Sân Vườn Hồ Cá
 featuredOrder: 1
-oldWard: "An Khê"
 ---
 Cho thuê nhà nguyên căn 2 tầng tại kiệt rộng đường Tôn Đản, phường An Khê, khu vực Cẩm Lệ cũ, Đà Nẵng. Căn nhà sở hữu diện tích đất 80m², ngang 5m, thiết kế hiện đại kết hợp những đường nét kiến trúc mái vòm, nội thất gỗ cao cấp và không gian sân vườn xanh mát.
 
