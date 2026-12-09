@@ -84,7 +84,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
                 <article class="property-card" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-page={Math.floor(index / 12) + 1} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date ? new Date(data.date).getTime() || 0 : 0} hidden={index >= 12}>
                   <a href={`/nha-dat-tho-cu/${entry.id}/`} class="image-link" aria-label={`Xem ${data.title}`}>
                     <img src={data.image} alt={data.imageAlt || data.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
-                    {data.featured && <ListingHighlightLabels tags={data.highlightTags} />}
+                    <ListingHighlightLabels featured={data.featured} tags={data.highlightTags} hasVideo={data.hasVideo} />
                   </a>
                   <div class="card-content">
                     <h3><a href={`/nha-dat-tho-cu/${entry.id}/`}>{data.title}</a></h3>

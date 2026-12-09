@@ -69,11 +69,10 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
                   <article class="listing-card" data-category-card data-category-ward={d.ward || ''} data-category-district={d.district || ''} data-category-old-ward={d.oldWard || ''} data-category-keywords={[d.title,d.description,d.address,d.ward,d.oldWard,d.district,d.manualProjectName].filter(Boolean).join(' ')} data-category-price={d.priceValue ?? ''} data-category-area={d.areaValue ?? ''} data-category-beds={d.bedrooms ?? ''} data-category-project={d.project || ''} data-category-direction={d.direction || ''} data-category-type={item.rentalType} data-category-term={d.transaction || 'ban'} data-category-floors={'floors' in d ? d.floors ?? '' : ''} data-listing-index={index} data-price={d.priceValue ?? ''} data-monthly-price={d.transaction === 'cho-thue' ? d.priceValue ?? '' : ''} data-district={normalizeArea(d.district)} data-link-address={d.address || ''} data-link-ward={d.ward || ''} data-link-old-ward={d.oldWard || ''} data-link-district={d.district || ''} data-link-transaction={d.transaction || ''} data-bedrooms={d.bedrooms ?? ''} data-rental-type={item.rentalType} data-area={d.areaValue ?? ''} data-date={d.date ? new Date(d.date).getTime() || 0 : 0} hidden={index >= pageSize}>
                     <a class="listing-image" href={href} aria-label={`Xem ${d.title}`}>
                       {image ? <img src={image} alt={d.imageAlt || `Căn hộ ${d.title}`} loading="lazy" /> : <div class="image-placeholder" aria-hidden="true">BẤT ĐỘNG SẢN ĐÀ NẴNG</div>}
-                      {d.featured && <ListingHighlightLabels tags={d.highlightTags} />}
+                      <ListingHighlightLabels featured={d.featured} tags={d.highlightTags} hasVideo={d.hasVideo} />
                     </a>
                     <div class="listing-body">
                       <h3><a href={href}>{d.title}</a></h3>
-                      {d.hasVideo && <span class="listing-video-label">Có Video</span>}
                       <strong class="price">{formatListingPrice(plain(d.price), d.transaction || 'cho-thue', d.priceValue)}</strong>
                       <ListingMeta {...d} kind={item.rentalType} area={d.area || d.areaValue} />
                       {((item.rentalType === "can-ho" && (d.project || d.manualProjectName)) || d.ward || d.oldWard || d.district) && <p class="address"><ListingLocation data={d} kind={item.rentalType} showProject /></p>}

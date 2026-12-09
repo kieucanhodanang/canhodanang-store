@@ -1,4 +1,5 @@
 ---
+import ListingHighlightLabels from '../components/ListingHighlightLabels.astro';
 import { getNewsCollection } from '../utils/newsCollection';
 import Base from '../layouts/Base.astro';
 import { categorySeoImage } from '../utils/seoImage';
@@ -691,7 +692,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
               ? (Array.isArray(item.highlightTags) && item.highlightTags.length ? item.highlightTags.slice(0, 3) : ['Nổi bật'])
               : [];
             const badgeHTML = badgeLabels.length
-              ? `<span class="result-highlight-tags">${badgeLabels.map(tag => `<span class="result-highlight-tag">${escapeHTML(tag)}</span>`).join('')}</span>`
+              ? `<span class="listing-highlight-labels">${badgeLabels.map(tag => `<span >${escapeHTML(tag)}</span>`).join('')}</span>`
               : '';
             const image = item.image ? `<img class="result-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy" />` : `<span class="result-image result-image-empty" aria-hidden="true">⌂</span>`;
             const cleanPlace = value => String(value || '').trim().replace(/^(?:phường|xã|quận|huyện)\s+/i,'');
@@ -711,7 +712,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
            const dateBadge = publishedLabel
              ? `<time class="result-posted-date" datetime="${publishedDate.toISOString().slice(0, 10)}">Đăng: ${escapeHTML(publishedLabel)}</time>`
              : '';
-           card.innerHTML = `<a class="result-photo" href="${escapeHTML(item.url)}" aria-label="Xem ${escapeHTML(item.title)}">${image}${badgeHTML}</a><div class="result-card-main"><div class="result-card-top"><span class="result-tag">${typeLabel} · ${item.transaction === 'ban' ? 'Đang bán' : 'Cho thuê'}${item.hasVideo ? ' · <span class="listing-video-label">Có Video</span>' : ''}</span></div><h3><a href="${escapeHTML(item.url)}">${escapeHTML(item.title)}</a></h3><div class="result-project-location">${projectLine}${locationLine}</div><div class="result-meta listing-meta-icons">${details}</div><div class="result-card-bottom"><strong class="result-price">${escapeHTML(shownPrice)}</strong><div class="result-actions"><a class="result-detail-link" href="${escapeHTML(item.url)}">Xem chi tiết →</a>${dateBadge}</div></div></div>`;
+           card.innerHTML = `<a class="result-photo" href="${escapeHTML(item.url)}" aria-label="Xem ${escapeHTML(item.title)}">${image}${badgeHTML}${item.hasVideo ? '<span class="listing-video-ribbon">CÓ VIDEO</span>' : ''}</a><div class="result-card-main"><div class="result-card-top"><span class="result-tag">${typeLabel} · ${item.transaction === 'ban' ? 'Đang bán' : 'Cho thuê'}</span></div><h3><a href="${escapeHTML(item.url)}">${escapeHTML(item.title)}</a></h3><div class="result-project-location">${projectLine}${locationLine}</div><div class="result-meta listing-meta-icons">${details}</div><div class="result-card-bottom"><strong class="result-price">${escapeHTML(shownPrice)}</strong><div class="result-actions"><a class="result-detail-link" href="${escapeHTML(item.url)}">Xem chi tiết →</a>${dateBadge}</div></div></div>`;
            list.append(card);
          });
          if (totalPages > 1) {
@@ -859,13 +860,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
           <article class="card home-listing-card">
             <a class="home-listing-photo" href={item.href} aria-label={`Xem ${item.title}`}>
               {item.image && <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 38vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" />}
-              {item.pinned && (
-                <span class="home-listing-tags" aria-label="Điểm nổi bật">
-                  {(item.highlightTags.length ? item.highlightTags : ['Nổi bật']).map(tag => (
-                    <span class="home-listing-pin">{tag}</span>
-                  ))}
-                </span>
-              )}
+              <ListingHighlightLabels featured={item.pinned} tags={item.highlightTags} hasVideo={item.hasVideo} />
             </a>
             <div class="cardbody home-listing-body">
               <div class="home-listing-address">
@@ -874,7 +869,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
                 {(item.ward || item.oldWard || item.district) && <span class="location"><ListingLocation data={item} kind={item.kind} /></span>}
               </div>
               <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
-               {item.hasVideo && <span class="listing-video-label">Có Video</span>}
+
               <div class="home-listing-facts">
                 <strong class="home-listing-price">{item.price}</strong>
                 <ListingMeta {...item} />
@@ -952,13 +947,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
           <article class="card home-listing-card">
             <a class="home-listing-photo" href={item.href} aria-label={`Xem ${item.title}`}>
               {item.image && <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 38vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" />}
-              {item.pinned && (
-                <span class="home-listing-tags" aria-label="Điểm nổi bật">
-                  {(item.highlightTags.length ? item.highlightTags : ['Nổi bật']).map(tag => (
-                    <span class="home-listing-pin">{tag}</span>
-                  ))}
-                </span>
-              )}
+              <ListingHighlightLabels featured={item.pinned} tags={item.highlightTags} hasVideo={item.hasVideo} />
             </a>
             <div class="cardbody home-listing-body">
               <span class="location">⌖ <ListingLocation data={item} kind={item.kind} /></span>
@@ -1024,13 +1013,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
           <article class="card home-listing-card">
             <a class="home-listing-photo" href={item.href} aria-label={`Xem ${item.title}`}>
               {item.image && <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 38vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" />}
-              {item.pinned && (
-                <span class="home-listing-tags" aria-label="Điểm nổi bật">
-                  {(item.highlightTags.length ? item.highlightTags : ['Nổi bật']).map(tag => (
-                    <span class="home-listing-pin">{tag}</span>
-                  ))}
-                </span>
-              )}
+              <ListingHighlightLabels featured={item.pinned} tags={item.highlightTags} hasVideo={item.hasVideo} />
             </a>
             <div class="cardbody home-listing-body">
               <div class="home-listing-address">
@@ -1039,7 +1022,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
                 {(item.ward || item.oldWard || item.district) && <span class="location"><ListingLocation data={item} kind={item.kind} /></span>}
               </div>
               <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
-               {item.hasVideo && <span class="listing-video-label">Có Video</span>}
+
               <div class="home-listing-facts">
                 <strong class="home-listing-price">{item.price}</strong>
                 <ListingMeta {...item} />
@@ -1116,13 +1099,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
             <article class="card home-listing-card">
               <a class="home-listing-photo" href={item.href} aria-label={`Xem ${item.title}`}>
                 {item.image && <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 38vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" />}
-                {item.pinned && (
-                  <span class="home-listing-tags" aria-label="Điểm nổi bật">
-                    {(item.highlightTags.length ? item.highlightTags : ['Nổi bật']).map(tag => (
-                      <span class="home-listing-pin">{tag}</span>
-                    ))}
-                  </span>
-                )}
+                <ListingHighlightLabels featured={item.pinned} tags={item.highlightTags} hasVideo={item.hasVideo} />
               </a>
               <div class="cardbody home-listing-body">
                 <div class="home-listing-address">
@@ -1130,7 +1107,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
                   {item.zoneLabel && <span class="location">{`, phân khu ${item.zoneLabel}`}</span>}
                 </div>
                 <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
-               {item.hasVideo && <span class="listing-video-label">Có Video</span>}
+
                 <div class="home-listing-facts">
                   <strong class="home-listing-price">{item.price}</strong>
                   <ListingMeta {...item} />
