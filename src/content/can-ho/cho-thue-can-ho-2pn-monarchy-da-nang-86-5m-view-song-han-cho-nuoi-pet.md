@@ -89,15 +89,13 @@ galleryItems:
   - image: /uploads/phong-kkhach-can-ho-monarchy-2pn.jpg
     imageAlt: Không gian phòng khách căn hộ Monarchy 2PN tại Đà Nẵng
   - image: /uploads/ban-cong-can-ho-monarchy-son-tra.jpg
-    imageAlt: Ban công có cửa kính và cây xanh tại căn hộ Monarchy Sơn Trà Copy ALT
+    imageAlt: Ban công có cửa kính và cây xanh tại căn hộ Monarchy Sơn Trà
   - image: /uploads/ban-trang-diem-phong-ngu-monarchy.jpg
     imageAlt: Bàn trang điểm và sàn vân gỗ trong phòng ngủ căn hộ Monarchy Đà Nẵng
-      Copy ALT
   - image: /uploads/nha-ve-sinh-phong-tam-can-ho-monarchy.jpg
-    imageAlt: Phòng vệ sinh có buồng tắm kính tại căn hộ Monarchy đường Trần Hưng
-      Đạo Copy ALT
+    imageAlt: Phòng vệ sinh có buồng tắm kính tại căn hộ Monarchy đường Trần Hưng Đạo
   - image: /uploads/loi-vao-can-ho-monarchy-son-tra.jpg
-    imageAlt: Lối vào căn hộ Monarchy Sơn Trà với cửa khóa điện tử và kệ giày Copy ALT
+    imageAlt: Lối vào căn hộ Monarchy Sơn Trà với cửa khóa điện tử và kệ giày
 image: /uploads/phong-kkhach-can-ho-monarchy-2pn.jpg
 imageAlt: Phòng khách căn hộ 2PN Monarchy Đà Nẵng diện tích 86,5m² cho thuê
 date: 2026-12-08T18:44:00
