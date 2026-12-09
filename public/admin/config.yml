@@ -324,6 +324,11 @@ collections:
     name: address
     widget: string
     required: false
+  - label: HTML nhúng Google Maps
+    name: googleMapsEmbed
+    widget: text
+    required: false
+    hint: 'Dán mã iframe từ Google Maps → Chia sẻ → Nhúng bản đồ, hoặc URL nhúng HTTPS. Để trống sẽ tự tạo bản đồ theo địa chỉ và phường; không cần nhập tọa độ.'
   - &id025
     label: Thông tin pháp lý
     name: legal
@@ -1135,6 +1140,11 @@ collections:
     name: address
     widget: string
     required: false
+  - label: HTML nhúng Google Maps
+    name: googleMapsEmbed
+    widget: text
+    required: false
+    hint: 'Dán mã iframe từ Google Maps → Chia sẻ → Nhúng bản đồ, hoặc URL nhúng HTTPS. Để trống sẽ tự tạo bản đồ theo địa chỉ và phường; không cần nhập tọa độ.'
   - label: Giá bán hoặc cho thuê
     name: price
     widget: string
