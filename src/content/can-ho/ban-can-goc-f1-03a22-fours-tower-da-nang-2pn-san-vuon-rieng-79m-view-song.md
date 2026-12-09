@@ -4,21 +4,31 @@ description: Bán căn hộ 2PN trực tiếp Chủ Đầu Tư Sun Group, tòa F
   Nẵng, nằm trong hệ sinh thái Riverpolis. Căn F1.03A.22 có sân vườn giá tốt
   view sông ''tựa sơn hướng thủy'' mang lại năng lượng tích cực cho gia chủ. Giá
   thanh toán sớm 4,196 tỷ.
+seoTitle: Bán Căn Hộ F1.03A22 FourS Tower – 2PN, Sân Vườn 79m²
+focusKeyword: Căn hộ sân vườn FourS Tower 2PN
+secondaryKeywords:
+  - FourS Tower F1.03A22
+  - căn góc FourS Tower 79m²
+seoDescription: Căn góc F1.03A22 tại FourS Tower Đà Nẵng, 2 phòng ngủ, diện tích
+  79m², sân vườn riêng và view sông. Xem thông tin căn hộ đang bán.
 project: fours-tower-da-nang
 productCode: F1 03A.22
 transaction: ban
 listingStatus: available
 price: 4,196 tỷ
-priceValue: 4190
+priceValue: "4196"
 area: "79"
 areaValue: 79
+apartmentType: 2PN
 bedrooms: 2
+apartmentFloor: 3A
 bathrooms: 2
 areaSlug: ngu-hanh-son
-district: "Ngũ Hành Sơn"
-ward: "Ngũ Hành Sơn"
+district: Ngũ Hành Sơn
+ward: Ngũ Hành Sơn
+oldWard: Hòa Quý
 address: KĐT sinh thái Sun Riverpolis, Phường Ngũ Hành Sơn
-legal: Sở Hữu Lâu Dài
+legal: Sổ hồng lâu dài
 interior: Liền tường
 gallery:
   - /uploads/toa-f1-f2-f3-f5-fours-tower.webp
@@ -29,14 +39,14 @@ ogImage: /uploads/layout-toa-f1-tang-3.webp
 image: /uploads/818695217_122119809879303072_6218288284657193543_n.jpg
 imageAlt: căn góc 2pn fours tower
 date: 2026-11-08T16:20:00
+updatedAt: 2026-12-09T14:00:00
 status: published
 showOnHome: true
-featured: false
-oldWard: "Hòa Quý"
-focusKeyword: "Căn hộ sân vườn FourS Tower 2PN"
-secondaryKeywords: ["FourS Tower F1.03A22","căn góc FourS Tower 79m²"]
-seoTitle: "Bán Căn Hộ F1.03A22 FourS Tower – 2PN, Sân Vườn 79m²"
-seoDescription: "Căn góc F1.03A22 tại FourS Tower Đà Nẵng, 2 phòng ngủ, diện tích 79m², sân vườn riêng và view sông. Xem thông tin căn hộ đang bán."
+featured: true
+highlightTags:
+  - Căn Góc
+  - Sân Vườn
+  - View Sông
 ---
 Sở hữu không gian sống xanh giữa lòng đô thị với căn góc F1.03A22 thuộc tòa F1, dự án FourS Tower Đà Nẵng. Căn hộ nằm tại tầng 3, thiết kế 2 phòng ngủ, 2 WC, đặc biệt có sân vườn riêng với tổng diện tích căn hộ và sân vườn lên đến 79m².
 
