@@ -50,7 +50,7 @@ suitableAudience: >-
   - **Khách thuê ưu tiên diện tích sử dụng:** Phù hợp với người cần căn hộ rộng rãi hơn các dòng căn hộ 2PN hoặc 3PN diện tích nhỏ tại những dự án mới.
 marketPrices:
   - month: 2026-12
-    max: "16"
+    max: "20"
     samples: 3
     area: Hoàng Anh Gia Lai Lake View Residence
     min: "14"
@@ -77,10 +77,15 @@ areaValue: "120"
 apartmentType: 3PN
 bedrooms: 3
 bathrooms: 2
+areaSlug: thanh-khe
 district: Thanh Khê
 ward: Thanh Khê
 oldWard: Thạc Gián
 address: Hàm Nghi
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4547.951918704687!2d108.20777757576002!3d16.062466339617593!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219b401e0b025%3A0xda1728c19ce8cae2!2sChung%20c%C6%B0%20Ho%C3%A0ng%20Anh%20Gia%20Lai!5e1!3m2!1svi!2s!4v1796812721133!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 interior: Đầy đủ nội thất
 galleryItems:
   - image: /uploads/phong-khach-va-phong-an-can-ho-3pn-hagl.jpg
