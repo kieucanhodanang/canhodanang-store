@@ -71,6 +71,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "nguyen-cong-tru",
+    "name": "Nguyễn Công Trữ",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "ong-ich-khiem",
     "name": "Ông Ích Khiêm",
     "districts": [
