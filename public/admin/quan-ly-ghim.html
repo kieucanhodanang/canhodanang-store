@@ -116,7 +116,9 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
         throw new Error('GitHub giới hạn truy cập. Đăng nhập hoặc kiểm tra hạn mức tài khoản rồi tải lại.');
       }
       const msg = typeof data.message === 'string' ? data.message : 'Yêu cầu thất bại';
-      throw new Error('GitHub HTTP ' + res.status + ': ' + msg);
+      const error = new Error('GitHub HTTP ' + res.status + ': ' + msg);
+      error.httpStatus = res.status;
+      throw error;
     }
     return data;
   }
@@ -282,6 +284,24 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     if (errors.length) throw new Error('Danh mục có ' + errors.length + ' file lỗi. Đăng nhập để kiểm tra trực tiếp.');
     return index;
   }
+  async function readLiveEntries(head) {
+    if (!window.jsyaml) throw new Error('Không tải được thư viện YAML.');
+    const commit = await gh('/git/commits/' + head);
+    const tree = await gh('/git/trees/' + commit.tree.sha + '?recursive=1');
+    if (tree.truncated || !Array.isArray(tree.tree)) throw new Error('GitHub trả về danh sách file không đầy đủ.');
+    const files = tree.tree.filter(x => x.type === 'blob' && isListing(x.path));
+    const results = [];
+    let cursor = 0, failure = null;
+    await Promise.all(Array.from({length: Math.min(6, files.length)}, async () => {
+      while (!failure && cursor < files.length) {
+        const file = files[cursor++];
+        try { results.push(await readEntry(file, head)); }
+        catch (error) { failure = error; }
+      }
+    }));
+    if (failure) throw failure;
+    return results;
+  }
   async function load() {
     if (state.busy) return;
     if (dirty().length && !window.confirm('Các thay đổi chưa lưu sẽ mất. Tải lại danh sách?')) return;
@@ -296,20 +316,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
         const ref = await gh('/git/ref/heads/' + branch);
         head = ref.object.sha;
         if (!snapshot || head !== snapshot.head) {
-          const commit = await gh('/git/commits/' + head);
-          const tree = await gh('/git/trees/' + commit.tree.sha + '?recursive=1');
-          if (tree.truncated) throw new Error('GitHub trả về danh sách file bị cắt ngắn.');
-          const files = (tree.tree || []).filter(x => x.type === 'blob' && isListing(x.path));
-          results = [];
-          let cursor = 0, failure = null;
-          await Promise.all(Array.from({length: Math.min(6, files.length)}, async () => {
-            while (!failure && cursor < files.length) {
-              const file = files[cursor++];
-              try { results.push(await readEntry(file, head)); }
-              catch (error) { failure = error; }
-            }
-          }));
-          if (failure) throw failure;
+          results = await readLiveEntries(head);
           live = true;
         }
       }
@@ -349,6 +356,34 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     if (pinned && !foundOrder) edited.push('featuredOrder: ' + position);
     return m[1] + edited.join(eol) + m[3] + raw.slice(m[0].length);
   }
+  // A group is an ordered list: a concurrent pin/reorder anywhere in a touched
+  // group can invalidate numeric positions. Compare against the original snapshot.
+  function pinSignature(entries, group) {
+    return JSON.stringify(entries.filter(r => group.matches(r) && r.originalPinned)
+      .map(r => [r.path, r.originalPosition]).sort((a, b) => a[0].localeCompare(b[0])));
+  }
+  function mergePinDraft(original, fresh, edited) {
+    const touched = new Set(edited.map(r => groupFor(r).id));
+    const byPath = new Map(fresh.map(r => [r.path, r]));
+    for (const draft of edited) {
+      const latest = byPath.get(draft.path);
+      if (!latest || groupFor(latest)?.id !== groupFor(draft)?.id) {
+        throw new Error('Sản phẩm đã bị xóa hoặc chuyển nhóm: ' + draft.title +
+          '. Các thay đổi ghim vẫn còn trên màn hình; kiểm tra CMS trước khi tải lại.');
+      }
+    }
+    for (const group of groups.filter(g => touched.has(g.id))) {
+      if (pinSignature(original, group) !== pinSignature(fresh, group)) {
+        throw new Error('Dữ liệu ghim nhóm “' + group.title + '” đã thay đổi trên GitHub. ' +
+          'Không ghi đè thứ tự mới. Các thay đổi của anh vẫn còn trên màn hình; kiểm tra rồi tải lại danh sách.');
+      }
+    }
+    const drafts = new Map(edited.map(r => [r.path, r]));
+    return fresh.map(r => {
+      const draft = drafts.get(r.path);
+      return draft ? {...r, pinned: draft.pinned, position: draft.position} : {...r};
+    });
+  }
   async function saveAll() {
     const edited = dirty();
     if (!edited.length || state.busy) return;
@@ -361,47 +396,78 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     state.busy = true; render();
     show('Đang kiểm tra phiên bản GitHub trước khi lưu…');
     try {
-      const latest = await gh('/git/ref/heads/' + branch);
-      if (latest.object.sha !== state.head) throw new Error(
-        'Nhánh main đã có commit mới (ví dụ anh vừa lưu bài CMS). Chưa lưu gì. Tải lại danh sách rồi thực hiện lại thay đổi để tránh ghi đè.');
-      const newContent = [];
-      for (const r of edited) {
-        let raw = r.raw;
-        if (raw == null) {
-          const file = await gh('/contents/' + encodedPath(r.path) + '?ref=' + encodeURIComponent(state.head));
-          if (file.encoding !== 'base64' || typeof file.content !== 'string') throw new Error('Không đọc được file gốc: ' + r.path);
-          raw = decodedBase64(file.content);
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const latest = await gh('/git/ref/heads/' + branch);
+        const head = latest.object.sha;
+        let working;
+        if (head !== state.head) {
+          show('Có commit mới. Đang đồng bộ dữ liệu và giữ các thay đổi ghim…');
+          const fresh = await readLiveEntries(head);
+          working = mergePinDraft(state.entries, fresh, edited);
+        } else {
+          working = state.entries.map(r => ({...r}));
         }
-        newContent.push({record: r, text: editFrontmatter(raw, r.pinned, r.position)});
+        const pending = working.filter(r => !same(r));
+        const newContent = [];
+        for (const r of pending) {
+          let raw = r.raw;
+          if (raw == null) {
+            const file = await gh('/contents/' + encodedPath(r.path) + '?ref=' + encodeURIComponent(head));
+            if (file.encoding !== 'base64' || typeof file.content !== 'string') throw new Error('Không đọc được file gốc: ' + r.path);
+            raw = decodedBase64(file.content);
+          }
+          const updated = editFrontmatter(raw, r.pinned, r.position);
+          // Validate that the resulting YAML is readable and has the expected pin values.
+          const parsed = window.jsyaml.load(frontmatter(updated), {schema: window.jsyaml.CORE_SCHEMA}) || {};
+          if (truth(parsed.featured) !== r.pinned || (r.pinned && order(parsed.featuredOrder) !== r.position)) {
+            throw new Error('Không thể xác nhận dữ liệu ghim sau chỉnh sửa: ' + r.title);
+          }
+          newContent.push({record: r, text: updated});
+        }
+        const headCommit = await gh('/git/commits/' + head);
+        const tree = await gh('/git/trees', {
+          method: 'POST', body: JSON.stringify({
+            base_tree: headCommit.tree.sha,
+            tree: newContent.map(item => ({
+              path: item.record.path, mode: '100644', type: 'blob', content: item.text,
+            })),
+          }),
+        });
+        const commit = await gh('/git/commits', {
+          method: 'POST', body: JSON.stringify({
+            message: 'CMS: manage homepage pinned listings and order (' + pending.length + ' entries)',
+            tree: tree.sha, parents: [head],
+          }),
+        });
+        try {
+          await gh('/git/refs/heads/' + branch, {
+            method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }),
+          });
+        } catch (error) {
+          // Never force-push. Retry only when a concurrent commit actually advanced main.
+          if (![409, 422].includes(error.httpStatus)) throw error;
+          const current = await gh('/git/ref/heads/' + branch);
+          if (current.object.sha !== commit.sha) {
+            if (current.object.sha === head) throw error;
+            if (attempt === 2) throw new Error('Nhánh main đang được cập nhật liên tục. ' +
+              'Các thay đổi ghim vẫn còn; bấm Lưu lại để thử tiếp.');
+            show('GitHub vừa có commit mới. Đang tự thử lưu lại an toàn…');
+            continue;
+          }
+        }
+        state.head = commit.sha;
+        state.entries = working;
+        newContent.forEach(item => {
+          item.record.raw = item.text;
+          item.record.originalPinned = item.record.pinned;
+          item.record.originalPosition = item.record.pinned ? item.record.position : null;
+        });
+        show('Đã lưu ' + pending.length + ' sản phẩm bằng 1 commit ' +
+          commit.sha.slice(0, 7) + '. Cloudflare sẽ xử lý triển khai.', 'ok');
+        break;
       }
-      const headCommit = await gh('/git/commits/' + state.head);
-      const tree = await gh('/git/trees', {
-        method: 'POST', body: JSON.stringify({
-          base_tree: headCommit.tree.sha,
-          tree: newContent.map(item => ({
-            path: item.record.path, mode: '100644', type: 'blob', content: item.text,
-          })),
-        }),
-      });
-      const commit = await gh('/git/commits', {
-        method: 'POST', body: JSON.stringify({
-          message: 'CMS: manage homepage pinned listings and order (' + edited.length + ' entries)',
-          tree: tree.sha, parents: [state.head],
-        }),
-      });
-      await gh('/git/refs/heads/' + branch, {
-        method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }),
-      });
-      state.head = commit.sha;
-      newContent.forEach(item => {
-        item.record.raw = item.text;
-        item.record.originalPinned = item.record.pinned;
-        item.record.originalPosition = item.record.pinned ? item.record.position : null;
-      });
-      show('Đã lưu ' + edited.length + ' sản phẩm bằng 1 commit ' +
-        commit.sha.slice(0, 7) + '. Cloudflare sẽ xử lý triển khai.', 'ok');
     } catch (e) {
-      show('Chưa lưu thành công: ' + e.message, 'error');
+      show('Chưa lưu thành công: ' + e.message + ' · Thay đổi chưa lưu vẫn được giữ trên màn hình.', 'error');
     } finally { state.busy = false; render(); }
   }
   function startLogin() {
