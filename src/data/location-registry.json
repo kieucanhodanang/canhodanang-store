@@ -96,6 +96,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "phuong",
+    "slug": "an-khe",
+    "name": "An Khê",
+    "districts": [
+      "Thanh Khê"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
     "slug": "hai-chau",
     "name": "Hải Châu",
     "districts": [
