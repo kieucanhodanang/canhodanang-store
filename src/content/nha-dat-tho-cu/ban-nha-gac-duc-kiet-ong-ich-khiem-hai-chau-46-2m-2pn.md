@@ -3,16 +3,34 @@ title: Bán Nhà Gác Đúc Kiệt Ông Ích Khiêm, Hải Châu – 46,2m², 2P
 description: Bán nhà gác đúc kiệt Ông Ích Khiêm, Hải Châu, Đà Nẵng. Diện tích
   46,2m², ngang 4,4m, 2 phòng ngủ, nội thất cơ bản, sổ chính chủ.
 seoTitle: Bán nhà gác đúc kiệt Ông Ích Khiêm, Hải Châu 46,2m²
+focusKeyword: Bán nhà gác đúc Ông Ích Khiêm
+secondaryKeywords:
+  - Nhà kiệt Hải Châu
+  - nhà 2 phòng ngủ Ông Ích Khiêm
+  - nhà gác đúc Đà Nẵng
+faq:
+  - question: Nhà nằm ở đâu?
+    answer: Kiệt Ông Ích Khiêm, Hải Châu.
+  - question: Diện tích bao nhiêu?
+    answer: 46,2m², ngang 4,4m.
+  - question: Có bao nhiêu phòng ngủ?
+    answer: 2 phòng ngủ.
+  - question: Pháp lý thế nào?
+    answer: Thông tin sản phẩm ghi nhận sổ chính chủ.
+seoDescription: Bán nhà gác đúc kiệt Ông Ích Khiêm, Hải Châu, Đà Nẵng. Diện tích
+  46,2m², ngang 4,4m, bố trí 2 phòng ngủ, nội thất cơ bản, sổ chính chủ.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: "Hải Châu"
+district: Hải Châu
 address: Ông Ích Khiêm
 price: 3,25 Tỷ
 priceValue: 3250
 area: 46,2
-areaValue: 46
+areaValue: 46,2
+ward: Hải Châu
+oldWard: Thanh Bình
 frontage: 4,4m
 roadWidth: 3
 interior: Nội thất cơ bản
@@ -35,30 +53,16 @@ galleryItems:
       điều hòa treo tường
     image: /uploads/phong-ngu-nha-kiet-ong-ich-khiem-hai-chau-voi-nen-gach-sang-mau-va-dieu-hoa-treo-tuong.jpg
 ogImage: /uploads/phong-khach-nha-gac-duc-kiet-ong-ich-khiem-hai-chau-46-2m-voi-cau-thang-va-lan-can-sat.jpg
+ogImageAlt: Phòng ngủ nhà kiệt Ông Ích Khiêm Hải Châu với nền gạch sáng màu và
+  điều hòa treo tường
 image: /uploads/phong-khach-nha-gac-duc-kiet-ong-ich-khiem-hai-chau-46-2m-voi-cau-thang-va-lan-can-sat.jpg
 imageAlt: Phòng ngủ nhà kiệt Ông Ích Khiêm Hải Châu với nền gạch sáng màu và
   điều hòa treo tường
 date: 2026-11-16T18:52:00
+updatedAt: 2026-12-09T16:50:00
 status: published
 showOnHome: true
 featured: false
-focusKeyword: "Bán nhà gác đúc Ông Ích Khiêm"
-secondaryKeywords: 
-  - "Nhà kiệt Hải Châu"
-  - "nhà 2 phòng ngủ Ông Ích Khiêm"
-  - "nhà gác đúc Đà Nẵng"
-seoDescription: "Bán nhà gác đúc kiệt Ông Ích Khiêm, Hải Châu, Đà Nẵng. Diện tích 46,2m², ngang 4,4m, bố trí 2 phòng ngủ, nội thất cơ bản, sổ chính chủ."
-faq: 
-  - question: "Nhà nằm ở đâu?"
-    answer: "Kiệt Ông Ích Khiêm, Hải Châu."
-  - question: "Diện tích bao nhiêu?"
-    answer: "46,2m², ngang 4,4m."
-  - question: "Có bao nhiêu phòng ngủ?"
-    answer: "2 phòng ngủ."
-  - question: "Pháp lý thế nào?"
-    answer: "Thông tin sản phẩm ghi nhận sổ chính chủ."
-ward: "Hải Châu"
-oldWard: "Thanh Bình"
 ---
 Nhà gác đúc nằm trong kiệt đường Ông Ích Khiêm, khu vực Hải Châu, Đà Nẵng, có diện tích đất 46,2m², chiều ngang 4,4m và chiều sâu khoảng 10,4m. Bất động sản được bố trí 2 phòng ngủ, không gian sinh hoạt gọn gàng, trang bị một số thiết bị cơ bản phục vụ nhu cầu ở thực.
 
