@@ -1,4 +1,9 @@
 ---
+title: Bán Nhà 3 Tầng Nở Hậu Nguyễn Công Trứ, Sơn Trà – 4PN, Dòng Tiền 40 Triệu/Tháng
+description: Bán nhà 3 tầng kiệt Nguyễn Công Trứ, Sơn Trà, Đà Nẵng. Diện tích
+  60,8m², 4 phòng ngủ Master, nội thất cao cấp, đất nở hậu, dòng tiền 40
+  triệu/tháng.
+seoTitle: Bán Nhà Kiệt Nguyễn Công Trứ Sơn Trà | 3 Tầng, 4PN
 focusKeyword: Bán nhà 3 tầng kiệt Nguyễn Công Trứ
 secondaryKeywords:
   - Nhà dòng tiền Sơn Trà
@@ -14,22 +19,18 @@ faq:
       khách Tây.
 seoDescription: Bán nhà 3 tầng kiệt Nguyễn Công Trứ, Sơn Trà. Diện tích 60,8m²,
   4 phòng ngủ Master, nội thất cao cấp, nở hậu, dòng tiền 40 triệu/tháng.
-title: Bán Nhà 3 Tầng Nở Hậu Nguyễn Công Trứ, Sơn Trà – 4PN, Dòng Tiền 40 Triệu/Tháng
-description: Bán nhà 3 tầng kiệt Nguyễn Công Trứ, Sơn Trà, Đà Nẵng. Diện tích
-  60,8m², 4 phòng ngủ Master, nội thất cao cấp, đất nở hậu, dòng tiền 40
-  triệu/tháng.
-seoTitle: Bán Nhà Kiệt Nguyễn Công Trứ Sơn Trà | 3 Tầng, 4PN
 pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: "Sơn Trà"
+district: Sơn Trà
 address: Nguyễn Công Trứ
 price: 9,5 Tỷ
 priceValue: 9500
 area: 60,8
-areaValue: 61
-ward: "An Hải"
+areaValue: 60,8
+ward: An Hải
+oldWard: An Hải
 frontage: 4 m
 roadWidth: 3
 interior: Đầy đủ nội thất
@@ -53,13 +54,13 @@ galleryItems:
   - image: /uploads/cau-thang-phong-khach-nha-nguyen-cong-tru-son-tra.jpg
     imageAlt: Nhà Nguyễn Công Trứ Sơn Trà – Khu vực cầu thang đá và phòng bếp hiện đại
 ogImage: /uploads/nha-nguyen-cong-tru-son-tra.jpg
+ogImageAlt: Nhà Nguyễn Công Trứ Sơn Trà – Không gian bếp và bàn ăn với nội thất cao cấp
 image: /uploads/nha-nguyen-cong-tru-son-tra.jpg
 imageAlt: Nhà Nguyễn Công Trứ Sơn Trà – Không gian bếp và bàn ăn với nội thất cao cấp
 date: 2026-11-25T17:46:00
 status: published
 showOnHome: true
 featured: false
-oldWard: "An Hải"
 ---
 Bán nhà 3 tầng kiệt Nguyễn Công Trứ, khu vực Sơn Trà, Đà Nẵng, sở hữu thiết kế hiện đại với 4 phòng ngủ Master, nội thất cao cấp và không gian xanh riêng tư. Bất động sản nằm gần cầu Rồng, thuận tiện kết nối sông Hàn và biển Mỹ Khê, đặc biệt nổi bật với khả năng khai thác cho thuê khoảng **40 triệu đồng/tháng**.
 
