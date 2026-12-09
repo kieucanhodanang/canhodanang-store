@@ -353,7 +353,7 @@ distributionStatus: dang-phan-phoi
 date: 2026-11-07T18:00:00
 updatedAt: 2026-11-19T16:11:00
 status: published
-featured: false
+featured: true
 progressText: >-
   Tiến độ Sun Saphia Residence cập nhật tháng 10 2026, liên tục cập nhật từ
   canhodanang.store
@@ -383,6 +383,7 @@ faq:
     answer: "Mốc bàn giao dự kiến là tháng 11/2028."
   - question: "Giá Sun Saphia Residence bao nhiêu?"
     answer: "Khoảng giá chào tham khảo từ 2,13–4,84 tỷ đồng tùy diện tích, tầng, hướng nhìn và chính sách."
+featuredOrder: 7
 ---
 Sun Saphia Residence Đà Nẵng là dự án căn hộ du lịch và thương mại dịch vụ nằm bên bờ biển Sơn Thủy, thuộc khu vực Ngũ Hành Sơn. Sở hữu vị trí trên trục đường ven biển Võ Nguyên Giáp – Trường Sa, dự án hướng đến phát triển không gian lưu trú và nghỉ dưỡng hiện đại, kết hợp cảnh quan biển Đà Nẵng với ngôn ngữ kiến trúc mang dấu ấn văn hóa Chăm Pa.
 

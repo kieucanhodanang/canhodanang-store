@@ -609,7 +609,7 @@ logo: /uploads/logo-capital-square-1-1-.png
 showLogoInFooter: true
 logoOrder: 1
 showInMenu: true
-featuredOrder: 1
+featuredOrder: 2
 floorPlanText: >-
   ![Thiết kế layout tòa điển hình của Capital
   Square](/uploads/mat-bang-layout-toa-dien-hinh-2-cua-capital-square.webp

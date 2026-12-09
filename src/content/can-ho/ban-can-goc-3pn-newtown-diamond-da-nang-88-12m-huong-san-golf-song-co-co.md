@@ -152,6 +152,7 @@ highlightTags:
   - Căn Góc
   - View Sân Golf Sông
   - 5 Năm Không Lãi Suất
+featuredOrder: 3
 ---
 ## Căn Góc 3PN Newtown Diamond R2-12A03A – Sở Hữu Không Gian Sống Ven Biển Từ Hơn 6,5 Tỷ Đồng
 

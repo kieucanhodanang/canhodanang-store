@@ -122,6 +122,7 @@ highlightTags:
   - Cầu Kính
   - Hướng Đông Nam
   - View Sân Golf
+featuredOrder: 5
 ---
 ## Căn Hộ 1PN Newtown Diamond R2-12A12A – Sở Hữu Căn Hộ Ven Biển Từ Hơn 3 Tỷ Đồng
 

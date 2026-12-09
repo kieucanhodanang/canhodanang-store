@@ -469,5 +469,5 @@ updatedAt: 2026-12-08T14:50:00
 status: published
 showOnHome: true
 featured: true
-featuredOrder: 2
+featuredOrder: 3
 ---

@@ -82,6 +82,7 @@ highlightTags:
   - Giá Tốt
   - Full Nội Thất
   - Sở Hữu Lâu Dài
+featuredOrder: 7
 ---
 ## Bán Căn Hộ Chung Cư BlueHouse Sơn Trà – Vị Trí Gần Sông Hàn, Sẵn Dòng Tiền
 

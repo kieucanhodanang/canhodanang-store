@@ -609,6 +609,7 @@ progressText: >-
 
   ![Tiến độ thi công tháng 10/2026 của FourS Tower](/uploads/tien-do-thi-cong-fours-tower.jpg "Tiến độ thi công tháng 10/2026 của FourS Tower")
 showOnHome: true
+featuredOrder: 6
 ---
 FourS Tower Đà Nẵng, còn được biết đến với tên gọi Tháp Bốn Mùa, là tổ hợp căn hộ cao tầng thuộc khu đô thị sinh thái Sun Riverpolis tại phía Nam thành phố. Dự án được phát triển bởi Sun Property – thành viên Tập đoàn Sun Group, hướng đến mô hình sống hiện đại, kết hợp kiến trúc căn hộ, hệ thống tiện ích nội khu và không gian cảnh quan sinh thái.
 

@@ -567,7 +567,7 @@ logo: /uploads/logo-vinhomes-hai-van-bay-danang.png
 showLogoInFooter: true
 logoOrder: 1
 showInMenu: true
-featuredOrder: 2
+featuredOrder: 4
 floorPlanText: >-
   Mặt bằng tổng thể và cơ cấu các loại hình BĐS
 

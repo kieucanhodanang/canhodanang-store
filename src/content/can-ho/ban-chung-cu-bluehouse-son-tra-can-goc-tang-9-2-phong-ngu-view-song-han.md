@@ -115,6 +115,7 @@ highlightTags:
   - Căn Góc
   - View Sông Hàn
   - Full Nội Thất
+featuredOrder: 2
 ---
 ## Bán Chung Cư BlueHouse Sơn Trà – Căn Góc Tầng 9, View Sông Hàn Thoáng Mát
 

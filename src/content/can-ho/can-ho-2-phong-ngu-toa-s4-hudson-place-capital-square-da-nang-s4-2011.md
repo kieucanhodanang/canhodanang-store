@@ -47,7 +47,7 @@ date: 2026-11-17T14:59:00
 status: published
 showOnHome: true
 featured: true
-featuredOrder: 1
+featuredOrder: 4
 oldWard: "An Hải"
 focusKeyword: "Căn hộ Capital Square 2PN"
 secondaryKeywords: ["Capital Square S4.2011","căn hộ Hudson Place 2PN"]

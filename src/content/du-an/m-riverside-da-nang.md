@@ -438,7 +438,7 @@ imageAlt: M Riverside Đà Nẵng cập nhật mới nhất
 logo: /uploads/logo-m-riverside-da-nang.png
 showLogoInFooter: true
 showInMenu: true
-featuredOrder: 3
+featuredOrder: 5
 floorPlanText: >-
   Theo thông tin giới thiệu dự án, M Riverside có quy mô 25 tầng nổi và 3 tầng
   hầm, với các sản phẩm căn hộ Studio, 1 phòng ngủ và 2 phòng ngủ.

@@ -110,11 +110,12 @@ imageAlt: Sơ đồ hướng nhìn căn hộ R1-2209 Newtown Diamond tầng 22 v
 date: 2026-12-05T20:00:00
 status: published
 showOnHome: true
-featured: false
+featured: true
 highlightTags:
   - Tầng 22 View Thoáng
   - Hướng Đông Bắc
   - Hỗ Trợ Vay 5 Năm
+featuredOrder: 10
 ---
 ## Căn hộ 1PN Newtown Diamond R1-2209 – Sở hữu căn hộ tầng cao view biển từ hơn 3 tỷ đồng
 

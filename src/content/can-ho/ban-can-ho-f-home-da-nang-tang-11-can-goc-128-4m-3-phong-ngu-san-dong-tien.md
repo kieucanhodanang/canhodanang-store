@@ -123,6 +123,7 @@ highlightTags:
   - Căn Góc View Sông Hàn
   - Sẵn Dòng Tiền
   - Giảm 200 Triệu
+featuredOrder: 6
 ---
 ## Bán căn góc F-Home Đà Nẵng tầng 11 – Không gian sống rộng rãi ngay trung tâm thành phố
 

@@ -93,6 +93,7 @@ highlightTags:
   - View Sông Hàn
   - Hướng Đông Bắc
   - Căn Hộ Cao Cấp
+featuredOrder: 1
 ---
 ## Bán Căn Hộ Masteri Rivera Danang Tầng 16 Tòa B – View Sông Hàn
 

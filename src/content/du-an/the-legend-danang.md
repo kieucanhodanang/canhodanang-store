@@ -383,8 +383,9 @@ showLogoInFooter: true
 showInMenu: true
 status: published
 showOnHome: true
-featured: false
+featured: true
 oldDistrict: "Sơn Trà"
 oldWard: "An Hải Tây"
 ward: "An Hải"
+featuredOrder: 1
 ---
