@@ -70,6 +70,15 @@
   },
   {
     "category": "nha-dat-tho-cu",
+    "dimension": "duong",
+    "slug": "ong-ich-khiem",
+    "name": "Ông Ích Khiêm",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
     "dimension": "phuong",
     "slug": "an-hai",
     "name": "An Hải",
