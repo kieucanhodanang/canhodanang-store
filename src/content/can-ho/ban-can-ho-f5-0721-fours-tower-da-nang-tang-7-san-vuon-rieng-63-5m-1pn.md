@@ -3,6 +3,24 @@ title: Bán Căn Hộ F5.0721 FourS Tower Đà Nẵng – Tầng 7, Sân Vườn
 description: Bán căn hộ F5.0721 FourS Tower Đà Nẵng, tầng 7, có sân vườn riêng,
   tổng diện tích 63,5m², ban công Đông Nam, view nội khu ngã tư. Giá thanh toán
   sớm 95% chỉ 2,688 tỷ.
+seoTitle: Căn Hộ FourS Tower F5.0721 – 1PN+, Sân Vườn 63,5m²
+focusKeyword: Căn hộ sân vườn FourS Tower 1PN+
+secondaryKeywords:
+  - FourS Tower F5.0721
+  - căn hộ sân vườn 63,5m²
+  - căn hộ sân vườn
+  - Căn hộ 1Pn+
+faq:
+  - question: FourS Tower nằm ở đâu
+    answer: FourS Tower Đà Nẵng (Tháp Bốn Mùa) nằm tại giao lộ đường Nguyễn Phước
+      Lan – đường Minh Mạng, phường Hòa Quý, quận Ngũ Hành Sơn, TP. Đà Nẵng
+      (thuộc khu đô thị sinh thái Sun Riverpolis)
+  - question: FourS Tower phường quận cũ nào
+    answer: Địa chỉ cũ của khu vực dự án FourS Tower Đà Nẵng (trước khi sắp xếp lại
+      đơn vị hành chính vào tháng 7/2025) là giao lộ đường Nguyễn Phước Lan –
+      đường Minh Mạng, phường Hòa Quý, quận Ngũ Hành Sơn, TP. Đà Nẵng
+seoDescription: Căn hộ F5.0721 FourS Tower Đà Nẵng, 1PN+, tầng 7, diện tích
+  63,5m², sân vườn riêng. Xem thông tin căn hộ đang bán.
 project: fours-tower-da-nang
 productCode: F5.0721
 transaction: ban
@@ -10,14 +28,18 @@ listingStatus: available
 price: 2,688 tỷ
 priceValue: 2688
 area: 63,5
-areaValue: 64
+areaValue: 63,5
+apartmentType: 1PN+
 bedrooms: 1
+apartmentFloor: "7"
 bathrooms: 1
 areaSlug: ngu-hanh-son
-district: "Ngũ Hành Sơn"
-ward: "Ngũ Hành Sơn"
+district: Ngũ Hành Sơn
+ward: Ngũ Hành Sơn
+oldWard: Hòa Quý
 address: KĐT sinh thái Sun Riverpolis, Phường Ngũ Hành Sơn
-legal: Sở Hữu Lâu Dài
+legal: Sổ hồng lâu dài
+balconyDirection: Đông Nam
 interior: Liền tường
 gallery:
   - /uploads/toa-f1-f2-f3-f5-fours-tower.webp
@@ -28,14 +50,14 @@ ogImage: /uploads/layout-mat-bang-tang-7-toa-f5-fours-tower.webp
 image: /uploads/chi-can-f1-0721.png
 imageAlt: căn hộ sân vườn FourS Tower F5.0721
 date: 2026-11-08T17:29:00
+updatedAt: 2026-12-09T14:32:00
 status: published
 showOnHome: true
 featured: false
-oldWard: "Hòa Quý"
-focusKeyword: "Căn hộ sân vườn FourS Tower 1PN+"
-secondaryKeywords: ["FourS Tower F5.0721","căn hộ sân vườn 63,5m²"]
-seoTitle: "Căn Hộ FourS Tower F5.0721 – 1PN+, Sân Vườn 63,5m²"
-seoDescription: "Căn hộ F5.0721 FourS Tower Đà Nẵng, 1PN+, tầng 7, diện tích 63,5m², sân vườn riêng. Xem thông tin căn hộ đang bán."
+highlightTags:
+  - Hướng Đông Nam
+  - Sân Vườn Riêng
+  - Giá Tốt
 ---
 Cơ hội sở hữu căn hộ có sân vườn riêng tại dự án FourS Tower Đà Nẵng với mức giá thanh toán sớm chỉ 2,688 tỷ đồng.
 
