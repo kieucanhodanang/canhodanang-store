@@ -90,6 +90,7 @@ const propertyFields = {
   ward: optionalText,
   oldWard: optionalText,
   address: optionalText,
+  googleMapsEmbed: optionalText,
   legal: optionalText,
   direction: optionalText,
   gallery: z.array(z.string()).nullish(),
