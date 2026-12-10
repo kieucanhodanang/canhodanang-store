@@ -106,6 +106,15 @@
   },
   {
     "category": "nha-dat-tho-cu",
+    "dimension": "duong",
+    "slug": "trung-nu-vuong",
+    "name": "Trưng Nữ Vương",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
     "dimension": "phuong",
     "slug": "an-hai",
     "name": "An Hải",
