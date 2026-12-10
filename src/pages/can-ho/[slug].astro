@@ -167,7 +167,12 @@ const locationLine = [data.address, data.ward, data.district].filter(Boolean).jo
 const siteUrl = 'https://canhodanang.store';
 const pageUrl = canonicalPath(Astro.url.pathname);
 const absoluteImage = (path: string) => new URL(path, siteUrl).href;
-const images = [...new Set([data.image, ...(data.gallery ?? [])].filter((value): value is string => typeof value === 'string' && value.trim().length > 0))].map(absoluteImage);
+const images = [...new Set([
+  data.image,
+  ...(data.gallery ?? []),
+  ...(data.galleryItems ?? []).map(item => item?.image),
+].filter((value): value is string => typeof value === 'string' && value.trim().length > 0)
+  .map(value => absoluteImage(value.trim())))];
 const areaFromText = (value: string | null | undefined) => {
   if (!value) return undefined;
   const match = value.trim().match(/^([\d.,]+)\s*(?:m²|m2|mét vuông)?$/i);
