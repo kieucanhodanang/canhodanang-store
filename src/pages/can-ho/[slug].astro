@@ -15,6 +15,7 @@ import PropertyDetail from '../../components/PropertyDetail.astro';
 import RelatedProperties from '../../components/RelatedProperties.astro';
 import { relatedListings } from '../../utils/relatedListings';
 import { listingUrl } from '../../utils/listingUrl';
+import { locationGroups, listingLocationBreadcrumbs } from '../../utils/locationGroups';
 import { getCollection, render } from 'astro:content';
 import { sortFeaturedFirst } from '../../utils/listingSort';
 
@@ -194,14 +195,16 @@ const apartmentSchema = {
 };
 
 const offerSchema = listingOffer(data, pageUrl, pageUrl + '#apartment');
+const breadcrumbItems = [
+  {name:'Trang chủ',href:'/'},
+  {name: isRent ? 'Cho thuê' : 'Căn hộ', href: isRent ? '/cho-thue/' : '/can-ho/'},
+  ...(region ? [] : listingLocationBreadcrumbs(await locationGroups(),'can-ho',data)),
+  {name:data.title,href:pageUrl},
+];
 const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
-  '@id': `${pageUrl}#breadcrumb`,
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${siteUrl}/` },
-    { '@type': 'ListItem', position: 2, name: isRent ? 'Cho thuê' : 'Căn hộ', item: isRent ? `${siteUrl}/cho-thue/` : `${siteUrl}/can-ho/` },
-    { '@type': 'ListItem', position: 3, name: data.title, item: pageUrl },
-  ],
+  '@id': pageUrl + '#breadcrumb',
+  itemListElement: breadcrumbItems.map((crumb,index)=>({ '@type':'ListItem',position:index+1,name:crumb.name,item:new URL(crumb.href,siteUrl).href })),
 };
 const regionCollection = region ? collectionSchema(Astro.url.pathname, [{name:'Căn hộ',href:'/can-ho/'},{name:region.name,href:Astro.url.pathname}], regionApartments.map(item => ({name:item.data.title,href:listingUrl('can-ho',item.id,item.data.transaction)}))) : undefined;
 const schemaPage = regionCollection ? regionCollection.page : {
@@ -285,10 +288,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
   <main class="property-page">
     <div class="property-wrap">
       <nav class="breadcrumbs" aria-label="Đường dẫn">
-        <a href="/">Trang chủ</a>
-        <span aria-hidden="true">/</span>
-        <a href={isRent ? "/cho-thue/" : "/can-ho/"}>{isRent ? "Cho thuê" : "Căn hộ"}</a>
-        <span aria-hidden="true">/</span>
+        {breadcrumbItems.slice(0,-1).map(crumb=><><a href={crumb.href}>{crumb.name}</a><span aria-hidden="true">/</span></>)}
         <span aria-current="page">{data.title}</span>
       </nav>
 
