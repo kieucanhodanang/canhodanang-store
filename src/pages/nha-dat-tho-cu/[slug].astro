@@ -5,6 +5,7 @@ import PropertyDetail from '../../components/PropertyDetail.astro';
 import RelatedProperties from '../../components/RelatedProperties.astro';
 import { relatedListings, normalizePlace } from '../../utils/relatedListings';
 import { listingUrl } from '../../utils/listingUrl';
+import { locationGroups, listingLocationBreadcrumbs } from '../../utils/locationGroups';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -80,14 +81,16 @@ const propertySchema = {
   ...(!isLand && isHouse && data.bedrooms != null ? { numberOfBedrooms: data.bedrooms } : {}),
   ...(!isLand && isHouse && data.bathrooms != null ? { numberOfBathroomsTotal: data.bathrooms } : {}),
 };
+const breadcrumbItems = [
+  {name:'Trang chủ',href:'/'},
+  {name:categoryLabel,href:categoryHref},
+  ...(listingLocationBreadcrumbs(await locationGroups(),'nha-dat-tho-cu',data)),
+  {name:data.title,href:pageUrl},
+];
 const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   '@id': pageUrl + '#breadcrumb',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${siteUrl}/` },
-    { '@type': 'ListItem', position: 2, name: categoryLabel, item: new URL(categoryHref, siteUrl).href },
-    { '@type': 'ListItem', position: 3, name: data.title, item: pageUrl },
-  ],
+  itemListElement: breadcrumbItems.map((crumb,index)=>({ '@type':'ListItem',position:index+1,name:crumb.name,item:new URL(crumb.href,siteUrl).href })),
 };
 const schemaPage = {'@type':'RealEstateListing',mainEntity:{'@id':pageUrl+'#property'},breadcrumb:{'@id':pageUrl+'#breadcrumb'},...(offerSchema?{offers:{'@id':offerSchema['@id']}}:{})};
 const schemaNodes = [propertySchema, ...(offerSchema ? [offerSchema] : []), breadcrumbSchema];
@@ -96,10 +99,7 @@ const schemaNodes = [propertySchema, ...(offerSchema ? [offerSchema] : []), brea
   <div class="property-page">
     <div class="property-wrap">
       <nav class="breadcrumbs" aria-label="Đường dẫn">
-        <a href="/">Trang chủ</a>
-        <span aria-hidden="true">/</span>
-        <a href={categoryHref}>{categoryLabel}</a>
-        <span aria-hidden="true">/</span>
+        {breadcrumbItems.slice(0,-1).map(crumb=><><a href={crumb.href}>{crumb.name}</a><span aria-hidden="true">/</span></>)}
         <span aria-current="page">{data.title}</span>
       </nav>
       <div class="property-intro">
