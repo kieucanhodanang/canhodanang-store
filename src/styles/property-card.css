@@ -20,3 +20,5 @@
 .cnd-property-card--compact .cnd-card-body{padding:10px;gap:6px}
 .cnd-property-card--compact h3.cnd-card-title{font-size:15px!important}
 @media(max-width:767px){.property-card-shell{border-radius:9px!important}.cnd-property-card .cnd-card-body{padding:8px;gap:6px}.cnd-property-card h3.cnd-card-title{font-size:14px!important}.cnd-property-card .cnd-card-address{font-size:11px!important}.cnd-property-card .listing-meta-icons{font-size:12px!important;gap:4px}.cnd-property-card .cnd-card-footer{padding-top:7px}.cnd-property-card .cnd-card-price{font-size:16px!important}.cnd-property-card .listing-posted-date{font-size:10px!important}.cnd-card-photo:has(>.listing-video-ribbon)>.listing-highlight-labels{top:34px;right:6px}}
+
+.search-results-list:has(>.property-card-shell){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.search-results-list>.results-empty{grid-column:1/-1}@media(max-width:1000px){.search-results-list:has(>.property-card-shell){grid-template-columns:repeat(2,minmax(0,1fr))}}

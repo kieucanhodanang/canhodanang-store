@@ -48,22 +48,19 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
   <main>
     <section class="listing-hero">
       <div class="listing-container">
+        <CategorySearchFilter kind="apartment" isRegion={false} listings={apartments} projects={projects.map(item=>({id:item.id,name:item.data.title}))} />
         <nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span>Căn hộ đang bán</span></nav>
-        <p class="eyebrow">MUA BÁN CĂN HỘ ĐÀ NẴNG</p>
         <h1>Căn Hộ Đà Nẵng Đang Bán</h1>
-        <p class="category-intro">Tìm mua căn hộ Đà Nẵng theo ngân sách, số phòng ngủ, diện tích và vị trí, từ 1PN+ đến 2PN, 3PN, căn góc và căn sân vườn. Nếu ưu tiên gần biển hoặc sông Hàn, tham khảo <a href="/can-ho/son-tra/">căn hộ Sơn Trà</a> và <a href="/can-ho/ngu-hanh-son/">căn hộ Ngũ Hành Sơn</a>; nếu cần sinh hoạt tại trung tâm, xem <a href="/can-ho/hai-chau/">căn hộ Hải Châu</a>. Đối chiếu giá chào bán, mặt bằng, pháp lý, phí quản lý và thông tin tại <a href="/du-an/">trang dự án</a> trước khi lựa chọn.</p>
-        <p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#mua" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh căn hộ và nhà đất cùng ngân sách →</a></p>
       </div>
     </section>
 
     <section class="listing-section" aria-label="Danh sách căn hộ đang bán">
       <div class="listing-container">
-        <CategorySearchFilter kind="apartment" isRegion={false} listings={apartments} projects={projects.map(item=>({id:item.id,name:item.data.title}))} />
         <div class="listing-layout">
           <div class="listing-primary">
             <div class="section-heading">
-              <div><p class="eyebrow">DANH SÁCH CĂN HỘ</p><h2>Căn hộ đang giao dịch</h2><p class="category-section-description">Đối chiếu giá chào, diện tích và số phòng ngủ của từng căn; dùng bộ lọc dự án để thu hẹp danh sách theo nhu cầu.</p></div>
-              <div class="listing-sort-row"><span class="count" id="result-count">{apartments.length} căn hộ</span><label for="sort-listings">Sắp xếp <select id="sort-listings"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label></div>
+              <div><h2>Danh sách căn hộ</h2></div>
+              <div class="listing-sort-row"><span class="count" id="result-count">{apartments.length} căn hộ</span><label for="sort-listings"><span class="compact-sort-text">Sắp xếp</span> <select id="sort-listings"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label></div>
             </div>
             <nav class="region-shortcuts" aria-label="Trang căn hộ theo khu vực">
               {areaLinks.filter(area=>area.count>0).map(area=><a href={`/can-ho/${area.slug}/`}>{area.name} →</a>)}
@@ -99,6 +96,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
         </div>
       </div>
     </section>
+    <section class="listing-container compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường căn hộ Đà Nẵng</h2><p class="category-intro">Tìm mua căn hộ Đà Nẵng theo ngân sách, số phòng ngủ, diện tích và vị trí, từ 1PN+ đến 2PN, 3PN, căn góc và căn sân vườn. Nếu ưu tiên gần biển hoặc sông Hàn, tham khảo <a href="/can-ho/son-tra/">căn hộ Sơn Trà</a> và <a href="/can-ho/ngu-hanh-son/">căn hộ Ngũ Hành Sơn</a>; nếu cần sinh hoạt tại trung tâm, xem <a href="/can-ho/hai-chau/">căn hộ Hải Châu</a>. Đối chiếu giá chào bán, mặt bằng, pháp lý, phí quản lý và thông tin tại <a href="/du-an/">trang dự án</a> trước khi lựa chọn.</p><p class="category-section-description">Đối chiếu giá chào, diện tích và số phòng ngủ của từng căn; dùng bộ lọc dự án để thu hẹp danh sách theo nhu cầu.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#mua" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh căn hộ và nhà đất cùng ngân sách →</a></p></section>
     <section class="listing-contact"><div class="listing-container contact-inner"><div><h2>Cần tư vấn căn hộ Đà Nẵng?</h2><p>Liên hệ để được hỗ trợ tìm căn hộ phù hợp với nhu cầu và ngân sách.</p></div><a href="tel:0869437415">Gọi 0869 437 415</a></div></section>
   </main>
 </Base>
@@ -295,4 +293,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
   .category-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
   .category-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
   .category-section-description{font-size:14px;line-height:1.7;color:#63788a;margin:7px 0 0;max-width:none}
+
+.compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-hero{background:#f6f8fb;color:#173a58;padding:16px 0 0}.listing-hero .breadcrumb{color:#617789;margin:10px 0 9px;font-size:12px}.listing-hero h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 8px}.listing-section{padding:8px 0 26px}.section-heading,.section-heading>div:first-child{margin-bottom:8px}.section-heading h2{font-size:18px;font-weight:650}.section-heading{gap:10px}.listing-sort-row select{min-height:34px;font-size:13px}.listing-hero .listing-container :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-hero{padding:12px 0 0}.listing-hero h1{font-size:20px}.listing-section{padding:6px 0 20px}.section-heading h2{font-size:16px}}
 </style>

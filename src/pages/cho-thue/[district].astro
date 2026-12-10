@@ -56,17 +56,16 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:
 <Base {...categorySeoImage('rentals', properties.slice(0,12), `Nhà và căn hộ cho thuê tại ${area.name}, Đà Nẵng`, undefined, false)} schemaPage={collection.page} schemaNodes={collection.nodes} title={`Cho Thuê Căn Hộ, Nhà Đất ${area.name}, Đà Nẵng`} description={description}>
   <main class="listing-page">
     <div class="container">
+      <CategorySearchFilter kind="rental" isRegion={true} listings={properties} projects={[]} />
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/cho-thue/">Cho thuê</a><span aria-hidden="true">/</span><span aria-current="page">{area.name}</span></nav>
       <header class="heading">
         <h1>Cho thuê căn hộ và nhà đất {area.name}, Đà Nẵng</h1>
-        <p class="region-intro">{regionLeads[area.slug].rental} Xem thêm <a href="/cho-thue/">bất động sản cho thuê Đà Nẵng</a> để so sánh khu vực khác.</p>
       </header>
-      <CategorySearchFilter kind="rental" isRegion={true} listings={properties} projects={[]} />
         <div class="region-listing-layout"><div class="region-listing-primary">
         <h2 class="region-list-heading">Nhà và căn hộ cho thuê tại {area.name}</h2>
       {totalItems > 0 ? (
         <>
-          <div class="result-toolbar"><p class="result-count" id="rental-region-count">Có <strong>{totalItems}</strong> bất động sản cho thuê</p><label for="sort-listings">Sắp xếp <select id="sort-listings"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label></div>
+          <div class="result-toolbar"><p class="result-count" id="rental-region-count">Có <strong>{totalItems}</strong> bất động sản cho thuê</p><label for="sort-listings"><span class="compact-sort-text">Sắp xếp</span> <select id="sort-listings"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label></div>
           <div class="property-grid" id="property-grid">
             {properties.map((entry, index) => {
               const data = entry.data;
@@ -90,6 +89,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:
       ) : (
         <div class="empty-state"><h2>Đang cập nhật bất động sản cho thuê</h2><p>Hiện chưa có bất động sản cho thuê tại {area.name}. Anh/chị vui lòng quay lại sau hoặc liên hệ để được tư vấn.</p><a href="tel:0869437415">Gọi 0869 437 415</a></div>
       )}
+      <section class="compact-seo-copy" aria-label="Tổng quan khu vực"><p class="region-intro">{regionLeads[area.slug].rental} Xem thêm <a href="/cho-thue/">bất động sản cho thuê Đà Nẵng</a> để so sánh khu vực khác.</p></section>
       <RegionMarketGuide kind="rental" area={area} listings={properties} />
       </div><ListingFilterSidebar listings={properties} kind="rental" isRegion areaLinks={areaLinks} activeSlug={area.slug} /></div>
     </div>
@@ -197,5 +197,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:
   .region-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
   .region-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
   .region-list-heading{font-size:clamp(20px,2.5vw,27px);line-height:1.4;margin:0 0 14px;color:#173a58}
+
+.compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-page,.region-page{padding-top:16px}.listing-page .breadcrumbs,.region-page .breadcrumbs{margin:10px 0 9px;font-size:12px}.listing-page .heading{margin-bottom:10px}.listing-page .heading h1,.region-page h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 10px}.land-section-intro,.region-list-heading{margin:0 0 8px}.land-section-intro h2,.region-list-heading{font-size:18px;font-weight:650;line-height:1.4;margin:0 0 8px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:20px;font-weight:650}.result-toolbar,.region-toolbar{margin-bottom:10px}.result-toolbar select,.region-sort-label select{min-height:34px;font-size:13px}.listing-page :global(.category-search-filter),.region-page :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-page,.region-page{padding-top:12px}.listing-page .heading h1,.region-page h1{font-size:20px}.land-section-intro h2,.region-list-heading{font-size:16px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:18px}}
 </style>
 </Base>

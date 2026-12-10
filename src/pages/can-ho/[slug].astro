@@ -218,17 +218,16 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
   {region ? (
     <section class="region-page">
       <div class="property-wrap">
+      <CategorySearchFilter kind="apartment" isRegion={true} listings={regionApartments} projects={regionProjectOptions} />
         <nav class="breadcrumbs" aria-label="Đường dẫn">
           <a href="/">Trang chủ</a><span>/</span><a href="/can-ho/">Căn hộ</a><span>/</span><span aria-current="page">{region.name}</span>
         </nav>
         <h1>Căn Hộ {region.name} Đà Nẵng</h1>
-        <p class="region-lead region-intro">{regionLeads[region.slug].apartment} Xem thêm <a href="/can-ho/">căn hộ Đà Nẵng</a> và <a href="/du-an/">thông tin dự án</a> để so sánh.</p>
-        <CategorySearchFilter kind="apartment" isRegion={true} listings={regionApartments} projects={regionProjectOptions} />
         <div class="region-listing-layout"><div class="region-listing-primary">
         <h2 class="region-list-heading">Căn hộ {region.name} đang bán</h2>
         <div class="region-toolbar">
           <p class="region-count" id="region-result-count">{regionApartments.length} căn hộ đang giao dịch</p>
-          {regionApartments.length > 0 && <label class="region-sort-label" for="region-sort">Sắp xếp <select id="region-sort" aria-label="Sắp xếp căn hộ"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label>}
+          {regionApartments.length > 0 && <label class="region-sort-label" for="region-sort"><span class="compact-sort-text">Sắp xếp</span> <select id="region-sort" aria-label="Sắp xếp căn hộ"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label>}
         </div>
         {regionApartments.length ? (
           <>
@@ -263,6 +262,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
             <p>Tham khảo thêm <a href="/can-ho/">danh sách căn hộ Đà Nẵng</a> hoặc liên hệ <a href="tel:0869437415">0869 437 415</a> để được tư vấn thông tin từng căn hộ.</p>
           </section>
         )}
+      <section class="compact-seo-copy" aria-label="Tổng quan khu vực"><p class="region-lead region-intro">{regionLeads[region.slug].apartment} Xem thêm <a href="/can-ho/">căn hộ Đà Nẵng</a> và <a href="/du-an/">thông tin dự án</a> để so sánh.</p></section>
         <RegionMarketGuide kind="apartment" area={region} listings={regionApartments} />
         <p class="back-link"><a href="/can-ho/">← Xem tất cả căn hộ Đà Nẵng</a></p>
         </div><ListingFilterSidebar listings={regionApartments} kind="apartment" isRegion areaLinks={areaLinks} activeSlug={region.slug} projects={regionProjectOptions} /></div>
@@ -446,5 +446,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
   .region-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
   .region-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
   .region-list-heading{font-size:clamp(20px,2.5vw,27px);line-height:1.4;margin:0 0 14px;color:#173a58}
+
+.compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-page,.region-page{padding-top:16px}.listing-page .breadcrumbs,.region-page .breadcrumbs{margin:10px 0 9px;font-size:12px}.listing-page .heading{margin-bottom:10px}.listing-page .heading h1,.region-page h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 10px}.land-section-intro,.region-list-heading{margin:0 0 8px}.land-section-intro h2,.region-list-heading{font-size:18px;font-weight:650;line-height:1.4;margin:0 0 8px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:20px;font-weight:650}.result-toolbar,.region-toolbar{margin-bottom:10px}.result-toolbar select,.region-sort-label select{min-height:34px;font-size:13px}.listing-page :global(.category-search-filter),.region-page :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-page,.region-page{padding-top:12px}.listing-page .heading h1,.region-page h1{font-size:20px}.land-section-intro h2,.region-list-heading{font-size:16px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:18px}}
 </style>
 </Base>
