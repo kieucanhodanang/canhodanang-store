@@ -1,20 +1,63 @@
 ---
 title: Cho Thuê Nhà 3 Tầng Kiệt Ô Tô Trần Xuân Lê, Thanh Khê, Full Nội Thất
-description: Cho thuê nhà mới 3 tầng Trần Xuân Lê, Thanh Khê. Diện tích 50m², sử
-  dụng 142m², 3PN, 3WC, hướng Đông Nam, 2 sân thượng, full nội thất. Giá 15
-  triệu/tháng.
+description: Cho thuê nhà mới 3 tầng Trần Xuân Lê, Thanh Khê, diện tích 50m², sử
+  dụng 142m², 3PN, 3WC, hướng Đông Nam, 2 sân thượng, đầy đủ nội thất. Giá thuê
+  15 triệu/tháng.
 seoTitle: Cho Thuê Nhà 3 Tầng Trần Xuân Lê, Thanh Khê, 3PN, Full Nội Thất
+focusKeyword: cho thuê nhà Trần Xuân Lê
+secondaryKeywords:
+  - cho thuê nhà Trần Xuân Lê Thanh Khê
+  - cho thuê nhà nguyên căn Thanh Khê
+  - cho thuê nhà 3 tầng Đà Nẵng
+  - cho thuê nhà 3 phòng ngủ Thanh Khê
+  - cho thuê nhà mới Đà Nẵng
+  - cho thuê nhà full nội thất Thanh Khê
+  - cho thuê nhà 15 triệu Đà Nẵng
+  - cho thuê nhà hướng Đông Nam
+  - cho thuê nhà có sân thượng Đà Nẵng
+faq:
+  - answer: Giá thuê hiện tại là 15 triệu đồng/tháng. Nhà mới 3 tầng, được trang bị
+      đầy đủ nội thất phục vụ nhu cầu sinh hoạt.
+    question: Nhà cho thuê đường Trần Xuân Lê có giá bao nhiêu?
+  - question: Nhà Trần Xuân Lê có diện tích và công năng như thế nào?
+    answer: Nhà có diện tích đất 50m², tổng diện tích sử dụng 142m², xây dựng 3 tầng
+      với 3 phòng ngủ, 3 phòng vệ sinh và 2 sân thượng.
+  - answer: Nhà hướng Đông Nam, có lợi thế đón ánh sáng buổi sáng và hạn chế nắng
+      trực tiếp vào buổi chiều.
+    question: Nhà cho thuê Trần Xuân Lê có hướng gì?
+  - question: Nhà có đầy đủ nội thất để chuyển vào ở ngay không?
+    answer: Có. Nhà mới và được trang bị đầy đủ nội thất, khách thuê có thể chuyển
+      vào sinh sống mà không cần mua sắm thêm nhiều trang thiết bị.
+  - question: Nhà Trần Xuân Lê có sân thượng không?
+    answer: Nhà có 2 sân thượng, phù hợp bố trí cây xanh, không gian thư giãn hoặc
+      phục vụ nhu cầu sinh hoạt ngoài trời của gia đình.
+suitableAudience: >-
+  - **Gia đình có nhiều thành viên:** Nhà 3 tầng, 3 phòng ngủ, 3 phòng vệ sinh,
+  diện tích sử dụng 142m², đáp ứng nhu cầu sinh hoạt và đảm bảo không gian riêng
+  tư.
+
+  - **Vợ chồng trẻ có con nhỏ:** Nhà mới, đầy đủ nội thất, có thể chuyển vào sinh sống ngay mà không cần đầu tư thêm nhiều chi phí.
+
+  - **Khách hàng yêu thích không gian sống thoáng đãng:** Nhà hướng Đông Nam, có 2 sân thượng, phù hợp bố trí cây xanh và không gian thư giãn.
+
+  - **Chuyên gia và nhân viên văn phòng:** Có thể bố trí phòng làm việc riêng, phù hợp sinh sống và làm việc dài hạn tại Đà Nẵng.
+
+  - **Khách hàng có ngân sách thuê 15 triệu/tháng:** Muốn thuê nhà nguyên căn mới, đầy đủ nội thất, diện tích sử dụng rộng rãi tại khu vực Thanh Khê.
+seoDescription: Cho thuê nhà mới 3 tầng Trần Xuân Lê, Thanh Khê, 50m², sử dụng
+  142m², 3PN, 3WC, hướng Đông Nam, 2 sân thượng, full nội thất. Giá 15
+  triệu/tháng.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: "Thanh Khê"
-address: đường Trần Xuân Lê
+district: Thanh Khê
+address: Trần Xuân Lê
 price: 15 triệu/tháng
 priceValue: 15
 area: "50"
 areaValue: 50
-ward: "Thanh Khê"
+ward: Thanh Khê
+oldWard: Thanh Khê Đông
 roadWidth: 3
 interior: Đầy đủ nội thất
 floors: 3
@@ -42,12 +85,13 @@ image: /uploads/phong-khach-nha-3-tang-tran-xuan-le-thanh-khe.jpg
 imageAlt: Phòng khách nhà 3 tầng Trần Xuân Lê Thanh Khê với sofa chữ L, bàn trà
   mặt đá và sàn gạch vân mây
 date: 2026-11-21T11:53:00
+updatedAt: 2026-12-10T10:05:00
 status: published
 showOnHome: true
 featured: false
-oldWard: "Thanh Khê Đông"
-focusKeyword: "Cho thuê nhà Trần Xuân Lê"
-secondaryKeywords: ["thuê nhà kiệt ô tô Trần Xuân Lê","thuê nhà 3 tầng Thanh Khê"]
+highlightTags:
+  - Hướng Đông Nam
+  - 3 Phòng Ngủ
 ---
 Cho thuê nhà nguyên căn 3 tầng tại đường Trần Xuân Lê, phường Thanh Khê, Đà Nẵng. Vị trí gần Hà Huy Tập, Huỳnh Ngọc Huệ và các trục giao thông lớn của thành phố. Nhà mới xây, hướng Đông Nam, diện tích sử dụng 142m², đầy đủ nội thất, có 3 phòng ngủ cùng 2 sân thượng rộng, phù hợp cho gia đình sinh sống lâu dài.
 
