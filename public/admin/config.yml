@@ -20,7 +20,7 @@ collections:
   create: true
   extension: md
   format: frontmatter
-  slug: '{{slug}}'
+  slug: '{{fields.cmsGeneratedSlug}}'
   identifier_field: title
   view_filters: &listingTransactionFilters
   - { label: Mua bán, field: transaction, pattern: '^ban$' }
@@ -35,6 +35,14 @@ collections:
     label: Tiêu đề bài đăng
     name: title
     widget: string
+  - &customSlugV1
+    label: Slug tùy chỉnh (không bắt buộc)
+    name: customSlug
+    widget: string
+    required: false
+    pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Chỉ dùng chữ thường không dấu, số và gạch ngang.']
+    hint: 'Để trống để tự tạo từ tiêu đề, bỏ phần danh mục đã có và giá bán/thuê. Chỉ đặt trước lần lưu đầu tiên; URL bài đã lưu không thay đổi.'
+  - &generatedSlugV1 { label: Slug hệ thống, name: cmsGeneratedSlug, widget: hidden, required: false }
   - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - &id003
     label: Mô tả ngắn hiển thị trên website
@@ -56,7 +64,7 @@ collections:
     name: secondaryKeywords
     widget: list
     required: false
-    field: { label: Từ khóa, name: keyword, widget: string }
+    hint: 'Dán toàn bộ từ khóa phụ vào một ô; phân cách bằng dấu phẩy (,).'
   - label: Câu hỏi thường gặp (FAQ)
     name: faq
     widget: list
@@ -521,7 +529,7 @@ collections:
     name: secondaryKeywords
     widget: list
     required: false
-    field: { label: Từ khóa, name: keyword, widget: string }
+    hint: 'Dán toàn bộ từ khóa phụ vào một ô; phân cách bằng dấu phẩy (,).'
   - label: Câu hỏi thường gặp (FAQ)
     name: faq
     widget: list
@@ -548,14 +556,14 @@ collections:
     widget: text
     required: false
     hint: 'Viết mô tả SEO tự nhiên, khoảng 140–160 ký tự. Không ảnh hưởng phần giới thiệu hiển thị trên trang.'
-  - label: Slug dự án (đường dẫn URL)
+  - label: Slug tùy chỉnh (không bắt buộc)
     name: slug
     widget: string
-    required: true
+    required: false
     pattern:
     - ^[a-z0-9]+(?:-[a-z0-9]+)*$
     - 'Chỉ dùng chữ thường không dấu, số và dấu gạch ngang. Ví dụ: capital-square'
-    hint: 'Ví dụ: capital-square. Không nhập /du-an/ hoặc .md. Sau khi xuất bản không nên đổi slug vì sẽ đổi URL.'
+    hint: 'Ví dụ: capital-square. Để trống để tự tạo từ tiêu đề dự án. Không nhập /du-an/ hoặc .md. Slug cố định sau lần lưu đầu tiên.'
   - label: Mô tả ngắn dự án (hiển thị tại phần Tổng quan)
     name: description
     widget: text
@@ -1024,13 +1032,15 @@ collections:
   create: true
   extension: md
   format: frontmatter
-  slug: '{{slug}}'
+  slug: '{{fields.cmsGeneratedSlug}}'
   identifier_field: title
   view_filters: *listingTransactionFilters
   view_groups: *listingTransactionGroups
   fields:
   - *loanCalculator
   - *id002
+  - *customSlugV1
+  - *generatedSlugV1
   - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - *id003
   - *id004
@@ -1043,7 +1053,7 @@ collections:
     name: secondaryKeywords
     widget: list
     required: false
-    field: { label: Từ khóa, name: keyword, widget: string }
+    hint: 'Dán toàn bộ từ khóa phụ vào một ô; phân cách bằng dấu phẩy (,).'
   - label: Câu hỏi thường gặp (FAQ)
     name: faq
     widget: list
@@ -1213,7 +1223,7 @@ collections:
   create: true
   extension: md
   format: frontmatter
-  slug: '{{slug}}'
+  slug: '{{fields.cmsGeneratedSlug}}'
   identifier_field: title
   fields:
   - *loanCalculator
@@ -1226,6 +1236,8 @@ collections:
     - {label: Chuyên viên trong hồ sơ thương hiệu, value: specialist}
     hint: Chỉ chọn chuyên viên nếu thực sự là tác giả. Để trống nếu chưa xác định.
   - *id002
+  - *customSlugV1
+  - *generatedSlugV1
   - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - *id003
   - *id004
@@ -1238,7 +1250,7 @@ collections:
     name: secondaryKeywords
     widget: list
     required: false
-    field: { label: Từ khóa, name: keyword, widget: string }
+    hint: 'Dán toàn bộ từ khóa phụ vào một ô; phân cách bằng dấu phẩy (,).'
   - label: Câu hỏi thường gặp (FAQ)
     name: faq
     widget: list

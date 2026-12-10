@@ -75,6 +75,11 @@ function publicationProblems(collection,data,slug){
   const actual=String(slug||'').trim();
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(actual))problems.push('Đường dẫn URL (slug) chưa hợp lệ');
   else if(collection==='du-an'&&actual!==String(data.slug||'').trim())problems.push('Slug đã lưu ('+actual+') khác slug dự án hiện tại ('+String(data.slug||'')+'). Hãy tạo lại bản nháp với slug đúng; không đổi URL bài đã công khai');
+  else if(collection!=='du-an'&&data.cmsGeneratedSlug){
+    const expected=String(data.cmsGeneratedSlug);
+    const validSuffix=actual.startsWith(expected+'-')&&/^\d+$/.test(actual.slice(expected.length+1));
+    if(actual!==expected&&!validSuffix)problems.push('Slug đã lưu khác slug hệ thống. Giữ nguyên URL bài đã công khai.');
+  }
   else if(collection!=='du-an'){
     const expected=slugifyTitle(data.title);
     if(/^(?:draft|untitled|ban-nhap|bai-moi|new|test|chua-co-tieu-de)(?:-\d+)?$/.test(actual)||(expected&&expected!==actual&&expected.startsWith(actual+'-')&&actual.length<expected.length*0.55))problems.push('Slug có dấu hiệu lấy từ bản nháp đầu tiên ('+actual+'). Hãy kiểm tra và tạo bản nháp mới nếu cần');
