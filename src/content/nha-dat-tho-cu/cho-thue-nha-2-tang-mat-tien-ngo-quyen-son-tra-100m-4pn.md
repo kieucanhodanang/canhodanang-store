@@ -3,16 +3,60 @@ title: Cho Thuê Nhà 2 Tầng Mặt Tiền Ngô Quyền, Sơn Trà – 100m², 
 description: Cho thuê nhà 2 tầng mặt tiền Ngô Quyền, Sơn Trà, diện tích 100m²,
   4PN, 4WC, sẵn bàn ghế kinh doanh cà phê, cách biển Mân Thái 400m.
 seoTitle: Cho thuê nhà mặt tiền Ngô Quyền Sơn Trà, 100m², 4PN
+focusKeyword: Cho thuê nhà mặt tiền Ngô Quyền
+secondaryKeywords:
+  - thuê nhà Ngô Quyền 100m²
+  - thuê nhà 4PN Sơn Trà
+  - thuê nhà mặt tiền Đà Nẵng
+  - thuê nhà kinh doanh
+  - thuê mặt tiền kinh doanh Sơn Trà
+faq:
+  - answer: Nhà có diện tích đất 100m², xây dựng 2 tầng với 4 phòng ngủ và 4 phòng
+      vệ sinh.
+    question: Nhà cho thuê mặt tiền Ngô Quyền có diện tích bao nhiêu?
+  - answer: Có. Nhà sở hữu vị trí mặt tiền đường Ngô Quyền và có sẵn bàn ghế kinh
+      doanh cà phê, giúp khách thuê tiết kiệm một phần chi phí chuẩn bị mặt
+      bằng.
+    question: Nhà mặt tiền Ngô Quyền có phù hợp kinh doanh cà phê không?
+  - answer: Căn nhà cách biển Mân Thái khoảng 400m, thuận tiện di chuyển đến khu vực
+      ven biển và các tiện ích du lịch.
+    question: Nhà mặt tiền Ngô Quyền cách biển Mân Thái bao xa?
+  - question: Nhà có phù hợp vừa ở vừa kinh doanh không?
+    answer: Có. Với thiết kế 2 tầng, 4 phòng ngủ và 4 phòng vệ sinh, khách thuê có
+      thể bố trí không gian kinh doanh kết hợp sinh hoạt gia đình.
+  - answer: Khách thuê có thể cân nhắc kinh doanh cửa hàng bán lẻ, showroom, văn
+      phòng, studio hoặc các dịch vụ phục vụ cư dân và khách du lịch, tùy theo
+      thỏa thuận với chủ nhà.
+    question: Ngoài kinh doanh cà phê, nhà còn phù hợp với mô hình nào?
+  - answer: Có. Diện tích rộng, công năng 4 phòng ngủ và vị trí gần biển phù hợp với
+      gia đình đông thành viên có nhu cầu sinh sống lâu dài.
+    question: Nhà nguyên căn Ngô Quyền có phù hợp cho gia đình thuê dài hạn không?
+suitableAudience: >-
+  - **Khách hàng kinh doanh quán cà phê**: Có sẵn bàn ghế phục vụ kinh doanh,
+  giúp tiết kiệm một phần chi phí đầu tư ban đầu.
+
+  - **Gia đình vừa ở vừa kinh doanh**: Công năng 4 phòng ngủ, 4 phòng vệ sinh, thuận tiện phân chia không gian sinh hoạt và kinh doanh.
+
+  - **Chủ shop, cửa hàng bán lẻ**: Vị trí mặt tiền Ngô Quyền có lợi thế nhận diện thương hiệu và tiếp cận khách hàng.
+
+  - **Khách hàng kinh doanh dịch vụ du lịch**: Cách biển Mân Thái khoảng 400m, có thể khai thác các dịch vụ phục vụ cư dân và du khách.
+
+  - **Gia đình đông thành viên**: Diện tích 100m², thiết kế 2 tầng với 4 phòng ngủ, đáp ứng nhu cầu sinh hoạt riêng tư.
+seoDescription: Cho thuê nhà 2 tầng mặt tiền Ngô Quyền, Sơn Trà, diện tích
+  100m², 4PN, 4WC, sẵn bàn ghế kinh doanh cà phê, cách biển Mân Thái 400m. Phù
+  hợp vừa ở vừa kinh doanh.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: "Sơn Trà"
+district: Sơn Trà
 address: Ngô Quyền
 price: 15 triệu/tháng
 priceValue: 15
-area: 100m2
+area: "100"
 areaValue: 100
+ward: Sơn Trà
+oldWard: Mân Thái
 frontage: "5"
 roadWidth: 30
 interior: Đầy đủ nội thất
@@ -40,16 +84,15 @@ image: /uploads/khong-gian-tang-tret-nha-2-tang-mat-tien-ngo-quyen-son-tra-rong-
 imageAlt: Không gian tầng trệt nhà 2 tầng mặt tiền Ngô Quyền Sơn Trà rộng rãi
   với bộ bàn ghế gỗ phục vụ kinh doanh cà phê
 date: 2026-11-17T08:55:00
+updatedAt: 2026-12-10T09:59:00
 status: published
 showOnHome: true
 featured: true
 highlightTags:
   - Mặt tiền
+  - Nhà Hiện Đại
+  - Nhiều Phòng Ngủ
 featuredOrder: 1
-ward: "An Hải"
-oldWard: "An Hải"
-focusKeyword: "Cho thuê nhà mặt tiền Ngô Quyền"
-secondaryKeywords: ["thuê nhà Ngô Quyền 100m²","thuê nhà 4PN Sơn Trà","thuê nhà mặt tiền Đà Nẵng","thuê nhà kinh doanh","thuê mặt tiền kinh doanh Sơn Trà"]
 ---
 Cho thuê nhà 2 tầng mặt tiền đường Ngô Quyền, khu vực Sơn Trà, Đà Nẵng, diện tích đất 100m² với chiều ngang 5m và chiều sâu 20m. Bất động sản có 4 phòng ngủ, 4 phòng vệ sinh, không gian sinh hoạt rộng rãi và sẵn bàn ghế phục vụ kinh doanh quán cà phê.
 
