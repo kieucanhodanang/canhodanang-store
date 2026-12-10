@@ -1,0 +1,33 @@
+name: Verify website before deploy
+on:
+  push:
+    branches:
+      - 'test/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
+      - name: Check location controls and date markup
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const html=await readFile('dist/nha-dat-tho-cu/duong/nguyen-phuoc-nguyen/index.html','utf8');
+          for(const marker of ['data-location-toggle','data-location-sort','data-location-floor-label','Đất thổ cư','Danh sách nhà đất','listing-posted-date','/js/location-filter.js']) assert.ok(html.includes(marker),'Missing '+marker);
+          assert.ok(html.indexOf('data-location-toggle')<html.indexOf('data-location-count'),'Filter should precede summary');
+          assert.ok(html.indexOf('data-location-sort')<html.indexOf('data-location-item'),'Sort before listings');
+          assert.ok(html.includes('https://canhodanang.store/nha-dat-tho-cu/duong/nguyen-phuoc-nguyen/'));
+          console.log('Location controls and listing dates present; URL retained.');
+          NODE

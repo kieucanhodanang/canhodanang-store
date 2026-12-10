@@ -1,4 +1,5 @@
 ---
+import ListingPostedDate from "./ListingPostedDate.astro";
 import { getNewsCollection } from '../utils/newsCollection';
 import { locationGroups, groupUrl } from '../utils/locationGroups';
 import { newsLocationGroups } from '../utils/locationNews';
@@ -251,12 +252,13 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
               <span class="news-apartment-price">{formatApartmentPrice(item.data.price)}</span>
               <ListingMeta {...item.data} kind="can-ho" area={item.data.area || item.data.areaValue} />
               <span class="news-apartment-detail">Xem chi tiết →</span>
+              <ListingPostedDate date={item.data.date}/>
             </div>
           </a>)}</div>
         </div>)}
       </section>}
 
-      {relatedLand.length > 0 && <section class="related-articles" aria-label="Sản phẩm nhà đất thuộc dự án"><h2>Sản phẩm nhà đất thuộc dự án</h2><ul>{relatedLand.map(item => <li><a href={listingUrl('nha-dat-tho-cu',item.id,item.data.transaction)}>{item.data.title}</a></li>)}</ul></section>}
+      {relatedLand.length > 0 && <section class="related-articles" aria-label="Sản phẩm nhà đất thuộc dự án"><h2>Sản phẩm nhà đất thuộc dự án</h2><ul>{relatedLand.map(item => <li><a href={listingUrl('nha-dat-tho-cu',item.id,item.data.transaction)}>{item.data.title}</a> <ListingPostedDate date={item.data.date}/></li>)}</ul></section>}
       {linkedProjects.length > 0 && <section class="news-related-projects" aria-label="Các dự án liên quan">
         <h2>Dự án liên quan</h2>
         <div class="news-related-project-grid">{linkedProjects.map(project => <a class="news-related-project-card" href={'/du-an/' + project.id + '/'}>
