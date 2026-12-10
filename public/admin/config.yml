@@ -1303,6 +1303,19 @@ collections:
     value_field: '{{slug}}'
     display_fields: *id029
     hint: Bài viết xuất hiện trong Tin tức của tất cả dự án đã chọn. Không cần chọn lại dự án chính.
+  - { label: Tuyến đường liên quan, name: relatedStreets, widget: list, required: false, hint: 'Nhập tên đường, phân cách bằng dấu phẩy. Ví dụ Lê Hữu Trác, Lương Thế Vinh.' }
+  - { label: Phường liên quan, name: relatedWards, widget: list, required: false, hint: 'Nhập tên phường hiện hành, phân cách bằng dấu phẩy.' }
+  - { label: Quận / khu vực cũ liên quan, name: relatedDistricts, widget: list, required: false, hint: 'Nhập tên khu vực, phân cách bằng dấu phẩy.' }
+  - label: Danh mục bất động sản liên quan
+    name: relatedLocationCategories
+    widget: select
+    multiple: true
+    required: false
+    options:
+    - { label: Nhà đất thổ cư, value: nha-dat-tho-cu }
+    - { label: Căn hộ, value: can-ho }
+    - { label: Cho thuê, value: cho-thue }
+    hint: 'Để trống để tự nhận diện danh mục theo chủ đề bài viết.'
   - *id006
   - *seoPreviewAlt
   - label: Video đại diện (URL HTTPS)
@@ -1366,6 +1379,515 @@ collections:
     widget: markdown-gfm
     required: false
     hint: Hỗ trợ đoạn văn, H2–H4, danh sách, liên kết, ảnh và bảng Markdown GFM. Ảnh đầu tiên tự dùng cho thẻ và chia sẻ nếu chưa có ảnh đại diện.
+- name: seo-khu-vuc
+  label: Quản lý SEO tuyến đường và phường
+  files:
+  - name: seo-khu-vuc
+    label: Nội dung SEO các trang tổng hợp
+    file: src/data/location-seo.json
+    format: json
+    fields:
+    - label: Hồ sơ SEO
+      name: profiles
+      widget: list
+      required: false
+      summary: '{{fields.path}}'
+      fields:
+      - label: Đường dẫn trang hiện có
+        name: path
+        widget: string
+        pattern: ['^/(nha-dat-tho-cu|can-ho|cho-thue)/(duong|phuong)/[a-z0-9]+(?:-[a-z0-9]+)*/
+  label: Cài đặt trang chủ
+  files:
+  - name: trang-chu
+    label: Banner và giao diện trang chủ
+    file: src/data/homepage.json
+    format: json
+    fields:
+    - label: Logo website (Header desktop và mobile)
+      name: siteLogo
+      widget: image
+      required: false
+      hint: Nên dùng PNG/WebP nền trong suốt, logo rõ nét.
+    - label: Favicon website (biểu tượng trên tab trình duyệt)
+      name: siteFavicon
+      widget: image
+      required: false
+      hint: Ưu tiên PNG vuông 512x512 hoặc SVG. Nếu để trống dùng favicon mặc định.
+    - label: Ảnh SEO trang chủ và danh mục (tùy chọn)
+      name: seoImages
+      widget: object
+      required: false
+      hint: Để trống hệ thống tự chọn ảnh đang có trong trang. Nên chọn ảnh thực tế đã xuất hiện trên trang tương ứng.
+      fields:
+      - label: Trang chủ
+        name: home
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Căn hộ
+        name: apartments
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Nhà đất thổ cư
+        name: land
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Cho thuê
+        name: rentals
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Dự án
+        name: projects
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Tin tức
+        name: news
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+    - label: Ảnh đại diện căn hộ theo khu vực
+      name: areaImages
+      widget: object
+      required: false
+      fields:
+      - label: Ảnh căn hộ Sơn Trà
+        name: sonTra
+        widget: image
+        required: false
+      - label: Ảnh căn hộ Ngũ Hành Sơn
+        name: nguHanhSon
+        widget: image
+        required: false
+      - label: Ảnh căn hộ Hải Châu
+        name: haiChau
+        widget: image
+        required: false
+    - label: Ảnh đại diện nhà đất thổ cư theo khu vực
+      name: landAreaImages
+      widget: object
+      required: false
+      fields:
+      - label: Ảnh nhà đất Sơn Trà
+        name: sonTra
+        widget: image
+        required: false
+      - label: Ảnh nhà đất Hải Châu
+        name: haiChau
+        widget: image
+        required: false
+      - label: Ảnh nhà đất Thanh Khê
+        name: thanhKhe
+        widget: image
+        required: false
+    - label: Ảnh đại diện cho thuê theo khu vực (căn hộ và nhà đất)
+      name: rentalAreaImages
+      widget: object
+      required: false
+      fields:
+      - label: Ảnh cho thuê Sơn Trà
+        name: sonTra
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Hải Châu
+        name: haiChau
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Thanh Khê
+        name: thanhKhe
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Ngũ Hành Sơn
+        name: nguHanhSon
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Liên Chiểu
+        name: lienChieu
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Cẩm Lệ
+        name: camLe
+        widget: image
+        required: false
+    - label: Banner quảng cáo cố định hai bên (desktop)
+      name: floatingBanners
+      widget: object
+      required: false
+      collapsed: false
+      hint: Banner xuất hiện khi cuộn qua đầu trang và mờ dần gần cuối trang.
+      fields:
+      - label: Banner bên trái
+        name: left
+        widget: object
+        required: false
+        fields:
+        - label: Bật banner trái
+          name: enabled
+          widget: boolean
+          default: false
+        - label: Ảnh banner trái (JPG, PNG, WebP hoặc GIF)
+          name: image
+          widget: image
+          required: false
+        - label: Liên kết khi nhấn
+          name: link
+          widget: string
+          required: false
+          hint: 'Ví dụ: /du-an/capital-square/ hoặc https://example.com'
+        - label: Mô tả ảnh
+          name: alt
+          widget: string
+          required: false
+      - label: Banner bên phải
+        name: right
+        widget: object
+        required: false
+        fields:
+        - label: Bật banner phải
+          name: enabled
+          widget: boolean
+          default: false
+        - label: Ảnh banner phải (JPG, PNG, WebP hoặc GIF)
+          name: image
+          widget: image
+          required: false
+        - label: Liên kết khi nhấn
+          name: link
+          widget: string
+          required: false
+          hint: 'Ví dụ: /can-ho/ hoặc https://example.com'
+        - label: Mô tả ảnh
+          name: alt
+          widget: string
+          required: false
+    - label: Video nền banner chính (MP4/WebM)
+      name: bannerVideo
+      widget: file
+      required: false
+      hint: Video ngắn 6–12 giây, nên dưới 5 MB. Để trống sẽ dùng ảnh dự phòng.
+    - label: Ảnh dự phòng cho video nền
+      name: bannerVideoPoster
+      widget: image
+      required: false
+      hint: Hiển thị khi video chưa chạy, bị lỗi hoặc trên điện thoại.
+    - label: Danh sách slide banner trang chủ (dữ liệu cũ, không còn chạy slideshow)
+      name: bannerSlides
+      widget: list
+      required: false
+      hint: Có thể thêm nhiều slide. Khi chưa có slide, giao diện tiếp tục dùng banner cũ cho đến khi cập nhật code Astro.
+      fields:
+      - label: Bật hiển thị
+        name: enabled
+        widget: boolean
+        default: true
+      - label: Ảnh desktop
+        name: image
+        widget: image
+      - label: Ảnh mobile (không bắt buộc)
+        name: mobileImage
+        widget: image
+        required: false
+      - label: Alt Text hình ảnh
+        name: imageAlt
+        widget: string
+      - label: Dòng chữ nhỏ
+        name: eyebrow
+        widget: string
+        required: false
+      - label: Tiêu đề slide
+        name: title
+        widget: string
+      - label: Mô tả
+        name: description
+        widget: text
+        required: false
+      - label: Chữ nút
+        name: buttonText
+        widget: string
+        required: false
+      - label: Liên kết nút
+        name: buttonLink
+        widget: string
+        required: false
+    - label: Ảnh banner trang chủ
+      name: bannerImage
+      widget: image
+      required: false
+      hint: Ảnh ngang khoảng 1920x900px, JPG hoặc WebP
+    - label: Alt Text ảnh banner
+      name: bannerAlt
+      widget: string
+      required: false
+      hint: Mô tả đúng nội dung ảnh, không nhồi từ khóa
+    - label: Dòng chữ nhỏ trên banner
+      name: bannerEyebrow
+      widget: string
+      required: false
+    - label: Tiêu đề chính
+      name: bannerTitle
+      widget: string
+    - label: Mô tả banner
+      name: bannerDescription
+      widget: text
+      required: false
+    - label: Chữ nút chính
+      name: primaryButtonText
+      widget: string
+      required: false
+    - label: Đường dẫn nút chính
+      name: primaryButtonLink
+      widget: string
+      required: false
+    - label: Chữ nút liên hệ
+      name: secondaryButtonText
+      widget: string
+      required: false
+    - label: Đường dẫn nút liên hệ
+      name: secondaryButtonLink
+      widget: string
+      required: false
+    - label: Chiều cao banner (px)
+      name: bannerHeight
+      widget: number
+      value_type: int
+      min: 350
+      max: 850
+      step: 10
+      default: 610
+    - label: Kích thước tiêu đề (px)
+      name: bannerTitleSize
+      widget: number
+      value_type: int
+      min: 32
+      max: 80
+      step: 2
+      default: 56
+    - label: Chiều rộng nội dung (px)
+      name: bannerContentWidth
+      widget: number
+      value_type: int
+      min: 800
+      max: 1400
+      step: 50
+      default: 1200
+    - label: Vị trí ảnh banner
+      name: bannerPosition
+      widget: select
+      options:
+      - label: Phía trên
+        value: top
+      - label: Chính giữa
+        value: center
+      - label: Phía dưới
+        value: bottom
+      default: center
+    - label: Độ tối ảnh nền (%)
+      name: bannerOverlay
+      widget: number
+      value_type: int
+      min: 0
+      max: 80
+      step: 5
+      default: 45
+    - label: Màu nút chính
+      name: primaryButtonColor
+      widget: string
+      default: '#D4A85E'
+      hint: 'Nhập mã màu HEX, ví dụ #D4A85E'
+    - label: Căn chỉnh nội dung
+      name: bannerTextAlign
+      widget: select
+      options:
+      - label: Căn trái
+        value: left
+      - label: Căn giữa
+        value: center
+      - label: Căn phải
+        value: right
+      default: left
+    - label: Thời gian tự chuyển slide (giây)
+      name: slideInterval
+      widget: number
+      value_type: int
+      min: 3
+      max: 12
+      default: 5
+      required: false
+
+- name: entity-seo
+  label: Quản lý thương hiệu & Entity SEO
+  files:
+  - name: brand
+    label: Thương hiệu và chuyên viên
+    file: src/data/brand.json
+    format: json
+    fields:
+    - label: Tên thương hiệu
+      name: name
+      widget: string
+      required: false
+    - label: Hotline quốc tế (+84...)
+      name: phone
+      widget: string
+      required: false
+    - label: Email
+      name: email
+      widget: string
+      required: false
+    - label: URL Zalo liên hệ
+      name: zalo
+      widget: string
+      required: false
+    - label: Địa chỉ văn phòng công khai
+      name: address
+      widget: string
+      required: false
+    - label: Năm thành lập thương hiệu
+      name: founded
+      widget: string
+      required: false
+    - label: Tên chuyên viên
+      name: personName
+      widget: string
+      required: false
+    - label: Chức danh
+      name: jobTitle
+      widget: string
+      required: false
+    - label: Ảnh chuyên viên
+      name: personImage
+      widget: image
+      required: false
+    - label: Giới thiệu và kinh nghiệm chuyên viên
+      name: bio
+      widget: text
+      required: false
+    - label: Số năm kinh nghiệm
+      name: experience
+      widget: string
+      required: false
+    - label: Thông tin chứng chỉ hành nghề công khai
+      name: credential
+      widget: string
+      required: false
+    - label: Hồ sơ chính thức của thương hiệu (sameAs)
+      name: social
+      widget: object
+      required: false
+      fields:
+      - label: Facebook
+        name: facebook
+        widget: string
+        required: false
+      - label: YouTube
+        name: youtube
+        widget: string
+        required: false
+      - label: TikTok
+        name: tiktok
+        widget: string
+        required: false
+      - label: Threads
+        name: threads
+        widget: string
+        required: false
+      - label: Instagram
+        name: instagram
+        widget: string
+        required: false
+      - label: Google Business Profile
+        name: google
+        widget: string
+        required: false
+      - label: Website hoặc hồ sơ khác cùng thực thể
+        name: other
+        widget: list
+        required: false
+        label_singular: Hồ sơ
+        hint: Chỉ thêm URL HTTPS của hồ sơ chính thức đại diện cho cùng thực thể, không thêm website vệ tinh chỉ để tạo backlink.
+        field:
+          label: URL hồ sơ
+          name: url
+          widget: string
+    - label: Hồ sơ chính thức của chuyên viên (sameAs)
+      name: personSocial
+      widget: object
+      required: false
+      fields:
+      - label: Facebook
+        name: facebook
+        widget: string
+        required: false
+      - label: YouTube
+        name: youtube
+        widget: string
+        required: false
+      - label: TikTok
+        name: tiktok
+        widget: string
+        required: false
+      - label: Threads
+        name: threads
+        widget: string
+        required: false
+      - label: Instagram
+        name: instagram
+        widget: string
+        required: false
+      - label: Google Business Profile
+        name: google
+        widget: string
+        required: false
+      - label: Website hoặc hồ sơ khác cùng thực thể
+        name: other
+        widget: list
+        required: false
+        label_singular: Hồ sơ
+        hint: Chỉ thêm URL HTTPS của hồ sơ chính thức đại diện cho cùng thực thể, không thêm website vệ tinh chỉ để tạo backlink.
+        field:
+          label: URL hồ sơ
+          name: url
+          widget: string
+, 'Nhập URL tương đối, có dấu / cuối.']
+        hint: 'Ví dụ /nha-dat-tho-cu/duong/le-huu-trac/. Không tạo trang hoặc thay đổi URL.'
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: H1, name: heading, widget: string, required: false }
+      - { label: Meta Description, name: seoDescription, widget: text, required: false }
+      - { label: Mô tả ngắn đầu trang (1–2 câu), name: intro, widget: string, required: false }
+      - { label: Từ khóa chính, name: focusKeyword, widget: string, required: false }
+      - { label: Từ khóa phụ, name: secondaryKeywords, widget: list, required: false }
+      - label: Nội dung chuyên sâu sau sản phẩm
+        name: sections
+        widget: list
+        required: false
+        fields:
+        - { label: Tiêu đề H2, name: heading, widget: string }
+        - { label: Nội dung, name: text, widget: text }
+      - { label: Ảnh thực tế tuyến đường, name: image, widget: image, required: false }
+      - { label: ALT ảnh, name: imageAlt, widget: string, required: false }
+      - label: FAQ
+        name: faq
+        widget: list
+        required: false
+        fields:
+        - { label: Câu hỏi, name: question, widget: string }
+        - { label: Câu trả lời, name: answer, widget: text }
 - name: cai-dat-trang-chu
   label: Cài đặt trang chủ
   files:

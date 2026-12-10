@@ -1,5 +1,7 @@
 ---
 import { getNewsCollection } from '../utils/newsCollection';
+import { locationGroups, groupUrl } from '../utils/locationGroups';
+import { newsLocationGroups } from '../utils/locationNews';
 import { projectCategoryLabel, categories, categoryUrl } from '../utils/newsHub';
 import ListingMeta from '../components/ListingMeta.astro';
 import LoanCalculator from '../components/LoanCalculator.astro';
@@ -15,6 +17,7 @@ import { getCollection, render } from 'astro:content';
 
 const { entry } = Astro.props;
 const data = entry.data;
+const linkedLocations = newsLocationGroups(await locationGroups(), data);
 const coverVideo = parseCoverVideo(data.contentVideoUrl);
 const showLoanCalculator = data.loanCalculator?.enabled === true || /^\s*\[loan-calculator\]\s*$/m.test(entry.body || '');
 const { Content, headings: markdownHeadings } = await render(entry);
@@ -183,6 +186,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
       {verificationNote&&<aside class="news-verification" aria-label="Lưu ý kiểm chứng thông tin"><strong>Lưu ý kiểm chứng thông tin</strong><p>{verificationNote} <a href="/phuong-phap-thong-tin/">Xem phương pháp thông tin của website.</a></p></aside>}
       {showLoanCalculator && <LoanCalculator config={data.loanCalculator} inline={true} blankInputs />}
       <ContentExtras faq={data.faq} videoUrl={coverVideo ? undefined : data.contentVideoUrl} />
+      {linkedLocations.length>0 && <section class="news-related-projects"><h2>Bất động sản tại khu vực liên quan</h2><ul>{linkedLocations.map(g=><li><a href={groupUrl(g)}>{g.category==='cho-thue'?'Cho thuê':g.category==='can-ho'?'Căn hộ đang bán':'Nhà đất đang bán'} {g.dimension==='duong'?'đường':'phường'} {g.name}</a></li>)}</ul></section>}
       <!-- CMS shortcode: place [[FORM_TU_VAN]] on its own line in article Markdown. -->
       <template id="news-lead-template">
         <section class="news-lead-box" aria-label="Đăng ký nhận tư vấn">
