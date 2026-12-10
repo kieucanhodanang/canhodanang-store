@@ -1183,12 +1183,9 @@ collections:
   - *id025
   - label: Số tầng
     name: floors
-    widget: number
-    value_type: float
-    step: 0.5
-    min: 0.5
+    widget: cnd-floors
     required: false
-    hint: Nhập số tầng của nhà hoặc biệt thự, ví dụ 3. Để trống nếu không áp dụng.
+    hint: 'Chọn Nhà mê lửng (1,5 tầng) nếu có một tầng trệt và một tầng lửng. Để trống nếu không áp dụng.'
   - *id026
   - *id027
   - label: Hướng
