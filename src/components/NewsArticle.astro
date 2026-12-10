@@ -1,4 +1,5 @@
 ---
+import PropertyCard from './PropertyCard.astro';
 import ListingPostedDate from "./ListingPostedDate.astro";
 import { getNewsCollection } from '../utils/newsCollection';
 import { locationGroups, groupUrl } from '../utils/locationGroups';
@@ -245,16 +246,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
           { title: 'Căn hộ cho thuê', items: rentApartments },
         ].filter(group => group.items.length > 0).map(group => <div class="news-apartment-group">
           <h3>{group.title}</h3>
-          <div class="news-apartment-grid">{group.items.map(item => <a class="news-apartment-card" href={listingUrl('can-ho',item.id,item.data.transaction)}>
-            {item.data.image ? <img src={item.data.image} alt={item.data.title} loading="lazy" decoding="async" /> : <div class="news-apartment-placeholder">Căn hộ Đà Nẵng</div>}
-            <div class="news-apartment-info">
-              <strong>{item.data.title}</strong>
-              <span class="news-apartment-price">{formatApartmentPrice(item.data.price)}</span>
-              <ListingMeta {...item.data} kind="can-ho" area={item.data.area || item.data.areaValue} />
-              <span class="news-apartment-detail">Xem chi tiết →</span>
-              <ListingPostedDate date={item.data.date}/>
-            </div>
-          </a>)}</div>
+          <div class="news-apartment-grid">{group.items.map(item => <article class="property-card-shell"><PropertyCard data={item.data} kind="can-ho" href={listingUrl('can-ho',item.id,item.data.transaction)} variant="compact"/></article>)}</div>
         </div>)}
       </section>}
 

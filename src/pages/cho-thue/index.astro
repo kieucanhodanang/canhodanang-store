@@ -1,4 +1,5 @@
 ---
+import PropertyCard from '../../components/PropertyCard.astro';
 import ListingPostedDate from "../../components/ListingPostedDate.astro";
 import ListingHighlightLabels from '../../components/ListingHighlightLabels.astro';
 import ListingMeta from '../../components/ListingMeta.astro';
@@ -43,21 +44,18 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
   <main>
     <section class="listing-hero">
       <div class="listing-container">
+        <CategorySearchFilter kind="rental" isRegion={false} listings={apartments} projects={[]} />
         <nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span>Bất động sản cho thuê</span></nav>
-        <p class="eyebrow">CHO THUÊ BẤT ĐỘNG SẢN ĐÀ NẴNG</p>
         <h1>Căn Hộ & Nhà Đất Cho Thuê Đà Nẵng</h1>
-        <p class="category-intro">Tìm nhà nguyên căn, căn hộ và bất động sản cho thuê tại Đà Nẵng theo ngân sách, diện tích, nội thất, số phòng ngủ và kỳ hạn thuê. Xem <a href="/cho-thue/son-tra/">nhà thuê Sơn Trà</a> nếu ưu tiên gần biển, <a href="/cho-thue/hai-chau/">cho thuê Hải Châu</a> nếu cần di chuyển tới trung tâm, hoặc tham khảo <a href="/cho-thue/thanh-khe/">Thanh Khê</a> và <a href="/cho-thue/ngu-hanh-son/">Ngũ Hành Sơn</a>. Trước khi đặt cọc, xác nhận đơn vị giá thuê, tiền cọc, phí điện nước, mục đích sử dụng và điều khoản bàn giao.</p>
-        <p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#thue" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh giá thuê theo ngân sách →</a></p>
       </div>
     </section>
 
     <section class="listing-section" aria-label="Danh sách bất động sản cho thuê">
       <div class="listing-container">
-        <CategorySearchFilter kind="rental" isRegion={false} listings={apartments} projects={[]} />
         <div class="rental-listing-layout"><div class="rental-listing-primary">
         <div class="section-heading">
-          <div><p class="eyebrow">DANH SÁCH CHO THUÊ</p><h2>Bất động sản đang cho thuê</h2><p class="category-section-description">So sánh nhà nguyên căn và căn hộ theo cùng kỳ hạn thuê, số phòng ngủ và tình trạng nội thất trước khi liên hệ.</p></div>
-          <div class="listing-sort-row"><span class="count" id="rental-result-count">{apartments.length} bất động sản</span><label for="sort-rentals">Sắp xếp <select id="sort-rentals"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label></div>
+          <div><h2>Danh sách cho thuê</h2></div>
+          <div class="listing-sort-row"><span class="count" id="rental-result-count">{apartments.length} bất động sản</span><label for="sort-rentals"><span class="compact-sort-text">Sắp xếp</span> <select id="sort-rentals"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label></div>
         </div>
         {apartments.length ? (
           <>
@@ -67,19 +65,9 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
                 const image = imageFor(d);
                 const href = listingUrl(item.rentalType, item.id, d.transaction);
                 return (
-                  <article class="listing-card" data-category-card data-category-ward={d.ward || ''} data-category-district={d.district || ''} data-category-old-ward={d.oldWard || ''} data-category-keywords={[d.title,d.description,d.address,d.ward,d.oldWard,d.district,d.manualProjectName].filter(Boolean).join(' ')} data-category-price={d.priceValue ?? ''} data-category-area={d.areaValue ?? ''} data-category-beds={d.bedrooms ?? ''} data-category-project={d.project || ''} data-category-direction={d.direction || ''} data-category-type={item.rentalType} data-category-term={d.transaction || 'ban'} data-category-floors={'floors' in d ? d.floors ?? '' : ''} data-listing-index={index} data-price={d.priceValue ?? ''} data-monthly-price={d.transaction === 'cho-thue' ? d.priceValue ?? '' : ''} data-district={normalizeArea(d.district)} data-link-address={d.address || ''} data-link-ward={d.ward || ''} data-link-old-ward={d.oldWard || ''} data-link-district={d.district || ''} data-link-transaction={d.transaction || ''} data-bedrooms={d.bedrooms ?? ''} data-rental-type={item.rentalType} data-area={d.areaValue ?? ''} data-date={d.date ? new Date(d.date).getTime() || 0 : 0} hidden={index >= pageSize}>
-                    <a class="listing-image" href={href} aria-label={`Xem ${d.title}`}>
-                      {image ? <img src={image} alt={d.imageAlt || `Căn hộ ${d.title}`} loading="lazy" /> : <div class="image-placeholder" aria-hidden="true">BẤT ĐỘNG SẢN ĐÀ NẴNG</div>}
-                      <ListingHighlightLabels featured={d.featured} tags={d.highlightTags} hasVideo={d.hasVideo} />
-                    </a>
-                    <div class="listing-body">
-                      <h3><a href={href}>{d.title}</a></h3>
-                      <strong class="price">{formatListingPrice(plain(d.price), d.transaction || 'cho-thue', d.priceValue)}</strong>
-                      <ListingMeta {...d} kind={item.rentalType} area={d.area || d.areaValue} />
-                      {((item.rentalType === "can-ho" && (d.project || d.manualProjectName)) || d.ward || d.oldWard || d.district) && <p class="address"><ListingLocation data={d} kind={item.rentalType} showProject /></p>}
-                      <div class="listing-card-bottom"><a class="detail-link" href={href}>Xem chi tiết <span aria-hidden="true">→</span></a><ListingPostedDate date={d.date}/></div>
-                    </div>
-                  </article>
+                  <article class="listing-card property-card-shell" data-category-card data-category-ward={d.ward || ''} data-category-district={d.district || ''} data-category-old-ward={d.oldWard || ''} data-category-keywords={[d.title,d.description,d.address,d.ward,d.oldWard,d.district,d.manualProjectName].filter(Boolean).join(' ')} data-category-price={d.priceValue ?? ''} data-category-area={d.areaValue ?? ''} data-category-beds={d.bedrooms ?? ''} data-category-project={d.project || ''} data-category-direction={d.direction || ''} data-category-type={item.rentalType} data-category-term={d.transaction || 'ban'} data-category-floors={'floors' in d ? d.floors ?? '' : ''} data-listing-index={index} data-price={d.priceValue ?? ''} data-monthly-price={d.transaction === 'cho-thue' ? d.priceValue ?? '' : ''} data-district={normalizeArea(d.district)} data-link-address={d.address || ''} data-link-ward={d.ward || ''} data-link-old-ward={d.oldWard || ''} data-link-district={d.district || ''} data-link-transaction={d.transaction || ''} data-bedrooms={d.bedrooms ?? ''} data-rental-type={item.rentalType} data-area={d.areaValue ?? ''} data-date={d.date ? new Date(d.date).getTime() || 0 : 0} hidden={index >= pageSize}>
+                    <PropertyCard data={d} kind={item.rentalType} href={href} image={image} />
+                </article>
                 );
               })}
             </div>
@@ -100,6 +88,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
         </div><ListingFilterSidebar listings={apartments} kind="rental" areaLinks={areaLinks} /></div>
       </div>
     </section>
+    <section class="listing-container compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường cho thuê Đà Nẵng</h2><p class="category-intro">Tìm nhà nguyên căn, căn hộ và bất động sản cho thuê tại Đà Nẵng theo ngân sách, diện tích, nội thất, số phòng ngủ và kỳ hạn thuê. Xem <a href="/cho-thue/son-tra/">nhà thuê Sơn Trà</a> nếu ưu tiên gần biển, <a href="/cho-thue/hai-chau/">cho thuê Hải Châu</a> nếu cần di chuyển tới trung tâm, hoặc tham khảo <a href="/cho-thue/thanh-khe/">Thanh Khê</a> và <a href="/cho-thue/ngu-hanh-son/">Ngũ Hành Sơn</a>. Trước khi đặt cọc, xác nhận đơn vị giá thuê, tiền cọc, phí điện nước, mục đích sử dụng và điều khoản bàn giao.</p><p class="category-section-description">So sánh nhà nguyên căn và căn hộ theo cùng kỳ hạn thuê, số phòng ngủ và tình trạng nội thất trước khi liên hệ.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#thue" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh giá thuê theo ngân sách →</a></p></section>
     <section class="listing-contact"><div class="listing-container contact-inner"><div><h2>Cần thuê căn hộ hoặc nhà đất tại Đà Nẵng?</h2><p>Liên hệ để được tư vấn bất động sản cho thuê phù hợp nhu cầu và ngân sách.</p></div><a href="tel:0869437415">Gọi 0869 437 415</a></div></section>
   </main>
 </Base>
@@ -251,4 +240,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
   .category-intro{max-width:none!important;line-height:1.75;overflow-wrap:break-word}
   .category-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
   .category-section-description{font-size:14px;line-height:1.7;color:#63788a;margin:7px 0 0;max-width:none}
+
+.compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-hero{background:#f6f8fb;color:#173a58;padding:16px 0 0}.listing-hero .breadcrumb{color:#617789;margin:10px 0 9px;font-size:12px}.listing-hero h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 8px}.listing-section{padding:8px 0 26px}.section-heading,.section-heading>div:first-child{margin-bottom:8px}.section-heading h2{font-size:18px;font-weight:650}.section-heading{gap:10px}.listing-sort-row select{min-height:34px;font-size:13px}.listing-hero .listing-container :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-hero{padding:12px 0 0}.listing-hero h1{font-size:20px}.listing-section{padding:6px 0 20px}.section-heading h2{font-size:16px}}
 </style>

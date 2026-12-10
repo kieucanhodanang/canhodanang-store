@@ -29,5 +29,18 @@ jobs:
           assert.ok(html.indexOf('data-location-toggle')<html.indexOf('data-location-count'),'Filter should precede summary');
           assert.ok(html.indexOf('data-location-sort')<html.indexOf('data-location-item'),'Sort before listings');
           assert.ok(html.includes('https://canhodanang.store/nha-dat-tho-cu/duong/nguyen-phuoc-nguyen/'));
-          console.log('Location controls and listing dates present; URL retained.');
+          for (const path of ['dist/can-ho/index.html','dist/nha-dat-tho-cu/index.html','dist/cho-thue/index.html','dist/index.html','dist/nha-dat-tho-cu/duong/nguyen-phuoc-nguyen/index.html']) {
+            const content=await readFile(path,'utf8');
+            assert.ok(content.includes('cnd-property-card'),'Shared card missing: '+path);
+            const cards=[...content.matchAll(/<a\b[^>]*class="[^"]*\bcnd-property-card\b[^"]*"[^>]*>[\s\S]*?<\/a>/g)];
+            assert.ok(cards.length>0,'No card links: '+path);
+            for(const [card] of cards){assert.ok(card.includes('cnd-card-title')&&card.includes('cnd-card-footer'),'Incomplete card: '+path);assert.ok(!card.includes('Xem chi tiết'),'Old CTA: '+path);assert.equal((card.match(/<a\b/g)||[]).length,1,'Nested links');}
+            assert.ok(/<a[^>]*href="\/can-ho\/"[^>]*>Căn Hộ<\/a>/.test(content),'Apartment menu missing: '+path);
+          }
+          for(const path of ['dist/can-ho/index.html','dist/nha-dat-tho-cu/index.html','dist/cho-thue/index.html']){
+            const content=await readFile(path,'utf8');
+            assert.ok(content.indexOf('data-category-filter')<content.indexOf('<h1'),'Search before title: '+path);
+            assert.ok(content.indexOf('cnd-property-card')<content.indexOf('compact-seo-copy'),'Listings before editorial: '+path);
+          }
+          console.log('Location controls, shared cards, menu and listing dates present; URL retained.');
           NODE

@@ -1,4 +1,5 @@
 ---
+import PropertyCard from '../../components/PropertyCard.astro';
 import ListingHighlightLabels from '../../components/ListingHighlightLabels.astro';
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
@@ -59,39 +60,25 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
 <Base {...categorySeoImage("land", properties.slice(0, 12), "Nhà đất Đà Nẵng đang bán")} schemaPage={collection.page} schemaNodes={collection.nodes} title="Mua Bán Nhà Đất Đà Nẵng – Nhà Phố, Nhà Kiệt, Đất Thổ Cư" description={description}>
   <main class="listing-page">
     <div class="container">
+      <CategorySearchFilter kind="house" isRegion={false} listings={properties} projects={[]} />
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Nhà đất thổ cư</span></nav>
       <header class="heading">
         <h1>Mua Bán Nhà Đất Đà Nẵng</h1>
-        <p class="category-intro">Danh mục mua bán nhà đất Đà Nẵng tập hợp nhà phố, nhà trong kiệt, nhà mặt tiền, biệt thự và đất thổ cư đang giới thiệu. Tìm theo mức giá, diện tích, số tầng, phòng ngủ và tên đường tại <a href="/nha-dat-tho-cu/son-tra/">Sơn Trà</a>, <a href="/nha-dat-tho-cu/hai-chau/">Hải Châu</a>, <a href="/nha-dat-tho-cu/thanh-khe/">Thanh Khê</a> hoặc <a href="/nha-dat-tho-cu/ngu-hanh-son/">Ngũ Hành Sơn</a>. Khi so sánh, hãy xem chiều ngang, độ rộng lối đi, hiện trạng công trình, giấy chứng nhận và quy hoạch. Giá trên tin là giá chào, không phải giá giao dịch đã xác nhận.</p>
-        <p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#mua" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh căn hộ và nhà đất cùng ngân sách →</a></p>
       </header>
-      <CategorySearchFilter kind="house" isRegion={false} listings={properties} projects={[]} />
         <div class="listing-layout"><div class="listing-primary">
-      <section class="land-section-intro" aria-labelledby="land-sale-heading"><h2 id="land-sale-heading">Nhà Đất Đà Nẵng Đang Bán</h2><p>Tham khảo các tin bán nhà phố, nhà kiệt, biệt thự và đất thổ cư theo giá chào, diện tích, số tầng, phòng ngủ và vị trí. Sử dụng bộ lọc để chọn những sản phẩm phù hợp với ngân sách trước khi đi xem thực tế.</p></section>
+      <section class="land-section-intro" aria-labelledby="land-sale-heading"><h2 id="land-sale-heading">Danh sách nhà đất</h2></section>
       {totalItems > 0 ? (
         <>
           <div class="result-toolbar">
             <p class="result-count" id="result-count" aria-live="polite">Có <strong>{totalItems}</strong> bất động sản đang bán</p>
-            <label for="sort-listings">Sắp xếp <select id="sort-listings"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label>
+            <label for="sort-listings"><span class="compact-sort-text">Sắp xếp</span> <select id="sort-listings"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label>
           </div>
           <div class="property-grid" id="property-grid">
             {properties.map((entry, index) => {
               const data = entry.data;
               return (
-                <article class="property-card" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-keywords={[data.title,data.description,data.address,data.district,data.ward,data.oldWard].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-old-ward={data.oldWard || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
-                  <a href={`/nha-dat-tho-cu/${entry.id}/`} class="image-link" aria-label={`Xem ${data.title}`}>
-                    <img src={data.image} alt={data.imageAlt || data.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
-                    <ListingHighlightLabels featured={data.featured} tags={data.highlightTags} hasVideo={data.hasVideo} />
-                  </a>
-                  <div class="card-content">
-                    <h3 class="property-title"><a href={`/nha-dat-tho-cu/${entry.id}/`}>{data.title}</a></h3>
-                    {(data.ward || data.oldWard || data.district) && <p class="location">📍 <ListingLocation data={data} kind="nha-dat-tho-cu" /></p>}
-                    <ListingMeta {...data} kind={'nha-dat-tho-cu'} area={data.area || data.areaValue} />
-                    <div class="card-footer">
-                      <strong class="price">{formatListingPrice(data.price, 'ban', data.priceValue)}</strong>
-                      <div class="card-action-row"><a class="detail-link" href={`/nha-dat-tho-cu/${entry.id}/`}>Xem chi tiết</a>{formatPostedDate(data.date) && <time class="posted-date" datetime={data.date instanceof Date ? data.date.toISOString().slice(0,10) : String(data.date).slice(0,10)}>Ngày đăng: {formatPostedDate(data.date)}</time>}</div>
-                    </div>
-                  </div>
+                <article class="property-card property-card-shell" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-keywords={[data.title,data.description,data.address,data.district,data.ward,data.oldWard].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-old-ward={data.oldWard || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
+                    <PropertyCard data={data} kind="nha-dat-tho-cu" href={`/nha-dat-tho-cu/${entry.id}/`} loading={index < 3 ? 'eager' : 'lazy'} />
                 </article>
               );
             })}
@@ -107,6 +94,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
       ) : (
         <div class="empty-state"><h2>Đang cập nhật nhà đất</h2><p>Hiện chưa có bất động sản đang bán phù hợp. Anh/chị vui lòng quay lại sau hoặc liên hệ để được tư vấn.</p><a href="tel:0869437415">Gọi 0869 437 415</a></div>
       )}
+      <section class="compact-seo-copy" aria-label="Tổng quan thị trường"><p class="category-intro">Danh mục mua bán nhà đất Đà Nẵng tập hợp nhà phố, nhà trong kiệt, nhà mặt tiền, biệt thự và đất thổ cư đang giới thiệu. Tìm theo mức giá, diện tích, số tầng, phòng ngủ và tên đường tại <a href="/nha-dat-tho-cu/son-tra/">Sơn Trà</a>, <a href="/nha-dat-tho-cu/hai-chau/">Hải Châu</a>, <a href="/nha-dat-tho-cu/thanh-khe/">Thanh Khê</a> hoặc <a href="/nha-dat-tho-cu/ngu-hanh-son/">Ngũ Hành Sơn</a>. Khi so sánh, hãy xem chiều ngang, độ rộng lối đi, hiện trạng công trình, giấy chứng nhận và quy hoạch. Giá trên tin là giá chào, không phải giá giao dịch đã xác nhận.</p><p>Tham khảo các tin bán nhà phố, nhà kiệt, biệt thự và đất thổ cư theo giá chào, diện tích, số tầng, phòng ngủ và vị trí. Sử dụng bộ lọc để chọn những sản phẩm phù hợp với ngân sách trước khi đi xem thực tế.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#mua" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh căn hộ và nhà đất cùng ngân sách →</a></p></section>
       <section class="land-seo-guide" aria-label="Hướng dẫn mua bán nhà đất Đà Nẵng">
         <h2>Mua Bán Nhà Đất Đà Nẵng Theo Khu Vực</h2>
         <p>Chọn khu vực theo nhu cầu sinh hoạt, đi làm hoặc kinh doanh. Các trang dưới đây phân loại theo quận cũ, còn địa chỉ trên từng sản phẩm thể hiện phường hiện hành.</p>
@@ -294,5 +282,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
   .land-area-guide h3{font-size:16px;line-height:1.5;margin:0 0 4px}
   .land-area-guide li p{margin:0 0 10px}
   .land-seo-guide a{color:#1b5c8d;text-decoration:underline;text-underline-offset:3px}
+
+.compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-page,.region-page{padding-top:16px}.listing-page .breadcrumbs,.region-page .breadcrumbs{margin:10px 0 9px;font-size:12px}.listing-page .heading{margin-bottom:10px}.listing-page .heading h1,.region-page h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 10px}.land-section-intro,.region-list-heading{margin:0 0 8px}.land-section-intro h2,.region-list-heading{font-size:18px;font-weight:650;line-height:1.4;margin:0 0 8px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:20px;font-weight:650}.result-toolbar,.region-toolbar{margin-bottom:10px}.result-toolbar select,.region-sort-label select{min-height:34px;font-size:13px}.listing-page :global(.category-search-filter),.region-page :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-page,.region-page{padding-top:12px}.listing-page .heading h1,.region-page h1{font-size:20px}.land-section-intro h2,.region-list-heading{font-size:16px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:18px}}
 </style>
 </Base>
