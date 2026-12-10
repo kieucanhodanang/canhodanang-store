@@ -39,6 +39,7 @@ if(process.argv.includes('--dist')){
  let listings=0, streets=0;
  for(const file of await walk('dist')){
   const html=await readFile(file,'utf8');
+  if(!html.includes('RealEstateListing'))continue;
   const nodes=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>attrs(m[1]).type==='application/ld+json').flatMap(m=>{const doc=JSON.parse(m[2]);return doc['@graph']||[doc];});
   const listing=nodes.find(n=>[n['@type']].flat().includes('RealEstateListing'));
   if(!listing)continue;
