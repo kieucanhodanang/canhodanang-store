@@ -62,6 +62,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "le-huu-trac",
+    "name": "Lê Hữu Trác",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "luong-the-vinh",
     "name": "Lương Thế Vinh",
     "districts": [
