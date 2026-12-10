@@ -37,6 +37,12 @@ const wardCounts = [...wardMap.values()].sort((a,b)=>b.count-a.count || a.name.l
 const siteUrl = 'https://canhodanang.store';
 const pageUrl = canonicalPath(Astro.url.pathname);
 const absoluteImage = (path: string) => new URL(path, siteUrl).href;
+const images = [...new Set([
+  data.image,
+  ...(data.gallery ?? []),
+  ...(data.galleryItems ?? []).map(item => item?.image),
+].filter((value): value is string => typeof value === 'string' && value.trim().length > 0)
+  .map(value => absoluteImage(value.trim())))];
 const seoTitle = data.seoTitle || data.title;
 const seoDescription = data.seoDescription?.trim() || data.description || `Thông tin ${data.title}. Liên hệ 0869 437 415 để được tư vấn.`;
 const isRent = data.transaction === 'cho-thue' || data.transaction === 'cho-thue-ngay';
@@ -64,7 +70,7 @@ const propertySchema = {
   name: data.title,
   description: seoDescription,
   url: pageUrl,
-  ...(data.image ? { image: [data.image, ...(data.gallery ?? [])].filter(Boolean).map(absoluteImage) } : {}),
+  ...(images.length ? { image: images } : {}),
   ...(data.address || data.ward || data.district ? {
     address: {
       '@type': 'PostalAddress',
