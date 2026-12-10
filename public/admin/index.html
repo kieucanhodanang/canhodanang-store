@@ -62,6 +62,47 @@
         var oldMarkdown = CMS.getWidget('markdown');
         CMS.registerWidget('markdown-gfm', 'markdown', oldMarkdown && oldMarkdown.preview);
       }
+      // Numeric floor picker: preserve existing frontmatter and half-storey values.
+      if (window.h && window.createClass) {
+        var floorOptions = Array.from({length:20}, function (_, i) { return (i+1)/2; });
+        var floorLabel = function (n) {
+          if (n === 1.5) return 'Nhà mê lửng (1,5 tầng)';
+          if (n % 1 === 0.5 && n > 1) return Math.floor(n) + ' tầng + lửng';
+          return String(n).replace('.', ',') + ' tầng';
+        };
+        var FloorControl = window.createClass({
+          getInitialState: function () { return { custom: false, draft: '' }; },
+          render: function () {
+            var p = this.props, raw = p.value, has = raw !== undefined && raw !== null && raw !== '';
+            var value = has ? Number(raw) : null;
+            var opts = floorOptions.slice();
+            if (has && Number.isFinite(value) && opts.indexOf(value) === -1) opts.push(value);
+            opts.sort(function(a,b){return a-b;});
+            var h = window.h, self = this;
+            var options = [h('option',{key:'empty',value:''},'Chưa xác định')].concat(opts.map(function(n){
+              return h('option',{key:String(n),value:String(n)},floorLabel(n));
+            }), [h('option',{key:'other',value:'other'},'Số tầng khác…')]);
+            var selected = this.state.custom ? 'other' : (has && Number.isFinite(value) ? String(value) : '');
+            return h('div', null,
+              h('select',{id:p.forID,className:p.classNameWrapper,value:selected,onChange:function(e){
+                var v=e.target.value;
+                if(v==='other'){self.setState({custom:true,draft:has?String(raw):''});return;}
+                self.setState({custom:false,draft:''});
+                p.onChange(v===''?null:Number(v));
+              }},options),
+              this.state.custom ? h('div',{style:{marginTop:8}},
+                h('input',{type:'number',min:0.5,step:0.5,value:this.state.draft,placeholder:'Ví dụ: 12.5',onChange:function(e){self.setState({draft:e.target.value});}}),
+                h('button',{type:'button',style:{marginLeft:8},onClick:function(){
+                  var n=Number(self.state.draft);
+                  if(!Number.isFinite(n)||n<0.5||!Number.isInteger(n*2))return;
+                  p.onChange(n);self.setState({custom:false,draft:''});
+                }},'Áp dụng')
+              ) : null
+            );
+          }
+        });
+        CMS.registerWidget('cnd-floors', FloorControl);
+      }
       // Editorial drafts are intentionally allowed to omit content fields.
       // Decap awaits prePublish before merging the draft branch into main.
       CMS.registerEventListener({
