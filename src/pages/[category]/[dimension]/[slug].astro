@@ -11,7 +11,6 @@ import { formatListingPrice } from '../../../utils/formatListingPrice';
 import { publishedNews, articleUrl, dateLabel } from '../../../utils/newsHub';
 import { locationNewsScore } from '../../../utils/locationNews';
 import locationSeo from '../../../data/location-seo.json';
-type Profile = {path:string;seoTitle?:string;heading?:string;seoDescription?:string;intro?:string;sections?:{heading:string;text:string}[];image?:string;imageAlt?:string;faq?:{question:string;answer:string}[]};
 export async function getStaticPaths(){
  const groups=await locationGroups();
  return groups.map(group=>({params:{category:group.category,dimension:group.dimension,slug:group.slug},props:{group,groups}}));
@@ -21,7 +20,7 @@ const projectNames = new Map((await getCollection('du-an')).filter(item => item.
 const apartmentName = (data: {project?:string|null; manualProjectName?:string|null}) => projectNames.get(data.project || '') || data.manualProjectName?.trim() || '';
 const categoryLabel=group.category==='cho-thue'?'Bất động sản cho thuê':group.category==='can-ho'?'Căn hộ đang bán':'Nhà đất đang bán';
 const place=(group.dimension==='duong'?'đường ':'phường ')+group.name;
-const profile=(locationSeo.profiles as Profile[]).find(p=>p.path===groupUrl(group));
+const profile=(locationSeo.profiles || []).find(p => p.path === groupUrl(group));
 const title=profile?.heading?.trim() || (group.category==='nha-dat-tho-cu'?'Mua bán nhà đất':categoryLabel)+' '+place+', Đà Nẵng';
 const seoTitle=profile?.seoTitle?.trim() || title;
 const relatedNews=(await publishedNews()).map(a=>({a,score:locationNewsScore(group,a.data)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.a.data.date.getTime()-a.a.data.date.getTime()).slice(0,4);
@@ -40,13 +39,13 @@ const areaValues=group.items.map(x=>x.data.areaValue).filter(positive);
 const displayPrice=(values:number[],term:string)=>term==='ban'?ranges(values.map(v=>v/1000))+' tỷ':ranges(values)+' triệu'+(term==='cho-thue'?'/tháng':'/ngày');
 const typeName=(kind:string,type:string)=>kind==='can-ho'?'Căn hộ':type==='dat-tho-cu'?'Đất thổ cư':'Nhà riêng';
 const saleRows=group.items.filter(x=>x.data.transaction==='ban'&&positive(x.data.priceValue)&&positive(x.data.areaValue));
-const statsGroups=[...new Set<string>(saleRows.map(x=>typeName(x.kind,x.data.propertyType)))].map(label=>{
+const statsGroups=[...new Set(saleRows.map(x=>typeName(x.kind,x.data.propertyType)))].map(label=>{
  const rows=saleRows.filter(x=>typeName(x.kind,x.data.propertyType)===label);
  const values=rows.map(x=>x.data.priceValue/x.data.areaValue).sort((a,b)=>a-b);
  const middle=Math.floor(values.length/2);
  return {label,count:values.length,values,median:values.length%2?values[middle]:(values[middle-1]+values[middle])/2};
 }).filter(x=>x.count>=2);
-const types=[...new Set<string>(group.items.map(x=>typeName(x.kind,x.data.propertyType)))];
+const types=[...new Set(group.items.map(x=>typeName(x.kind,x.data.propertyType)))];
 const ranges=(v:number[])=>v.length?format.format(Math.min(...v))+(Math.min(...v)===Math.max(...v)?'':' – '+format.format(Math.max(...v))):'';
 const priceGroups=(group.category==='cho-thue'?['cho-thue','cho-thue-ngay']:['ban']).map(term=>{
  const items=group.items.filter(x=>x.data.transaction===term);
@@ -64,7 +63,7 @@ const nearby=groups.filter(g=>g.category===group.category&&groupUrl(g)!==groupUr
   <div class="location-toolbar"><div class="location-summary"><strong>{group.items.length} tin</strong>{priceGroups.map(p=><span> · {displayPrice(p.values,p.term)}</span>)}{areaValues.length>=2&&<span> · {ranges(areaValues)} m²</span>}</div>
   {group.items.length>0&&<details class="location-filter"><summary>Lọc sản phẩm</summary><div class="location-filter-fields">
     <label>Loại hình<select data-location-field="type"><option value="">Tất cả</option>{types.map(t=><option value={t}>{t}</option>)}</select></label>
-    {group.category==='cho-thue'?<label>Kỳ hạn<select data-location-field="term"><option value="">Tất cả</option><option value="cho-thue">Theo tháng</option><option value="cho-thue-ngay">Theo ngày</option></select></label>:<label>Giá bán<select data-location-field="price"><option value="">Tất cả</option><option value="0:2">Dưới 2 tỷ</option><option value="2:5">2–5 tỷ</option><option value="5:10">5–10 tỷ</option><option value="10:">Từ 10 tỷ</option></select></label>}
+    {group.category === 'cho-thue' ? <label>Kỳ hạn<select data-location-field="term"><option value="">Tất cả</option><option value="cho-thue">Theo tháng</option><option value="cho-thue-ngay">Theo ngày</option></select></label> : <label>Giá bán<select data-location-field="price"><option value="">Tất cả</option><option value="0:2">Dưới 2 tỷ</option><option value="2:5">2–5 tỷ</option><option value="5:10">5–10 tỷ</option><option value="10:">Từ 10 tỷ</option></select></label>}
     <label>Diện tích<select data-location-field="area"><option value="">Tất cả</option><option value="0:50">Dưới 50 m²</option><option value="50:80">50–80 m²</option><option value="80:100">80–100 m²</option><option value="100:">Từ 100 m²</option></select></label>
     {group.category!=='can-ho'&&<label>Số tầng<select data-location-field="floors"><option value="">Tất cả</option>{[1,1.5,2,2.5,3,3.5,4].map(n=><option value={n}>{n===1.5?'Nhà mê lửng':n===4?'4+ tầng':String(n).replace('.',',')+' tầng'}</option>)}</select></label>}
     <button type="button" data-location-reset>Xóa lọc</button>
@@ -72,7 +71,7 @@ const nearby=groups.filter(g=>g.category===group.category&&groupUrl(g)!==groupUr
   <h2 class="location-list-title">Danh sách {categoryLabel.toLowerCase()} tại {place}</h2>
   <p data-location-empty hidden>Không có sản phẩm phù hợp bộ lọc.</p>
   {group.items.length===0&&<div class="location-empty"><p>Hiện chưa có sản phẩm đang giao dịch tại {place}. Anh/chị có thể xem danh mục liên quan hoặc liên hệ để nhận thông tin khi có sản phẩm phù hợp.</p><a href="https://zalo.me/0869437415" rel="noopener noreferrer">Liên hệ Zalo →</a></div>}
-  <div class="location-grid">{group.items.map(({kind,id,data})=><article data-location-item data-type={typeName(kind,data.propertyType)} data-price={data.priceValue??''} data-area={data.areaValue??''} data-term={data.transaction} data-floors={data.propertyType==='dat-tho-cu'?'':data.floors??''}><a class="location-photo" href={listingUrl(kind,id,data.transaction)} aria-label={`Xem ${data.title}`}>{data.image&&<img src={data.image} alt={data.imageAlt||data.title} loading="lazy" decoding="async"/>}<ListingHighlightLabels featured={data.featured} tags={data.highlightTags} hasVideo={data.hasVideo} /></a><div class="copy"><h3><a href={listingUrl(kind,id,data.transaction)}>{data.title}</a></h3><p>{kind === 'can-ho' && apartmentName(data) && <b>{apartmentName(data)}</b>}{kind === 'can-ho' && apartmentName(data) && (data.address || data.ward) ? ', ' : ''}{data.address}{data.ward&&!String(data.address||'').includes(data.ward)?(data.address?', ':'')+data.ward:''}</p><strong>{formatListingPrice(data.price,data.transaction,data.priceValue)}</strong><ListingMeta {...data} kind={kind} area={data.area||data.areaValue}/><a href={listingUrl(kind,id,data.transaction)}>Xem chi tiết →</a></div></article>)}</div>
+  <div class="location-grid">{group.items.map(({kind,id,data})=><article data-location-item data-type={typeName(kind,data.propertyType)} data-price={data.priceValue??''} data-area={data.areaValue??''} data-term={data.transaction} data-floors={data.propertyType === 'dat-tho-cu' ? '' : (data.floors ?? '')}><a class="location-photo" href={listingUrl(kind,id,data.transaction)} aria-label={`Xem ${data.title}`}>{data.image&&<img src={data.image} alt={data.imageAlt||data.title} loading="lazy" decoding="async"/>}<ListingHighlightLabels featured={data.featured} tags={data.highlightTags} hasVideo={data.hasVideo} /></a><div class="copy"><h3><a href={listingUrl(kind,id,data.transaction)}>{data.title}</a></h3><p>{kind === 'can-ho' && apartmentName(data) && <b>{apartmentName(data)}</b>}{kind === 'can-ho' && apartmentName(data) && (data.address || data.ward) ? ', ' : ''}{data.address}{data.ward&&!String(data.address||'').includes(data.ward)?(data.address?', ':'')+data.ward:''}</p><strong>{formatListingPrice(data.price,data.transaction,data.priceValue)}</strong><ListingMeta {...data} kind={kind} area={data.area||data.areaValue}/><a href={listingUrl(kind,id,data.transaction)}>Xem chi tiết →</a></div></article>)}</div>
   {(profile?.sections||[]).filter(s=>s.heading?.trim()&&s.text?.trim()).map(s=><section class="location-editorial"><h2>{s.heading}</h2><p>{s.text}</p></section>)}
   {profile?.image&&profile.imageAlt&&<img class="location-editorial-image" src={profile.image} alt={profile.imageAlt} loading="lazy" decoding="async"/>}
   {priceGroups.length>0&&<section class="location-market"><h2>Giá chào bất động sản tại {place}</h2>
@@ -80,20 +79,20 @@ const nearby=groups.filter(g=>g.category===group.category&&groupUrl(g)!==groupUr
     {statsGroups.length>0&&<div class="location-table"><table><thead><tr><th>Loại hình</th><th>Số tin</th><th>Giá chào/m²</th><th>Trung vị</th></tr></thead><tbody>{statsGroups.map(s=><tr><td>{s.label}</td><td>{s.count}</td><td>{ranges(s.values)} tr/m²</td><td>{s.count>=3?format.format(s.median)+' tr/m²':'Chưa đủ mẫu'}</td></tr>)}</tbody></table></div>}
     <p class="method">Tổng hợp từ tin đang giao dịch có số liệu trên website, không phải giá giao dịch hay giá thị trường chung. Đơn giá nhà tính theo diện tích đất và bao gồm công trình hiện hữu; không so sánh trực tiếp với đất trống.</p>
   </section>}
-  {relatedNews.length>0&&<section class="location-news"><h2>Tin tức bất động sản liên quan</h2><div class="location-news-grid">{relatedNews.map(({a,score})=><article><a href={articleUrl(a.id)}><img src={a.data.image} alt={a.data.imageAlt||a.data.title} loading="lazy" decoding="async"/><div><h3>{a.data.title}</h3><small>{dateLabel(a.data.date)}{score<40?' · Tin khu vực':''}</small></div></a></article>)}</div></section>}
+  {relatedNews.length>0&&<section class="location-news"><h2>Tin tức bất động sản liên quan</h2><div class="location-news-grid">{relatedNews.map(({a,score})=><article><a href={articleUrl(a.id)}><img src={a.data.image} alt={a.data.imageAlt||a.data.title} loading="lazy" decoding="async"/><div><h3>{a.data.title}</h3><small>{dateLabel(a.data.date)}{score >= 40 ? '' : ' · Tin khu vực'}</small></div></a></article>)}</div></section>}
   {faq.length>0&&<section class="location-faq"><h2>Câu hỏi thường gặp</h2>{faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
   {nearby.length>0&&<section><h2>Khu vực và tuyến đường liên quan</h2><div class="location-links">{nearby.map(g=><a href={groupUrl(g)}>{g.dimension==='duong'?'Đường ':'Phường '}{g.name} ({g.items.length})</a>)}</div></section>}
   {sonTraParent && <p><a href="/nha-dat-tho-cu/son-tra/">Xem toàn bộ nhà đất đang bán tại Sơn Trà →</a></p>}
   <p><a href={categoryUrl}>Xem toàn bộ {categoryLabel.toLowerCase()} tại Đà Nẵng →</a></p>
  </main>
 </Base>
-<script>
-  document.querySelectorAll<HTMLElement>('.location-page').forEach(root=>{
-    const fields=Array.from(root.querySelectorAll<HTMLSelectElement>('[data-location-field]'));
-    const cards=Array.from(root.querySelectorAll<HTMLElement>('[data-location-item]'));
-    const empty=root.querySelector<HTMLElement>('[data-location-empty]');
-    const get=(name:string)=>fields.find(f=>f.dataset.locationField===name)?.value||'';
-    const range=(raw:string|undefined,filter:string,scale=1)=>{
+<script is:inline>
+  document.querySelectorAll('.location-page').forEach(root=>{
+    const fields=Array.from(root.querySelectorAll('[data-location-field]'));
+    const cards=Array.from(root.querySelectorAll('[data-location-item]'));
+    const empty=root.querySelector('[data-location-empty]');
+    const get=(name)=>fields.find(f=>f.dataset.locationField===name)?.value||'';
+    const range=(raw,filter,scale=1)=>{
       if(!filter)return true;
       if(!raw||!Number.isFinite(Number(raw)))return false;
       const [lo,hi]=filter.split(':');const value=Number(raw)/scale;
