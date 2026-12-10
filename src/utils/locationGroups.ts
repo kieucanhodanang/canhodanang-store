@@ -1,15 +1,8 @@
 import { getCollection } from 'astro:content';
 import { sortFeaturedFirst } from './listingSort';
 import registry from '../data/location-registry.json';
-export const placeKey=(v:unknown)=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-export function streetName(d:{address?:string|null;ward?:string|null;district?:string|null;project?:string|null}) {
- if(d.project)return '';
- const name=String(d.address||'').split(',')[0].trim().replace(/^đường\s+/i,'');
- const key=placeKey(name);
- if(!key||key.length<4||/^(kiet|hem|ngo|khu|lo|can|toa|phuong|xa|quan|huyen|du an|gan|mat tien|\d+)\b/.test(key)||[d.ward,d.district,'Đà Nẵng'].some(v=>placeKey(v)===key))return '';
- if(!/\p{L}/u.test(name)||/[;/]/.test(name))return '';
- return name;
-}
+import { placeKey, streetName } from './streetName.mjs';
+export { placeKey, streetName };
 type Kind='can-ho'|'nha-dat-tho-cu';
 type Dimension='duong'|'phuong';
 type Category=Kind|'cho-thue';
@@ -48,4 +41,22 @@ export function matchingGroup(groups:LocationGroup[],kind:Kind,data:any,dimensio
  const name=dimension==='duong'?streetName(data):wardName(data);
  const slug=placeKey(name).replace(/ /g,'-');
  return groups.find(g=>g.category===categoryOf(kind,data.transaction)&&g.dimension===dimension&&g.slug===slug&&(dimension!=='duong'||!data.district||!g.districts.length||g.districts.some(x=>placeKey(x)===placeKey(data.district))));
+}
+
+// Breadcrumb destinations are existing static region pages or generated location groups.
+// Project listings keep their existing category/project navigation.
+export function listingLocationBreadcrumbs(groups:LocationGroup[],kind:Kind,data:any):{name:string;href:string}[]{
+ if(data.project)return [];
+ const category=categoryOf(kind,data.transaction);
+ const districtKey=placeKey(data.district).replace(/^quan /,'');
+ const regions:Record<string,string>={'son tra':'Sơn Trà','hai chau':'Hải Châu','thanh khe':'Thanh Khê','ngu hanh son':'Ngũ Hành Sơn'};
+ const crumbs:{name:string;href:string}[]=[];
+ if(regions[districtKey])crumbs.push({name:regions[districtKey],href:'/'+category+'/'+districtKey.replace(/ /g,'-')+'/'});
+ else {
+  const ward=matchingGroup(groups,kind,data,'phuong');
+  if(ward)crumbs.push({name:ward.name,href:groupUrl(ward)});
+ }
+ const street=matchingGroup(groups,kind,data,'duong');
+ if(street)crumbs.push({name:street.name,href:groupUrl(street)});
+ return crumbs;
 }
