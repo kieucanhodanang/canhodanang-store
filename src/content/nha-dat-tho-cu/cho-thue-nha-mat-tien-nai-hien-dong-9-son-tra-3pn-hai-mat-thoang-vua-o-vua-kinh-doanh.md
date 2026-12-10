@@ -57,7 +57,7 @@ seoDescription: Cho thuê nhà mặt tiền Nại Hiên Đông 9, Sơn Trà, gi�
   Hàn, tiện kinh doanh.
 pinOnProject: false
 propertyType: nha-rieng
-transaction: ban
+transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: ""
 listingConfirmedAt: ""
