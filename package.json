@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/test-article-media.mjs && npm run validate:cms && node scripts/prepare-optimized-assets.mjs && astro build && node scripts/image-seo.mjs && npm run audit:seo",
+    "build": "node scripts/test-location-breadcrumbs.mjs && node scripts/test-article-media.mjs && npm run validate:cms && node scripts/prepare-optimized-assets.mjs && astro build && node scripts/test-location-breadcrumbs.mjs --dist && node scripts/image-seo.mjs && npm run audit:seo",
     "preview": "astro preview",
     "audit:seo": "node scripts/audit-seo.mjs",
     "validate:cms": "node scripts/validate-cms-config.mjs"
