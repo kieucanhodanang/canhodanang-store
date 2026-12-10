@@ -67,7 +67,7 @@ seoDescription: Cho thuê căn hộ Hoàng Anh Gia Lai 72 Hàm Nghi, Thanh Khê,
   triệu/tháng.
 manualProjectName: Hoàng Anh Gia Lai
 pinOnProject: false
-transaction: ban
+transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: ""
 listingConfirmedAt: ""
@@ -113,7 +113,7 @@ imageAlt: Căn hộ cho thuê Hoàng Anh Gia Lai 72 Hàm Nghi 110m2 nội thất
 date: 2026-12-09T17:52:00
 status: published
 showOnHome: true
-featured: false
+featured: true
 highlightTags:
   - 3 Phòng Ngủ
   - Nội Thất Cao Cấp
