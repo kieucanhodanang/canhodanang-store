@@ -7,7 +7,7 @@ const land=kind!=='can-ho'&&propertyType==='dat-tho-cu';
 const fields=[
   {icon:'area',label:a?a.replace('.',',')+' m²':'',title:'Diện tích'},
   {icon:'bed',label:!land&&bedrooms!=null?(bedrooms===0?'Studio':bedrooms+' PN'):'',title:'Phòng ngủ'},
-  {icon:'floor',label:!land?(kind==='can-ho'?(fmt(apartmentFloor)?'Tầng '+fmt(apartmentFloor):''):(floors!=null?String(floors).replace('.',',')+' tầng':'')):'',title:kind==='can-ho'?'Tầng căn hộ':'Số tầng'},
+  {icon:'floor',label:!land?(kind==='can-ho'?(fmt(apartmentFloor)?'Tầng '+fmt(apartmentFloor):''):(floors!=null?(floors===1.5?'Nhà mê lửng':floors>1&&floors%1===0.5?Math.floor(floors)+' tầng + lửng':String(floors).replace('.',',')+' tầng'):'')):'',title:kind==='can-ho'?'Tầng căn hộ':'Số tầng'},
   {icon:'width',label:land&&fmt(frontage)?'Ngang '+fmt(frontage).replace(/\s*m$/i,'').replace('.',',')+' m':'',title:'Mặt tiền'},
 ].filter(f=>f.label);
 ---
