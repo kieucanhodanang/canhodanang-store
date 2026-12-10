@@ -1,4 +1,7 @@
 ---
+import '../styles/property-card.css';
+import { formatCardAddress } from '../utils/cardAddress.mjs';
+import PropertyCard from '../components/PropertyCard.astro';
 import ListingHighlightLabels from '../components/ListingHighlightLabels.astro';
 import { getNewsCollection } from '../utils/newsCollection';
 import Base from '../layouts/Base.astro';
@@ -263,6 +266,9 @@ const homeCards = (items, type) => items.map(item => ({
   pinned: Boolean(item.data.featured),
   highlightTags: listingHighlightTags(item.data.highlightTags),
   postedDate: formatHomePostedDate(item.data.date),
+  date:item.data.date,
+  address:item.data.address,
+  project:item.data.project,
 }));
 const saleCards = homeCards(homeSaleApartments, 'can-ho');
 const rentCards = homeRentListings.flatMap(item => homeCards([item], item.rentalType));
@@ -546,7 +552,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         const a=item.area!=null?format(item.area)+' m²':String(item.areaText||'').trim();
         return metaItem('area',a&&!/m²|m2|㎡/i.test(a)?a+' m²':a,'Diện tích')+
           (!land&&item.bedrooms!=null?metaItem('bed',item.bedrooms===0?'Studio':item.bedrooms+' PN','Phòng ngủ'):'')+
-          (!land?(item.type==='can-ho'?(item.apartmentFloor?metaItem('floor','Tầng '+item.apartmentFloor,'Tầng căn hộ'):''):(item.floors!=null?metaItem('floor',format(item.floors)+' tầng','Số tầng'):'')):(item.frontage?metaItem('width','Ngang '+String(item.frontage).replace(/\s*m$/i,'')+' m','Mặt tiền'):''));
+          (!land?(item.type==='can-ho'?(item.apartmentFloor?metaItem('floor','Tầng '+item.apartmentFloor,'Tầng căn hộ'):''):(item.floors!=null?metaItem('floor',(item.floors===1.5?'Nhà mê lửng':item.floors>1&&item.floors%1===0.5?Math.floor(item.floors)+' tầng + lửng':format(item.floors)+' tầng'),'Số tầng'):'')):(item.frontage?metaItem('width','Ngang '+String(item.frontage).replace(/\s*m$/i,'')+' m','Mặt tiền'):''));
       };
       const renderSidebar=(relevant,matched)=>{
         const rank=(a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(a.featuredOrder??999999)-(b.featuredOrder??999999)||(b.publishedAt||0)-(a.publishedAt||0);
@@ -682,7 +688,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
          currentPage = Math.min(Math.max(1, currentPage), totalPages);
          const pageItems = matched.slice((currentPage - 1) * pageSize, currentPage * pageSize);
          pageItems.forEach(item => {
-           const card = document.createElement('article'); card.className = 'result-card';
+           const card = document.createElement('article'); card.className = 'result-card property-card-shell';
            const details = resultMeta(item);
            // Giá nhập dạng văn bản trong CMS được ưu tiên để không ghi nhầm đơn vị thuê ngày/tháng.
            const priceValue = mode === 'cho-thue' ? item.rent : item.price;
@@ -694,15 +700,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
             const badgeHTML = badgeLabels.length
               ? `<span class="listing-highlight-labels">${badgeLabels.map(tag => `<span >${escapeHTML(tag)}</span>`).join('')}</span>`
               : '';
-            const image = item.image ? `<img class="result-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy" />` : `<span class="result-image result-image-empty" aria-hidden="true">⌂</span>`;
-            const cleanPlace = value => String(value || '').trim().replace(/^(?:phường|xã|quận|huyện)\s+/i,'');
-            const wardName = cleanPlace(item.ward), oldWardName = cleanPlace(item.oldWard), districtName = cleanPlace(item.district);
-            const wardPrefix = /^xã\s/i.test(String(item.ward || '')) ? 'Xã' : 'Phường';
-            const locationLink = (field,value,label,tooltip) => { const params=new URLSearchParams({[field]:value}); const rent=item.transaction==='cho-thue'||item.transaction==='cho-thue-ngay'; if(rent){params.set('loai',item.type);params.set('ky-han',item.transaction);} const base=rent?'/cho-thue/':item.type==='can-ho'?'/can-ho/':'/nha-dat-tho-cu/'; const slug=({'son tra':'son-tra','hai chau':'hai-chau','thanh khe':'thanh-khe','ngu hanh son':'ngu-hanh-son'})[normalize(value)]; if(field==='khu-vuc'&&slug)params.delete(field); const href=base+(field==='khu-vuc'&&slug?slug+'/':'')+(params.toString()?'?'+params.toString():''); return `<a style="color:inherit;font:inherit;text-decoration:none" href="${escapeHTML(href)}" title="${escapeHTML(tooltip)}">${escapeHTML(label)}</a>`; };
-            const legacy = [oldWardName && locationLink('phuong-cu',oldWardName,oldWardName,'Phường / xã cũ: '+oldWardName),districtName && locationLink('khu-vuc',districtName,districtName,'Quận / khu vực cũ: '+districtName)].filter(Boolean).join(', ');
-            const place = wardName ? locationLink('phuong-hien-tai',wardName,wardPrefix+' '+wardName,wardPrefix+' hiện hành: '+wardName)+(legacy?' ('+legacy+')':'') : legacy;
-           const projectLine = item.type === 'can-ho' && item.projectName ? `<strong class="result-project">${escapeHTML(String(item.projectName).replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim())}</strong>` : '';
-            const locationLine = place ? `<span class="result-place">${projectLine ? ', ' : ''}${place}</span>` : '';
+            const image = item.image ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.imageAlt||item.title)}" loading="lazy" decoding="async"/>` : '<div class="cnd-card-placeholder" aria-hidden="true">BẤT ĐỘNG SẢN ĐÀ NẴNG</div>';
+            const address = item.cardAddress || [item.address,item.ward,item.district].filter(Boolean).join(', ');
            // Ngày đăng thực tế từ CMS, không dùng ngày hiện tại khi thiếu dữ liệu.
            const publishedDate = Number(item.publishedAt) > 0 && Number.isFinite(Number(item.publishedAt))
              ? new Date(Number(item.publishedAt)) : null;
@@ -710,9 +709,9 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
              ? new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(publishedDate)
              : '';
            const dateBadge = publishedLabel
-             ? `<time class="result-posted-date" datetime="${publishedDate.toISOString().slice(0, 10)}">Đăng: ${escapeHTML(publishedLabel)}</time>`
+             ? `<time class="listing-posted-date" datetime="${publishedDate.toISOString().slice(0, 10)}">Ngày đăng: ${escapeHTML(publishedLabel)}</time>`
              : '';
-           card.innerHTML = `<a class="result-photo" href="${escapeHTML(item.url)}" aria-label="Xem ${escapeHTML(item.title)}">${image}${badgeHTML}${item.hasVideo ? '<span class="listing-video-ribbon">CÓ VIDEO</span>' : ''}</a><div class="result-card-main"><div class="result-card-top"><span class="result-tag">${typeLabel} · ${item.transaction === 'ban' ? 'Đang bán' : 'Cho thuê'}</span></div><h3><a href="${escapeHTML(item.url)}">${escapeHTML(item.title)}</a></h3><div class="result-project-location">${projectLine}${locationLine}</div><div class="result-meta listing-meta-icons">${details}</div><div class="result-card-bottom"><strong class="result-price">${escapeHTML(shownPrice)}</strong><div class="result-actions"><a class="result-detail-link" href="${escapeHTML(item.url)}">Xem chi tiết →</a>${dateBadge}</div></div></div>`;
+           card.innerHTML = `<a class="cnd-property-card cnd-property-card--default" href="${escapeHTML(item.url)}"><div class="cnd-card-photo">${image}${badgeHTML}${item.hasVideo?'<span class="listing-video-ribbon">CÓ VIDEO</span>':''}</div><div class="cnd-card-body"><h3 class="cnd-card-title">${escapeHTML(item.title)}</h3>${address?`<p class="cnd-card-address" title="${escapeHTML(address)}"><span>${escapeHTML(address)}</span></p>`:''}<div class="listing-meta-icons">${details}</div><div class="cnd-card-footer"><strong class="cnd-card-price">${escapeHTML(shownPrice)}</strong>${dateBadge}</div></div></a>`;
            list.append(card);
          });
          if (totalPages > 1) {
@@ -857,29 +856,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       </div>
       <div class="cards home-listing-grid">
         {saleCards.map(item => (
-          <article class="card home-listing-card">
-            <a class="home-listing-photo" href={item.href} aria-label={`Xem ${item.title}`}>
-              {item.image && <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 38vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" />}
-              <ListingHighlightLabels featured={item.pinned} tags={item.highlightTags} hasVideo={item.hasVideo} />
-            </a>
-            <div class="cardbody home-listing-body">
-              <div class="home-listing-address">
-                {item.projectName && <strong class="home-listing-project">{item.projectName}</strong>}
-                {item.projectName && (item.ward || item.oldWard || item.district) && <span class="address-comma">, </span>}
-                {(item.ward || item.oldWard || item.district) && <span class="location"><ListingLocation data={item} kind={item.kind} /></span>}
-              </div>
-              <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
-
-              <div class="home-listing-facts">
-                <strong class="home-listing-price">{item.price}</strong>
-                <ListingMeta {...item} />
-              </div>
-              <div class="home-listing-actions">
-                <a class="textlink" href={item.href}>Xem chi tiết →</a>
-                {item.postedDate && <time class="home-listing-posted-date" datetime={item.postedDate.iso}>Ngày đăng: {item.postedDate.text}</time>}
-              </div>
-            </div>
-          </article>
+          <article class="card home-listing-card property-card-shell"><PropertyCard data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
         ))}
       </div>
       <a class="mobile-section-more" href="/can-ho/">Xem tất cả căn hộ đang bán →</a>
@@ -944,22 +921,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       </div>
       <div class="cards home-listing-grid">
         {landCards.map(item => (
-          <article class="card home-listing-card">
-            <a class="home-listing-photo" href={item.href} aria-label={`Xem ${item.title}`}>
-              {item.image && <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 38vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" />}
-              <ListingHighlightLabels featured={item.pinned} tags={item.highlightTags} hasVideo={item.hasVideo} />
-            </a>
-            <div class="cardbody home-listing-body">
-              <span class="location">⌖ <ListingLocation data={item} kind={item.kind} /></span>
-              <h3><a href={item.href}>{item.title}</a></h3>
-              <strong class="home-listing-price">{item.price}</strong>
-              <ListingMeta {...item} />
-              <div class="home-listing-actions">
-                <a class="textlink" href={item.href}>Xem chi tiết →</a>
-                {item.postedDate && <time class="home-listing-posted-date" datetime={item.postedDate.iso}>Ngày đăng: {item.postedDate.text}</time>}
-              </div>
-            </div>
-          </article>
+          <article class="card home-listing-card property-card-shell"><PropertyCard data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
         ))}
       </div>
       <a class="mobile-section-more" href="/nha-dat-tho-cu/">Xem tất cả nhà đất →</a>
@@ -1010,29 +972,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       </div>
       <div class="cards home-listing-grid">
         {rentCards.map(item => (
-          <article class="card home-listing-card">
-            <a class="home-listing-photo" href={item.href} aria-label={`Xem ${item.title}`}>
-              {item.image && <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 38vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" />}
-              <ListingHighlightLabels featured={item.pinned} tags={item.highlightTags} hasVideo={item.hasVideo} />
-            </a>
-            <div class="cardbody home-listing-body">
-              <div class="home-listing-address">
-                {item.projectName && <strong class="home-listing-project">{item.projectName}</strong>}
-                {item.projectName && (item.ward || item.oldWard || item.district) && <span class="address-comma">, </span>}
-                {(item.ward || item.oldWard || item.district) && <span class="location"><ListingLocation data={item} kind={item.kind} /></span>}
-              </div>
-              <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
-
-              <div class="home-listing-facts">
-                <strong class="home-listing-price">{item.price}</strong>
-                <ListingMeta {...item} />
-              </div>
-              <div class="home-listing-actions">
-                <a class="textlink" href={item.href}>Xem chi tiết →</a>
-                {item.postedDate && <time class="home-listing-posted-date" datetime={item.postedDate.iso}>Ngày đăng: {item.postedDate.text}</time>}
-              </div>
-            </div>
-          </article>
+          <article class="card home-listing-card property-card-shell"><PropertyCard data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
         ))}
       </div>
       <a class="mobile-section-more" href="/cho-thue/">Xem tất cả bất động sản cho thuê →</a>
@@ -1096,28 +1036,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       {haiVanCards.length > 0 && (
         <div class="cards home-listing-grid">
           {haiVanCards.map(item => (
-            <article class="card home-listing-card">
-              <a class="home-listing-photo" href={item.href} aria-label={`Xem ${item.title}`}>
-                {item.image && <img src={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 38vw, (max-width:1000px) 45vw, (max-width:1300px) 33vw, 400px" alt={item.imageAlt} loading="lazy" decoding="async" />}
-                <ListingHighlightLabels featured={item.pinned} tags={item.highlightTags} hasVideo={item.hasVideo} />
-              </a>
-              <div class="cardbody home-listing-body">
-                <div class="home-listing-address">
-                  <strong class="home-listing-project">{item.typeLabel}</strong>
-                  {item.zoneLabel && <span class="location">{`, phân khu ${item.zoneLabel}`}</span>}
-                </div>
-                <h3 class="home-listing-title"><a href={item.href}>{item.title}</a></h3>
-
-                <div class="home-listing-facts">
-                  <strong class="home-listing-price">{item.price}</strong>
-                  <ListingMeta {...item} />
-                </div>
-                <div class="home-listing-actions">
-                  <a class="textlink" href={item.href}>Xem chi tiết →</a>
-                  {item.postedDate && <time class="home-listing-posted-date" datetime={item.postedDate.iso}>Ngày đăng: {item.postedDate.text}</time>}
-                </div>
-              </div>
-            </article>
+            <article class="card home-listing-card property-card-shell"><PropertyCard data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} extraAddress={[item.typeLabel,item.zoneLabel ? 'Phân khu '+item.zoneLabel : '',formatCardAddress(item,item.kind,item.projectName)].filter(Boolean).join(', ')}/></article>
           ))}
         </div>
       )}

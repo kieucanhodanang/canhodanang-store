@@ -1,4 +1,5 @@
 ---
+import '../styles/property-card.css';
 import '../styles/global.css';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -199,6 +200,7 @@ const structuredData = {
               <a class="all-projects" href="/du-an/" aria-current={menuPath === '/du-an' ? 'page' : undefined}>Xem tất cả dự án</a>
             </div>
           </details>
+          <a href="/can-ho/" aria-current={menuCurrent('/can-ho/')}>Căn Hộ</a>
           <a href="/cho-thue/" aria-current={menuCurrent('/cho-thue/')}>Cho thuê</a>
           <a href="/nha-dat-tho-cu/" aria-current={menuCurrent('/nha-dat-tho-cu/')}>Nhà đất</a>
           <a href="/tin-tuc/" aria-current={menuCurrent('/tin-tuc/')}>Tin tức</a>
@@ -445,7 +447,7 @@ const structuredData = {
       .site-brand { display:inline-flex; align-items:center; gap:11px; color:#fff !important; text-decoration:none; font-size:clamp(16px,1.4vw,21px); font-weight:800; white-space:nowrap; flex:0 0 auto; }
       .site-brand-logo, .site-brand-logo-placeholder { width:44px; height:44px; flex:0 0 44px; object-fit:contain; background:#fff; color:#a77a38; border-radius:8px; transition:width .22s ease,height .22s ease,flex-basis .22s ease; }
       .site-brand-logo-placeholder { display:grid; place-items:center; font-size:27px; }
-      .site-main-nav { display:flex; flex:0 0 auto; min-width:0; flex-wrap:nowrap; align-items:center; justify-content:flex-end; gap:clamp(10px,1.2vw,20px); }
+      .site-main-nav { display:flex; flex:0 0 auto; min-width:0; flex-wrap:nowrap; align-items:center; justify-content:flex-end; gap:clamp(8px,1vw,16px); }
       .site-main-nav > a, .site-dropdown > summary {
         font-size:16px; font-weight:700; text-decoration:none; white-space:nowrap; cursor:pointer;
         color:#fff !important;

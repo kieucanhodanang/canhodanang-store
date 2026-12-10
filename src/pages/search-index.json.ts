@@ -1,3 +1,4 @@
+import { formatCardAddress } from '../utils/cardAddress.mjs';
 import { getCollection } from 'astro:content';
 import { formatListingPrice } from '../utils/formatListingPrice';
 import { listingUrl } from '../utils/listingUrl';
@@ -38,6 +39,8 @@ const searchableListings = listingCollections.flatMap((entries, index) =>
         ward: d.ward || '',
         oldWard: d.oldWard || '',
         address: d.address || '',
+        cardAddress: formatCardAddress(d,type,projectNames.get(project) || d.manualProjectName || ''),
+        imageAlt: d.imageAlt || d.title,
         url: listingUrl(type, item.id, transaction),
         type,
         propertyType: d.propertyType || type,

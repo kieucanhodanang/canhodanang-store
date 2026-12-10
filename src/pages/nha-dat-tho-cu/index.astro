@@ -1,4 +1,5 @@
 ---
+import PropertyCard from '../../components/PropertyCard.astro';
 import ListingHighlightLabels from '../../components/ListingHighlightLabels.astro';
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
@@ -78,20 +79,8 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
             {properties.map((entry, index) => {
               const data = entry.data;
               return (
-                <article class="property-card" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-keywords={[data.title,data.description,data.address,data.district,data.ward,data.oldWard].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-old-ward={data.oldWard || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
-                  <a href={`/nha-dat-tho-cu/${entry.id}/`} class="image-link" aria-label={`Xem ${data.title}`}>
-                    <img src={data.image} alt={data.imageAlt || data.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
-                    <ListingHighlightLabels featured={data.featured} tags={data.highlightTags} hasVideo={data.hasVideo} />
-                  </a>
-                  <div class="card-content">
-                    <h3 class="property-title"><a href={`/nha-dat-tho-cu/${entry.id}/`}>{data.title}</a></h3>
-                    {(data.ward || data.oldWard || data.district) && <p class="location">📍 <ListingLocation data={data} kind="nha-dat-tho-cu" /></p>}
-                    <ListingMeta {...data} kind={'nha-dat-tho-cu'} area={data.area || data.areaValue} />
-                    <div class="card-footer">
-                      <strong class="price">{formatListingPrice(data.price, 'ban', data.priceValue)}</strong>
-                      <div class="card-action-row"><a class="detail-link" href={`/nha-dat-tho-cu/${entry.id}/`}>Xem chi tiết</a>{formatPostedDate(data.date) && <time class="posted-date" datetime={data.date instanceof Date ? data.date.toISOString().slice(0,10) : String(data.date).slice(0,10)}>Ngày đăng: {formatPostedDate(data.date)}</time>}</div>
-                    </div>
-                  </div>
+                <article class="property-card property-card-shell" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-keywords={[data.title,data.description,data.address,data.district,data.ward,data.oldWard].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-old-ward={data.oldWard || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
+                    <PropertyCard data={data} kind="nha-dat-tho-cu" href={`/nha-dat-tho-cu/${entry.id}/`} loading={index < 3 ? 'eager' : 'lazy'} />
                 </article>
               );
             })}

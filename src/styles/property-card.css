@@ -1,0 +1,22 @@
+/* Shared property cards; keep the outer filter/sort/pagination wrappers. */
+.property-card-shell{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:0!important;min-width:0;min-height:0!important;max-width:100%;border:1px solid #e2e8ee!important;border-radius:13px!important;overflow:hidden;background:#fff!important;box-shadow:0 3px 12px #173b6009!important}
+.property-card-shell[hidden]{display:none!important}
+.cnd-property-card{display:flex!important;flex:1;flex-direction:column!important;min-width:0;color:#173b60!important;text-decoration:none!important;outline-offset:-3px;background:#fff;cursor:pointer}
+.cnd-property-card:hover,.cnd-property-card:focus-visible{text-decoration:none!important;background:#fcfdff}
+.cnd-property-card:focus-visible{outline:2px solid #2872a3}
+.cnd-property-card .cnd-card-photo{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#e6edf3;flex:0 0 auto}
+.cnd-property-card .cnd-card-photo img{display:block;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover}
+.cnd-card-placeholder{height:100%;display:grid;place-items:center;font-size:11px;text-align:center;color:#617789}
+.cnd-property-card .cnd-card-body{display:flex;flex:1;flex-direction:column;min-width:0;padding:14px 16px;gap:8px}
+.cnd-property-card h3.cnd-card-title{color:#173b60!important;font-size:17px!important;font-weight:700!important;line-height:1.4!important;margin:0!important;min-height:2.8em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.cnd-property-card .cnd-card-address{display:flex;gap:5px;align-items:center;margin:0!important;min-width:0;line-height:1.4;font-size:13px!important;color:#617789!important}
+.cnd-card-address svg{flex:none;color:#a94a58}.cnd-card-address span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnd-property-card .listing-meta-icons{margin:0!important;font-size:14px!important;min-height:20px;gap:5px 8px}
+.cnd-property-card .cnd-card-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;border-top:1px solid #eef1f4;padding-top:10px;margin-top:auto;min-width:0}
+.cnd-property-card .cnd-card-price{font-size:20px!important;line-height:1.3;color:#b52323!important;font-weight:750!important;overflow-wrap:anywhere}
+.cnd-property-card .listing-posted-date{font-size:11px!important;white-space:nowrap!important;color:#a33c20!important;background:#fff1e5;border-radius:4px;padding:2px 5px;font-weight:600}
+.cnd-card-photo>.listing-video-ribbon{right:0!important;max-width:50%;overflow:hidden;text-overflow:ellipsis}
+.cnd-card-photo:has(>.listing-video-ribbon)>.listing-highlight-labels{right:86px}
+.cnd-property-card--compact .cnd-card-body{padding:10px;gap:6px}
+.cnd-property-card--compact h3.cnd-card-title{font-size:15px!important}
+@media(max-width:767px){.property-card-shell{border-radius:9px!important}.cnd-property-card .cnd-card-body{padding:8px;gap:6px}.cnd-property-card h3.cnd-card-title{font-size:14px!important}.cnd-property-card .cnd-card-address{font-size:11px!important}.cnd-property-card .listing-meta-icons{font-size:12px!important;gap:4px}.cnd-property-card .cnd-card-footer{padding-top:7px}.cnd-property-card .cnd-card-price{font-size:16px!important}.cnd-property-card .listing-posted-date{font-size:10px!important}.cnd-card-photo:has(>.listing-video-ribbon)>.listing-highlight-labels{top:34px;right:6px}}
