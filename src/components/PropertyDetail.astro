@@ -9,6 +9,11 @@ import PropertyPriceData from './PropertyPriceData.astro';
 import { locationFilterUrl } from '../utils/relatedListings';
 import { locationGroups, matchingGroup, groupUrl } from '../utils/locationGroups';
 import { formatListingPrice } from '../utils/formatListingPrice';
+const formatFloorCount = (count: number): string => {
+  if (count === 1.5) return 'Nhà mê lửng';
+  if (count > 1 && count % 1 === 0.5) return `${Math.floor(count)} tầng + lửng`;
+  return `${String(count).replace('.', ',')} tầng`;
+};
 /**
  * Shared property detail UI for can-ho and nha-dat-tho-cu.
  * Usage: <PropertyDetail property={entry.data} kind="can-ho"><Content /></PropertyDetail>
@@ -134,7 +139,7 @@ const specs = [
   ...(isRentalHouse ? [{ label: 'Phòng ngủ', value: typeof property.bedrooms === 'number' ? `${property.bedrooms} phòng` : 'Đang cập nhật', price: false }] : []),
   kind === 'can-ho'
     ? { label: 'Phòng ngủ', value: typeof property.bedrooms === 'number' ? `${property.bedrooms} PN` : 'Đang cập nhật' }
-    : { label: 'Số tầng', value: typeof property.floors === 'number' ? `${String(property.floors).replace('.', ',')} tầng` : 'Đang cập nhật' },
+    : { label: 'Số tầng', value: typeof property.floors === 'number' ? formatFloorCount(property.floors) : 'Đang cập nhật' },
 ];
 // Chỉ hiển thị thông số thực sự có dữ liệu trong CMS.
 const isHaiVanBay = property.project === 'vinhomes-hai-van-bay';
@@ -157,7 +162,7 @@ const details = [
   { icon: 'bed', label: 'Số phòng ngủ', value: property.bedrooms != null ? `${property.bedrooms} phòng` : null },
   { icon: 'bath', label: 'Số phòng tắm, vệ sinh', value: property.bathrooms != null ? `${property.bathrooms} phòng` : null },
   { icon: 'floors', label: 'Tầng căn hộ', value: kind === 'can-ho' && property.apartmentFloor?.trim() ? property.apartmentFloor.trim() : null },
-  { icon: 'floors', label: 'Số tầng', value: kind !== 'can-ho' && property.floors != null ? `${String(property.floors).replace('.', ',')} tầng` : null },
+  { icon: 'floors', label: 'Số tầng', value: kind !== 'can-ho' && property.floors != null ? formatFloorCount(property.floors) : null },
   { icon: 'compass', label: kind === 'can-ho' ? 'Hướng căn hộ' : 'Hướng nhà', value: property.direction },
   { icon: 'compass', label: 'Hướng ban công', value: property.balconyDirection },
   { icon: 'frontage', label: kind === 'can-ho' ? 'Chiều ngang' : 'Mặt tiền', value: formatMetres(property.frontage) },
