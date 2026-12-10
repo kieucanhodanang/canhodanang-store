@@ -1,4 +1,5 @@
 ---
+import ListingPostedDate from "./ListingPostedDate.astro";
 import ListingMeta from './ListingMeta.astro';
 import ListingLocation from './ListingLocation.astro';
 import { listingUrl } from '../utils/listingUrl';
@@ -21,6 +22,7 @@ const moreLabel=(rental?'bất động sản cho thuê':kind==='can-ho'?'căn h�
       <strong>{formatListingPrice(item.data.price,item.data.transaction,item.data.priceValue)}</strong>
       <ListingMeta {...item.data} kind={kind} area={item.data.area || item.data.areaValue} />
       <a class="related-detail" href={listingUrl(kind,item.id,item.data.transaction)}>Xem chi tiết →</a>
+      <ListingPostedDate date={item.data.date}/>
     </div>
   </article>)}</div>
   <a class="related-more" href={more}>Xem thêm {moreLabel} →</a>

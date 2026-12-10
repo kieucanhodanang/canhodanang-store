@@ -1,0 +1,8 @@
+---
+interface Props {date?:Date|string|number|null}
+const {date}=Astro.props;
+const parsed=date==null||date===''?null:date instanceof Date?date:new Date(date);
+const iso=parsed&&Number.isFinite(parsed.getTime())?parsed.toISOString():'';
+const text=iso&&parsed?new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(parsed):'';
+---
+{iso&&<time class="listing-posted-date" datetime={iso}>Ngày đăng: {text}</time>}

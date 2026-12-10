@@ -37,7 +37,7 @@ export async function buildLocationHub(group: LocationGroup, groups: LocationGro
    const middle=Math.floor(values.length/2);
    return {label,count:values.length,values,median:values.length%2?values[middle]:(values[middle-1]+values[middle])/2};
   }).filter(x=>x.count>=2);
-  const types=[...new Set(group.items.map(x=>typeName(x.kind,x.data.propertyType)))];
+  const types=group.category==='can-ho'?['Căn hộ']:group.category==='cho-thue'?['Căn hộ','Nhà riêng','Đất thổ cư']:['Nhà riêng','Đất thổ cư'];
   const ranges=(v:number[])=>v.length?format.format(Math.min(...v))+(Math.min(...v)===Math.max(...v)?'':' – '+format.format(Math.max(...v))):'';
   const priceGroups=(group.category==='cho-thue'?['cho-thue','cho-thue-ngay']:['ban']).map(term=>{
    const items=group.items.filter(x=>x.data.transaction===term);
