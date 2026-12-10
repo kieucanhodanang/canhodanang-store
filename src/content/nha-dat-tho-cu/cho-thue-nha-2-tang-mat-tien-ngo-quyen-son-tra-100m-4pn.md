@@ -49,7 +49,7 @@ featuredOrder: 1
 ward: "An Hải"
 oldWard: "An Hải"
 focusKeyword: "Cho thuê nhà mặt tiền Ngô Quyền"
-secondaryKeywords: ["thuê nhà Ngô Quyền 100m²","thuê nhà 4PN Sơn Trà"]
+secondaryKeywords: ["thuê nhà Ngô Quyền 100m²","thuê nhà 4PN Sơn Trà","thuê nhà mặt tiền Đà Nẵng","thuê nhà kinh doanh","thuê mặt tiền kinh doanh Sơn Trà"]
 ---
 Cho thuê nhà 2 tầng mặt tiền đường Ngô Quyền, khu vực Sơn Trà, Đà Nẵng, diện tích đất 100m² với chiều ngang 5m và chiều sâu 20m. Bất động sản có 4 phòng ngủ, 4 phòng vệ sinh, không gian sinh hoạt rộng rãi và sẵn bàn ghế phục vụ kinh doanh quán cà phê.
 
