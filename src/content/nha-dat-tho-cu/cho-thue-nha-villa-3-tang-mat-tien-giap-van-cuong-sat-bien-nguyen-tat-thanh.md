@@ -3,17 +3,56 @@ title: Cho thuê nhà Villa 3 tầng mặt tiền Giáp Văn Cương, sát biể
 description: Cho thuê nhà villa 3 tầng mặt tiền Giáp Văn Cương, Đà Nẵng. Diện
   tích 75m², 3PN, 3WC, full nội thất, sân thượng view biển. Giá 14 triệu/tháng.
 seoTitle: Cho thuê nhà 3 tầng Giáp Văn Cương gần biển, full nội thất
+focusKeyword: Cho thuê villa Giáp Văn Cương
+secondaryKeywords:
+  - thuê villa 3 tầng Giáp Văn Cương
+  - thuê nhà gần biển Nguyễn Tất Thành
+  - Thuê nhà Thanh Khê
+  - thuê Villa gần biển
+faq:
+  - answer: Giá thuê hiện tại là 14 triệu đồng/tháng, nhà được trang bị đầy đủ nội
+      thất phục vụ nhu cầu sinh hoạt.
+    question: Cho thuê villa mặt tiền Giáp Văn Cương giá bao nhiêu?
+  - answer: Villa có diện tích đất 75m², xây dựng 3 tầng với 3 phòng ngủ và 3 phòng
+      vệ sinh, phù hợp cho gia đình nhiều thành viên.
+    question: Villa Giáp Văn Cương có bao nhiêu phòng ngủ?
+  - question: Villa Giáp Văn Cương có gần biển Nguyễn Tất Thành không?
+    answer: Có. Villa nằm trên mặt tiền đường Giáp Văn Cương, sát biển Nguyễn Tất
+      Thành, thuận tiện đi bộ, tắm biển và tập thể dục ven biển.
+  - question: Villa có sân thượng view biển không?
+    answer: Có. Sân thượng có tầm nhìn hướng biển, phù hợp bố trí không gian thư
+      giãn và ngắm hoàng hôn.
+  - answer: Với thiết kế 3 tầng, không gian riêng tư, đầy đủ nội thất và vị trí gần
+      biển, căn villa phù hợp với nhu cầu sinh sống dài hạn của chuyên gia và
+      người nước ngoài.
+    question: Villa có phù hợp cho người nước ngoài thuê dài hạn không?
+suitableAudience: >-
+  - **Gia đình muốn sinh sống gần biển**: Villa 3 tầng, 3 phòng ngủ, 3 phòng vệ
+  sinh, không gian sinh hoạt riêng tư, phù hợp an cư lâu dài và tận hưởng không
+  khí biển Nguyễn Tất Thành.
+
+  - **Chuyên gia và người nước ngoài**: Đầy đủ nội thất, có thể chuyển vào ở ngay, không mất nhiều thời gian mua sắm trang thiết bị.
+
+  - **Người yêu thích không gian sống nghỉ dưỡng**: Sân thượng view biển, thích hợp thư giãn, ngắm hoàng hôn và tận hưởng không gian thoáng đãng mỗi ngày.
+
+  - **Khách hàng vừa ở vừa làm việc**: Thiết kế 3 tầng thuận tiện bố trí phòng làm việc riêng hoặc studio sáng tạo nội dung.
+
+  - **Khách hàng có ngân sách thuê từ 12–15 triệu/tháng**: Muốn sở hữu không gian sống nguyên căn, đầy đủ nội thất và gần biển thay vì thuê căn hộ chung cư.
+seoDescription: Cho thuê villa 3 tầng mặt tiền Giáp Văn Cương, Đà Nẵng, sát biển
+  Nguyễn Tất Thành. Diện tích 75m², 3PN, 3WC, full nội thất, sân thượng view
+  biển. Giá 14 triệu/tháng.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-district: "Liên Chiểu"
+district: Liên Chiểu
 address: Giáp Văn Cương
 price: 14 triệu/tháng
 priceValue: 14
 area: "75"
 areaValue: 75
-ward: "Hòa Khánh"
+ward: Hòa Khánh
+oldWard: Hòa Minh
 roadWidth: 5.5
 interior: Đầy đủ nội thất
 floors: 3
@@ -43,6 +82,7 @@ image: /uploads/san-thuong-rong-co-gian-pergola-den-trang-tri-bon-cay-xanh-va-ta
 imageAlt: Sân thượng rộng có giàn pergola, đèn trang trí, bồn cây xanh và tầm
   nhìn hướng biển Nguyễn Tất Thành Đà Nẵng.
 date: 2026-11-17T13:10:00
+updatedAt: 2026-12-10T09:54:00
 status: published
 showOnHome: true
 featured: true
@@ -50,9 +90,6 @@ highlightTags:
   - Nhà Mới
   - Hiện Đại
 featuredOrder: 2
-oldWard: "Hòa Minh"
-focusKeyword: "Cho thuê villa Giáp Văn Cương"
-secondaryKeywords: ["thuê villa 3 tầng Giáp Văn Cương","thuê nhà gần biển Nguyễn Tất Thành"]
 ---
 Tọa lạc trên đường Giáp Văn Cương, phường Hòa Khánh, Đà Nẵng, căn nhà 3 tầng sở hữu vị trí gần biển Nguyễn Tất Thành, mặt tiền đường rộng 5,5m, thuận tiện di chuyển và sinh hoạt. Nhà được trang bị đầy đủ nội thất hiện đại, không gian rộng thoáng, đặc biệt có sân thượng lớn với tầm nhìn hướng biển.
 
