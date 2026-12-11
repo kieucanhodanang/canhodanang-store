@@ -5,8 +5,8 @@ import ListingHighlightLabels from './ListingHighlightLabels.astro';
 import { getEntry } from 'astro:content';
 import { formatCardAddress } from '../utils/cardAddress.mjs';
 import { formatListingPrice } from '../utils/formatListingPrice';
-interface Props {data:any;kind:string;href:string;image?:string;srcset?:string;sizes?:string;loading?:'lazy'|'eager';projectName?:string;variant?:'default'|'compact';priceText?:string;date?:Date|string|number|null;extraAddress?:string;categoryBadges?:boolean;featuredSlot?:boolean;showUnpinnedTags?:boolean}
-const {data,kind,href,image=data.image,srcset,sizes,loading='lazy',projectName,variant='default',priceText,date=data.date,extraAddress,categoryBadges=false,featuredSlot=false,showUnpinnedTags=false}=Astro.props;
+interface Props {data:any;kind:string;href:string;image?:string;srcset?:string;sizes?:string;loading?:'lazy'|'eager';projectName?:string;variant?:'default'|'compact';priceText?:string;date?:Date|string|number|null;extraAddress?:string;categoryBadges?:boolean;featuredSlot?:boolean}
+const {data,kind,href,image=data.image,srcset,sizes,loading='lazy',projectName,variant='default',priceText,date=data.date,extraAddress,categoryBadges=false,featuredSlot=false}=Astro.props;
 const project=projectName===undefined&&data.project ? await getEntry('du-an',data.project) : undefined;
 const name=projectName ?? (project?.data.status==='published'?project.data.title:data.manualProjectName||'');
 const address=extraAddress || formatCardAddress(data,kind,name);
@@ -15,7 +15,7 @@ const price=priceText ?? formatListingPrice(data.price,data.transaction,data.pri
 <a class:list={['cnd-property-card','cnd-property-card--'+variant]} href={href}>
   <div class="cnd-card-photo">
     {image ? <img src={image} srcset={srcset} sizes={sizes} alt={data.imageAlt||data.title} loading={loading} decoding="async"/> : <div class="cnd-card-placeholder" aria-hidden="true">BẤT ĐỘNG SẢN ĐÀ NẴNG</div>}
-    {categoryBadges ? <div class="category-card-badges">{featuredSlot && <span class="category-featured-badge">Nổi bật</span>}{data.hasVideo && <span class="category-video-badge">Video</span>}</div> : <ListingHighlightLabels featured={Boolean(data.featured ?? data.pinned)} tags={data.highlightTags} hasVideo={data.hasVideo} showUnpinnedTags={showUnpinnedTags}/>}
+    <ListingHighlightLabels featured={categoryBadges ? featuredSlot : Boolean(data.featured ?? data.pinned)} tags={data.highlightTags} hasVideo={data.hasVideo}/>
   </div>
   <div class="cnd-card-body">
     <h3 class="cnd-card-title">{data.title}</h3>
@@ -25,6 +25,3 @@ const price=priceText ?? formatListingPrice(data.price,data.transaction,data.pri
   </div>
 </a>
 
-<style>
-.category-card-badges{position:absolute;top:8px;right:8px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}.category-card-badges span{color:white;font-size:12px;font-weight:700;padding:5px 8px;border-radius:5px;line-height:1.25;box-shadow:0 1px 4px #0003;white-space:nowrap}.category-featured-badge{background:#bd2424}.category-video-badge{background:#167047}@media(max-width:767px){.category-card-badges{top:6px;right:6px;gap:3px}.category-card-badges span{font-size:10px;padding:4px 6px}}
-</style>
