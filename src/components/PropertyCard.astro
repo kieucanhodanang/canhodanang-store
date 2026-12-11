@@ -3,13 +3,13 @@ import ListingMeta from './ListingMeta.astro';
 import ListingPostedDate from './ListingPostedDate.astro';
 import ListingHighlightLabels from './ListingHighlightLabels.astro';
 import { getEntry } from 'astro:content';
-import { formatCardAddress } from '../utils/cardAddress.mjs';
+import { formatCardAddress, showOldDistrictPrefix } from '../utils/cardAddress.mjs';
 import { formatListingPrice } from '../utils/formatListingPrice';
 interface Props {data:any;kind:string;href:string;image?:string;srcset?:string;sizes?:string;loading?:'lazy'|'eager';projectName?:string;variant?:'default'|'compact';priceText?:string;date?:Date|string|number|null;extraAddress?:string;categoryBadges?:boolean;featuredSlot?:boolean}
 const {data,kind,href,image=data.image,srcset,sizes,loading='lazy',projectName,variant='default',priceText,date=data.date,extraAddress,categoryBadges=false,featuredSlot=false}=Astro.props;
 const project=projectName===undefined&&data.project ? await getEntry('du-an',data.project) : undefined;
 const name=projectName ?? (project?.data.status==='published'?project.data.title:data.manualProjectName||'');
-const address=extraAddress || formatCardAddress(data,kind,name);
+const address=extraAddress || formatCardAddress(data,kind,name,showOldDistrictPrefix(Astro.url.pathname));
 const price=priceText ?? formatListingPrice(data.price,data.transaction,data.priceValue);
 ---
 <a class:list={['cnd-property-card','cnd-property-card--'+variant]} href={href} data-category-card={categoryBadges ? 'true' : undefined} data-category-featured={categoryBadges ? String(featuredSlot) : undefined}>
