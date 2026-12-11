@@ -1,4 +1,6 @@
 ---
+import categoryPins from '../../data/category-pins.json';
+import { selectCategoryPins } from '../../utils/categoryPins';
 import PropertyCard from '../../components/PropertyCard.astro';
 import ListingPostedDate from "../../components/ListingPostedDate.astro";
 import ListingHighlightLabels from '../../components/ListingHighlightLabels.astro';
@@ -22,7 +24,7 @@ const apartments = sortFeaturedFirst(
     && item.data.listingStatus === 'available'
     && ['cho-thue', 'cho-thue-ngay'].includes(item.data.transaction))
 );
-const featuredItems = apartments.filter(item => item.data.featured === true).slice(0, 6);
+const featuredItems = selectCategoryPins(apartments, categoryPins.customRentals, categoryPins.rentals, item=>item.rentalType);
 const featuredSet = new Set(featuredItems);
 const recentItems = apartments.filter(item => !featuredSet.has(item)).sort((a,b) => (b.data.date instanceof Date ? b.data.date.getTime() : 0) - (a.data.date instanceof Date ? a.data.date.getTime() : 0));
 const rentalAreas=[{name:'Sơn Trà',slug:'son-tra'},{name:'Hải Châu',slug:'hai-chau'},{name:'Thanh Khê',slug:'thanh-khe'},{name:'Ngũ Hành Sơn',slug:'ngu-hanh-son'}];
@@ -100,7 +102,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
         ) : (
           <div class="empty-state"><h2>Đang cập nhật căn hộ</h2><p>Hiện chưa có căn hộ cho thuê phù hợp. Anh/chị có thể liên hệ để được tư vấn.</p></div>
         )}
-        </div><ListingFilterSidebar listings={apartments} kind="rental" areaLinks={areaLinks} /></div>
+        </div><ListingFilterSidebar categoryNavigation={true} listings={apartments} kind="rental" areaLinks={areaLinks} /></div>
       </div>
     </section>
     <section class="listing-container compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường cho thuê Đà Nẵng</h2><p class="category-intro">Tìm nhà nguyên căn, căn hộ và bất động sản cho thuê tại Đà Nẵng theo ngân sách, diện tích, nội thất, số phòng ngủ và kỳ hạn thuê. Xem <a href="/cho-thue/son-tra/">nhà thuê Sơn Trà</a> nếu ưu tiên gần biển, <a href="/cho-thue/hai-chau/">cho thuê Hải Châu</a> nếu cần di chuyển tới trung tâm, hoặc tham khảo <a href="/cho-thue/thanh-khe/">Thanh Khê</a> và <a href="/cho-thue/ngu-hanh-son/">Ngũ Hành Sơn</a>. Trước khi đặt cọc, xác nhận đơn vị giá thuê, tiền cọc, phí điện nước, mục đích sử dụng và điều khoản bàn giao.</p><p class="category-section-description">So sánh nhà nguyên căn và căn hộ theo cùng kỳ hạn thuê, số phòng ngủ và tình trạng nội thất trước khi liên hệ.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#thue" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh giá thuê theo ngân sách →</a></p></section>
@@ -124,12 +126,18 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
 
     // Liên kết từ chi tiết: lọc đúng trường, không trộn phường hiện hành và khu vực cũ.
     let linkParams=new URLSearchParams(location.search);
-    const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han'];
+    const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han','gia-tu','gia-den'];
     const linkNorm=VALUE=>String(VALUE||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(duong|phuong|xa|quan|huyen)\s+/,'');
     const linkMatches=CARD=>{
       const addr=linkNorm(linkParams.get('duong')),ward=linkNorm(linkParams.get('phuong-hien-tai')),oldWard=linkNorm(linkParams.get('phuong-cu')),district=linkNorm(linkParams.get('khu-vuc'));
       const actual=linkNorm(CARD.dataset.linkAddress);
-      return (!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!oldWard||linkNorm(CARD.dataset.linkOldWard)===oldWard)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
+      const hasPrice=linkParams.has('gia-tu')||linkParams.has('gia-den');
+      const raw=CARD.dataset.price;
+      const n=Number(raw);
+      const min=linkParams.has('gia-tu')?Number(linkParams.get('gia-tu')):0;
+      const max=linkParams.has('gia-den')?Number(linkParams.get('gia-den')):Infinity;
+      const priceMatches=!hasPrice||(raw!==''&&raw!==undefined&&Number.isFinite(n)&&n>=min&&n<max&&CARD.dataset.linkTransaction==='cho-thue');
+      return priceMatches&&(!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!oldWard||linkNorm(CARD.dataset.linkOldWard)===oldWard)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
       &&(!linkParams.get('loai')||CARD.dataset.rentalType===linkParams.get('loai'))&&(!linkParams.get('ky-han')||CARD.dataset.linkTransaction===linkParams.get('ky-han'));
     };
     const linkBadge=document.createElement('div');
@@ -138,7 +146,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
     linkClear.type='button';linkClear.textContent='Xóa lọc liên kết';linkClear.style.cssText='border:0;background:transparent;color:#80591f;font-weight:700;cursor:pointer;padding:4px';
     linkBadge.append(linkText,linkClear);grid.before(linkBadge);
     const showLinkBadge=()=>{
-      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã hiện hành'],['phuong-cu','Phường / xã cũ'],['khu-vuc','Quận / khu vực cũ'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
+      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã hiện hành'],['phuong-cu','Phường / xã cũ'],['khu-vuc','Quận / khu vực cũ'],['gia-tu','Giá từ (triệu/tháng)'],['gia-den','Giá dưới (triệu/tháng)'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
       const vals=labels.flatMap(([k,label])=>{const v=linkParams.get(k);return v?[label+': '+(new Map([['can-ho','Căn hộ'],['nha-dat-tho-cu','Nhà đất'],['cho-thue','Thuê tháng'],['cho-thue-ngay','Thuê ngày']]).get(v)||v)]:[];});
       linkText.textContent=vals.join(' · ');linkBadge.hidden=vals.length===0;linkBadge.style.display=vals.length?'flex':'none';
     };

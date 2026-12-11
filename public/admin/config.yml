@@ -1366,7 +1366,7 @@ collections:
     - { label: Nhà đất thổ cư, value: nha-dat-tho-cu }
     - { label: Cho thuê, value: cho-thue }
     - { label: Dự án, value: du-an }
-    hint: 'Chuẩn bị dữ liệu cho sidebar tháng 12; chưa hiển thị ở sidebar công khai.'
+    hint: 'Ưu tiên bài viết ở sidebar đúng danh mục Cho thuê hoặc Nhà đất thổ cư. Có thể chọn nhiều danh mục; mục khác giữ cách hiển thị hiện tại.'
   - label: Thứ tự ghim bài kinh nghiệm
     name: sidebarPinOrder
     widget: number
@@ -1420,6 +1420,33 @@ collections:
         fields:
         - { label: Câu hỏi, name: question, widget: string }
         - { label: Câu trả lời, name: answer, widget: text }
+- name: ghim-danh-muc
+  label: Ghim nổi bật danh mục
+  files:
+  - name: danh-muc
+    label: Nhà đất và Cho thuê (tối đa 6 tin mỗi nhóm)
+    file: src/data/category-pins.json
+    format: json
+    fields:
+    - { label: Dùng danh sách ghim riêng cho Nhà đất, name: customLand, widget: boolean, default: false, hint: 'Bật để dùng danh sách bên dưới, kể cả khi để trống. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước.' }
+    - label: Nhà đất đang bán nổi bật (tối đa 6)
+      name: land
+      widget: list
+      max: 6
+      required: false
+      summary: '{{fields.house}}'
+      fields:
+      - { label: Nhà đất, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title] }
+    - { label: Dùng danh sách ghim riêng cho Cho thuê, name: customRentals, widget: boolean, default: false, hint: 'Bật để dùng danh sách bên dưới. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước.' }
+    - label: Cho thuê nổi bật (tổng tối đa 6 nhà và căn hộ)
+      name: rentals
+      widget: list
+      max: 6
+      required: false
+      hint: 'Mỗi dòng chỉ chọn một nhà hoặc một căn hộ. Kéo thả để đổi thứ tự. Chỉ tin đang cho thuê và còn giao dịch được hiển thị.'
+      fields:
+      - { label: Nhà cho thuê, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false }
+      - { label: Căn hộ cho thuê, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false }
 - name: cai-dat-trang-chu
   label: Cài đặt trang chủ
   files:

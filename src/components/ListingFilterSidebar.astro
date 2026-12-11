@@ -1,12 +1,19 @@
 ---
+import { locationGroups, groupUrl } from '../utils/locationGroups';
 import { getNewsCollection } from '../utils/newsCollection';
 import { listingUrl } from '../utils/listingUrl';
 import { formatListingPrice } from '../utils/formatListingPrice';
 interface AreaLink {name:string;slug:string;count:number}
 interface Project {id:string;name:string}
-interface Props {kind:'house'|'apartment'|'rental';areaLinks:AreaLink[];activeSlug?:string;isRegion?:boolean;projects?:Project[]; listings?:any[]}
-const {kind,areaLinks,activeSlug='',isRegion=false,projects=[],listings=[]}=Astro.props;
+interface Props {kind:'house'|'apartment'|'rental';areaLinks:AreaLink[];activeSlug?:string;isRegion?:boolean;projects?:Project[]; listings?:any[];categoryNavigation?:boolean}
+const {kind,areaLinks,activeSlug='',isRegion=false,projects=[],listings=[],categoryNavigation=false}=Astro.props;
 const apt=kind==='apartment',rent=kind==='rental',label=rent?'cho thuê':apt?'căn hộ':'nhà đất',base=rent?'/cho-thue/':apt?'/can-ho/':'/nha-dat-tho-cu/';
+const categoryKey=rent?'cho-thue':apt?'can-ho':'nha-dat-tho-cu';
+const streets=categoryNavigation?(await locationGroups()).filter(g=>g.category===categoryKey&&g.dimension==='duong').sort((a,b)=>b.items.length-a.items.length||a.name.localeCompare(b.name,'vi')):[];
+const priceBands=rent?[{label:'Dưới 10 triệu/tháng',min:0,max:10},{label:'10 – dưới 15 triệu/tháng',min:10,max:15},{label:'15 – dưới 20 triệu/tháng',min:15,max:20},{label:'20 – dưới 30 triệu/tháng',min:20,max:30},{label:'Từ 30 triệu/tháng',min:30,max:null}]:[{label:'Dưới 3 tỷ',min:0,max:3},{label:'3 – dưới 5 tỷ',min:3,max:5},{label:'5 – dưới 7 tỷ',min:5,max:7},{label:'7 – dưới 10 tỷ',min:7,max:10},{label:'Từ 10 tỷ',min:10,max:null}];
+const priceLinks=priceBands.map(b=>({...b,href:base+'?gia-tu='+b.min+(b.max===null?'':'&gia-den='+b.max)+(rent?'&ky-han=cho-thue':''),count:listings.filter(item=>{const raw=item.data.priceValue;if(raw==null||raw==='')return false;const n=Number(raw)/(rent?1:1000);return Number.isFinite(n)&&n>=b.min&&(b.max===null||n<b.max)&&(!rent||item.data.transaction==='cho-thue');}).length}));
+const pinnedNews=(item:any)=>Boolean(item.data.sidebarCategories?.includes(categoryKey));
+const pinOrder=(item:any)=>Number(item.data.sidebarPinOrder)>0?Number(item.data.sidebarPinOrder):Number.MAX_SAFE_INTEGER;
 const linked=areaLinks.filter(area=>area.count>0);
 const wardCounts=new Map<string,number>();
 for(const item of listings){const w=String(item.data.ward||'').trim();if(w)wardCounts.set(w,(wardCounts.get(w)||0)+1);}
@@ -19,16 +26,18 @@ const newsPattern=rent?/cho thue|luu tru|hop dong thue/:apt?/can ho|chung cu|nha
 const activeArea=areaLinks.find(area=>area.slug===activeSlug)?.name;
 const relatedNews=(await getNewsCollection()).filter(item=>{
   const text=normalize(item.data.title+' '+(item.data.category||''));
-  return item.data.status==='published'&&newsPattern.test(text)&&(!isRegion||!activeArea||text.includes(normalize(activeArea)));
-}).sort((a,b)=>new Date(b.data.date).getTime()-new Date(a.data.date).getTime()).slice(0,3);
+  return item.data.status==='published'&&(categoryNavigation?(pinnedNews(item)||item.data.relatedLocationCategories?.includes(categoryKey)):newsPattern.test(text)&&(!isRegion||!activeArea||text.includes(normalize(activeArea))));
+}).sort((a,b)=>(categoryNavigation?(Number(pinnedNews(b))-Number(pinnedNews(a))||(pinnedNews(a)&&pinnedNews(b)?pinOrder(a)-pinOrder(b):0)):0)||new Date(b.data.date).getTime()-new Date(a.data.date).getTime()).slice(0,categoryNavigation?5:3);
 ---
 <aside class:list={['listing-sidebar',{'region-mode':isRegion,'rental-mode':rent}]} aria-label={`Danh mục ${label}`}>
-  {recommendedItems.length>0 && <section class="area-links-box category-recommendations"><h2>{recommended.length?'Sản phẩm nổi bật':'Sản phẩm mới'}</h2><div class="category-recommended-list">{recommendedItems.map(item=><a href={listingUrl(itemKind(item),item.id,item.data.transaction)} class="category-recommended-card">{item.data.image&&<img src={item.data.image} alt="" loading="lazy" decoding="async"/>}<span><strong>{item.data.title}</strong><small class="category-sidebar-price">{formatListingPrice(item.data.price,item.data.transaction,item.data.priceValue)}</small></span></a>)}</div></section>}
+  {categoryNavigation && <nav class="area-links-box" aria-label="Theo giá"><h2>{rent?'Cho thuê':'Nhà đất'} theo giá</h2><ul>{priceLinks.map(b=><li><a href={b.href}><span>{b.label}</span><small>{b.count} tin</small></a></li>)}</ul></nav>}
+  {!categoryNavigation && recommendedItems.length>0 && <section class="area-links-box category-recommendations"><h2>{recommended.length?'Sản phẩm nổi bật':'Sản phẩm mới'}</h2><div class="category-recommended-list">{recommendedItems.map(item=><a href={listingUrl(itemKind(item),item.id,item.data.transaction)} class="category-recommended-card">{item.data.image&&<img src={item.data.image} alt="" loading="lazy" decoding="async"/>}<span><strong>{item.data.title}</strong><small class="category-sidebar-price">{formatListingPrice(item.data.price,item.data.transaction,item.data.priceValue)}</small></span></a>)}</div></section>}
   {wards.length>0 && <nav class="area-links-box category-ward-links" aria-label={`${label} theo phường mới`}><h2>{apt?'Căn hộ':rent?'Cho thuê':'Nhà đất'} theo phường mới</h2><ul>{wards.map(([ward,count])=><li><a href={base+'?phuong-hien-tai='+encodeURIComponent(ward)}><span>{ward}</span><small>{count} {apt?'căn':'tin'} →</small></a></li>)}</ul></nav>}
   <nav class="area-links-box" aria-label={rent?'Cho thuê theo quận cũ':apt?'Căn hộ theo quận cũ':'Nhà đất theo quận cũ'}>
     <h2>{rent?'Cho thuê':apt?'Căn hộ':'Nhà đất'} theo quận cũ</h2>
     {linked.length?<ul>{linked.map(area=><li><a href={`${base}${area.slug}/`} aria-current={activeSlug===area.slug?'page':undefined}><span>{area.name}</span><small>{area.count} {apt?'căn':'tin'}</small></a></li>)}</ul>:<p>Đang cập nhật danh sách theo khu vực.</p>}
   </nav>
+  {categoryNavigation && streets.length>0 && <nav class="area-links-box category-street-links" aria-label="Theo tên đường"><h2>{rent?'Cho thuê':'Nhà đất'} theo tên đường</h2><ul>{streets.map(g=><li><a href={groupUrl(g)}><span>{g.name}</span><small>{g.items.length} tin</small></a></li>)}</ul></nav>}
   {relatedNews.length>0 && <nav class="area-links-box category-news" aria-label="Bài viết liên quan"><h2>Kiến thức &amp; tin tức</h2><ul>{relatedNews.map(item=><li><a href={`/tin-tuc/${item.id}/`}>{item.data.title}</a></li>)}</ul></nav>}
 </aside>
 <style>

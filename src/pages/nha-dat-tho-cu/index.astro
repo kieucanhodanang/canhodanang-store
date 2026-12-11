@@ -1,4 +1,6 @@
 ---
+import categoryPins from '../../data/category-pins.json';
+import { selectCategoryPins } from '../../utils/categoryPins';
 import PropertyCard from '../../components/PropertyCard.astro';
 import ListingHighlightLabels from '../../components/ListingHighlightLabels.astro';
 import ListingMeta from '../../components/ListingMeta.astro';
@@ -22,7 +24,7 @@ const properties = sortFeaturedFirst(
     !entry.data.project
   )
 );
-const featuredItems = properties.filter(item => item.data.featured === true).slice(0, 6);
+const featuredItems = selectCategoryPins(properties, categoryPins.customLand, categoryPins.land, ()=> 'nha-dat-tho-cu');
 const featuredSet = new Set(featuredItems);
 const recentItems = properties.filter(item => !featuredSet.has(item)).sort((a,b) => (b.data.date instanceof Date ? b.data.date.getTime() : 0) - (a.data.date instanceof Date ? a.data.date.getTime() : 0));
 const { totalItems } = paginateListings(properties, 1, 12);
@@ -124,7 +126,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
       </section>
       <ContentExtras faq={landFaq} />
       </div>
-      <ListingFilterSidebar listings={properties} kind="house" areaLinks={areaLinks} /></div>
+      <ListingFilterSidebar categoryNavigation={true} listings={properties} kind="house" areaLinks={areaLinks} /></div>
     </div>
   </main>
   <script>
@@ -137,12 +139,18 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
 
     // Liên kết từ chi tiết: lọc đúng trường, không trộn phường hiện hành và khu vực cũ.
     let linkParams=new URLSearchParams(location.search);
-    const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han'];
+    const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han','gia-tu','gia-den'];
     const linkNorm=(VALUE:unknown)=>String(VALUE||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(duong|phuong|xa|quan|huyen)\s+/,'');
     const linkMatches=(CARD:HTMLElement)=>{
       const addr=linkNorm(linkParams.get('duong')),ward=linkNorm(linkParams.get('phuong-hien-tai')),oldWard=linkNorm(linkParams.get('phuong-cu')),district=linkNorm(linkParams.get('khu-vuc'));
       const actual=linkNorm(CARD.dataset.linkAddress);
-      return (!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!oldWard||linkNorm(CARD.dataset.linkOldWard)===oldWard)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
+      const hasPrice=linkParams.has('gia-tu')||linkParams.has('gia-den');
+      const raw=CARD.dataset.price;
+      const n=Number(raw)/1000;
+      const min=linkParams.has('gia-tu')?Number(linkParams.get('gia-tu')):0;
+      const max=linkParams.has('gia-den')?Number(linkParams.get('gia-den')):Infinity;
+      const priceMatches=!hasPrice||(raw!==''&&raw!==undefined&&Number.isFinite(n)&&n>=min&&n<max);
+      return priceMatches&&(!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!oldWard||linkNorm(CARD.dataset.linkOldWard)===oldWard)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
       ;
     };
     const linkBadge=document.createElement('div');
@@ -151,7 +159,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
     linkClear.type='button';linkClear.textContent='Xóa lọc liên kết';linkClear.style.cssText='border:0;background:transparent;color:#80591f;font-weight:700;cursor:pointer;padding:4px';
     linkBadge.append(linkText,linkClear);grid?.before(linkBadge);
     const showLinkBadge=()=>{
-      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã hiện hành'],['phuong-cu','Phường / xã cũ'],['khu-vuc','Quận / khu vực cũ'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
+      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã hiện hành'],['phuong-cu','Phường / xã cũ'],['khu-vuc','Quận / khu vực cũ'],['gia-tu','Giá từ (tỷ)'],['gia-den','Giá dưới (tỷ)'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
       const vals=labels.flatMap(([k,label])=>{const v=linkParams.get(k);return v?[label+': '+(new Map([['can-ho','Căn hộ'],['nha-dat-tho-cu','Nhà đất'],['cho-thue','Thuê tháng'],['cho-thue-ngay','Thuê ngày']]).get(v)||v)]:[];});
       linkText.textContent=vals.join(' · ');linkBadge.hidden=vals.length===0;linkBadge.style.display=vals.length?'flex':'none';
     };
