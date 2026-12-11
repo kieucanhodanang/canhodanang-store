@@ -178,6 +178,15 @@
   },
   {
     "category": "nha-dat-tho-cu",
+    "dimension": "duong",
+    "slug": "vo-duy-ninh",
+    "name": "Võ Duy Ninh",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
     "dimension": "phuong",
     "slug": "an-hai",
     "name": "An Hải",
