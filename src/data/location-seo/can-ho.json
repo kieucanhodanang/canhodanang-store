@@ -86,6 +86,48 @@
         "chung cư Ngũ Hành Sơn Đà Nẵng",
         "giá căn hộ Ngũ Hành Sơn Đà Nẵng"
       ]
+    },
+    {
+      "path": "/can-ho/phuong/hai-chau/",
+      "slug": "hai-chau",
+      "seoTitle": "Căn hộ đang bán phường Hải Châu, Đà Nẵng",
+      "heading": "Căn hộ đang bán phường Hải Châu, Đà Nẵng",
+      "intro": "Tham khảo danh sách căn hộ đang bán tại phường Hải Châu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Căn hộ đang bán phường Hải Châu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán căn hộ Hải Châu Đà Nẵng",
+      "secondaryKeywords": [
+        "mua căn hộ Hải Châu Đà Nẵng",
+        "chung cư Hải Châu Đà Nẵng",
+        "giá căn hộ Hải Châu Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/can-ho/phuong/hoa-cuong/",
+      "slug": "hoa-cuong",
+      "seoTitle": "Căn hộ đang bán phường Hòa Cường, Đà Nẵng",
+      "heading": "Căn hộ đang bán phường Hòa Cường, Đà Nẵng",
+      "intro": "Tham khảo danh sách căn hộ đang bán tại phường Hòa Cường, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Căn hộ đang bán phường Hòa Cường, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán căn hộ Hòa Cường Đà Nẵng",
+      "secondaryKeywords": [
+        "mua căn hộ Hòa Cường Đà Nẵng",
+        "chung cư Hòa Cường Đà Nẵng",
+        "giá căn hộ Hòa Cường Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/can-ho/phuong/son-tra/",
+      "slug": "son-tra",
+      "seoTitle": "Căn hộ đang bán phường Sơn Trà, Đà Nẵng",
+      "heading": "Căn hộ đang bán phường Sơn Trà, Đà Nẵng",
+      "intro": "Tham khảo danh sách căn hộ đang bán tại phường Sơn Trà, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Căn hộ đang bán phường Sơn Trà, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán căn hộ Sơn Trà Đà Nẵng",
+      "secondaryKeywords": [
+        "mua căn hộ Sơn Trà Đà Nẵng",
+        "chung cư Sơn Trà Đà Nẵng",
+        "giá căn hộ Sơn Trà Đà Nẵng"
+      ]
     }
   ],
   "duong": []

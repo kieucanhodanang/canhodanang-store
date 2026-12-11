@@ -142,6 +142,34 @@
         "mua bán nhà đất phường Thanh Khê Đà Nẵng",
         "giá nhà đất Thanh Khê Đà Nẵng"
       ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/phuong/hai-van/",
+      "slug": "hai-van",
+      "seoTitle": "Mua bán nhà đất phường Hải Vân, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Hải Vân, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại phường Hải Vân, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Hải Vân, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Hải Vân Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hải Vân Đà Nẵng",
+        "mua bán nhà đất phường Hải Vân Đà Nẵng",
+        "giá nhà đất Hải Vân Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/phuong/hoa-cuong/",
+      "slug": "hoa-cuong",
+      "seoTitle": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại phường Hòa Cường, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Hòa Cường Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hòa Cường Đà Nẵng",
+        "mua bán nhà đất phường Hòa Cường Đà Nẵng",
+        "giá nhà đất Hòa Cường Đà Nẵng"
+      ]
     }
   ],
   "duong": [

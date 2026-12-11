@@ -9,9 +9,36 @@
   {
     "category": "can-ho",
     "dimension": "phuong",
+    "slug": "hai-chau",
+    "name": "Hải Châu",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "can-ho",
+    "dimension": "phuong",
+    "slug": "hoa-cuong",
+    "name": "Hòa Cường",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "can-ho",
+    "dimension": "phuong",
     "slug": "ngu-hanh-son",
     "name": "Ngũ Hành Sơn",
     "districts": []
+  },
+  {
+    "category": "can-ho",
+    "dimension": "phuong",
+    "slug": "son-tra",
+    "name": "Sơn Trà",
+    "districts": [
+      "Sơn Trà"
+    ]
   },
   {
     "category": "cho-thue",
@@ -34,6 +61,15 @@
     "name": "Hòa Cường",
     "districts": [
       "Hải Châu"
+    ]
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "phuong",
+    "slug": "hoa-khanh",
+    "name": "Hòa Khánh",
+    "districts": [
+      "Liên Chiểu"
     ]
   },
   {
@@ -152,6 +188,24 @@
     "dimension": "phuong",
     "slug": "hai-chau",
     "name": "Hải Châu",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
+    "slug": "hai-van",
+    "name": "Hải Vân",
+    "districts": [
+      "Liên Chiểu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
+    "slug": "hoa-cuong",
+    "name": "Hòa Cường",
     "districts": [
       "Hải Châu"
     ]
