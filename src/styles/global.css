@@ -887,3 +887,15 @@ img[title="cnd-width-75"]{width:75%}
 .result-photo>.listing-highlight-labels>span{font-size:10px;padding:3px 5px}
 .result-photo:has(>.listing-video-ribbon)>.listing-highlight-labels{top:35px;right:5px}
 .result-photo>.listing-video-ribbon{top:5px}
+
+/* Avoid iOS Safari's automatic focus zoom on public search fields.
+   Keep native pinch zoom and the user's viewport preferences enabled. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  input[type="search"],
+  input[inputmode="search"],
+  [role="search"] input:not([type]),
+  [role="search"] input[type="text"] {
+    font-size: max(16px, 1em) !important;
+    min-width: 0;
+  }
+}
