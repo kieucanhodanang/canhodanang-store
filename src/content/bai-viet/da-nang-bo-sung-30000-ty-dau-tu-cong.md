@@ -50,6 +50,9 @@ relatedDistricts:
   - Hải Châu
   - Sơn Trà
   - Ngũ Hành Sơn
+relatedLocationCategories:
+  - nha-dat-tho-cu
+  - can-ho
 image: /uploads/hinh-anh-do-thi-da-nang-ven-song-han-ve-dem.webp
 imageAlt: Hạ tầng ven sông Hàn Đà Nẵng về đêm
 date: 2026-12-11T18:53:00
