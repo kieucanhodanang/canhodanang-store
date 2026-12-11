@@ -5,4 +5,4 @@ const { tags: raw, featured = true, hasVideo = false, showUnpinnedTags = false }
 const tags = visibleHighlightTags(raw, featured, showUnpinnedTags);
 ---
 {tags.length>0 && <div class="listing-highlight-labels" aria-label="Điểm nổi bật">{tags.map(tag=><span>{tag}</span>)}</div>}
-{hasVideo && <span class="listing-video-ribbon">CÓ VIDEO</span>}
+{showUnpinnedTags ? ((featured || hasVideo) && <div class="home-card-status-badges" aria-label="Trạng thái sản phẩm">{featured && <span class="home-card-featured-badge">Nổi Bật</span>}{hasVideo && <span class="home-card-video-badge">Video</span>}</div>) : (hasVideo && <span class="listing-video-ribbon">CÓ VIDEO</span>)}

@@ -22,3 +22,15 @@
 @media(max-width:767px){.property-card-shell{border-radius:9px!important}.cnd-property-card .cnd-card-body{padding:8px;gap:6px}.cnd-property-card h3.cnd-card-title{font-size:14px!important}.cnd-property-card .cnd-card-address{font-size:11px!important}.cnd-property-card .listing-meta-icons{font-size:12px!important;gap:4px}.cnd-property-card .cnd-card-footer{padding-top:7px}.cnd-property-card .cnd-card-price{font-size:16px!important}.cnd-property-card .listing-posted-date{font-size:10px!important}.cnd-card-photo:has(>.listing-video-ribbon)>.listing-highlight-labels{top:34px;right:6px}}
 
 .search-results-list:has(>.property-card-shell){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.search-results-list>.results-empty{grid-column:1/-1}@media(max-width:1000px){.search-results-list:has(>.property-card-shell){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Trang chủ: nhãn nội dung bên trái, trạng thái độc lập bên phải. */
+.cnd-card-photo>.home-card-status-badges{position:absolute;top:10px;right:10px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;max-width:42%}
+.cnd-card-photo>.home-card-status-badges>span{display:block;color:#fff;font-size:12px;font-weight:700;padding:5px 8px;border-radius:5px;line-height:1.3;box-shadow:0 1px 4px #0003;white-space:nowrap}
+.home-card-featured-badge{background:#bd2424}
+.home-card-video-badge{background:#167047}
+.cnd-card-photo:has(>.home-card-status-badges)>.listing-highlight-labels{top:10px;left:10px;right:calc(42% + 10px)}
+@media(max-width:767px){
+ .cnd-card-photo>.home-card-status-badges{top:7px;right:6px;gap:3px}
+ .cnd-card-photo>.home-card-status-badges>span{font-size:10px;padding:4px 5px}
+ .cnd-card-photo:has(>.home-card-status-badges)>.listing-highlight-labels{top:7px;left:6px;right:calc(42% + 6px)}
+}

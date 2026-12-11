@@ -688,7 +688,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
            const shownPrice = item.priceText || (priceValue === null ? 'Liên hệ báo giá' : `${format(priceValue)} ${mode==='cho-thue'?(item.transaction==='cho-thue-ngay'?'triệu/ngày':'triệu/tháng'):'tỷ'}`);
            const typeLabel = item.type === 'can-ho' ? 'Căn hộ' : 'Nhà đất';
            const customLabels = Array.isArray(item.highlightTags) ? [...new Set(item.highlightTags.filter(tag=>typeof tag==='string'&&tag.trim()).map(tag=>tag.trim()))].slice(0,3) : [];
-           const badgeLabels = customLabels.length ? customLabels : item.featured ? ['Nổi bật'] : [];
+           const badgeLabels = customLabels;
             const badgeHTML = badgeLabels.length
               ? `<span class="listing-highlight-labels">${badgeLabels.map(tag => `<span >${escapeHTML(tag)}</span>`).join('')}</span>`
               : '';
@@ -703,7 +703,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
            const dateBadge = publishedLabel
              ? `<time class="listing-posted-date" datetime="${publishedDate.toISOString().slice(0, 10)}">Ngày đăng: ${escapeHTML(publishedLabel)}</time>`
              : '';
-           card.innerHTML = `<a class="cnd-property-card cnd-property-card--default" href="${escapeHTML(item.url)}"><div class="cnd-card-photo">${image}${badgeHTML}${item.hasVideo?'<span class="listing-video-ribbon">CÓ VIDEO</span>':''}</div><div class="cnd-card-body"><h3 class="cnd-card-title">${escapeHTML(item.title)}</h3>${address?`<p class="cnd-card-address" title="${escapeHTML(address)}"><span>${escapeHTML(address)}</span></p>`:''}<div class="listing-meta-icons">${details}</div><div class="cnd-card-footer"><strong class="cnd-card-price">${escapeHTML(shownPrice)}</strong>${dateBadge}</div></div></a>`;
+           card.innerHTML = `<a class="cnd-property-card cnd-property-card--default" href="${escapeHTML(item.url)}"><div class="cnd-card-photo">${image}${badgeHTML}${item.featured||item.hasVideo?`<div class="home-card-status-badges" aria-label="Trạng thái sản phẩm">${item.featured?'<span class="home-card-featured-badge">Nổi Bật</span>':''}${item.hasVideo?'<span class="home-card-video-badge">Video</span>':''}</div>`:''}</div><div class="cnd-card-body"><h3 class="cnd-card-title">${escapeHTML(item.title)}</h3>${address?`<p class="cnd-card-address" title="${escapeHTML(address)}"><span>${escapeHTML(address)}</span></p>`:''}<div class="listing-meta-icons">${details}</div><div class="cnd-card-footer"><strong class="cnd-card-price">${escapeHTML(shownPrice)}</strong>${dateBadge}</div></div></a>`;
            list.append(card);
          });
          if (totalPages > 1) {

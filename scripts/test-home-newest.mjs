@@ -5,7 +5,8 @@ const examples=['Sẵn Dòng Tiền','Lô Góc','Giảm 200 Triệu'];
 assert.deepEqual(visibleHighlightTags(examples,false,true),examples);
 assert.deepEqual(visibleHighlightTags(examples,true,true),examples);
 assert.deepEqual(visibleHighlightTags([],false,true),[]);
-assert.deepEqual(visibleHighlightTags([],true,true),['Nổi bật']);
+assert.deepEqual(visibleHighlightTags([],true,true),[]);
+assert.deepEqual(visibleHighlightTags([],true,false),['Nổi bật']);
 assert.deepEqual(visibleHighlightTags(examples,false,false),[]);
 assert.deepEqual(visibleHighlightTags([' A ',{label:'A'},'',{label:'B'},'C','D'],false,true),['A','B','C']);
 const html=readFileSync('dist/index.html','utf8');
@@ -31,7 +32,10 @@ for(const [section,filter] of sections){
   const labels=visibleHighlightTags(x.highlightTags,x.featured,true);
   assert.equal(c.includes('class="listing-highlight-labels"'),labels.length>0,'Highlight label: '+x.url);
   for(const tag of labels)assert.ok(c.includes(esc(tag)),'Missing highlight '+tag+' '+x.url);
-  assert.equal(c.includes('class="listing-video-ribbon"'),Boolean(x.hasVideo),'Video label: '+x.url);
+  assert.equal(c.includes('class="home-card-featured-badge"'),Boolean(x.featured),'Featured status: '+x.url);
+  assert.equal(c.includes('class="home-card-video-badge"'),Boolean(x.hasVideo),'Video status: '+x.url);
+  if(x.featured&&x.hasVideo)assert.ok(c.indexOf('class="home-card-featured-badge"')<c.indexOf('class="home-card-video-badge"'),'Status order: '+x.url);
+  assert.ok(!c.includes('class="listing-video-ribbon"'),'Old video ribbon: '+x.url);
   assert.ok(c.includes('listing-posted-date')||!x.publishedAt,'Posting date: '+x.url);
  }
  console.log(section+': '+cards.length+' newest listings verified');
