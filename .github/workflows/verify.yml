@@ -35,6 +35,8 @@ jobs:
         run: node scripts/test-ward-seo-links.mjs
       - name: Check six newest homepage listings and badges
         run: node scripts/test-home-newest.mjs
+      - name: Verify custom labels on all product cards
+        run: node scripts/test-all-card-labels.mjs
       - name: Check location controls and date markup
         run: |
           node --input-type=module <<'NODE'

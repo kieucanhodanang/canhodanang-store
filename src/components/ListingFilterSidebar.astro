@@ -1,4 +1,5 @@
 ---
+import ListingHighlightLabels from './ListingHighlightLabels.astro';
 import { locationGroups, groupUrl, placeKey } from '../utils/locationGroups';
 import { getNewsCollection } from '../utils/newsCollection';
 import { listingUrl } from '../utils/listingUrl';
@@ -41,7 +42,7 @@ const relatedNews=(await getNewsCollection()).filter(item=>{
 ---
 <aside class:list={['listing-sidebar',{'region-mode':isRegion,'rental-mode':rent}]} aria-label={`Danh mục ${label}`}>
   {categoryNavigation && <nav class="area-links-box" aria-label="Theo giá"><h2>{rent?'Cho thuê':'Nhà đất'} theo giá</h2><ul>{priceLinks.map(b=><li><a href={b.href}><span>{b.label}</span><small>{b.count} tin</small></a></li>)}</ul></nav>}
-  {!categoryNavigation && recommendedItems.length>0 && <section class="area-links-box category-recommendations"><h2>{recommended.length?'Sản phẩm nổi bật':'Sản phẩm mới'}</h2><div class="category-recommended-list">{recommendedItems.map(item=><a href={listingUrl(itemKind(item),item.id,item.data.transaction)} class="category-recommended-card">{item.data.image&&<img src={item.data.image} alt="" loading="lazy" decoding="async"/>}<span><strong>{item.data.title}</strong><small class="category-sidebar-price">{formatListingPrice(item.data.price,item.data.transaction,item.data.priceValue)}</small></span></a>)}</div></section>}
+  {!categoryNavigation && recommendedItems.length>0 && <section class="area-links-box category-recommendations"><h2>{recommended.length?'Sản phẩm nổi bật':'Sản phẩm mới'}</h2><div class="category-recommended-list">{recommendedItems.map(item=><a href={listingUrl(itemKind(item),item.id,item.data.transaction)} class="category-recommended-card">{item.data.image&&<img src={item.data.image} alt="" loading="lazy" decoding="async"/>}<span><strong>{item.data.title}</strong><small class="category-sidebar-price">{formatListingPrice(item.data.price,item.data.transaction,item.data.priceValue)}</small></span><div class="sidebar-card-labels"><ListingHighlightLabels featured={Boolean(item.data.featured)} tags={item.data.highlightTags} hasVideo={item.data.hasVideo}/></div></a>)}</div></section>}
   {wards.length>0 && <nav class="area-links-box category-ward-links" aria-label={`${label} theo phường mới`}><h2>{apt?'Căn hộ':rent?'Cho thuê':'Nhà đất'} theo phường mới</h2><ul>{wards.map(({name,count,href})=><li><a href={href}><span>{name}</span><small>{count} {apt?'căn':'tin'} →</small></a></li>)}</ul></nav>}
   <nav class="area-links-box" aria-label={rent?'Cho thuê theo quận cũ':apt?'Căn hộ theo quận cũ':'Nhà đất theo quận cũ'}>
     <h2>{rent?'Cho thuê':apt?'Căn hộ':'Nhà đất'} theo quận cũ</h2>
@@ -53,9 +54,15 @@ const relatedNews=(await getNewsCollection()).filter(item=>{
 <style>
   .category-recommended-list{display:grid;gap:10px}
   .category-news a{font-weight:500;line-height:1.5}
-  .category-recommended-card{display:flex!important;justify-content:flex-start!important;align-items:center;gap:9px!important;padding:0!important;min-width:0}
+  .category-recommended-card{flex-wrap:wrap;display:flex!important;justify-content:flex-start!important;align-items:center;gap:9px!important;padding:0!important;min-width:0}
   .category-recommended-card img{width:68px;height:56px;flex:none;object-fit:cover;border-radius:4px}
-  .category-recommended-card span{display:grid;gap:4px;min-width:0}
+  .category-recommended-card>span{display:grid;gap:4px;min-width:0;flex:1}
+  .sidebar-card-labels{display:flex;justify-content:space-between;gap:5px;width:100%}
+  .sidebar-card-labels:empty{display:none}
+  .sidebar-card-labels :global(.listing-highlight-labels){position:static;flex:1;min-width:0;gap:3px}
+  .sidebar-card-labels :global(.listing-highlight-labels>span){font-size:10px;padding:3px 5px}
+  .sidebar-card-labels :global(.home-card-status-badges){display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto;flex:none}
+  .sidebar-card-labels :global(.home-card-status-badges>span){font-size:10px;color:#fff;font-weight:700;padding:3px 5px;border-radius:4px;white-space:nowrap}
   .category-recommended-card strong{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .category-recommended-card .category-sidebar-price{color:#c42626;font-weight:800;white-space:normal}
   .listing-sidebar{min-width:0;align-self:start;position:sticky;top:85px;max-height:calc(100dvh - 103px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;gap:14px}
