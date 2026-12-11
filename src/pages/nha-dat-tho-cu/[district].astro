@@ -10,6 +10,8 @@ import { collectionSchema } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
 import RegionMarketGuide from '../../components/RegionMarketGuide.astro';
+import {getLocationSeo} from '../../utils/locationSeo';
+import DistrictSeoExtra from '../../components/DistrictSeoExtra.astro';
 import { regionLeads } from '../../data/regionGuides';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import { getCollection } from 'astro:content';
@@ -26,6 +28,7 @@ export function getStaticPaths() {
   return districtAreas.map(area => ({ params: { district: area.slug }, props: { area } }));
 }
 const { area } = Astro.props;
+const regionProfile = getLocationSeo('/nha-dat-tho-cu/'+area.slug+'/');
 const normalizeDistrict = (value: unknown) => String(value || '').normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase()
   .replace(/^(quan|huyen)\s+/, '').trim();
@@ -64,13 +67,13 @@ const sonTraNewsIds = [
 const sonTraNews = isSonTra ? (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && sonTraNewsIds.includes(item.id)).sort((a,b) => sonTraNewsIds.indexOf(a.id)-sonTraNewsIds.indexOf(b.id)) : [];
 const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất thổ cư",href:"/nha-dat-tho-cu/"},{name:area.name,href:Astro.url.pathname}], properties.map(item => ({name:item.data.title,href:'/nha-dat-tho-cu/'+encodeURIComponent(item.id)+'/'})));
 ---
-<Base {...categorySeoImage("land", properties.slice(0, 12), `Nhà đất ${area.name} đang bán`, undefined, false)} schemaPage={collection.page} schemaNodes={collection.nodes} title={isSonTra ? "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng | Nhà Kiệt, Đất Thổ Cư" : `Mua Bán Nhà Đất ${area.name}, Đà Nẵng | Giá Mới Nhất`} description={isSonTra ? "Tìm mua nhà kiệt, nhà mặt tiền và đất thổ cư Sơn Trà, Đà Nẵng. Lọc theo phường, tuyến đường, giá chào và diện tích; xem tin đang bán và tham khảo giá." : description}>
+<Base {...categorySeoImage("land", properties.slice(0, 12), `Nhà đất ${area.name} đang bán`, undefined, false)} schemaPage={collection.page} schemaNodes={collection.nodes} title={regionProfile?.seoTitle?.trim() || (isSonTra ? "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng | Nhà Kiệt, Đất Thổ Cư" : `Mua Bán Nhà Đất ${area.name}, Đà Nẵng | Giá Mới Nhất`)} description={regionProfile?.seoDescription?.trim() || (isSonTra ? "Tìm mua nhà kiệt, nhà mặt tiền và đất thổ cư Sơn Trà, Đà Nẵng. Lọc theo phường, tuyến đường, giá chào và diện tích; xem tin đang bán và tham khảo giá." : description)}>
   <main class="listing-page">
     <div class="container">
       <CategorySearchFilter kind="house" isRegion={true} listings={properties} projects={[]} />
       <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/nha-dat-tho-cu/">Nhà đất thổ cư</a><span aria-hidden="true">/</span><span aria-current="page">{area.name}</span></nav>
       <header class="heading">
-        <h1>{isSonTra ? "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng" : `Nhà đất thổ cư ${area.name}, Đà Nẵng`}</h1>
+        <h1>{regionProfile?.heading?.trim() || (isSonTra ? "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng" : `Nhà đất thổ cư ${area.name}, Đà Nẵng`)}</h1>
       </header>
         <div class="region-listing-layout"><div class="region-listing-primary">
         <h2 class="region-list-heading">Nhà đất {area.name} đang bán</h2>
@@ -111,8 +114,9 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
         <p>So sánh các tin có cùng loại hình và điều kiện đường vào, không lấy đơn giá nhà đã xây làm giá đất trống. Nếu sử dụng vốn vay, hãy thử <a href="/cong-cu/tinh-lai-suat-vay-mua-nha/">công cụ tính khoản vay mua nhà</a> và <a href="/so-sanh-ngan-sach/#mua">so sánh theo ngân sách</a> trước khi đi xem thực tế. Với mục tiêu khai thác dòng tiền, tham khảo thêm <a href="/cho-thue/son-tra/">nhà và căn hộ cho thuê Sơn Trà</a>; giá thuê chào không phải doanh thu được bảo đảm.</p>
         {sonTraNews.length > 0 && <><h3>Tham khảo giá nhà đất Sơn Trà và từng tuyến đường</h3><p>Các bài phân tích theo thời điểm giúp đối chiếu giá chào bên ngoài website. Nên đọc phạm vi, ngày khảo sát và nguồn dữ liệu trong từng bài.</p><ul class="son-tra-links">{sonTraNews.map(item => <li><a href={`/tin-tuc/${item.id}/`}>{item.data.title}</a></li>)}</ul></>}
       </section>}
-      <section class="compact-seo-copy" aria-label="Tổng quan khu vực"><p class="region-intro">{regionLeads[area.slug].house} {isSonTra && <>Danh mục này tập hợp tin bán theo địa bàn quận Sơn Trà cũ; có thể lọc theo phường hiện hành hoặc tìm theo địa chỉ cũ như An Hải Đông, Phước Mỹ, Mân Thái, Nại Hiên Đông và Thọ Quang nếu tin đăng có thông tin tương ứng. </>}Xem thêm <a href="/nha-dat-tho-cu/">nhà đất Đà Nẵng</a> để mở rộng phạm vi tìm kiếm.</p></section>
+      <section class="compact-seo-copy" aria-label="Tổng quan khu vực"><p class="region-intro">{regionProfile?.intro ?? regionLeads[area.slug].house} {isSonTra && <>Danh mục này tập hợp tin bán theo địa bàn quận Sơn Trà cũ; có thể lọc theo phường hiện hành hoặc tìm theo địa chỉ cũ như An Hải Đông, Phước Mỹ, Mân Thái, Nại Hiên Đông và Thọ Quang nếu tin đăng có thông tin tương ứng. </>}Xem thêm <a href="/nha-dat-tho-cu/">nhà đất Đà Nẵng</a> để mở rộng phạm vi tìm kiếm.</p></section>
       <RegionMarketGuide kind="house" area={area} listings={properties} />
+      <DistrictSeoExtra profile={regionProfile} />
       </div><ListingFilterSidebar listings={properties} kind="house" isRegion areaLinks={areaLinks} activeSlug={area.slug} /></div>
     </div>
   </main>

@@ -1380,21 +1380,23 @@ collections:
     required: false
     hint: Hỗ trợ đoạn văn, H2–H4, danh sách, liên kết, ảnh và bảng Markdown GFM. Ảnh đầu tiên tự dùng cho thẻ và chia sẻ nếu chưa có ảnh đại diện.
 - name: seo-khu-vuc
-  label: Quản lý SEO tuyến đường và phường
+  label: Quản lý SEO khu vực
   files:
-  - name: seo-khu-vuc
-    label: Nội dung SEO các trang tổng hợp
-    file: src/data/location-seo.json
+  - name: seo-can-ho
+    label: Căn hộ
+    file: src/data/location-seo/can-ho.json
     format: json
     fields:
-    - label: Hồ sơ SEO
-      name: profiles
+    - { label: Nhóm, name: category, widget: hidden, default: 'can-ho' }
+    - label: Theo quận cũ
+      name: quan
       widget: list
       required: false
-      summary: '{{fields.heading}} — {{fields.path}}'
+      collapsed: true
       allow_add: false
-      hint: Hệ thống tự tạo hồ sơ cho các trang đường/phường đã sinh. Chỉ chỉnh nội dung SEO, không đổi URL.
-      fields:
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: &locationSeoProfileFields
       - { label: Đường dẫn trang (tự động), name: path, widget: cnd-location-readonly }
       - { label: Slug (tự động), name: slug, widget: cnd-location-readonly }
       - { label: SEO Title, name: seoTitle, widget: string, required: false }
@@ -1419,6 +1421,90 @@ collections:
         fields:
         - { label: Câu hỏi, name: question, widget: string }
         - { label: Câu trả lời, name: answer, widget: text }
+    - label: Theo phường
+      name: phuong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo tên đường
+      name: duong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+  - name: seo-cho-thue
+    label: Cho thuê
+    file: src/data/location-seo/cho-thue.json
+    format: json
+    fields:
+    - { label: Nhóm, name: category, widget: hidden, default: 'cho-thue' }
+    - label: Theo quận cũ
+      name: quan
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo phường
+      name: phuong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo tên đường
+      name: duong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+  - name: seo-nha-dat-tho-cu
+    label: Mua bán nhà đất
+    file: src/data/location-seo/nha-dat-tho-cu.json
+    format: json
+    fields:
+    - { label: Nhóm, name: category, widget: hidden, default: 'nha-dat-tho-cu' }
+    - label: Theo quận cũ
+      name: quan
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo phường
+      name: phuong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo tên đường
+      name: duong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
 - name: ghim-danh-muc
   label: Ghim nổi bật danh mục
   files:

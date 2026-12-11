@@ -1,0 +1,10 @@
+---
+import type {LocationSeoProfile} from '../utils/locationSeo';
+const {profile}=Astro.props as {profile?:LocationSeoProfile};
+const sections=(profile?.sections||[]).filter(s=>s.heading?.trim()&&s.text?.trim());
+const faq=(profile?.faq||[]).filter(f=>f.question?.trim()&&f.answer?.trim());
+---
+{sections.length>0&&<div class="district-seo-extra">{sections.map(s=><section><h2>{s.heading}</h2><p>{s.text}</p></section>)}</div>}
+{profile?.image&&profile.imageAlt&&<img class="district-seo-image" src={profile.image} alt={profile.imageAlt} loading="lazy" decoding="async"/>}
+{faq.length>0&&<section class="district-seo-extra"><h2>Câu hỏi thường gặp</h2>{faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
+<style>.district-seo-extra{margin:20px 0;line-height:1.75}.district-seo-extra h2{font-size:20px;line-height:1.4}.district-seo-extra p{white-space:pre-line}.district-seo-extra details{border-bottom:1px solid #dce6ef;padding:10px 0}.district-seo-extra summary{cursor:pointer;font-weight:600}.district-seo-image{max-width:100%;height:auto;border-radius:8px}</style>

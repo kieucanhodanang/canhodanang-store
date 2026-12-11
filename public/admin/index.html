@@ -129,11 +129,16 @@
         if (entry.get('collection') !== 'seo-khu-vuc') return;
         var raw=entry.get('data'), data=raw && typeof raw.toJS==='function' ? raw.toJS() : (raw || {});
         var seen=new Set();
-        if (!Array.isArray(data.profiles)) throw new Error('Danh sách hồ sơ SEO không hợp lệ.');
-        data.profiles.forEach(function(p) {
-          var match=String(p.path || '').match(/^\/(nha-dat-tho-cu|can-ho|cho-thue)\/(duong|phuong)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/);
-          if(!match || p.slug !== match[3] || seen.has(p.path)) throw new Error('URL/slug không hợp lệ hoặc trùng: '+p.path);
-          seen.add(p.path);
+        var category=data.category;
+        if(!['can-ho','cho-thue','nha-dat-tho-cu'].includes(category))throw new Error('Nhóm SEO không hợp lệ.');
+        ['quan','phuong','duong'].forEach(function(dim){
+          var rows=data[dim] || [];
+          if(!Array.isArray(rows))throw new Error('Danh sách hồ sơ SEO không hợp lệ.');
+          rows.forEach(function(p){
+            var match=String(p.path || '').match(/^\/(can-ho|cho-thue|nha-dat-tho-cu)\/(?:(phuong|duong)\/)?([a-z0-9]+(?:-[a-z0-9]+)*)\/$/);
+            if(!match||match[1]!==category||(match[2]||'quan')!==dim||p.slug!==match[3]||seen.has(p.path))throw new Error('URL/slug không hợp lệ hoặc trùng: '+p.path);
+            seen.add(p.path);
+          });
         });
       }
       CMS.registerEventListener({name:'preSave',handler:function({entry}){validateCategoryPins(entry);validateLocationProfiles(entry);}});
