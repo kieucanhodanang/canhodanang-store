@@ -49,18 +49,42 @@ summary{cursor:pointer;padding:14px 0 6px;color:#145d8e;font-weight:600;font-siz
 footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
 [hidden]{display:none!important}
 @media(max-width:640px){.wrap{padding:17px 12px 50px}.panel{padding:14px}.entry-main{flex-basis:100%}.entry-tools{width:100%}.toolbar button{flex:0 1 auto}}
+.pin-tabs,.filters{display:flex;flex-wrap:wrap;gap:9px;align-items:end;margin:16px 0}
+.pin-tabs button[aria-pressed="false"]{background:white;color:#185377;border-color:#b2c6d5}
+.filters label{display:grid;gap:5px;font-size:12px;color:#50657c;flex:1 1 125px;min-width:0}
+.filters select{font:inherit;font-size:14px;padding:9px;min-width:0;width:100%;border:1px solid #bacbd7;border-radius:8px;background:white;color:#173653}
+.entry{flex-wrap:nowrap}.entry-main{min-width:0;flex:1}.entry-tools{flex-shrink:0}
+.entry-thumb{width:76px;height:64px;object-fit:cover;border-radius:7px;flex:none;background:#edf1f5}
+.entry-price{color:#b52323;font-weight:700;font-size:13px;margin-top:4px}
+.entry-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.entry-tags span{font-size:11px;padding:3px 6px;background:#f5ead3;color:#79561e;border-radius:4px}
+.entry[draggable="true"]{cursor:grab}.entry.drag-over{outline:2px dashed #155b8c}
+.category-mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+@media(max-width:760px){.entry{flex-wrap:wrap;gap:8px}.entry-main{flex:1 1 180px;min-width:0}.entry-tools{width:100%;justify-content:flex-end}.entry-thumb{width:64px;height:60px}.filters select,input[type="search"]{font-size:16px}.filters label{flex-basis:44%}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>📌 Quản lý ghim trang chủ</h1><a href="/admin/">← Quay lại CMS</a></div></header>
+<header><div class="wrap"><h1>📌 Quản lý sản phẩm nổi bật</h1><a href="/admin/">← Quay lại CMS</a></div></header>
 <main class="wrap">
 <p class="intro">Quản lý vị trí hiển thị, ghim thêm và gỡ ghim cho <strong>Dự án, Căn hộ, Nhà đất thổ cư và Cho thuê</strong>. Mỗi lần bấm Lưu, tất cả thay đổi được gộp vào <strong>một commit GitHub</strong>.</p>
-<p class="note">Trang đọc danh mục từ bản triển khai website, không dùng hạn mức GitHub API khi chưa đăng nhập. Đăng nhập để cập nhật từ GitHub và lưu. Chỉ tài khoản có quyền ghi repository mới được lưu. Thứ tự là thứ tự ưu tiên <strong>trong từng nhóm trang chủ</strong>; tối đa 6 sản phẩm mỗi nhóm xuất hiện trên trang chủ. Sản phẩm bản nháp, ngừng giao dịch hoặc tắt hiển thị trang chủ sẽ không xuất hiện dù được ghim. <strong>Chỉ thay đổi ghim trang chủ</strong>, không ảnh hưởng ghim trong trang Dự án.</p>
+<p class="note">Trang đọc danh mục từ bản triển khai website, không dùng hạn mức GitHub API khi chưa đăng nhập. Đăng nhập để cập nhật từ GitHub và lưu. Chỉ tài khoản có quyền ghi repository mới được lưu. Thứ tự là thứ tự ưu tiên <strong>trong từng nhóm trang chủ</strong>; tối đa 6 sản phẩm mỗi nhóm xuất hiện trên trang chủ. Sản phẩm bản nháp, ngừng giao dịch hoặc tắt hiển thị trang chủ sẽ không xuất hiện dù được ghim. <strong>Trang chủ và danh mục có thiết lập riêng.</strong> Nếu danh mục chưa bật ghim riêng, danh sách nổi bật của danh mục lấy từ ghim trang chủ. Không ảnh hưởng ghim trong trang Dự án.</p>
+<div class="pin-tabs" aria-label="Phạm vi ghim">
+<button type="button" data-pin-mode="home" aria-pressed="true">Trang chủ</button>
+<button type="button" data-pin-mode="land" aria-pressed="false">Nhà đất đang bán</button>
+<button type="button" data-pin-mode="rentals" aria-pressed="false">Cho thuê</button>
+</div>
 <div class="toolbar">
-<input class="search" id="search" type="search" placeholder="Tìm tên hoặc mã sản phẩm để ghim…" aria-label="Tìm sản phẩm">
+<input class="search" id="search" type="search" placeholder="Tìm tên đường, mã căn, tiêu đề, giá, diện tích…" aria-label="Tìm sản phẩm">
 <button class="secondary" type="button" id="refresh">Tải lại</button>
 <button class="secondary" type="button" id="login">Đăng nhập GitHub</button>
 <button class="secondary" type="button" id="logout" hidden>Đăng xuất GitHub</button>
+</div>
+<div class="filters">
+<label>Quận cũ<select id="district-filter"><option value="">Tất cả</option></select></label>
+<label>Phường<select id="ward-filter"><option value="">Tất cả</option></select></label>
+<label>Loại hình<select id="type-filter"><option value="">Tất cả</option><option value="du-an">Dự án</option><option value="can-ho-ban">Căn hộ bán</option><option value="nha-ban">Nhà đất bán</option><option value="cho-thue">Cho thuê</option><option value="nha-thue">Nhà cho thuê</option><option value="can-ho-thue">Căn hộ cho thuê</option></select></label>
+<label>Khoảng giá<select id="price-filter"><option value="">Tất cả</option><option value="sale:0:3000">Bán dưới 3 tỷ</option><option value="sale:3000:5000">Bán 3–5 tỷ</option><option value="sale:5000:10000">Bán 5–10 tỷ</option><option value="sale:10000:">Bán từ 10 tỷ</option><option value="rent:0:15">Thuê tháng dưới 15 triệu</option><option value="rent:15:30">Thuê tháng 15–30 triệu</option><option value="rent:30:">Thuê tháng từ 30 triệu</option></select></label>
+<label>Trạng thái ghim<select id="pin-filter"><option value="">Tất cả</option><option value="pinned">Đang ghim</option><option value="unpinned">Chưa ghim</option></select></label>
+<button type="button" id="clear-filters" class="secondary">Xóa bộ lọc</button>
 </div>
 <div class="toolbar">
 <strong id="changes" class="counter">Chưa có thay đổi</strong>
@@ -82,7 +106,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     { id: 'nha-ban', title: 'Nhà đất đang bán', matches: r => r.collection === 'nha-dat-tho-cu' && r.transaction === 'ban' },
     { id: 'cho-thue', title: 'Bất động sản cho thuê (căn hộ và nhà)', matches: r => r.collection !== 'du-an' && r.transaction !== 'ban' },
   ];
-  const state = { entries: [], head: '', token: '', popup: null, busy: false, query: '' };
+  const state = { entries: [], head: '', token: '', popup: null, busy: false, query: '', mode:'home', categoryOriginal:null, categoryDraft:null, drag:null };
   const $ = id => document.getElementById(id);
   const area = $('groups'), status = $('status'), search = $('search'), save = $('save');
   const refresh = $('refresh'), login = $('login'), logout = $('logout'), changes = $('changes');
@@ -94,12 +118,57 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     return e;
   }
   function truth(v) { return v === true || v === 1 || String(v).trim().toLowerCase() === 'true'; }
-  function norm(v) { return String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+  function norm(v) { return String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi,'d').toLowerCase().trim(); }
   function order(v) { const n = Number(v); return Number.isInteger(n) && n > 0 ? n : null; }
   function date(v) { const t = new Date(v || '').getTime(); return Number.isFinite(t) ? t : 0; }
   function groupFor(r) { return groups.find(g => g.matches(r)); }
   function same(r) { return r.pinned === r.originalPinned && (!r.pinned || r.position === r.originalPosition); }
   function dirty() { return state.entries.filter(r => !same(r)); }
+  function categoryDirty(){return state.categoryOriginal!==null&&JSON.stringify(state.categoryOriginal)!==JSON.stringify(state.categoryDraft);}
+  function hasChanges(){return dirty().length>0||categoryDirty();}
+  function clone(v){return JSON.parse(JSON.stringify(v));}
+  function validatePins(v){
+    if(!v||typeof v!=='object'||Array.isArray(v)||!Array.isArray(v.land)||!Array.isArray(v.rentals))throw new Error('Dữ liệu ghim danh mục không hợp lệ.');
+    return v;
+  }
+  async function readCategoryPins(head){
+    const file=await gh('/contents/src/data/category-pins.json?ref='+encodeURIComponent(head));
+    if(file.encoding!=='base64'||typeof file.content!=='string')throw new Error('Không đọc được thiết lập ghim danh mục.');
+    return validatePins(JSON.parse(decodedBase64(file.content)));
+  }
+  function eligible(r,mode){return r.status==='published'&&r.listing==='available'&&(mode==='land'?r.collection==='nha-dat-tho-cu'&&r.transaction==='ban'&&!r.project:r.collection!=='du-an'&&['cho-thue','cho-thue-ngay'].includes(r.transaction));}
+  const modeFlag=mode=>mode==='land'?'customLand':'customRentals';
+  const pinKey=r=>r.collection==='can-ho'?'apartment':'house';
+  const pinRow=r=>({[pinKey(r)]:r.slug});
+  const samePin=(p,r)=>p&&p[pinKey(r)]===r.slug&&!p[pinKey(r)==='house'?'apartment':'house'];
+  function categoryPins(mode){
+    const all=state.entries.filter(r=>eligible(r,mode));
+    const cfg=state.categoryDraft;
+    if(!cfg)return [];
+    if(!cfg[modeFlag(mode)])return all.filter(r=>r.pinned).sort((a,b)=>(a.position||999999)-(b.position||999999)||date(b.updated)-date(a.updated)||a.title.localeCompare(b.title,'vi')).slice(0,6);
+    const seen=new Set();
+    return cfg[mode].slice(0,6).map(p=>all.find(r=>samePin(p,r))).filter(r=>r&&!seen.has(r.path)&&seen.add(r.path));
+  }
+  function changeCategoryMode(mode,on){
+    if(state.busy||!state.categoryDraft)return;
+    const fallback=categoryPins(mode);
+    if(on&&!state.categoryDraft[mode].length)state.categoryDraft[mode]=fallback.map(pinRow);
+    state.categoryDraft[modeFlag(mode)]=on;render();
+  }
+  function categoryToggle(r,mode){
+    if(state.busy||!state.categoryDraft?.[modeFlag(mode)]||!eligible(r,mode))return;
+    const list=state.categoryDraft[mode];const index=list.findIndex(p=>samePin(p,r));
+    if(index>=0)list.splice(index,1);
+    else if(list.length<6)list.push(pinRow(r));
+    else return show('Danh mục đã đủ 6 vị trí. Gỡ ghim một sản phẩm trước.', 'error');
+    render();
+  }
+  function categoryMove(r,mode,to){
+    if(state.busy||!state.categoryDraft?.[modeFlag(mode)])return;
+    const list=state.categoryDraft[mode];const from=list.findIndex(p=>samePin(p,r));
+    if(from<0)return;
+    list.splice(Math.max(0,Math.min(list.length-1,to)),0,...list.splice(from,1));render();
+  }
   function show(message, kind) {
     status.textContent = message;
     status.className = 'status' + (kind ? ' ' + kind : '');
@@ -151,7 +220,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
       path, collection, slug, raw, title: String(d.title || slug), transaction,
       updated: d.date || '', active, status: norm(d.status || 'published'),
       listing: norm(d.listingStatus || 'available'), visible: d.showOnHome !== false,
-      price: String(d.price || ''), pinned: pin, originalPinned: pin,
+      price: String(d.price || ''), priceValue:d.priceValue==null||d.priceValue===''?null:Number(d.priceValue), area: String(d.area||d.areaValue||''), address:String(d.address||''), district:String(d.district||''), ward:String(d.ward||''), oldWard:String(d.oldWard||''), project:String(d.project||''), image:String(d.image||''), tags:Array.isArray(d.highlightTags)?d.highlightTags.map(x=>typeof x==='string'?x:x?.label).filter(Boolean).slice(0,3):[], pinned: pin, originalPinned: pin,
       position, originalPosition: position,
     };
   }
@@ -191,8 +260,15 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     return '/' + r.collection + '/' + slug + '/';
   }
   function matchSearch(r) {
-    if (!state.query) return true;
-    return norm([r.title, r.slug, r.price, r.collection, r.transaction].join(' ')).includes(state.query);
+    const hay=norm([r.title,r.slug,r.price,r.area,r.address,r.district,r.ward,r.oldWard,r.project,r.collection,r.transaction,...r.tags].join(' ').replace(/-/g,' '));
+    if(state.query&&!state.query.replace(/-/g,' ').split(/\s+/).every(q=>hay.includes(q)))return false;
+    const district=$('district-filter').value, ward=$('ward-filter').value, type=$('type-filter').value, price=$('price-filter').value, pin=$('pin-filter').value;
+    if(district&&norm(r.district)!==district)return false;
+    if(ward&&norm(r.ward)!==ward)return false;
+    if(type&&!((type==='nha-thue'&&r.collection==='nha-dat-tho-cu'&&r.transaction!=='ban')||(type==='can-ho-thue'&&r.collection==='can-ho'&&r.transaction!=='ban')||groupFor(r)?.id===type))return false;
+    if(price){const [kind,lo,hi]=price.split(':');if((kind==='sale'?(r.transaction!=='ban'||r.collection==='du-an'):r.transaction!=='cho-thue')||r.priceValue===null||!Number.isFinite(r.priceValue)||r.priceValue<Number(lo)||(hi&&r.priceValue>=Number(hi)))return false;}
+    const pinned=state.mode==='home'?r.pinned:categoryPins(state.mode).includes(r);
+    return !pin||(pin==='pinned'?pinned:!pinned);
   }
   function stateLabel(r) {
     if (r.status !== 'published') return 'Bản nháp';
@@ -200,43 +276,49 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     if (!r.active) return 'Ngừng giao dịch';
     return 'Đủ điều kiện hiển thị';
   }
-  function rowFor(r, group, length) {
+  function rowFor(r, group, length, mode='home') {
     const row = el('div', 'entry');
     const main = el('div', 'entry-main');
+    const thumb=el('img','entry-thumb');thumb.alt='';thumb.loading='lazy';thumb.src=/^(?:\/(?!\/)|https:\/\/)/.test(r.image)?r.image:'/images/property-placeholder.svg';thumb.addEventListener('error',()=>{thumb.hidden=true;});row.append(thumb);
+    const list=mode==='home'?pinnedFor(group):categoryPins(mode);const pinned=list.includes(r), position=list.indexOf(r)+1;
+    const editable=mode==='home'||!!state.categoryDraft?.[modeFlag(mode)];
     const title = el('div', 'entry-title');
     const link = el('a', '', r.title); link.href = urlFor(r); link.target = '_blank'; link.rel = 'noopener noreferrer';
     title.append(link);
-    title.append(el('span', 'pill ' + (r.pinned ? '' : 'off'), r.pinned ? 'Đang ghim' : 'Chưa ghim'));
-    if (!r.active) title.append(el('span', 'pill warn', stateLabel(r)));
+    title.append(el('span', 'pill ' + (pinned ? '' : 'off'), pinned ? 'Đang ghim' : 'Chưa ghim'));
+    if (mode==='home'&&!r.active) title.append(el('span', 'pill warn', stateLabel(r)));
     main.append(title);
-    main.append(el('div', 'entry-meta',
-      (r.collection === 'du-an' ? 'Dự án' : r.collection === 'can-ho' ? 'Căn hộ' : 'Nhà đất') +
-      ' · ' + r.slug + (r.price ? ' · ' + r.price : '')));
+    main.append(el('div','entry-price',[r.price,r.area?(r.area.replace(/m2$/i,'m²')+(/m²|m2|mét vuông/i.test(r.area)?'':' m²')):''].filter(Boolean).join(' · ')));
+    main.append(el('div','entry-meta',[r.collection==='du-an'?'Dự án':r.collection==='can-ho'?'Căn hộ':'Nhà đất',r.address,r.ward,r.district].filter(Boolean).join(' · ')||r.slug));
+    if(r.tags.length){const tags=el('div','entry-tags');r.tags.forEach(tag=>tags.append(el('span','',tag)));main.append(tags);}
     const tools = el('div', 'entry-tools');
-    if (r.pinned) {
+    if (pinned) {
+      const currentIndex=mode==='home'?position-1:state.categoryDraft[mode].findIndex(p=>samePin(p,r));
+      const moveTo=i=>mode==='home'?move(r,i):categoryMove(r,mode,i);
       const position = el('label', 'position', 'Vị trí');
       const select = el('select');
       select.setAttribute('aria-label', 'Vị trí ghim: ' + r.title);
       for (let i = 1; i <= length; i++) {
         const opt = el('option', '', i);
         opt.value = String(i);
-        if (r.position === i) opt.selected = true;
+        if (currentIndex+1 === i) opt.selected = true;
         select.append(opt);
       }
-      select.disabled = !!state.query || state.busy;
-      select.addEventListener('change', () => move(r, Number(select.value) - 1));
+      select.disabled = !editable || (mode==='home'&&!!state.query) || state.busy;
+      select.addEventListener('change', () => moveTo(Number(select.value) - 1));
       position.append(select); tools.append(position);
       const up = el('button', 'small secondary', '↑');
-      up.title = 'Di chuyển lên'; up.disabled = !!state.query || state.busy || r.position <= 1;
-      up.addEventListener('click', () => move(r, pinnedFor(group).indexOf(r) - 1));
+      up.title = 'Di chuyển lên'; up.disabled = !editable || (mode==='home'&&!!state.query) || state.busy || currentIndex <= 0;
+      up.addEventListener('click', () => moveTo(currentIndex - 1));
       const down = el('button', 'small secondary', '↓');
-      down.title = 'Di chuyển xuống'; down.disabled = !!state.query || state.busy || r.position >= length;
-      down.addEventListener('click', () => move(r, pinnedFor(group).indexOf(r) + 1));
+      down.title = 'Di chuyển xuống'; down.disabled = !editable || (mode==='home'&&!!state.query) || state.busy || currentIndex >= length-1;
+      down.addEventListener('click', () => moveTo(currentIndex + 1));
       tools.append(up, down);
+      if(editable&&!state.busy&&!(mode==='home'&&state.query)){row.draggable=true;row.addEventListener('dragstart',e=>{state.drag={r,mode,group};e.dataTransfer.setData('text/plain',r.path);});row.addEventListener('dragover',e=>{if(state.drag?.mode===mode&&state.drag.group===group){e.preventDefault();row.classList.add('drag-over');}});row.addEventListener('dragleave',()=>row.classList.remove('drag-over'));row.addEventListener('dragend',()=>{state.drag=null;row.classList.remove('drag-over');});row.addEventListener('drop',e=>{e.preventDefault();const source=state.drag;state.drag=null;row.classList.remove('drag-over');if(source&&source.mode===mode&&source.group===group){if(mode==='home')move(source.r,currentIndex);else categoryMove(source.r,mode,currentIndex);}});}
     }
-    const toggle = el('button', 'small ' + (r.pinned ? 'danger' : 'secondary'), r.pinned ? 'Gỡ ghim' : 'Ghim');
-    toggle.disabled = state.busy;
-    toggle.addEventListener('click', () => togglePin(r));
+    const toggle = el('button', 'small ' + (pinned ? 'danger' : 'secondary'), pinned ? 'Gỡ ghim' : 'Ghim');
+    toggle.disabled = state.busy || !editable;
+    toggle.addEventListener('click', () => mode==='home'?togglePin(r):categoryToggle(r,mode));
     tools.append(toggle);
     const edit = el('a', 'button secondary', 'Chỉnh sửa CMS');
     edit.style.fontSize = '12px'; edit.style.padding = '7px 9px';
@@ -246,9 +328,32 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     row.append(main, tools);
     return row;
   }
+  function renderCategory(mode){
+    if(!state.categoryDraft){area.append(el('p','empty','Chưa tải được dữ liệu ghim danh mục.'));return;}
+    const cfg=state.categoryDraft, custom=!!cfg[modeFlag(mode)], all=state.entries.filter(r=>eligible(r,mode)), pins=categoryPins(mode);
+    const panel=el('section','panel'), top=el('div','panel-heading');
+    top.append(el('h2','',mode==='land'?'Nhà đất đang bán nổi bật':'Cho thuê nổi bật'),el('span','counter',pins.length+'/6 sản phẩm'));panel.append(top);
+    const label=el('label','category-mode'), check=el('input');check.type='checkbox';check.checked=custom;check.disabled=state.busy;check.addEventListener('change',()=>changeCategoryMode(mode,check.checked));label.append(check,document.createTextNode('Dùng danh sách ghim riêng'));panel.append(label);
+    panel.append(el('p','subline',custom?'Danh sách này độc lập với trang chủ. Ghim tối đa 6 tin; kéo thả hoặc chọn vị trí.':'Đang lấy tối đa 6 tin từ ghim trang chủ. Bật danh sách riêng để chọn sản phẩm độc lập.'));
+    const group={id:mode,matches:r=>eligible(r,mode)};
+    if(pins.length)pins.forEach(r=>panel.append(rowFor(r,group,custom?cfg[mode].length:pins.length,mode)));else panel.append(el('p','empty','Chưa có sản phẩm ghim.'));
+    if(custom){const invalid=cfg[mode].filter(p=>!all.some(r=>samePin(p,r)));if(invalid.length){const warn=el('p','note','Có '+invalid.length+' mục ghim không còn đủ điều kiện hiển thị.');const clear=el('button','small danger','Bỏ mục không hợp lệ');clear.disabled=state.busy;clear.addEventListener('click',()=>{cfg[mode]=cfg[mode].filter(p=>all.some(r=>samePin(p,r)));render();});warn.append(clear);panel.append(warn);}}
+    const available=all.filter(r=>!pins.includes(r)&&matchSearch(r)).sort((a,b)=>date(b.updated)-date(a.updated)||a.title.localeCompare(b.title,'vi'));
+    const list=el('details');list.open=true;list.append(el('summary','','Sản phẩm có thể ghim ('+available.length+')'));if(available.length)available.forEach(r=>list.append(rowFor(r,group,pins.length,mode)));else list.append(el('p','empty','Không có sản phẩm phù hợp.'));panel.append(list);area.append(panel);
+  }
+  function refreshFilterOptions(){
+    for(const [id,key] of [['district-filter','district'],['ward-filter','ward']]){
+      const select=$(id),value=select.value,map=new Map();
+      state.entries.forEach(r=>{if(r[key])map.set(norm(r[key]),r[key]);});
+      select.replaceChildren();const all=el('option','','Tất cả');all.value='';select.append(all);
+      [...map].sort((a,b)=>a[1].localeCompare(b[1],'vi')).forEach(([k,v])=>{const opt=el('option','',v);opt.value=k;select.append(opt);});select.value=map.has(value)?value:'';
+    }
+  }
   function render() {
     area.replaceChildren();
-    for (const group of groups) {
+    document.querySelectorAll('[data-pin-mode]').forEach(btn=>{btn.setAttribute('aria-pressed',String(btn.dataset.pinMode===state.mode));btn.disabled=state.busy;});
+    if(state.mode!=='home')renderCategory(state.mode);
+    else for (const group of groups) {
       const all = state.entries.filter(group.matches);
       const pins = pinnedFor(group), current = pins.filter(matchSearch);
       const unpinned = all.filter(r => !r.pinned && matchSearch(r))
@@ -262,15 +367,15 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
       if (current.length) current.forEach(r => panel.append(rowFor(r, group, pins.length)));
       else panel.append(el('p', 'empty', state.query ? 'Không có sản phẩm ghim khớp tìm kiếm.' : 'Chưa ghim sản phẩm nào.'));
       const details = el('details');
-      if (state.query) details.open = true;
+      if (state.query || ['district-filter','ward-filter','type-filter','price-filter','pin-filter'].some(id=>$(id).value)) details.open = true;
       details.append(el('summary', '', 'Ghim thêm sản phẩm (' + unpinned.length + ')'));
       if (unpinned.length) unpinned.forEach(r => details.append(rowFor(r, group, pins.length)));
       else details.append(el('p', 'empty', 'Không có sản phẩm phù hợp.'));
       panel.append(details); area.append(panel);
     }
     const count = dirty().length;
-    changes.textContent = count ? count + ' sản phẩm đã thay đổi, chưa lưu' : 'Chưa có thay đổi';
-    save.disabled = state.busy || !count;
+    changes.textContent = hasChanges() ? count+' thay đổi ghim trang chủ'+(categoryDirty()?' · Đã chỉnh ghim danh mục':'')+', chưa lưu' : 'Chưa có thay đổi';
+    save.disabled = state.busy || !hasChanges();
     refresh.disabled = state.busy;
     login.hidden = !!state.token;
     logout.hidden = !state.token;
@@ -304,7 +409,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
   }
   async function load() {
     if (state.busy) return;
-    if (dirty().length && !window.confirm('Các thay đổi chưa lưu sẽ mất. Tải lại danh sách?')) return;
+    if (hasChanges() && !window.confirm('Các thay đổi chưa lưu sẽ mất. Tải lại danh sách?')) return;
     state.busy = true; render(); show('Đang tải danh mục sản phẩm…');
     try {
       let snapshot;
@@ -322,7 +427,8 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
       }
       if (!results) results = snapshot.entries.filter(x => isListing(x.path)).map(x => record(x.path, x.d));
       if (!/^[a-f0-9]{40}$/i.test(head)) throw new Error('Không xác định được phiên bản GitHub; hãy đăng nhập và tải lại.');
-      state.head = head; state.entries = results;
+      const cat=state.token&&(!snapshot||head!==snapshot.head||!snapshot.categoryPins)?await readCategoryPins(head):validatePins(snapshot.categoryPins);
+      state.head = head; state.entries = results; state.categoryOriginal=clone(cat);state.categoryDraft=clone(cat);refreshFilterOptions();
       search.value = ''; state.query = '';
       show('Đã tải ' + results.length + ' nội dung ' + (live ? 'từ GitHub mới nhất' : 'từ bản triển khai website') +
         (state.token ? ' · Đã xác thực GitHub.' : ' · Đăng nhập để cập nhật mới nhất và lưu.'), 'ok');
@@ -385,25 +491,26 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     });
   }
   async function saveAll() {
-    const edited = dirty();
-    if (!edited.length || state.busy) return;
+    const edited = dirty(), editedCategory=categoryDirty();
+    if ((!edited.length&&!editedCategory) || state.busy) return;
     if (!state.token) {
       show('Cần đăng nhập GitHub để lưu. Nhấn “Đăng nhập GitHub” rồi bấm Lưu lại.', 'error');
       return;
     }
-    if (!window.confirm('Lưu ' + edited.length +
-        ' sản phẩm trong MỘT commit GitHub? Cloudflare sẽ build lại website một lần.')) return;
+    if (!window.confirm('Lưu '+edited.length+' thay đổi ghim trang chủ'+(editedCategory?' và ghim danh mục':'')+' trong MỘT commit GitHub?')) return;
     state.busy = true; render();
     show('Đang kiểm tra phiên bản GitHub trước khi lưu…');
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
         const latest = await gh('/git/ref/heads/' + branch);
         const head = latest.object.sha;
-        let working;
+        let working, latestCategory=state.categoryOriginal;
         if (head !== state.head) {
           show('Có commit mới. Đang đồng bộ dữ liệu và giữ các thay đổi ghim…');
           const fresh = await readLiveEntries(head);
           working = mergePinDraft(state.entries, fresh, edited);
+          latestCategory=await readCategoryPins(head);
+          if(editedCategory&&JSON.stringify(latestCategory)!==JSON.stringify(state.categoryOriginal))throw new Error('Danh sách ghim danh mục vừa được chỉnh trên GitHub. Không ghi đè; hãy tải lại sau khi ghi nhận thay đổi của anh.');
         } else {
           working = state.entries.map(r => ({...r}));
         }
@@ -424,18 +531,20 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
           }
           newContent.push({record: r, text: updated});
         }
+        const finalCategory=editedCategory?clone(state.categoryDraft):clone(latestCategory);
+        if(editedCategory){for(const mode of ['land','rentals']){if(JSON.stringify(finalCategory[mode])===JSON.stringify(state.categoryOriginal[mode])&&finalCategory[modeFlag(mode)]===state.categoryOriginal[modeFlag(mode)])continue;if(!finalCategory[modeFlag(mode)])continue;const seen=new Set();if(finalCategory[mode].length>6||finalCategory[mode].some(p=>{const r=working.find(r=>eligible(r,mode)&&samePin(p,r));if(!r||seen.has(r.path))return true;seen.add(r.path);return false;}))throw new Error('Danh sách ghim '+mode+' có mục trùng hoặc không còn hợp lệ.');}}
         const headCommit = await gh('/git/commits/' + head);
         const tree = await gh('/git/trees', {
           method: 'POST', body: JSON.stringify({
             base_tree: headCommit.tree.sha,
-            tree: newContent.map(item => ({
+            tree: [...newContent.map(item => ({
               path: item.record.path, mode: '100644', type: 'blob', content: item.text,
-            })),
+            })),...(editedCategory?[{path:'src/data/category-pins.json',mode:'100644',type:'blob',content:JSON.stringify(finalCategory,null,2)+'\n'}]:[])],
           }),
         });
         const commit = await gh('/git/commits', {
           method: 'POST', body: JSON.stringify({
-            message: 'CMS: manage homepage pinned listings and order (' + pending.length + ' entries)',
+            message: 'CMS: manage homepage and category pins (' + pending.length + ' entries)',
             tree: tree.sha, parents: [head],
           }),
         });
@@ -456,13 +565,13 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
           }
         }
         state.head = commit.sha;
-        state.entries = working;
+        state.entries = working; state.categoryOriginal=clone(finalCategory);state.categoryDraft=clone(finalCategory);refreshFilterOptions();
         newContent.forEach(item => {
           item.record.raw = item.text;
           item.record.originalPinned = item.record.pinned;
           item.record.originalPosition = item.record.pinned ? item.record.position : null;
         });
-        show('Đã lưu ' + pending.length + ' sản phẩm bằng 1 commit ' +
+        show('Đã lưu ' + pending.length + ' thay đổi ghim trang chủ'+(editedCategory?' và ghim danh mục':'')+' bằng 1 commit ' +
           commit.sha.slice(0, 7) + '. Cloudflare sẽ xử lý triển khai.', 'ok');
         break;
       }
@@ -497,7 +606,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
         throw new Error('Tài khoản GitHub này chưa có quyền ghi vào repository.');
       }
       show('Đã đăng nhập GitHub. Anh có thể lưu nhiều thay đổi trong một commit.', 'ok');
-      if (!dirty().length) await load();
+      if (!hasChanges()) await load();
     } catch (e) {
       state.token = '';
       show('Đăng nhập thất bại: ' + e.message, 'error');
@@ -509,8 +618,11 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
   refresh.addEventListener('click', load);
   save.addEventListener('click', saveAll);
   search.addEventListener('input', () => { state.query = norm(search.value); render(); });
+  document.querySelectorAll('[data-pin-mode]').forEach(btn=>btn.addEventListener('click',()=>{state.mode=btn.dataset.pinMode;render();}));
+  for(const id of ['district-filter','ward-filter','type-filter','price-filter','pin-filter'])$(id).addEventListener('change',render);
+  $('clear-filters').addEventListener('click',()=>{search.value='';state.query='';for(const id of ['district-filter','ward-filter','type-filter','price-filter','pin-filter'])$(id).value='';render();});
   window.addEventListener('beforeunload', event => {
-    if (dirty().length && !state.busy) { event.preventDefault(); event.returnValue = ''; }
+    if (hasChanges() && !state.busy) { event.preventDefault(); event.returnValue = ''; }
   });
   render(); load();
 })();
