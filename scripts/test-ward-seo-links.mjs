@@ -33,4 +33,18 @@ for(const category of locationCategories){
   assert.ok(!r.path.includes('/phuong/'),'District path changed');
  }
 }
+for(const x of index){
+ const category=['cho-thue','cho-thue-ngay'].includes(x.transaction)?'cho-thue':x.type;
+ const html=readFileSync('dist'+x.url+'index.html','utf8');
+ for(const section of html.matchAll(/<section\b[^>]*data-detail-location="(ward|district)"[^>]*>[\s\S]*?<\/section>/g)){
+  for(const m of section[0].matchAll(/href="([^"]+)"/g)){
+   assert.ok(existsSync('dist'+m[1]+'index.html'),'Broken detail location link '+m[1]);
+   if(section[1]==='ward')assert.ok(known.has(m[1])&&m[1].startsWith('/'+category+'/phuong/'),'Detail ward link must be canonical '+m[1]);
+   else assert.ok(districtRecords.some(d=>d.category===category&&locationProfilePath(d)===m[1]),'Invalid detail district link '+m[1]);
+  }
+ }
+ const nav=html.match(/<nav\b[^>]*class="[^"]*\bdetail-back-links\b[^"]*"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+ assert.ok(nav,'Missing detail navigation '+x.url);
+ assert.ok(!/[←→]/.test(nav),'Unexpected arrow in detail footer '+x.url);
+}
 console.log('Ward slug pages, grouped CMS profiles, sidebar links, and district URLs verified.');

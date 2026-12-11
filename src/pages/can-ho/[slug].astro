@@ -16,6 +16,8 @@ import { regionLeads } from '../../data/regionGuides';
 import { formatListingPrice } from '../../utils/formatListingPrice';
 import PropertyDetail from '../../components/PropertyDetail.astro';
 import RelatedProperties from '../../components/RelatedProperties.astro';
+import DetailLocationSidebar from '../../components/DetailLocationSidebar.astro';
+import DetailBackLinks from '../../components/DetailBackLinks.astro';
 import { relatedListings } from '../../utils/relatedListings';
 import { listingUrl } from '../../utils/listingUrl';
 import { locationGroups, listingLocationBreadcrumbs } from '../../utils/locationGroups';
@@ -297,7 +299,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
 
       {linkedProject && <aside class="linked-project"><h2>Dự án liên quan</h2><a href={`/du-an/${linkedProject.id}/`}>{linkedProject.data.title} →</a><p>{linkedProject.data.location}</p></aside>}
       <RelatedProperties kind="can-ho" items={relatedApartments} district={data.district} transaction={data.transaction} news={relatedNews} />
-      <p class="back-link"><a href={isRent ? "/cho-thue/" : "/can-ho/"}>{isRent ? "← Xem tất cả bất động sản cho thuê" : "← Xem các căn hộ khác"}</a></p>
+      <DetailBackLinks category={isRent?"cho-thue":"can-ho"} district={data.district} backHref={isRent?"/cho-thue/":"/can-ho/"} backLabel={isRent?"Xem tất cả bất động sản cho thuê":"Xem các căn hộ khác"} />
         </div>
         <aside class="property-sidebar" aria-label="Tư vấn và danh mục căn hộ">
           <section class="consultant-card">
@@ -312,9 +314,8 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
           {!isRent && <section class="sidebar-list"><h2>Dự án đang bán</h2>
             {sidebarProjects.length ? <ul>{sidebarProjects.map(project => <li><a href={`/du-an/${project.id}/`}><span>{project.data.title}</span><small>{projectSaleCounts.get(project.id)} căn đang bán</small></a></li>)}</ul> : <p>Chưa có căn hộ đang bán thuộc dự án.</p>}
           </section>
-          <section class="sidebar-list"><h2>Căn hộ theo quận</h2>
-            {sidebarRegions.length ? <ul>{sidebarRegions.map(area => <li><a href={`/can-ho/${area.slug}/`}><span>{area.name}</span><small>{districtSaleCounts.get(area.slug)} căn đang bán</small></a></li>)}</ul> : <p>Chưa có căn hộ đang bán tại các quận hiện có danh mục.</p>}
-          </section>}
+          }
+          <DetailLocationSidebar category={isRent?'cho-thue':'can-ho'} />
           {isRent && <section class="sidebar-list"><h2>Bất động sản cho thuê</h2><p><a href="/cho-thue/">Xem tất cả nhà và căn hộ cho thuê →</a></p></section>}
         </aside>
       </div>

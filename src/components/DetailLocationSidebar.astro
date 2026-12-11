@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { locationGroups, groupUrl, placeKey } from '../utils/locationGroups';
+import { districtRecords, locationProfilePath } from '../utils/locationSeoDefaults.mjs';
+interface Props { category:'nha-dat-tho-cu'|'can-ho'|'cho-thue' }
+const {category}=Astro.props;
+const rent=category==='cho-thue';
+const label=rent?'Cho thuê':category==='can-ho'?'Căn hộ':'Nhà đất';
+const countLabel=rent?'tin cho thuê':category==='can-ho'?'căn đang bán':'tin đang bán';
+const groups=await locationGroups();
+const wards=groups.filter(g=>g.category===category&&g.dimension==='phuong'&&g.items.length>0).map(g=>({name:g.name,href:groupUrl(g),count:g.items.length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'vi'));
+const collections=rent?await Promise.all([getCollection('can-ho'),getCollection('nha-dat-tho-cu')]):[await getCollection(category==='can-ho'?'can-ho':'nha-dat-tho-cu')];
+const rows=collections.flat().filter(x=>x.data.status!=='draft'&&x.data.listingStatus==='available'&&(rent?['cho-thue','cho-thue-ngay'].includes(x.data.transaction):x.data.transaction==='ban')&&(category!=='nha-dat-tho-cu'||!x.data.project));
+const key=(v:unknown)=>placeKey(v).replace(/^(quan|huyen) /,'');
+const districts=districtRecords.filter(d=>d.category===category).map(d=>({name:'Quận '+d.name,href:locationProfilePath(d),count:rows.filter(x=>key(x.data.district)===key(d.name)).length})).filter(d=>d.count>0).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'vi'));
+---
+{[{title:label+' theo phường',items:wards,dimension:'ward'},{title:label+' theo quận cũ',items:districts,dimension:'district'}].filter(g=>g.items.length).map(g=><section class="detail-location-links" data-detail-location={g.dimension}><h2>{g.title}</h2><ul>{g.items.map(x=><li><a href={x.href}><span>{x.name}</span><small>{x.count} {countLabel}</small></a></li>)}</ul></section>)}
+<style>
+.detail-location-links{background:#fff;border:1px solid #e0e7ef;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px #102c4915;min-width:0}
+.detail-location-links h2{margin:0;padding:15px;background:#eff5fa;color:#173d62;font-size:18px}
+.detail-location-links ul{list-style:none;padding:5px 14px;margin:0}
+.detail-location-links li{border-bottom:1px solid #e6edf2}
+.detail-location-links li:last-child{border:0}
+.detail-location-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;color:#174b73;text-decoration:none;font-size:14px;font-weight:600}
+.detail-location-links a:hover{text-decoration:underline;color:#b17e32}
+.detail-location-links small{font-size:12px;color:#637b90;white-space:nowrap}
+</style>
