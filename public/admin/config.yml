@@ -1391,13 +1391,12 @@ collections:
       name: profiles
       widget: list
       required: false
-      summary: '{{fields.path}}'
+      summary: '{{fields.heading}} — {{fields.path}}'
+      allow_add: false
+      hint: Hệ thống tự tạo hồ sơ cho các trang đường/phường đã sinh. Chỉ chỉnh nội dung SEO, không đổi URL.
       fields:
-      - label: Đường dẫn trang hiện có
-        name: path
-        widget: string
-        pattern: ['^/(nha-dat-tho-cu|can-ho|cho-thue)/(duong|phuong)/[a-z0-9]+(?:-[a-z0-9]+)*/$', 'Nhập URL tương đối, có dấu / cuối.']
-        hint: 'Ví dụ /nha-dat-tho-cu/duong/le-huu-trac/. Không tạo trang hoặc thay đổi URL.'
+      - { label: Đường dẫn trang (tự động), name: path, widget: cnd-location-readonly }
+      - { label: Slug (tự động), name: slug, widget: cnd-location-readonly }
       - { label: SEO Title, name: seoTitle, widget: string, required: false }
       - { label: H1, name: heading, widget: string, required: false }
       - { label: Meta Description, name: seoDescription, widget: text, required: false }
