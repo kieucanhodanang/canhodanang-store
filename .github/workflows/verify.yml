@@ -63,10 +63,17 @@ jobs:
           for(const [path,sectionId,gridId] of [['dist/cho-thue/index.html','rental-featured-section','rental-grid'],['dist/nha-dat-tho-cu/index.html','land-featured-section','property-grid']]){
             const html=await readFile(path,'utf8');
             const cards=[...html.matchAll(/<a\b[^>]*class="[^"]*\bcnd-property-card\b[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]);
-            const featured=cards.filter(card=>card.includes('category-featured-badge'));
+            const featured=cards.filter(card=>card.includes('data-category-featured="true"'));
             assert.ok(featured.length<=6,'Too many featured cards: '+path);
             for(const card of featured)assert.ok(!card.includes('class="listing-posted-date'),'Featured card date: '+path);
-            for(const card of cards)assert.ok(card.includes('category-card-badges'),'Category badge mode missing: '+path);
+            for(const card of cards){
+              assert.ok(card.includes('data-category-card="true"'),'Category card mode missing: '+path);
+              assert.ok(/data-category-featured="(?:true|false)"/.test(card),'Category featured state missing: '+path);
+              assert.equal(card.includes('class="home-card-featured-badge"'),card.includes('data-category-featured="true"'),'Red featured badge mismatch: '+path);
+            }
+            const featuredGridId=sectionId.replace('-section','-grid');
+            const featuredGrid=html.match(new RegExp('<div[^>]*id="'+featuredGridId+'"[^>]*>'))?.[0];
+            assert.equal(Boolean(featuredGrid),featured.length>0,'Featured grid presence mismatch: '+path);
             const hrefs=cards.map(card=>card.match(/href="([^"]+)"/)?.[1]);assert.equal(new Set(hrefs).size,hrefs.length,'Duplicate cards: '+path);
             if(featured.length)assert.ok(html.indexOf('id="'+sectionId+'"')<html.indexOf('id="'+gridId+'"'),'Featured section order: '+path);
           }

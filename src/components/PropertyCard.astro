@@ -12,7 +12,7 @@ const name=projectName ?? (project?.data.status==='published'?project.data.title
 const address=extraAddress || formatCardAddress(data,kind,name);
 const price=priceText ?? formatListingPrice(data.price,data.transaction,data.priceValue);
 ---
-<a class:list={['cnd-property-card','cnd-property-card--'+variant]} href={href}>
+<a class:list={['cnd-property-card','cnd-property-card--'+variant]} href={href} data-category-card={categoryBadges ? 'true' : undefined} data-category-featured={categoryBadges ? String(featuredSlot) : undefined}>
   <div class="cnd-card-photo">
     {image ? <img src={image} srcset={srcset} sizes={sizes} alt={data.imageAlt||data.title} loading={loading} decoding="async"/> : <div class="cnd-card-placeholder" aria-hidden="true">BẤT ĐỘNG SẢN ĐÀ NẴNG</div>}
     <ListingHighlightLabels featured={categoryBadges ? featuredSlot : Boolean(data.featured ?? data.pinned)} tags={data.highlightTags} hasVideo={data.hasVideo}/>
