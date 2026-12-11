@@ -35,7 +35,7 @@ async function buildGroups():Promise<LocationGroup[]>{
    if(row.data.district&&!g.districts.some(x=>placeKey(x)===placeKey(row.data.district)))g.districts.push(row.data.district);
   }
  }
- return [...map.entries()].filter(([key,g])=>retained.has(key)||(g.items.length>=3&&(g.dimension!=='duong'||g.districts.length<=1))).map(([,g])=>g).map(g=>({...g,items:sortFeaturedFirst(g.items)})).sort((a,b)=>groupUrl(a).localeCompare(groupUrl(b)));
+ return [...map.entries()].filter(([key,g])=>retained.has(key)||(g.dimension==='phuong'?g.items.length>=1:g.items.length>=3&&g.districts.length<=1)).map(([,g])=>g).map(g=>({...g,items:sortFeaturedFirst(g.items)})).sort((a,b)=>groupUrl(a).localeCompare(groupUrl(b)));
 }
 export function matchingGroup(groups:LocationGroup[],kind:Kind,data:any,dimension:Dimension){
  const name=dimension==='duong'?streetName(data):wardName(data);

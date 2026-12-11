@@ -4,7 +4,7 @@ import { listingUrl } from './listingUrl';
 import { collectionSchema } from './structuredData';
 import { publishedNews } from './newsHub';
 import { locationNewsScore } from './locationNews';
-import locationSeo from '../data/location-seo.json';
+import {getLocationSeo} from './locationSeo';
 import {defaultLocationProfile} from './locationSeoDefaults.mjs';
 type Profile = {path:string;slug?:string;focusKeyword?:string;secondaryKeywords?:string[];seoTitle?:string;heading?:string;seoDescription?:string;intro?:string;sections?:{heading:string;text:string}[];image?:string;imageAlt?:string;faq?:{question:string;answer:string}[]};
 
@@ -13,7 +13,7 @@ export async function buildLocationHub(group: LocationGroup, groups: LocationGro
   const apartmentName = (data: {project?:string|null; manualProjectName?:string|null}) => projectNames.get(data.project || '') || data.manualProjectName?.trim() || '';
   const categoryLabel=group.category==='cho-thue'?'Bất động sản cho thuê':group.category==='can-ho'?'Căn hộ đang bán':'Nhà đất đang bán';
   const place=(group.dimension==='duong'?'đường ':'phường ')+group.name;
-  const storedProfile=((locationSeo.profiles || []) as Profile[]).find(p => p.path === groupUrl(group));
+  const storedProfile=getLocationSeo(groupUrl(group));
   const profile: Profile = {...defaultLocationProfile(group), ...storedProfile};
   const title=profile?.heading?.trim() || (group.category==='nha-dat-tho-cu'?'Mua bán nhà đất':categoryLabel)+' '+place+', Đà Nẵng';
   const seoTitle=profile?.seoTitle?.trim() || title;
