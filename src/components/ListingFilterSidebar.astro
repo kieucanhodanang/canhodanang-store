@@ -1,5 +1,6 @@
 ---
 import ListingHighlightLabels from './ListingHighlightLabels.astro';
+import { oldDistrictLabel, showOldDistrictPrefix } from '../utils/cardAddress.mjs';
 import { locationGroups, groupUrl, placeKey } from '../utils/locationGroups';
 import { getNewsCollection } from '../utils/newsCollection';
 import { listingUrl } from '../utils/listingUrl';
@@ -46,7 +47,7 @@ const relatedNews=(await getNewsCollection()).filter(item=>{
   {wards.length>0 && <nav class="area-links-box category-ward-links" aria-label={`${label} theo phường mới`}><h2>{apt?'Căn hộ':rent?'Cho thuê':'Nhà đất'} theo phường mới</h2><ul>{wards.map(({name,count,href})=><li><a href={href}><span>{name}</span><small>{count} {apt?'căn':'tin'} →</small></a></li>)}</ul></nav>}
   <nav class="area-links-box" aria-label={rent?'Cho thuê theo quận cũ':apt?'Căn hộ theo quận cũ':'Nhà đất theo quận cũ'}>
     <h2>{rent?'Cho thuê':apt?'Căn hộ':'Nhà đất'} theo quận cũ</h2>
-    {linked.length?<ul>{linked.map(area=><li><a href={`${base}${area.slug}/`} aria-current={activeSlug===area.slug?'page':undefined}><span>{area.name}</span><small>{area.count} {apt?'căn':'tin'}</small></a></li>)}</ul>:<p>Đang cập nhật danh sách theo khu vực.</p>}
+    {linked.length?<ul>{linked.map(area=><li><a href={`${base}${area.slug}/`} aria-current={activeSlug===area.slug?'page':undefined}><span>{showOldDistrictPrefix(Astro.url.pathname) ? oldDistrictLabel(area.name) : area.name}</span><small>{area.count} {apt?'căn':'tin'}</small></a></li>)}</ul>:<p>Đang cập nhật danh sách theo khu vực.</p>}
   </nav>
   {categoryNavigation && streets.length>0 && <nav class="area-links-box category-street-links" aria-label="Theo tên đường"><h2>{rent?'Cho thuê':'Nhà đất'} theo tên đường</h2><ul>{streets.map(g=><li><a href={groupUrl(g)}><span>{g.name}</span><small>{g.items.length} tin</small></a></li>)}</ul></nav>}
   {relatedNews.length>0 && <nav class="area-links-box category-news" aria-label="Bài viết liên quan"><h2>Kiến thức &amp; tin tức</h2><ul>{relatedNews.map(item=><li><a href={`/tin-tuc/${item.id}/`}>{item.data.title}</a></li>)}</ul></nav>}
