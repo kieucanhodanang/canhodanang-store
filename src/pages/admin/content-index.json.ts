@@ -10,7 +10,7 @@ export const prerender = true;
 // tokens, private credentials, or full content blocks in this static index.
 const groups = ['du-an', 'can-ho', 'nha-dat-tho-cu', 'bai-viet'];
 const keys = ['title','transaction','status','listingStatus','showOnHome','featured','featuredOrder',
-  'date','price','priceValue','area','areaValue','address','location','focusKeyword','secondaryKeywords',
+  'date','price','priceValue','area','areaValue','address','location','district','ward','oldWard','project','image','highlightTags','focusKeyword','secondaryKeywords',
   'seoTitle','seoDescription','description','contentVideoUrl'];
 
 async function walk(dir: string): Promise<string[]> {
@@ -45,7 +45,8 @@ export const GET: APIRoute = async () => {
       }
     }
   }
-  return new Response(JSON.stringify({ version: 1, head, generatedAt: new Date().toISOString(), entries, errors }), {
+  const categoryPins = JSON.parse(await readFile(join('src','data','category-pins.json'),'utf8'));
+  return new Response(JSON.stringify({ version: 1, head, generatedAt: new Date().toISOString(), entries, errors, categoryPins }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' },
   });
 };

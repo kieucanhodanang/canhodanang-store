@@ -1,0 +1,21 @@
+---
+import { districtRecords, locationProfilePath } from '../utils/locationSeoDefaults.mjs';
+import { placeKey } from '../utils/locationGroups';
+interface Props {category:'nha-dat-tho-cu'|'can-ho'|'cho-thue';district?:string|null;backHref:string;backLabel:string}
+const {category,district,backHref,backLabel}=Astro.props;
+const key=placeKey(district).replace(/^(quan|huyen) /,'');
+const region=districtRecords.find(d=>d.category===category&&placeKey(d.name)===key);
+const label=category==='nha-dat-tho-cu'?'nhà đất':category==='can-ho'?'căn hộ':'cho thuê';
+const full=region?'Xem thêm '+(category==='cho-thue'?'bất động sản cho thuê':label+' đang bán')+' tại '+region.name+', Đà Nẵng':'';
+const short=region?'Xem thêm '+label+' '+region.name:'';
+---
+<nav class="detail-back-links" aria-label="Xem thêm sản phẩm">
+ {region&&<a class="detail-region-link" href={locationProfilePath(region)}><span class="desktop-label">{full}</span><span class="mobile-label">{short}</span></a>}
+ <a class="detail-all-link" href={backHref}>{backLabel}</a>
+</nav>
+<style>
+.detail-back-links{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:24px 0 0;min-width:0}
+.detail-back-links a{color:#1a5d8c;text-decoration:underline;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.detail-all-link{margin-left:auto;text-align:right}.mobile-label{display:none}
+@media(max-width:767px){.detail-back-links{margin-top:18px;gap:8px 10px}.detail-back-links a{font-size:13px}.desktop-label{display:none}.mobile-label{display:inline}}
+</style>
