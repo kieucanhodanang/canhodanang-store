@@ -8,7 +8,8 @@ import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import { categorySeoImage } from '../../utils/seoImage';
-import { collectionSchema } from '../../utils/structuredData';
+import ContentExtras from '../../components/ContentExtras.astro';
+import { collectionSchema, listingOffer } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -43,6 +44,24 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
   const candidates = [data.image, ...(data.gallery || [])];
   return candidates.find((value) => typeof value === 'string' && (value.startsWith('/') || value.startsWith('https://'))) || '';
 };
+const rentalPriceGroups = [
+  { label: 'Căn hộ 1PN', match: (item: typeof apartments[number]) => item.rentalType === 'can-ho' && item.data.bedrooms === 1 },
+  { label: 'Căn hộ 2PN', match: (item: typeof apartments[number]) => item.rentalType === 'can-ho' && item.data.bedrooms === 2 },
+  { label: 'Căn hộ từ 3PN', match: (item: typeof apartments[number]) => item.rentalType === 'can-ho' && (item.data.bedrooms ?? 0) >= 3 },
+  { label: 'Nhà nguyên căn trong kiệt', match: (item: typeof apartments[number]) => item.rentalType === 'nha-dat-tho-cu' && 'propertyType' in item.data && item.data.propertyType === 'nha-rieng' && /kiệt|hẻm/iu.test(item.data.title) && !/mặt tiền/iu.test(item.data.title) },
+  { label: 'Nhà nguyên căn mặt tiền', match: (item: typeof apartments[number]) => item.rentalType === 'nha-dat-tho-cu' && 'propertyType' in item.data && item.data.propertyType === 'nha-rieng' && /mặt tiền/iu.test(item.data.title) && !/kiệt|hẻm/iu.test(item.data.title) },
+].map(group => {
+  const prices = apartments.filter(item => item.data.transaction === 'cho-thue' && group.match(item) && listingOffer(item.data, '', '')).map(item => Number(item.data.priceValue));
+  return { label: group.label, count: prices.length, min: Math.min(...prices), max: Math.max(...prices) };
+}).filter(group => group.count > 0);
+const priceNumber = (value: number) => value.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
+const rentalFaq = [
+  { question: 'Thuê nhà hoặc căn hộ ở Đà Nẵng cần đặt cọc bao nhiêu?', answer: 'Tiền cọc phụ thuộc vào chủ nhà, thời hạn và điều khoản hợp đồng. Hãy xác nhận số tiền cọc, kỳ thanh toán và điều kiện hoàn cọc trước khi chuyển tiền.' },
+  { question: 'Thuê căn hộ gần biển hoặc gần trung tâm nên xem khu vực nào?', answer: 'Có thể tham khảo Sơn Trà và Ngũ Hành Sơn nếu ưu tiên gần biển; Hải Châu nếu cần di chuyển tới trung tâm. Kiểm tra vị trí thực tế theo nơi làm việc hoặc học tập.' },
+  { question: 'Tìm nhà nguyên căn dưới 15 triệu đồng mỗi tháng bằng cách nào?', answer: 'Chọn loại hình nhà đất, kỳ hạn thuê tháng và mức giá tối đa 15 triệu trên bộ lọc; đối chiếu số phòng ngủ, nội thất và vị trí từng tin.' },
+  { question: 'Giá thuê đã gồm phí quản lý, điện nước và internet chưa?', answer: 'Các khoản phí tùy từng căn và hợp đồng. Cần xác nhận phí quản lý, gửi xe, điện nước và internet trước khi đặt cọc.' },
+  { question: 'Làm sao biết bất động sản còn trống?', answer: 'Liên hệ để xác nhận tình trạng còn trống, giá thuê hiện tại và ngày bàn giao; dữ liệu tin đăng có thể thay đổi khi chủ nhà nhận khách.' },
+];
 const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động sản cho thuê",href:"/cho-thue/"}], apartments.map(item => ({name:item.data.title,href:listingUrl(item.rentalType,item.id,item.data.transaction)})));
 ---
 <Base {...categorySeoImage("rentals", apartments.slice(0, pageSize), "Nhà và căn hộ cho thuê Đà Nẵng", imageFor)} schemaPage={collection.page} schemaNodes={collection.nodes} title="Cho Thuê Nhà & Căn Hộ Đà Nẵng – Giá Thuê, Vị Trí" description={description}>
@@ -106,6 +125,11 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
       </div>
     </section>
     <section class="listing-container compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường cho thuê Đà Nẵng</h2><p class="category-intro">Tìm nhà nguyên căn, căn hộ và bất động sản cho thuê tại Đà Nẵng theo ngân sách, diện tích, nội thất, số phòng ngủ và kỳ hạn thuê. Xem <a href="/cho-thue/son-tra/">nhà thuê Sơn Trà</a> nếu ưu tiên gần biển, <a href="/cho-thue/hai-chau/">cho thuê Hải Châu</a> nếu cần di chuyển tới trung tâm, hoặc tham khảo <a href="/cho-thue/thanh-khe/">Thanh Khê</a> và <a href="/cho-thue/ngu-hanh-son/">Ngũ Hành Sơn</a>. Trước khi đặt cọc, xác nhận đơn vị giá thuê, tiền cọc, phí điện nước, mục đích sử dụng và điều khoản bàn giao.</p><p class="category-section-description">So sánh nhà nguyên căn và căn hộ theo cùng kỳ hạn thuê, số phòng ngủ và tình trạng nội thất trước khi liên hệ.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#thue" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh giá thuê theo ngân sách →</a></p></section>
+    <div class="listing-container compact-seo-copy">
+      {rentalPriceGroups.length > 0 && <section aria-label="Giá chào thuê tham khảo"><h2>Giá Thuê Nhà Và Căn Hộ Đà Nẵng Tham Khảo</h2><table class="category-price-table"><thead><tr><th scope="col">Loại hình</th><th scope="col">Triệu đồng/tháng</th><th scope="col">Số tin</th></tr></thead><tbody>{rentalPriceGroups.map(group => <tr><td>{group.label}</td><td>{priceNumber(group.min)}{group.count > 1 && group.max !== group.min ? ' – ' + priceNumber(group.max) : ''}</td><td>{group.count}</td></tr>)}</tbody></table><p>Giá chào thuê từ các tin còn trống đang đăng trên canhodanang.store có giá tháng xác định được. Một tin chỉ là một ví dụ, không phải khoảng giá đại diện thị trường; không bao gồm tin thuê ngày.</p></section>}
+      <p>Vui lòng xác nhận tình trạng còn trống, tiền cọc, kỳ thanh toán, phí quản lý, điện nước và internet với chủ nhà trước khi đặt cọc.</p>
+      <ContentExtras faq={rentalFaq} />
+    </div>
     <section class="listing-contact"><div class="listing-container contact-inner"><div><h2>Cần thuê căn hộ hoặc nhà đất tại Đà Nẵng?</h2><p>Liên hệ để được tư vấn bất động sản cho thuê phù hợp nhu cầu và ngân sách.</p></div><a href="tel:0869437415">Gọi 0869 437 415</a></div></section>
   </main>
 </Base>
@@ -272,4 +296,5 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
 .compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-hero{background:#f6f8fb;color:#173a58;padding:16px 0 0}.listing-hero .breadcrumb{color:#617789;margin:10px 0 9px;font-size:12px}.listing-hero h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 8px}.listing-section{padding:8px 0 26px}.section-heading,.section-heading>div:first-child{margin-bottom:8px}.section-heading h2{font-size:18px;font-weight:650}.section-heading{gap:10px}.listing-sort-row select{min-height:34px;font-size:13px}.listing-hero .listing-container :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-hero{padding:12px 0 0}.listing-hero h1{font-size:20px}.listing-section{padding:6px 0 20px}.section-heading h2{font-size:16px}}
 .category-featured-section{margin:0 0 26px}.category-featured-section[hidden]{display:none!important}.category-featured-section h2{font-size:clamp(19px,2.4vw,25px);line-height:1.4;margin:0 0 12px;color:#173a58}
 @media(min-width:1024px){.listing-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}@media(max-width:767px){.listing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+.category-price-table{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:inherit}.category-price-table th,.category-price-table td{padding:6px 8px;border-bottom:1px solid #dce4e8;text-align:left;overflow-wrap:anywhere}.category-price-table th{color:#173a58}.mobile-load-more[hidden],.property-card-shell[hidden]{display:none!important}
 </style>
