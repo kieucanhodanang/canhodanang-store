@@ -8,6 +8,7 @@ import { categorySeoImage } from '../utils/seoImage';
 import ListingMeta from '../components/ListingMeta.astro';
 import ListingLocation from '../components/ListingLocation.astro';
 import { formatListingPrice } from '../utils/formatListingPrice';
+import { formatCompactArea } from '../utils/formatCompactArea';
 import { listingUrl } from '../utils/listingUrl';
 import homepage from '../data/homepage.json';
 import optimizedAssets from '../data/optimized-assets.json';
@@ -101,6 +102,7 @@ const searchableListings = listingCollections.flatMap((entries, index) =>
         priceText: formatListingPrice(d.price, transaction, priceMillion),
         area: numeric(d.areaValue),
         areaText: d.area || '',
+        compactArea: formatCompactArea(d.areaValue, d.area),
         bedrooms: numeric(d.bedrooms),
         direction: d.direction || '',
         hasVideo: d.hasVideo,
@@ -549,7 +551,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       };
       const renderSidebar=(relevant,matched)=>{
         const rank=(a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(a.featuredOrder??999999)-(b.featuredOrder??999999)||(b.publishedAt||0)-(a.publishedAt||0);
-        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong><small'+(item.priceText?' class="sidebar-listing-price"':'')+'>'+escapeHTML(item.priceText||item.place||'')+'</small></span></a>';
+        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong><small'+(mode!=='can-ho'?' class="sidebar-listing-price"':'')+'>'+escapeHTML(mode==='can-ho'?(item.place||''):[item.priceText,item.compactArea].filter(Boolean).join(' · '))+'</small></span></a>';
         let selected=[],heading='',link='',label='';
         if(mode==='can-ho'){
           const ps=JSON.parse(section.dataset.searchProjects||'[]');
