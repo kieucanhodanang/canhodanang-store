@@ -31,6 +31,8 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: npm run build
+      - name: Check generated ward pages and grouped SEO profiles
+        run: node scripts/test-ward-seo-links.mjs
       - name: Check location controls and date markup
         run: |
           node --input-type=module <<'NODE'

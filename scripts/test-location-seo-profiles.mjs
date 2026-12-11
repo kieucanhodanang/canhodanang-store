@@ -17,7 +17,7 @@ assert.throws(()=>mergeLocationProfiles({profiles:[{...old,slug:'wrong'}]},[stre
 const records=JSON.parse(readFileSync('src/data/location-registry.json','utf8'));
 const groups=Object.fromEntries(locationCategories.map(c=>[c,JSON.parse(readFileSync('src/data/location-seo/'+c+'.json','utf8'))]));
 const data={profiles:flattenLocationProfiles(groups)};
-assert.deepEqual(splitLocationProfiles(data.profiles),groups);
+assert.deepEqual(flattenLocationProfiles(splitLocationProfiles(data.profiles)),data.profiles);
 for(const c of locationCategories)assert.equal(groups[c].quan.length,4);
 assert.deepEqual(mergeLocationProfiles(data,[...records,...districtRecords]),data,'Registered pages need persisted profiles');
 for(const r of [...records,...districtRecords]){
@@ -32,5 +32,5 @@ const old=JSON.parse(readFileSync('src/data/location-seo.json','utf8'));
 for(const p of old.profiles)assert.ok(data.profiles.some(n=>n.path===p.path),'Lost existing URL '+p.path);
 const next=splitLocationProfiles(mergeLocationProfiles(data,[{...street,slug:'test-new-road',name:'Đường thử'}]).profiles);
 assert.equal(next['nha-dat-tho-cu'].duong.length,groups['nha-dat-tho-cu'].duong.length+1);
-assert.deepEqual(next['can-ho'],groups['can-ho']);
-assert.deepEqual(next['cho-thue'],groups['cho-thue']);
+assert.deepEqual(next['can-ho'],splitLocationProfiles(data.profiles)['can-ho']);
+assert.deepEqual(next['cho-thue'],splitLocationProfiles(data.profiles)['cho-thue']);

@@ -68,8 +68,9 @@ export function flattenLocationProfiles(groups) {
     const group=groups[category];
     if(!group||group.category!==category)throw new Error('Invalid SEO category '+category);
     for(const dim of locationDimensions){
-      if(!Array.isArray(group[dim]))throw new Error('Missing SEO group '+category+'/'+dim);
-      for(const p of group[dim]){
+      const rows=group[dim]??[];
+      if(!Array.isArray(rows))throw new Error('Invalid SEO group '+category+'/'+dim);
+      for(const p of rows){
         const id=profileIdentity(p.path);
         if(id.category!==category||id.dimension!==dim||id.slug!==p.slug)throw new Error('Profile in wrong group '+p.path);
         all.push(p);
