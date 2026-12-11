@@ -105,10 +105,26 @@
       }
       // Editorial drafts are intentionally allowed to omit content fields.
       // Decap awaits prePublish before merging the draft branch into main.
+      function validateCategoryPins(entry) {
+        if (entry.get('collection') !== 'ghim-danh-muc') return;
+        var raw = entry.get('data'), data = raw && typeof raw.toJS === 'function' ? raw.toJS() : (raw || {});
+        ['land','rentals'].forEach(function(key) {
+          var rows = data[key] || [], seen = new Set();
+          if (!Array.isArray(rows) || rows.length > 6) throw new Error('Chỉ được chọn tối đa 6 tin cho mỗi danh mục.');
+          rows.forEach(function(row) {
+            if (!row || (key === 'land' ? !row.house || row.apartment : Boolean(row.house) === Boolean(row.apartment))) throw new Error('Mỗi dòng ghim phải chọn đúng một bất động sản.');
+            var id = row.house ? 'house:'+row.house : 'apartment:'+row.apartment;
+            if (seen.has(id)) throw new Error('Không được chọn trùng sản phẩm nổi bật.');
+            seen.add(id);
+          });
+        });
+      }
+      CMS.registerEventListener({name:'preSave',handler:function({entry}){validateCategoryPins(entry);}});
       CMS.registerEventListener({
         name: 'prePublish',
         handler: function ({ entry }) {
           var collection = entry.get('collection');
+          if(collection === 'ghim-danh-muc'){validateCategoryPins(entry);return;}
           var raw = entry.get('data');
           var data = raw && typeof raw.toJS === 'function' ? raw.toJS() : (raw || {});
           if (!window.CNDArticleMedia) throw new Error('Không tải được kiểm tra SEO và hình ảnh. Hãy tải lại CMS trước khi đăng.');

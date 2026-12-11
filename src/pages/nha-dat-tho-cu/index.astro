@@ -1,4 +1,6 @@
 ---
+import categoryPins from '../../data/category-pins.json';
+import { selectCategoryPins } from '../../utils/categoryPins';
 import PropertyCard from '../../components/PropertyCard.astro';
 import ListingHighlightLabels from '../../components/ListingHighlightLabels.astro';
 import ListingMeta from '../../components/ListingMeta.astro';
@@ -22,6 +24,9 @@ const properties = sortFeaturedFirst(
     !entry.data.project
   )
 );
+const featuredItems = selectCategoryPins(properties, categoryPins.customLand, categoryPins.land, ()=> 'nha-dat-tho-cu');
+const featuredSet = new Set(featuredItems);
+const recentItems = properties.filter(item => !featuredSet.has(item)).sort((a,b) => (b.data.date instanceof Date ? b.data.date.getTime() : 0) - (a.data.date instanceof Date ? a.data.date.getTime() : 0));
 const { totalItems } = paginateListings(properties, 1, 12);
 const areas = ['Sơn Trà', 'Hải Châu', 'Thanh Khê', 'Ngũ Hành Sơn'];
 const areaSlugs=[{name:'Sơn Trà',slug:'son-tra'},{name:'Hải Châu',slug:'hai-chau'},{name:'Thanh Khê',slug:'thanh-khe'},{name:'Ngũ Hành Sơn',slug:'ngu-hanh-son'}];
@@ -66,19 +71,29 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
         <h1>Mua Bán Nhà Đất Đà Nẵng</h1>
       </header>
         <div class="listing-layout"><div class="listing-primary">
-      <section class="land-section-intro" aria-labelledby="land-sale-heading"><h2 id="land-sale-heading">Danh sách nhà đất</h2></section>
+      {featuredItems.length > 0 && <section class="category-featured-section" id="land-featured-section" aria-labelledby="land-featured-section-heading"><h2 id="land-featured-section-heading">Nhà đất nổi bật</h2><div class="property-grid" id="land-featured-grid">
+            {featuredItems.map((entry, index) => {
+              const data = entry.data;
+              return (
+                <article class="property-card property-card-shell" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-keywords={[data.title,data.description,data.address,data.district,data.ward,data.oldWard].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-old-ward={data.oldWard || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} data-featured-slot="true">
+                    <PropertyCard categoryBadges={true} featuredSlot={true} data={data} kind="nha-dat-tho-cu" href={`/nha-dat-tho-cu/${entry.id}/`} loading={index < 3 ? 'eager' : 'lazy'} />
+                </article>
+              );
+            })}
+          </div></section>}
+        <section class="land-section-intro" aria-labelledby="land-sale-heading"><h2 id="land-sale-heading">Nhà đất mới nhất</h2></section>
       {totalItems > 0 ? (
         <>
           <div class="result-toolbar">
             <p class="result-count" id="result-count" aria-live="polite">Có <strong>{totalItems}</strong> bất động sản đang bán</p>
-            <label for="sort-listings"><span class="compact-sort-text">Sắp xếp</span> <select id="sort-listings"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label>
+            <label for="sort-listings"><span class="compact-sort-text">Sắp xếp</span> <select id="sort-listings"><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-desc">Diện tích lớn nhất</option></select></label>
           </div>
           <div class="property-grid" id="property-grid">
-            {properties.map((entry, index) => {
+            {recentItems.map((entry, index) => {
               const data = entry.data;
               return (
                 <article class="property-card property-card-shell" data-category-card data-category-ward={data.ward || ''} data-category-district={data.district || ''} data-category-old-ward={data.oldWard || ''} data-category-keywords={[data.title,data.description,data.address,data.ward,data.oldWard,data.district,''].filter(Boolean).join(' ')} data-category-price={data.priceValue ?? ''} data-category-area={data.areaValue ?? ''} data-category-beds={data.bedrooms ?? ''} data-category-project={data.project || ''} data-category-direction={data.direction || ''} data-category-type={data.propertyType || ''} data-category-term={data.transaction || 'ban'} data-category-floors={data.floors ?? ''} data-keywords={[data.title,data.description,data.address,data.district,data.ward,data.oldWard].filter(Boolean).join(' ')} data-district={data.district || ''} data-link-address={data.address || ''} data-link-ward={data.ward || ''} data-link-old-ward={data.oldWard || ''} data-link-district={data.district || ''} data-ward={data.ward || ''} data-price={data.priceValue ?? ''} data-area={data.areaValue ?? ''} data-type={data.propertyType || ''} data-bedrooms={data.bedrooms ?? ''} data-floors={data.floors ?? ''} data-date={data.date instanceof Date ? data.date.getTime() : 0} data-featured={data.featured ? '1' : '0'} hidden={index >= 12}>
-                    <PropertyCard data={data} kind="nha-dat-tho-cu" href={`/nha-dat-tho-cu/${entry.id}/`} loading={index < 3 ? 'eager' : 'lazy'} />
+                    <PropertyCard categoryBadges={true} data={data} kind="nha-dat-tho-cu" href={`/nha-dat-tho-cu/${entry.id}/`} loading={index < 3 ? 'eager' : 'lazy'} />
                 </article>
               );
             })}
@@ -111,23 +126,31 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
       </section>
       <ContentExtras faq={landFaq} />
       </div>
-      <ListingFilterSidebar listings={properties} kind="house" areaLinks={areaLinks} /></div>
+      <ListingFilterSidebar categoryNavigation={true} listings={properties} kind="house" areaLinks={areaLinks} /></div>
     </div>
   </main>
   <script>
     const cards = Array.from(document.querySelectorAll<HTMLElement>('#property-grid .property-card'));
+    const featuredSection=document.querySelector<HTMLElement>('#land-featured-section');
+    const featuredCards=Array.from(document.querySelectorAll<HTMLElement>('#land-featured-grid [data-featured-slot]'));
     const sort = document.querySelector<HTMLSelectElement>('#sort-listings');
     const grid = document.querySelector<HTMLElement>('#property-grid');
     const originalOrder = new Map(cards.map((card,index) => [card,index]));
 
     // Liên kết từ chi tiết: lọc đúng trường, không trộn phường hiện hành và khu vực cũ.
     let linkParams=new URLSearchParams(location.search);
-    const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han'];
+    const linkKeys=['duong','phuong-hien-tai','phuong-cu','khu-vuc','loai','ky-han','gia-tu','gia-den'];
     const linkNorm=(VALUE:unknown)=>String(VALUE||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(duong|phuong|xa|quan|huyen)\s+/,'');
     const linkMatches=(CARD:HTMLElement)=>{
       const addr=linkNorm(linkParams.get('duong')),ward=linkNorm(linkParams.get('phuong-hien-tai')),oldWard=linkNorm(linkParams.get('phuong-cu')),district=linkNorm(linkParams.get('khu-vuc'));
       const actual=linkNorm(CARD.dataset.linkAddress);
-      return (!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!oldWard||linkNorm(CARD.dataset.linkOldWard)===oldWard)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
+      const hasPrice=linkParams.has('gia-tu')||linkParams.has('gia-den');
+      const raw=CARD.dataset.price;
+      const n=Number(raw)/1000;
+      const min=linkParams.has('gia-tu')?Number(linkParams.get('gia-tu')):0;
+      const max=linkParams.has('gia-den')?Number(linkParams.get('gia-den')):Infinity;
+      const priceMatches=!hasPrice||(raw!==''&&raw!==undefined&&Number.isFinite(n)&&n>=min&&n<max);
+      return priceMatches&&(!addr||(' '+actual+' ').includes(' '+addr+' '))&&(!ward||linkNorm(CARD.dataset.linkWard)===ward)&&(!oldWard||linkNorm(CARD.dataset.linkOldWard)===oldWard)&&(!district||linkNorm(CARD.dataset.linkDistrict)===district)
       ;
     };
     const linkBadge=document.createElement('div');
@@ -136,7 +159,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
     linkClear.type='button';linkClear.textContent='Xóa lọc liên kết';linkClear.style.cssText='border:0;background:transparent;color:#80591f;font-weight:700;cursor:pointer;padding:4px';
     linkBadge.append(linkText,linkClear);grid?.before(linkBadge);
     const showLinkBadge=()=>{
-      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã hiện hành'],['phuong-cu','Phường / xã cũ'],['khu-vuc','Quận / khu vực cũ'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
+      const labels=[['duong','Địa chỉ'],['phuong-hien-tai','Phường / xã hiện hành'],['phuong-cu','Phường / xã cũ'],['khu-vuc','Quận / khu vực cũ'],['gia-tu','Giá từ (tỷ)'],['gia-den','Giá dưới (tỷ)'],['loai','Loại hình'],['ky-han','Kỳ hạn']];
       const vals=labels.flatMap(([k,label])=>{const v=linkParams.get(k);return v?[label+': '+(new Map([['can-ho','Căn hộ'],['nha-dat-tho-cu','Nhà đất'],['cho-thue','Thuê tháng'],['cho-thue-ngay','Thuê ngày']]).get(v)||v)]:[];});
       linkText.textContent=vals.join(' · ');linkBadge.hidden=vals.length===0;linkBadge.style.display=vals.length?'flex':'none';
     };
@@ -157,8 +180,11 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
     let mobileLimit=20;
     const render = (reset = true) => {
       if (reset){current = 1;mobileLimit=20;}
+      const featuredMatches=featuredCards.filter(card=>card.dataset.unifiedMatch!=='0'&&linkMatches(card));
+      featuredCards.forEach(card=>{card.hidden=!featuredMatches.includes(card);});
+      if(featuredSection)featuredSection.hidden=featuredMatches.length===0;
       const matches = cards.filter(card=>card.dataset.unifiedMatch!=='0'&&linkMatches(card));
-      const sortMode = sort?.value || 'default';
+      const sortMode = sort?.value || 'newest';
       matches.sort((a,b) => {
         const av = numeric(a,sortMode === 'area-desc' ? 'area' : 'price');
         const bv = numeric(b,sortMode === 'area-desc' ? 'area' : 'price');
@@ -175,8 +201,8 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
       current = Math.min(current,pages);
       const visible = new Set(matches.slice(mobile()?0:(current-1)*12,mobile()?mobileLimit:current*12));
       cards.forEach(card => { card.hidden = !visible.has(card); });
-      if (count) count.textContent = `Có ${matches.length} bất động sản đang bán`;
-      if (empty) empty.hidden = matches.length > 0; if(empty&&!empty.hidden)empty.textContent='Không tìm thấy bất động sản phù hợp. Hãy thử xóa lọc hoặc đổi từ khóa.';
+      if (count) count.textContent = `Có ${matches.length+featuredMatches.length} bất động sản đang bán`;
+      if (empty) empty.hidden = matches.length+featuredMatches.length > 0; if(empty&&!empty.hidden)empty.textContent='Không tìm thấy bất động sản phù hợp. Hãy thử xóa lọc hoặc đổi từ khóa.';
       if (pagination) pagination.hidden = mobile() || pages <= 1;
       if(loadMore){loadMore.hidden=!mobile()||mobileLimit>=matches.length;loadMore.textContent=`Xem thêm ${Math.min(20,Math.max(0,matches.length-mobileLimit))} sản phẩm`;}
       if (status) status.textContent = `Trang ${current} / ${pages}`;
@@ -284,5 +310,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
   .land-seo-guide a{color:#1b5c8d;text-decoration:underline;text-underline-offset:3px}
 
 .compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-page,.region-page{padding-top:16px}.listing-page .breadcrumbs,.region-page .breadcrumbs{margin:10px 0 9px;font-size:12px}.listing-page .heading{margin-bottom:10px}.listing-page .heading h1,.region-page h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 10px}.land-section-intro,.region-list-heading{margin:0 0 8px}.land-section-intro h2,.region-list-heading{font-size:18px;font-weight:650;line-height:1.4;margin:0 0 8px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:20px;font-weight:650}.result-toolbar,.region-toolbar{margin-bottom:10px}.result-toolbar select,.region-sort-label select{min-height:34px;font-size:13px}.listing-page :global(.category-search-filter),.region-page :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-page,.region-page{padding-top:12px}.listing-page .heading h1,.region-page h1{font-size:20px}.land-section-intro h2,.region-list-heading{font-size:16px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:18px}}
+.category-featured-section{margin:0 0 26px}.category-featured-section[hidden]{display:none!important}.category-featured-section h2{font-size:clamp(19px,2.4vw,25px);line-height:1.4;margin:0 0 12px;color:#173a58}
+@media(min-width:1024px){.property-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}@media(max-width:767px){.property-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 </style>
 </Base>

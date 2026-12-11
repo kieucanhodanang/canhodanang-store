@@ -54,5 +54,24 @@ jobs:
             assert.ok(content.indexOf('data-category-filter')<content.indexOf('<h1'),'Search before title: '+path);
             assert.ok(content.indexOf('cnd-property-card')<content.indexOf('compact-seo-copy'),'Listings before editorial: '+path);
           }
+          for(const [path,sectionId,gridId] of [['dist/cho-thue/index.html','rental-featured-section','rental-grid'],['dist/nha-dat-tho-cu/index.html','land-featured-section','property-grid']]){
+            const html=await readFile(path,'utf8');
+            const cards=[...html.matchAll(/<a\b[^>]*class="[^"]*\bcnd-property-card\b[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]);
+            const featured=cards.filter(card=>card.includes('category-featured-badge'));
+            assert.ok(featured.length<=6,'Too many featured cards: '+path);
+            for(const card of featured)assert.ok(!card.includes('class="listing-posted-date'),'Featured card date: '+path);
+            for(const card of cards)assert.ok(card.includes('category-card-badges'),'Category badge mode missing: '+path);
+            const hrefs=cards.map(card=>card.match(/href="([^"]+)"/)?.[1]);assert.equal(new Set(hrefs).size,hrefs.length,'Duplicate cards: '+path);
+            if(featured.length)assert.ok(html.indexOf('id="'+sectionId+'"')<html.indexOf('id="'+gridId+'"'),'Featured section order: '+path);
+          }
+          for(const path of ['dist/cho-thue/index.html','dist/nha-dat-tho-cu/index.html']){
+            const content=await readFile(path,'utf8');
+            const sidebar=content.match(/<aside[^>]*class="[^"]*listing-sidebar[^"]*"[\s\S]*?<\/aside>/)?.[0]||'';
+            assert.ok(sidebar.includes('Theo giá'),'Price sidebar missing: '+path);
+            assert.ok(sidebar.includes('gia-tu='),'Price links missing: '+path);
+            assert.ok(!sidebar.includes('category-recommended-list'),'Duplicate recommendation sidebar: '+path);
+            assert.ok(sidebar.indexOf('Theo giá')<sidebar.indexOf('quận cũ'),'Price must precede area: '+path);
+            if(sidebar.includes('Theo tên đường'))assert.ok(sidebar.includes('/duong/'),'Street links missing: '+path);
+          }
           console.log('Location controls, shared cards, menu and listing dates present; URL retained.');
           NODE
