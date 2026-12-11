@@ -31,6 +31,8 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: npm run build
+      - name: Check six newest homepage listings and badges
+        run: node scripts/test-home-newest.mjs
       - name: Check location controls and date markup
         run: |
           node --input-type=module <<'NODE'
