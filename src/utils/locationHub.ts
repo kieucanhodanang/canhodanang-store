@@ -5,14 +5,16 @@ import { collectionSchema } from './structuredData';
 import { publishedNews } from './newsHub';
 import { locationNewsScore } from './locationNews';
 import locationSeo from '../data/location-seo.json';
-type Profile = {path:string;seoTitle?:string;heading?:string;seoDescription?:string;intro?:string;sections?:{heading:string;text:string}[];image?:string;imageAlt?:string;faq?:{question:string;answer:string}[]};
+import {defaultLocationProfile} from './locationSeoDefaults.mjs';
+type Profile = {path:string;slug?:string;focusKeyword?:string;secondaryKeywords?:string[];seoTitle?:string;heading?:string;seoDescription?:string;intro?:string;sections?:{heading:string;text:string}[];image?:string;imageAlt?:string;faq?:{question:string;answer:string}[]};
 
 export async function buildLocationHub(group: LocationGroup, groups: LocationGroup[], pathname: string) {
   const projectNames = new Map((await getCollection('du-an')).filter(item => item.data.status === 'published').map(item => [item.id, item.data.title.trim().replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim()]));
   const apartmentName = (data: {project?:string|null; manualProjectName?:string|null}) => projectNames.get(data.project || '') || data.manualProjectName?.trim() || '';
   const categoryLabel=group.category==='cho-thue'?'Bất động sản cho thuê':group.category==='can-ho'?'Căn hộ đang bán':'Nhà đất đang bán';
   const place=(group.dimension==='duong'?'đường ':'phường ')+group.name;
-  const profile=((locationSeo.profiles || []) as Profile[]).find(p => p.path === groupUrl(group));
+  const storedProfile=((locationSeo.profiles || []) as Profile[]).find(p => p.path === groupUrl(group));
+  const profile: Profile = {...defaultLocationProfile(group), ...storedProfile};
   const title=profile?.heading?.trim() || (group.category==='nha-dat-tho-cu'?'Mua bán nhà đất':categoryLabel)+' '+place+', Đà Nẵng';
   const seoTitle=profile?.seoTitle?.trim() || title;
   const relatedNews=(await publishedNews()).map(a=>({a,score:locationNewsScore(group,a.data)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.a.data.date.getTime()-a.a.data.date.getTime()).slice(0,4);

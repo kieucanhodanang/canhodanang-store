@@ -1,3 +1,328 @@
 {
-  "profiles": []
+  "profiles": [
+    {
+      "path": "/can-ho/phuong/an-hai/",
+      "slug": "an-hai",
+      "seoTitle": "Căn hộ đang bán phường An Hải, Đà Nẵng",
+      "heading": "Căn hộ đang bán phường An Hải, Đà Nẵng",
+      "intro": "Tham khảo danh sách căn hộ đang bán tại phường An Hải, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Căn hộ đang bán phường An Hải, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán căn hộ An Hải Đà Nẵng",
+      "secondaryKeywords": [
+        "mua căn hộ An Hải Đà Nẵng",
+        "chung cư An Hải Đà Nẵng",
+        "giá căn hộ An Hải Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/can-ho/phuong/ngu-hanh-son/",
+      "slug": "ngu-hanh-son",
+      "seoTitle": "Căn hộ đang bán phường Ngũ Hành Sơn, Đà Nẵng",
+      "heading": "Căn hộ đang bán phường Ngũ Hành Sơn, Đà Nẵng",
+      "intro": "Tham khảo danh sách căn hộ đang bán tại phường Ngũ Hành Sơn, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Căn hộ đang bán phường Ngũ Hành Sơn, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán căn hộ Ngũ Hành Sơn Đà Nẵng",
+      "secondaryKeywords": [
+        "mua căn hộ Ngũ Hành Sơn Đà Nẵng",
+        "chung cư Ngũ Hành Sơn Đà Nẵng",
+        "giá căn hộ Ngũ Hành Sơn Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/cho-thue/phuong/an-hai/",
+      "slug": "an-hai",
+      "seoTitle": "Bất động sản cho thuê phường An Hải, Đà Nẵng",
+      "heading": "Bất động sản cho thuê phường An Hải, Đà Nẵng",
+      "intro": "Tham khảo danh sách bất động sản cho thuê tại phường An Hải, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Bất động sản cho thuê phường An Hải, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "cho thuê nhà An Hải Đà Nẵng",
+      "secondaryKeywords": [
+        "cho thuê căn hộ An Hải Đà Nẵng",
+        "thuê nhà nguyên căn An Hải Đà Nẵng",
+        "bất động sản cho thuê phường An Hải Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/cho-thue/phuong/hai-chau/",
+      "slug": "hai-chau",
+      "seoTitle": "Bất động sản cho thuê phường Hải Châu, Đà Nẵng",
+      "heading": "Bất động sản cho thuê phường Hải Châu, Đà Nẵng",
+      "intro": "Tham khảo danh sách bất động sản cho thuê tại phường Hải Châu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Bất động sản cho thuê phường Hải Châu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "cho thuê nhà Hải Châu Đà Nẵng",
+      "secondaryKeywords": [
+        "cho thuê căn hộ Hải Châu Đà Nẵng",
+        "thuê nhà nguyên căn Hải Châu Đà Nẵng",
+        "bất động sản cho thuê phường Hải Châu Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/cho-thue/phuong/hoa-cuong/",
+      "slug": "hoa-cuong",
+      "seoTitle": "Bất động sản cho thuê phường Hòa Cường, Đà Nẵng",
+      "heading": "Bất động sản cho thuê phường Hòa Cường, Đà Nẵng",
+      "intro": "Tham khảo danh sách bất động sản cho thuê tại phường Hòa Cường, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Bất động sản cho thuê phường Hòa Cường, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "cho thuê nhà Hòa Cường Đà Nẵng",
+      "secondaryKeywords": [
+        "cho thuê căn hộ Hòa Cường Đà Nẵng",
+        "thuê nhà nguyên căn Hòa Cường Đà Nẵng",
+        "bất động sản cho thuê phường Hòa Cường Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/cho-thue/phuong/ngu-hanh-son/",
+      "slug": "ngu-hanh-son",
+      "seoTitle": "Bất động sản cho thuê phường Ngũ Hành Sơn, Đà Nẵng",
+      "heading": "Bất động sản cho thuê phường Ngũ Hành Sơn, Đà Nẵng",
+      "intro": "Tham khảo danh sách bất động sản cho thuê tại phường Ngũ Hành Sơn, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Bất động sản cho thuê phường Ngũ Hành Sơn, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "cho thuê nhà Ngũ Hành Sơn Đà Nẵng",
+      "secondaryKeywords": [
+        "cho thuê căn hộ Ngũ Hành Sơn Đà Nẵng",
+        "thuê nhà nguyên căn Ngũ Hành Sơn Đà Nẵng",
+        "bất động sản cho thuê phường Ngũ Hành Sơn Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/cho-thue/phuong/son-tra/",
+      "slug": "son-tra",
+      "seoTitle": "Bất động sản cho thuê phường Sơn Trà, Đà Nẵng",
+      "heading": "Bất động sản cho thuê phường Sơn Trà, Đà Nẵng",
+      "intro": "Tham khảo danh sách bất động sản cho thuê tại phường Sơn Trà, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Bất động sản cho thuê phường Sơn Trà, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "cho thuê nhà Sơn Trà Đà Nẵng",
+      "secondaryKeywords": [
+        "cho thuê căn hộ Sơn Trà Đà Nẵng",
+        "thuê nhà nguyên căn Sơn Trà Đà Nẵng",
+        "bất động sản cho thuê phường Sơn Trà Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/cho-thue/phuong/thanh-khe/",
+      "slug": "thanh-khe",
+      "seoTitle": "Bất động sản cho thuê phường Thanh Khê, Đà Nẵng",
+      "heading": "Bất động sản cho thuê phường Thanh Khê, Đà Nẵng",
+      "intro": "Tham khảo danh sách bất động sản cho thuê tại phường Thanh Khê, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Bất động sản cho thuê phường Thanh Khê, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "cho thuê nhà Thanh Khê Đà Nẵng",
+      "secondaryKeywords": [
+        "cho thuê căn hộ Thanh Khê Đà Nẵng",
+        "thuê nhà nguyên căn Thanh Khê Đà Nẵng",
+        "bất động sản cho thuê phường Thanh Khê Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/duong/ha-huy-tap/",
+      "slug": "ha-huy-tap",
+      "seoTitle": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hà Huy Tập, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Hà Huy Tập Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hà Huy Tập Đà Nẵng",
+        "mua bán nhà đất đường Hà Huy Tập Đà Nẵng",
+        "giá nhà đất Hà Huy Tập Đà Nẵng",
+        "bán nhà kiệt Hà Huy Tập Đà Nẵng",
+        "bán nhà mặt tiền Hà Huy Tập Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/duong/hoang-dieu/",
+      "slug": "hoang-dieu",
+      "seoTitle": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hoàng Diệu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Hoàng Diệu Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hoàng Diệu Đà Nẵng",
+        "mua bán nhà đất đường Hoàng Diệu Đà Nẵng",
+        "giá nhà đất Hoàng Diệu Đà Nẵng",
+        "bán nhà kiệt Hoàng Diệu Đà Nẵng",
+        "bán nhà mặt tiền Hoàng Diệu Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/duong/le-huu-trac/",
+      "slug": "le-huu-trac",
+      "seoTitle": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Lê Hữu Trác, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Lê Hữu Trác Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Lê Hữu Trác Đà Nẵng",
+        "mua bán nhà đất đường Lê Hữu Trác Đà Nẵng",
+        "giá nhà đất Lê Hữu Trác Đà Nẵng",
+        "bán nhà kiệt Lê Hữu Trác Đà Nẵng",
+        "bán nhà mặt tiền Lê Hữu Trác Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/duong/luong-the-vinh/",
+      "slug": "luong-the-vinh",
+      "seoTitle": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Lương Thế Vinh, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Lương Thế Vinh Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Lương Thế Vinh Đà Nẵng",
+        "mua bán nhà đất đường Lương Thế Vinh Đà Nẵng",
+        "giá nhà đất Lương Thế Vinh Đà Nẵng",
+        "bán nhà kiệt Lương Thế Vinh Đà Nẵng",
+        "bán nhà mặt tiền Lương Thế Vinh Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/duong/nguyen-cong-tru/",
+      "slug": "nguyen-cong-tru",
+      "seoTitle": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Nguyễn Công Trứ, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Nguyễn Công Trứ Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Nguyễn Công Trứ Đà Nẵng",
+        "mua bán nhà đất đường Nguyễn Công Trứ Đà Nẵng",
+        "giá nhà đất Nguyễn Công Trứ Đà Nẵng",
+        "bán nhà kiệt Nguyễn Công Trứ Đà Nẵng",
+        "bán nhà mặt tiền Nguyễn Công Trứ Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/duong/nguyen-phuoc-nguyen/",
+      "slug": "nguyen-phuoc-nguyen",
+      "seoTitle": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Nguyễn Phước Nguyên, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Nguyễn Phước Nguyên Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Nguyễn Phước Nguyên Đà Nẵng",
+        "mua bán nhà đất đường Nguyễn Phước Nguyên Đà Nẵng",
+        "giá nhà đất Nguyễn Phước Nguyên Đà Nẵng",
+        "bán nhà kiệt Nguyễn Phước Nguyên Đà Nẵng",
+        "bán nhà mặt tiền Nguyễn Phước Nguyên Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/duong/ong-ich-khiem/",
+      "slug": "ong-ich-khiem",
+      "seoTitle": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Ông Ích Khiêm, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Ông Ích Khiêm Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Ông Ích Khiêm Đà Nẵng",
+        "mua bán nhà đất đường Ông Ích Khiêm Đà Nẵng",
+        "giá nhà đất Ông Ích Khiêm Đà Nẵng",
+        "bán nhà kiệt Ông Ích Khiêm Đà Nẵng",
+        "bán nhà mặt tiền Ông Ích Khiêm Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/duong/trung-nu-vuong/",
+      "slug": "trung-nu-vuong",
+      "seoTitle": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Trưng Nữ Vương, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Trưng Nữ Vương Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Trưng Nữ Vương Đà Nẵng",
+        "mua bán nhà đất đường Trưng Nữ Vương Đà Nẵng",
+        "giá nhà đất Trưng Nữ Vương Đà Nẵng",
+        "bán nhà kiệt Trưng Nữ Vương Đà Nẵng",
+        "bán nhà mặt tiền Trưng Nữ Vương Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/phuong/an-hai/",
+      "slug": "an-hai",
+      "seoTitle": "Mua bán nhà đất phường An Hải, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường An Hải, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại phường An Hải, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường An Hải, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà An Hải Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất An Hải Đà Nẵng",
+        "mua bán nhà đất phường An Hải Đà Nẵng",
+        "giá nhà đất An Hải Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/phuong/an-khe/",
+      "slug": "an-khe",
+      "seoTitle": "Mua bán nhà đất phường An Khê, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường An Khê, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại phường An Khê, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường An Khê, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà An Khê Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất An Khê Đà Nẵng",
+        "mua bán nhà đất phường An Khê Đà Nẵng",
+        "giá nhà đất An Khê Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/phuong/hai-chau/",
+      "slug": "hai-chau",
+      "seoTitle": "Mua bán nhà đất phường Hải Châu, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Hải Châu, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại phường Hải Châu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Hải Châu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Hải Châu Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hải Châu Đà Nẵng",
+        "mua bán nhà đất phường Hải Châu Đà Nẵng",
+        "giá nhà đất Hải Châu Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/phuong/ngu-hanh-son/",
+      "slug": "ngu-hanh-son",
+      "seoTitle": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại phường Ngũ Hành Sơn, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Ngũ Hành Sơn Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Ngũ Hành Sơn Đà Nẵng",
+        "mua bán nhà đất phường Ngũ Hành Sơn Đà Nẵng",
+        "giá nhà đất Ngũ Hành Sơn Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/phuong/son-tra/",
+      "slug": "son-tra",
+      "seoTitle": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại phường Sơn Trà, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Sơn Trà Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Sơn Trà Đà Nẵng",
+        "mua bán nhà đất phường Sơn Trà Đà Nẵng",
+        "giá nhà đất Sơn Trà Đà Nẵng"
+      ]
+    },
+    {
+      "path": "/nha-dat-tho-cu/phuong/thanh-khe/",
+      "slug": "thanh-khe",
+      "seoTitle": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại phường Thanh Khê, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Thanh Khê Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Thanh Khê Đà Nẵng",
+        "mua bán nhà đất phường Thanh Khê Đà Nẵng",
+        "giá nhà đất Thanh Khê Đà Nẵng"
+      ]
+    }
+  ]
 }

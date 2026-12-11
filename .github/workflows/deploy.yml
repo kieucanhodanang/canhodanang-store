@@ -163,7 +163,7 @@ jobs:
           NODE
           node /tmp/check-rental-canonical.mjs
 
-      - name: Persist generated location URLs
+      - name: Persist generated location URLs and SEO profiles
         run: |
           cp dist/location-registry.json /tmp/location-registry-generated.json
           git config user.name "github-actions[bot]"
@@ -172,9 +172,9 @@ jobs:
             git fetch origin main
             git checkout --detach origin/main
             node scripts/persist-location-registry.mjs /tmp/location-registry-generated.json
-            git add src/data/location-registry.json
+            git add src/data/location-registry.json src/data/location-seo.json
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Persist generated location landing pages [skip ci]"
+            git commit -m "Persist generated location landing pages and SEO profiles [skip ci]"
             if git push origin HEAD:main; then exit 0; fi
           done
           exit 1

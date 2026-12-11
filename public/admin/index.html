@@ -102,6 +102,12 @@
           }
         });
         CMS.registerWidget('cnd-floors', FloorControl);
+        CMS.registerWidget('cnd-location-readonly', window.createClass({
+          render: function () {
+            var p = this.props;
+            return window.h('input', {id:p.forID, className:p.classNameWrapper, type:'text', value:String(p.value || ''), readOnly:true, 'aria-readonly':true});
+          }
+        }));
       }
       // Editorial drafts are intentionally allowed to omit content fields.
       // Decap awaits prePublish before merging the draft branch into main.
@@ -119,12 +125,24 @@
           });
         });
       }
-      CMS.registerEventListener({name:'preSave',handler:function({entry}){validateCategoryPins(entry);}});
+      function validateLocationProfiles(entry) {
+        if (entry.get('collection') !== 'seo-khu-vuc') return;
+        var raw=entry.get('data'), data=raw && typeof raw.toJS==='function' ? raw.toJS() : (raw || {});
+        var seen=new Set();
+        if (!Array.isArray(data.profiles)) throw new Error('Danh sách hồ sơ SEO không hợp lệ.');
+        data.profiles.forEach(function(p) {
+          var match=String(p.path || '').match(/^\/(nha-dat-tho-cu|can-ho|cho-thue)\/(duong|phuong)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/);
+          if(!match || p.slug !== match[3] || seen.has(p.path)) throw new Error('URL/slug không hợp lệ hoặc trùng: '+p.path);
+          seen.add(p.path);
+        });
+      }
+      CMS.registerEventListener({name:'preSave',handler:function({entry}){validateCategoryPins(entry);validateLocationProfiles(entry);}});
       CMS.registerEventListener({
         name: 'prePublish',
         handler: function ({ entry }) {
           var collection = entry.get('collection');
           if(collection === 'ghim-danh-muc'){validateCategoryPins(entry);return;}
+          if(collection === 'seo-khu-vuc'){validateLocationProfiles(entry);return;}
           var raw = entry.get('data');
           var data = raw && typeof raw.toJS === 'function' ? raw.toJS() : (raw || {});
           if (!window.CNDArticleMedia) throw new Error('Không tải được kiểm tra SEO và hình ảnh. Hãy tải lại CMS trước khi đăng.');
