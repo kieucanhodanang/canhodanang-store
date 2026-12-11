@@ -60,6 +60,7 @@ const landFaq = [
     "answer": "Không. Đây là giá chào bán do tin đăng cung cấp, có thể thay đổi theo thương lượng và thời điểm. Nên xác nhận trực tiếp, so sánh các bất động sản tương đồng và dự trù chi phí giao dịch."
   }
 ];
+const marketNews = (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && item.data.relatedLocationCategories?.includes('nha-dat-tho-cu') && /giá|quy hoạch|hạ tầng/iu.test(item.data.title)).sort((a,b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
 const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất thổ cư",href:"/nha-dat-tho-cu/"}], properties.map(item => ({name:item.data.title,href:'/nha-dat-tho-cu/'+encodeURIComponent(item.id)+'/'})));
 ---
 <Base {...categorySeoImage("land", properties.slice(0, 12), "Nhà đất Đà Nẵng đang bán")} schemaPage={collection.page} schemaNodes={collection.nodes} title="Mua Bán Nhà Đất Đà Nẵng – Nhà Phố, Nhà Kiệt, Đất Thổ Cư" description={description}>
@@ -119,6 +120,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
           <li><h3><a href="/nha-dat-tho-cu/thanh-khe/">Nhà đất Thanh Khê</a></h3><p>tìm nhà kiệt, nhà phố tại khu dân cư và trục Nguyễn Tất Thành.</p></li>
           <li><h3><a href="/nha-dat-tho-cu/ngu-hanh-son/">Nhà đất Ngũ Hành Sơn</a></h3><p>tìm nhà đất gần biển, khu dân cư và đô thị phía nam.</p></li>
         </ul>
+        {marketNews.length > 0 && <p>Tham khảo thị trường: {marketNews.map((item,index) => <>{index > 0 && ' · '}<a href={'/tin-tuc/' + encodeURIComponent(item.id) + '/'}>{item.data.title}</a></>)}</p>}
         <h2>Giá Nhà Đất Đà Nẵng Theo Ngân Sách</h2>
         <p>Người mua có thể lọc các mức dưới 3 tỷ, 3–5 tỷ, 5–7 tỷ, 7–10 tỷ hoặc trên 10 tỷ. Hãy so sánh những căn có vị trí, diện tích, độ rộng đường hoặc kiệt và hiện trạng tương đương. Giá trên website là giá chào bán, không phải giá giao dịch đã được xác nhận.</p>
         <h2>Kinh Nghiệm Mua Nhà Phố, Nhà Kiệt Và Đất Thổ Cư</h2>
@@ -312,5 +314,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
 .compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-page,.region-page{padding-top:16px}.listing-page .breadcrumbs,.region-page .breadcrumbs{margin:10px 0 9px;font-size:12px}.listing-page .heading{margin-bottom:10px}.listing-page .heading h1,.region-page h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 10px}.land-section-intro,.region-list-heading{margin:0 0 8px}.land-section-intro h2,.region-list-heading{font-size:18px;font-weight:650;line-height:1.4;margin:0 0 8px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:20px;font-weight:650}.result-toolbar,.region-toolbar{margin-bottom:10px}.result-toolbar select,.region-sort-label select{min-height:34px;font-size:13px}.listing-page :global(.category-search-filter),.region-page :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-page,.region-page{padding-top:12px}.listing-page .heading h1,.region-page h1{font-size:20px}.land-section-intro h2,.region-list-heading{font-size:16px}.land-seo-guide h2,.son-tra-guide h2,.region-seo-content h2{font-size:18px}}
 .category-featured-section{margin:0 0 26px}.category-featured-section[hidden]{display:none!important}.category-featured-section h2{font-size:clamp(19px,2.4vw,25px);line-height:1.4;margin:0 0 12px;color:#173a58}
 @media(min-width:1024px){.property-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}@media(max-width:767px){.property-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+.mobile-load-more[hidden],.property-card-shell[hidden]{display:none!important}
 </style>
 </Base>
