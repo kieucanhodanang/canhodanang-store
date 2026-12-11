@@ -28,8 +28,8 @@ for(const r of [...records,...districtRecords]){
 }
 console.log('Location SEO profiles: identity, categories, preservation, idempotence and registry verified');
 
-const old=JSON.parse(readFileSync('src/data/location-seo.json','utf8'));
-for(const p of old.profiles)assert.ok(data.profiles.some(n=>n.path===p.path),'Lost existing URL '+p.path);
+const legacyProfiles=JSON.parse(readFileSync('src/data/location-seo.json','utf8'));
+for(const p of legacyProfiles.profiles)assert.ok(data.profiles.some(n=>n.path===p.path),'Lost existing URL '+p.path);
 const next=splitLocationProfiles(mergeLocationProfiles(data,[{...street,slug:'test-new-road',name:'Đường thử'}]).profiles);
 assert.equal(next['nha-dat-tho-cu'].duong.length,groups['nha-dat-tho-cu'].duong.length+1);
 assert.deepEqual(next['can-ho'],splitLocationProfiles(data.profiles)['can-ho']);
