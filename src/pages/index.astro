@@ -189,18 +189,12 @@ const duAn = projects
     };
   });
 
-// Danh sách trang chủ: ghim trước, sau đó bài mới nhất; chỉ lấy bài còn giao dịch.
-const homePriority = (a, b) => {
-  const pinned = Number(Boolean(b.data.featured)) - Number(Boolean(a.data.featured));
-  if (pinned) return pinned;
-  if (a.data.featured && b.data.featured) {
-    const order = (Number(a.data.featuredOrder) || 999999) - (Number(b.data.featuredOrder) || 999999);
-    if (order) return order;
-  }
-  return (b.data.date?.getTime?.() || 0) - (a.data.date?.getTime?.() || 0)
-    || a.data.title.localeCompare(b.data.title, 'vi');
-};
-const isHomeListing = (item) => item.data.status !== 'draft'
+// Trang chủ: 6 tin mới nhất theo ngày đăng; nổi bật chỉ là nhãn, không đổi thứ tự.
+const homeNewest = (a, b) =>
+  (b.data.date?.getTime?.() || 0) - (a.data.date?.getTime?.() || 0)
+  || a.data.title.localeCompare(b.data.title, 'vi')
+  || a.id.localeCompare(b.id, 'vi');
+const isHomeListing = (item) => item.data.status === 'published'
   && item.data.listingStatus === 'available' && item.data.showOnHome !== false;
 const homeApartments = (await getCollection('can-ho')).filter(isHomeListing);
 const allHomeLand = (await getCollection('nha-dat-tho-cu')).filter(isHomeListing);
@@ -208,17 +202,17 @@ const allHomeLand = (await getCollection('nha-dat-tho-cu')).filter(isHomeListing
 const homeLand = allHomeLand.filter(item => !item.data.project);
 const homeHaiVanSale = allHomeLand.filter(item =>
   item.data.project === 'vinhomes-hai-van-bay' && item.data.transaction === 'ban'
-).sort(homePriority).slice(0, 6);
+).sort(homeNewest).slice(0, 6);
 const homeSaleApartments = homeApartments.filter(item => item.data.transaction === 'ban')
-  .sort(homePriority).slice(0, 6);
+  .sort(homeNewest).slice(0, 6);
 const homeRentListings = [
   ...homeApartments.filter(item => ['cho-thue', 'cho-thue-ngay'].includes(item.data.transaction))
     .map(item => ({ ...item, rentalType: 'can-ho' })),
   ...allHomeLand.filter(item => ['cho-thue', 'cho-thue-ngay'].includes(item.data.transaction))
     .map(item => ({ ...item, rentalType: 'nha-dat-tho-cu' })),
-].sort(homePriority).slice(0, 6);
+].sort(homeNewest).slice(0, 6);
 const homeSaleLand = homeLand.filter(item => item.data.transaction === 'ban')
-  .sort(homePriority).slice(0, 6);
+  .sort(homeNewest).slice(0, 6);
 const cleanProjectName = (name) => String(name || '').trim().replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim();
 const shortAddress = (address, district) => {
   const parts = String(address || '').split(',').map(v => v.trim()).filter(Boolean);
@@ -1136,7 +1130,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
     @media(max-width:767px){
       .home-listing-grid {display:grid;grid-template-columns:1fr;gap:12px;}
       .home-listing-card {display:flex;align-items:stretch;min-height:125px;}
-      .home-listing-card:nth-child(n+4) {display:none;}
+
       .home-listing-photo {width:38%;min-width:110px;aspect-ratio:auto;flex-shrink:0;}
       .home-listing-body {flex:1;min-width:0;padding:12px;}
       .home-listing-body h3 {font-size:15px;line-height:1.35;margin:5px 0;}
@@ -1374,8 +1368,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       .home-quick-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
       .home-listing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
       .home-listing-card{display:flex;flex-direction:column;min-width:0;min-height:0}
-      .home-listing-card:nth-child(n+4){display:flex}
-      .home-listing-card:nth-child(n+5){display:none}
+
+
       .home-listing-photo,#can-ho-ban .home-listing-photo,#can-ho-thue .home-listing-photo{width:100%;min-width:0;aspect-ratio:16/10}
       .home-listing-body,#can-ho-ban .home-listing-body,#can-ho-thue .home-listing-body{padding:8px}
       .home-listing-title,#can-ho-ban .home-listing-title,#can-ho-thue .home-listing-title{font-size:13px;margin:6px 0}
