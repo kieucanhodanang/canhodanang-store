@@ -75,6 +75,7 @@ oldWard: Hòa Cường Nam
 frontage: 5 m
 roadWidth: 7.5
 interior: Nội thất cơ bản
+floors: 3.5
 bedrooms: 5
 bathrooms: 3
 galleryItems:
@@ -88,7 +89,7 @@ galleryItems:
     imageAlt: Phòng vệ sinh nhà cho thuê đường Nguyễn Lộ Trạch phường Hòa Cường Đà Nẵng
 image: /uploads/nha-nguyen-lo-trach-hai-chau-mat-tien.jpg
 imageAlt: Mặt tiền nhà nguyên căn 3,5 tầng đường Nguyễn Lộ Trạch Hải Châu Đà Nẵng
-date: 2026-12-11T07:54:00
+date: 2026-12-11T08:02:00
 status: published
 showOnHome: true
 featured: false
