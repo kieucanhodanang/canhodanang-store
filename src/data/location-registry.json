@@ -71,6 +71,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "hoang-dieu",
+    "name": "Hoàng Diệu",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "le-huu-trac",
     "name": "Lê Hữu Trác",
     "districts": [
