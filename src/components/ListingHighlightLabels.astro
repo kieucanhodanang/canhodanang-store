@@ -1,7 +1,8 @@
 ---
-interface Props { tags?: (string | {label?:string|null})[] | null; featured?: boolean | null; hasVideo?: boolean | null }
-const { tags: raw, featured = true, hasVideo = false } = Astro.props;
-const tags = Array.isArray(raw) ? Array.from(new Set(raw.map(x=>typeof x==='string'?x:x?.label).filter((x): x is string=>typeof x==='string' && !!x.trim()).map(x=>x.trim()))).slice(0,3) : [];
+import {visibleHighlightTags} from '../utils/highlightTags.mjs';
+interface Props { tags?: (string | {label?:string|null})[] | null; featured?: boolean | null; hasVideo?: boolean | null; showUnpinnedTags?: boolean }
+const { tags: raw, featured = true, hasVideo = false, showUnpinnedTags = false } = Astro.props;
+const tags = visibleHighlightTags(raw, featured, showUnpinnedTags);
 ---
-{featured && <div class="listing-highlight-labels" aria-label="Điểm nổi bật">{(tags.length?tags:['Nổi bật']).map(tag=><span>{tag}</span>)}</div>}
+{tags.length>0 && <div class="listing-highlight-labels" aria-label="Điểm nổi bật">{tags.map(tag=><span>{tag}</span>)}</div>}
 {hasVideo && <span class="listing-video-ribbon">CÓ VIDEO</span>}

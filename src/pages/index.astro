@@ -687,9 +687,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
            const priceValue = mode === 'cho-thue' ? item.rent : item.price;
            const shownPrice = item.priceText || (priceValue === null ? 'Liên hệ báo giá' : `${format(priceValue)} ${mode==='cho-thue'?(item.transaction==='cho-thue-ngay'?'triệu/ngày':'triệu/tháng'):'tỷ'}`);
            const typeLabel = item.type === 'can-ho' ? 'Căn hộ' : 'Nhà đất';
-           const badgeLabels = item.featured
-              ? (Array.isArray(item.highlightTags) && item.highlightTags.length ? item.highlightTags.slice(0, 3) : ['Nổi bật'])
-              : [];
+           const customLabels = Array.isArray(item.highlightTags) ? [...new Set(item.highlightTags.filter(tag=>typeof tag==='string'&&tag.trim()).map(tag=>tag.trim()))].slice(0,3) : [];
+           const badgeLabels = customLabels.length ? customLabels : item.featured ? ['Nổi bật'] : [];
             const badgeHTML = badgeLabels.length
               ? `<span class="listing-highlight-labels">${badgeLabels.map(tag => `<span >${escapeHTML(tag)}</span>`).join('')}</span>`
               : '';
@@ -849,7 +848,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       </div>
       <div class="cards home-listing-grid">
         {saleCards.map(item => (
-          <article class="card home-listing-card property-card-shell"><PropertyCard data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
+          <article class="card home-listing-card property-card-shell"><PropertyCard showUnpinnedTags={true} data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
         ))}
       </div>
       <a class="mobile-section-more" href="/can-ho/">Xem tất cả căn hộ đang bán →</a>
@@ -914,7 +913,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       </div>
       <div class="cards home-listing-grid">
         {landCards.map(item => (
-          <article class="card home-listing-card property-card-shell"><PropertyCard data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
+          <article class="card home-listing-card property-card-shell"><PropertyCard showUnpinnedTags={true} data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
         ))}
       </div>
       <a class="mobile-section-more" href="/nha-dat-tho-cu/">Xem tất cả nhà đất →</a>
@@ -965,7 +964,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       </div>
       <div class="cards home-listing-grid">
         {rentCards.map(item => (
-          <article class="card home-listing-card property-card-shell"><PropertyCard data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
+          <article class="card home-listing-card property-card-shell"><PropertyCard showUnpinnedTags={true} data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} /></article>
         ))}
       </div>
       <a class="mobile-section-more" href="/cho-thue/">Xem tất cả bất động sản cho thuê →</a>
@@ -1029,7 +1028,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       {haiVanCards.length > 0 && (
         <div class="cards home-listing-grid">
           {haiVanCards.map(item => (
-            <article class="card home-listing-card property-card-shell"><PropertyCard data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} extraAddress={[item.typeLabel,item.zoneLabel ? 'Phân khu '+item.zoneLabel : '',formatCardAddress(item,item.kind,item.projectName)].filter(Boolean).join(', ')}/></article>
+            <article class="card home-listing-card property-card-shell"><PropertyCard showUnpinnedTags={true} data={item} kind={item.kind} href={item.href} image={optimizedCardSrc(item.image)} srcset={optimizedCardSet(item.image)} sizes="(max-width:767px) 50vw, 33vw" projectName={item.projectName} priceText={item.price} extraAddress={[item.typeLabel,item.zoneLabel ? 'Phân khu '+item.zoneLabel : '',formatCardAddress(item,item.kind,item.projectName)].filter(Boolean).join(', ')}/></article>
           ))}
         </div>
       )}

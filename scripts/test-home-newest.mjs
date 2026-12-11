@@ -1,5 +1,13 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {visibleHighlightTags} from '../src/utils/highlightTags.mjs';
+const examples=['Sẵn Dòng Tiền','Lô Góc','Giảm 200 Triệu'];
+assert.deepEqual(visibleHighlightTags(examples,false,true),examples);
+assert.deepEqual(visibleHighlightTags(examples,true,true),examples);
+assert.deepEqual(visibleHighlightTags([],false,true),[]);
+assert.deepEqual(visibleHighlightTags([],true,true),['Nổi bật']);
+assert.deepEqual(visibleHighlightTags(examples,false,false),[]);
+assert.deepEqual(visibleHighlightTags([' A ',{label:'A'},'',{label:'B'},'C','D'],false,true),['A','B','C']);
 const html=readFileSync('dist/index.html','utf8');
 const source=readFileSync('src/pages/index.astro','utf8');
 const all=JSON.parse(readFileSync('dist/search-index.json','utf8')).filter(x=>x.showOnHome);
@@ -20,10 +28,9 @@ for(const [section,filter] of sections){
  assert.deepEqual(cards.map(x=>x.match(/\bhref="([^"]+)"/)?.[1]),expected.map(x=>x.url),'Homepage newest order: '+section);
  for(const [i,c] of cards.entries()){
   const x=expected[i];
-  assert.equal(c.includes('class="listing-highlight-labels"'),Boolean(x.featured),'Featured label: '+x.url);
-  if(x.featured){
-   for(const tag of new Set(x.highlightTags.length?x.highlightTags:['Nổi bật']))assert.ok(c.includes(esc(tag)),'Missing highlight '+tag+' '+x.url);
-  }
+  const labels=visibleHighlightTags(x.highlightTags,x.featured,true);
+  assert.equal(c.includes('class="listing-highlight-labels"'),labels.length>0,'Highlight label: '+x.url);
+  for(const tag of labels)assert.ok(c.includes(esc(tag)),'Missing highlight '+tag+' '+x.url);
   assert.equal(c.includes('class="listing-video-ribbon"'),Boolean(x.hasVideo),'Video label: '+x.url);
   assert.ok(c.includes('listing-posted-date')||!x.publishedAt,'Posting date: '+x.url);
  }
