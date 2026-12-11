@@ -27,6 +27,1980 @@ collections:
   - { label: Cho thuê, field: transaction, pattern: '^cho-thue(-ngay)?$' }
   - { label: Cho thuê dài hạn, field: transaction, pattern: '^cho-thue$' }
   - { label: Cho thuê theo ngày, field: transaction, pattern: '^cho-thue-ngay$' }
+  - { label: Đang ghim trang chủ (nhãn đỏ), field: featured, pattern: '^true
+  - { label: Hình thức giao dịch, field: transaction }
+  fields:
+  - &loanCalculator { label: Công cụ tính khoản vay (dữ liệu cũ), name: loanCalculator, widget: hidden, required: false }
+  - &id002
+    label: Tiêu đề bài đăng
+    name: title
+    widget: string
+  - &customSlugV1
+    label: Slug tùy chỉnh (không bắt buộc)
+    name: customSlug
+    widget: string
+    required: false
+    pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Chỉ dùng chữ thường không dấu, số và gạch ngang.']
+    hint: 'Để trống để tự tạo từ tiêu đề, bỏ phần danh mục đã có và giá bán/thuê. Chỉ đặt trước lần lưu đầu tiên; URL bài đã lưu không thay đổi.'
+  - &generatedSlugV1 { label: Slug hệ thống, name: cmsGeneratedSlug, widget: hidden, required: false }
+  - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
+  - &id003
+    label: Mô tả ngắn hiển thị trên website
+    name: description
+    widget: text
+    required: false
+    hint: 'Tóm tắt thông tin hữu ích cho người xem. Nếu chưa nhập Meta Description riêng, hệ thống sẽ dùng mô tả này.'
+  - &id004
+    label: SEO Title riêng (để trống dùng tiêu đề)
+    name: seoTitle
+    widget: string
+    required: false
+  - label: Từ khóa SEO chính
+    name: focusKeyword
+    widget: string
+    required: false
+    hint: 'Chỉ phục vụ quản trị SEO; không xuất meta keywords.'
+  - label: Từ khóa SEO phụ
+    name: secondaryKeywords
+    widget: list
+    required: false
+    hint: 'Dán toàn bộ từ khóa phụ vào một ô; phân cách bằng dấu phẩy (,).'
+  - label: Câu hỏi thường gặp (FAQ)
+    name: faq
+    widget: list
+    required: false
+    collapsed: true
+    hint: 'Không bắt buộc. Để trống vẫn đăng được; nếu thêm FAQ, nhập đủ câu hỏi và câu trả lời.'
+    summary: '{{fields.question}}'
+    fields:
+    - { label: Câu hỏi, name: question, widget: string }
+    - { label: Câu trả lời, name: answer, widget: text }
+  - &suitableAudienceV3
+    label: Ai phù hợp với bất động sản này?
+    name: suitableAudience
+    widget: markdown-gfm
+    required: false
+    hint: 'Hiển thị riêng sau FAQ. Nếu bài cũ có mục này trong Nội dung chi tiết, chuyển sang đây để tránh lặp.'
+  - &priceHistoryV3
+    label: Lịch sử điều chỉnh giá chào
+    name: priceHistory
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.date}} — {{fields.price}}'
+    hint: 'Nhập giá chào đã ghi nhận, cùng kỳ hạn với tin hiện tại. Giá hiện tại được lấy theo ngày xác nhận giá với chủ nếu có.'
+    fields:
+    - { label: Ngày ghi nhận, name: date, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD }
+    - { label: Giá chào, name: price, widget: string }
+    - { label: Giá trị (triệu đồng), name: value, widget: string, pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số theo triệu đồng.'] }
+    - { label: Ghi chú công khai, name: note, widget: text, required: false }
+  - &marketPricesV3
+    label: Dữ liệu giá thị trường tham khảo
+    name: marketPrices
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.month}} — {{fields.area}} — {{fields.group}}'
+    hint: 'Mỗi dòng là một nhóm khảo sát trong một tháng. Chỉ nhập giá chào có nguồn. Bán tính triệu/m², thuê tính triệu/tháng hoặc triệu/ngày theo giao dịch của tin.'
+    fields:
+    - { label: Khu vực hoặc dự án, name: area, widget: string }
+    - { label: Tháng khảo sát (YYYY-MM), name: month, widget: string, pattern: ['^[0-9]{4}-(0[1-9]|1[0-2])$', 'Ví dụ 2026-12.'] }
+    - label: Loại bất động sản khảo sát
+      name: kind
+      widget: select
+      options:
+      - { label: Nhà, value: house }
+      - { label: Đất, value: land }
+      - { label: Căn hộ, value: apartment }
+    - { label: Nhóm so sánh, name: group, widget: string, hint: 'Ví dụ Mặt tiền, Kiệt ô tô, Kiệt 3m, 2PN.' }
+    - { label: Giá thấp nhất (triệu đồng theo đơn vị so sánh), name: min, widget: string, pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số dương.'] }
+    - { label: Giá cao nhất (triệu đồng theo đơn vị so sánh), name: max, widget: string, pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số dương, không thấp hơn giá tối thiểu.'] }
+    - { label: Số mẫu độc lập, name: samples, widget: number, value_type: int, min: 1 }
+    - { label: Nguồn khảo sát, name: source, widget: string }
+    - { label: URL nguồn HTTPS, name: sourceUrl, widget: string, required: false, pattern: ['^https://[^ ]+$', 'Dùng URL HTTPS.'] }
+    - { label: Phương pháp và ghi chú công khai, name: note, widget: text, required: false }
+  - label: Meta Description riêng
+    name: seoDescription
+    widget: text
+    required: false
+    hint: 'Để trống sẽ dùng mô tả ngắn hiện tại. Viết tự nhiên, khoảng 140–160 ký tự.'
+  - &id016
+    label: Thuộc dự án
+    name: project
+    widget: relation
+    required: false
+    collection: du-an
+    search_fields: &id028
+    - title
+    value_field: '{{slug}}'
+    display_fields: &id029
+    - title
+    hint: 'Chọn dự án đã có hồ sơ trên website; nếu chưa có, để trống và nhập tên ở ô bên dưới.'
+  - label: Tên dự án / chung cư khác (nhập tay)
+    name: manualProjectName
+    widget: string
+    required: false
+    hint: 'Ví dụ: Chung cư BlueHouse. Chỉ dùng nếu chưa chọn dự án có sẵn. Không tự tạo trang dự án hoặc đường dẫn mới.'
+  - label: Ghim nổi bật trong dự án
+    name: pinOnProject
+    widget: boolean
+    default: false
+    required: false
+    hint: 'Chỉ áp dụng khi sản phẩm thuộc một dự án. Độc lập với ghim trang chủ.'
+  - label: Thứ tự ghim trong dự án
+    name: projectPinOrder
+    widget: hidden
+    required: false
+  - label: Phân khu Vinhomes Hải Vân Bay
+    name: subdivision
+    condition: { field: project, value: vinhomes-hai-van-bay }
+    widget: select
+    required: false
+    hint: Chỉ chọn khi sản phẩm thuộc dự án Vinhomes Hải Vân Bay.
+    options:
+    - { label: Tinh Vân, value: tinh-van }
+    - { label: Bạch Vân, value: bach-van }
+    - { label: Đảo Ngọc, value: dao-ngoc }
+    - { label: Vịnh Mây, value: vinh-may }
+  - label: Loại hình sản phẩm trong Vinhomes Hải Vân Bay
+    name: projectPropertyType
+    condition: { field: project, value: vinhomes-hai-van-bay }
+    widget: select
+    required: false
+    hint: Chỉ chọn khi sản phẩm thuộc dự án Vinhomes Hải Vân Bay.
+    options:
+    - { label: Biệt thự đơn lập, value: biet-thu-don-lap }
+    - { label: Biệt thự song lập, value: biet-thu-song-lap }
+    - { label: Biệt thự liền kề, value: biet-thu-lien-ke }
+    - { label: Shophouse, value: shophouse }
+    - { label: Căn hộ cao tầng, value: can-ho-cao-tang }
+    - { label: Resort, value: resort }
+  - label: Mã sản phẩm trong dự án
+    name: productCode
+    condition: { field: project, value: vinhomes-hai-van-bay }
+    widget: string
+    required: false
+    hint: Ví dụ TV-001, chỉ dùng cho sản phẩm thuộc dự án.
+  - &id017
+    label: Hình thức giao dịch
+    name: transaction
+    widget: select
+    options:
+    - label: Bán
+      value: ban
+    - label: Cho thuê dài hạn
+      value: cho-thue
+    - label: Cho thuê theo ngày
+      value: cho-thue-ngay
+    default: ban
+  - &id018
+    label: Tình trạng giao dịch
+    name: listingStatus
+    widget: select
+    options:
+    - label: Còn giao dịch
+      value: available
+    - label: Đã nhận cọc
+      value: reserved
+    - label: Đã bán / Đã cho thuê
+      value: closed
+    - label: Tạm ngừng
+      value: paused
+    default: available
+    hint: 'Tin đã nhận cọc ẩn khỏi danh sách đang giao dịch, vẫn giữ URL chi tiết.'
+  - &priceConfirmedV2
+    label: Ngày xác nhận giá với chủ
+    name: priceConfirmedAt
+    widget: datetime
+    required: false
+    default: ''
+    date_format: DD/MM/YYYY
+    time_format: false
+    format: YYYY-MM-DD
+    hint: Chỉ nhập ngày thực sự xác nhận giá với chủ.
+  - &statusConfirmedV2
+    label: Ngày xác nhận tình trạng giao dịch
+    name: listingConfirmedAt
+    widget: datetime
+    required: false
+    default: ''
+    date_format: DD/MM/YYYY
+    time_format: false
+    format: YYYY-MM-DD
+    hint: Chỉ nhập ngày thực sự kiểm tra tình trạng với chủ.
+  - label: Giá bán hoặc cho thuê
+    name: price
+    widget: string
+    required: false
+  - &id023
+    label: Giá để lọc (triệu đồng)
+    name: priceValue
+    widget: string
+    required: false
+    pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số không âm, dùng dấu phẩy hoặc dấu chấm thập phân.']
+    hint: 'Bán 3,5 tỷ = 3500; thuê tháng 15 triệu = 15; thuê ngày 800 nghìn = 0,8 hoặc 0.8. Không nhập dấu phân cách hàng nghìn.'
+  - &id021
+    label: Diện tích (m²)
+    name: area
+    widget: string
+    required: false
+  - &id022
+    label: Diện tích để lọc (m²)
+    name: areaValue
+    widget: string
+    required: false
+    pattern: ['^[0-9]+([.,][0-9]+)?$', 'Nhập số không âm, ví dụ 59,8 hoặc 59.8.']
+    hint: Nhập diện tích bằng số, ví dụ 59,8 hoặc 59.8, không kèm đơn vị.
+  - label: Loại hình căn hộ
+    name: apartmentType
+    widget: select
+    required: false
+    hint: Chọn loại hình căn hộ để hiển thị và lọc chính xác (1PN+ khác 1PN). Không thay thế trường Số phòng ngủ.
+    options:
+    - label: STU
+      value: STU
+    - label: 1PN
+      value: 1PN
+    - label: 1PN+
+      value: 1PN+
+    - label: 2PN
+      value: 2PN
+    - label: 2PN+
+      value: 2PN+
+    - label: 3PN
+      value: 3PN
+    - label: Duplex / Penthouse
+      value: Duplex / Penthouse
+  - &id026
+    label: Số phòng ngủ
+    name: bedrooms
+    widget: number
+    required: false
+    value_type: int
+    min: 0
+  - label: Chiều ngang (m)
+    name: frontage
+    widget: string
+    required: false
+    hint: Nhập chiều ngang thực tế, ví dụ 5,5 hoặc 5.5.
+  - label: Tầng căn hộ
+    name: apartmentFloor
+    widget: string
+    required: false
+    hint: 'Ví dụ 03, 18, 12A, 20–21 (Duplex). Không tự suy đoán từ mã căn.'
+  - &id027
+    label: Số phòng vệ sinh
+    name: bathrooms
+    widget: number
+    required: false
+    value_type: int
+    min: 0
+  - { label: Khu vực căn hộ (dữ liệu cũ), name: areaSlug, widget: hidden, required: false }
+  - label: Quận / Khu vực cũ
+    name: district
+    widget: select
+    options: &id030
+    - label: Hải Châu
+      value: Hải Châu
+    - label: Sơn Trà
+      value: Sơn Trà
+    - label: Ngũ Hành Sơn
+      value: Ngũ Hành Sơn
+    - label: Thanh Khê
+      value: Thanh Khê
+    - label: Liên Chiểu
+      value: Liên Chiểu
+    - label: Cẩm Lệ
+      value: Cẩm Lệ
+    - label: Hòa Vang
+      value: Hòa Vang
+    - label: Khu vực khác
+      value: Khu vực khác
+    required: false
+  - &id020
+    label: Phường / Xã hiện hành
+    name: ward
+    widget: string
+    required: false
+  - &oldWardField
+    label: Phường / Xã cũ
+    name: oldWard
+    widget: string
+    required: false
+    hint: 'Nhập tên địa phương cũ để khách vẫn tìm kiếm được; không nhập kèm tên quận.'
+  - label: Địa chỉ bất động sản
+    name: address
+    widget: string
+    required: false
+  - label: HTML nhúng Google Maps
+    name: googleMapsEmbed
+    widget: text
+    required: false
+    hint: 'Dán mã iframe từ Google Maps → Chia sẻ → Nhúng bản đồ, hoặc URL nhúng HTTPS. Để trống sẽ tự tạo bản đồ theo địa chỉ và phường; không cần nhập tọa độ.'
+  - &id025
+    label: Thông tin pháp lý
+    name: legal
+    widget: select
+    required: false
+    options:
+    - Sổ hồng lâu dài
+    - Hợp đồng mua bán
+    - Văn bản thỏa thuận
+    - Đang chờ cấp sổ
+    - Sở hữu 50 năm
+    - Sở hữu lâu dài
+    - Khác
+    hint: Chọn theo hồ sơ thực tế của căn hộ; nếu chưa xác minh, để trống.
+  - label: Hướng căn hộ
+    name: direction
+    widget: select
+    required: false
+    options: &id001
+    - Đông
+    - Tây
+    - Nam
+    - Bắc
+    - Đông Bắc
+    - Đông Nam
+    - Tây Bắc
+    - Tây Nam
+  - label: Hướng ban công
+    name: balconyDirection
+    widget: select
+    required: false
+    options: *id001
+  - &id024
+    label: Nội thất
+    name: interior
+    widget: string
+    required: false
+    hint: 'Ví dụ: Đầy đủ nội thất, Nội thất cơ bản, Bàn giao thô.'
+  - &id005
+    label: Thư viện hình ảnh cũ (giữ nguyên ảnh đã đăng)
+    name: gallery
+    widget: list
+    required: false
+    field:
+      label: Hình ảnh
+      name: image
+      widget: image
+  - &richGalleryV2
+    label: Thư viện ảnh có ALT riêng (mới)
+    name: galleryItems
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.imageAlt}}'
+    hint: 'Với ảnh mới, thêm ảnh tại đây và nhập ALT theo từng ảnh. Thư viện hình ảnh cũ bên trên vẫn giữ nguyên để bảo toàn ảnh đã đăng.'
+    fields:
+    - label: Hình ảnh
+      name: image
+      widget: image
+    - label: ALT mô tả ảnh (SEO)
+      name: imageAlt
+      widget: string
+      hint: 'Mô tả đúng nội dung ảnh, kèm tên đường hoặc tên dự án và khu vực khi phù hợp, không nhồi từ khóa. Ví dụ: Phòng khách villa mini kiệt Lương Thế Vinh Sơn Trà.'
+  - &id006
+    label: Ảnh SEO / chia sẻ mạng xã hội (tùy chọn)
+    name: ogImage
+    widget: image
+    required: false
+    hint: Ưu tiên ảnh thực tế rõ nét, có trong nội dung; để trống sẽ dùng ảnh đại diện hiện có.
+  - &seoPreviewAlt
+    label: ALT ảnh SEO / chia sẻ (tùy chọn)
+    name: ogImageAlt
+    widget: string
+    required: false
+    hint: Mô tả đúng ảnh SEO riêng. Để trống dùng tiêu đề nếu đã chọn ảnh SEO riêng.
+  - label: Video đại diện (URL HTTPS)
+    name: contentVideoUrl
+    widget: string
+    required: false
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
+  - &id007
+    label: Ảnh đại diện (không cần nếu dùng YouTube)
+    name: image
+    widget: image
+    required: false
+  - &id008
+    label: Alt Text ảnh đại diện
+    name: imageAlt
+    widget: string
+    required: false
+  - &id009
+    label: Ngày đăng
+    name: date
+    widget: datetime
+    required: false
+    date_format: YYYY-MM-DD
+    time_format: HH:mm
+    format: YYYY-MM-DDTHH:mm:ss
+  - &id010
+    label: Ngày cập nhật
+    name: updatedAt
+    widget: datetime
+    required: false
+    date_format: YYYY-MM-DD
+    time_format: HH:mm
+    format: YYYY-MM-DDTHH:mm:ss
+  - &id011
+    label: Trạng thái xuất bản
+    name: status
+    widget: select
+    options:
+    - label: Công khai
+      value: published
+    - label: Bản nháp / Ẩn
+      value: draft
+    default: published
+  - &id012
+    label: Hiển thị trên trang chủ
+    name: showOnHome
+    widget: boolean
+    default: true
+  - &id013
+    label: Ghim sản phẩm ưu tiên – Nhãn đỏ
+    name: featured
+    widget: boolean
+    default: false
+  - &highlightTagsV2
+    label: Nhãn ưu điểm sản phẩm – Màu vàng (tối đa 3)
+    name: highlightTags
+    widget: list
+    required: false
+    min: 1
+    max: 3
+    collapsed: false
+    hint: 'Nhập 1–3 nhãn ngắn, ví dụ Giá tốt, Nở hậu, Căn góc. Nhãn tự nhập chỉ hiển thị trên thẻ lớn, kể cả khi không ghim. Nổi Bật màu đỏ và Video màu xanh là nhãn trạng thái riêng ở bên phải; nhãn tự nhập ở bên trái. Ghim không thay đổi thứ tự 6 tin mới nhất ở trang chủ.'
+    field:
+      label: Nội dung nhãn
+      name: label
+      widget: string
+  - &id014
+    label: Thứ tự sản phẩm được ghim (số nhỏ lên trước)
+    name: featuredOrder
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+  - &id015
+    label: Nội dung chi tiết
+    name: body
+    widget: markdown-gfm
+    required: false
+- name: du-an
+  label: Dự án bất động sản — CMS mới
+  label_singular: Dự án bất động sản
+  folder: src/content/du-an
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{fields.slug}}'
+  identifier_field: title
+  fields:
+  - *id002
+  - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
+  - label: Chính sách vay riêng của dự án
+    name: loanCalculator
+    widget: object
+    required: false
+    collapsed: true
+    hint: 'Chỉ sử dụng khi dự án có chính sách vay riêng. Bảng tính luôn hiển thị; các số nhập tại đây chỉ là ví dụ mờ hoặc giới hạn, không tự điền cho khách.'
+    fields:
+    - { label: Áp dụng chính sách vay riêng, name: enabled, widget: boolean, default: false, required: false }
+    - { label: Tiêu đề công cụ, name: title, widget: string, required: false }
+    - { label: Ngân hàng tham khảo, name: bank, widget: string, required: false }
+    - { label: Ví dụ giá căn (triệu đồng), name: priceMillion, widget: number, value_type: float, min: 0, required: false }
+    - { label: Ví dụ tỷ lệ vay (%), name: ratio, widget: number, value_type: int, min: 0, max: 100, required: false }
+    - { label: Tỷ lệ vay tối đa (%), name: maxRatio, widget: number, value_type: int, min: 10, max: 100, required: false }
+    - { label: Ví dụ thời hạn vay (tháng), name: months, widget: number, value_type: int, min: 1, max: 420, required: false }
+    - { label: Thời hạn vay tối đa (tháng), name: maxMonths, widget: number, value_type: int, min: 1, max: 420, required: false }
+    - { label: Thời hạn vay theo năm (dữ liệu cũ), name: years, widget: hidden, required: false }
+    - { label: Ví dụ ân hạn gốc (tháng), name: grace, widget: number, value_type: int, min: 0, max: 419, required: false }
+    - { label: Ví dụ hỗ trợ lãi 0% (tháng), name: support, widget: number, value_type: int, min: 0, max: 420, required: false }
+    - { label: Ví dụ lãi suất sau ưu đãi (%/năm), name: rate, widget: number, value_type: float, min: 0, max: 100, required: false }
+  - label: Từ khóa SEO chính
+    name: focusKeyword
+    widget: string
+    required: false
+    hint: 'Chỉ phục vụ quản trị SEO; không xuất meta keywords.'
+  - label: Từ khóa SEO phụ
+    name: secondaryKeywords
+    widget: list
+    required: false
+    hint: 'Dán toàn bộ từ khóa phụ vào một ô; phân cách bằng dấu phẩy (,).'
+  - label: Câu hỏi thường gặp (FAQ)
+    name: faq
+    widget: list
+    required: false
+    collapsed: true
+    hint: 'Không bắt buộc. Để trống vẫn đăng được; nếu thêm FAQ, nhập đủ câu hỏi và câu trả lời.'
+    summary: '{{fields.question}}'
+    fields:
+    - { label: Câu hỏi, name: question, widget: string }
+    - { label: Câu trả lời, name: answer, widget: text }
+  - label: Video nội dung (URL HTTPS)
+    name: contentVideoUrl
+    widget: string
+    required: false
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán URL YouTube, Shorts hoặc đường dẫn trực tiếp MP4/WebM qua HTTPS. Không dùng link chia sẻ Drive/Facebook; video không tự phát.'
+  - label: SEO Title riêng (để trống để hệ thống tự tạo)
+    name: seoTitle
+    widget: string
+    required: false
+    hint: 'Tiêu đề trang trên Google. Nếu để trống, hệ thống dùng tên và vị trí dự án.'
+  - label: Meta Description riêng (để trống để hệ thống tự tạo)
+    name: seoDescription
+    widget: text
+    required: false
+    hint: 'Viết mô tả SEO tự nhiên, khoảng 140–160 ký tự. Không ảnh hưởng phần giới thiệu hiển thị trên trang.'
+  - label: Slug tùy chỉnh (không bắt buộc)
+    name: slug
+    widget: string
+    required: false
+    pattern:
+    - ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    - 'Chỉ dùng chữ thường không dấu, số và dấu gạch ngang. Ví dụ: capital-square'
+    hint: 'Ví dụ: capital-square. Để trống để tự tạo từ tiêu đề dự án. Không nhập /du-an/ hoặc .md. Slug cố định sau lần lưu đầu tiên.'
+  - label: Mô tả ngắn dự án (hiển thị tại phần Tổng quan)
+    name: description
+    widget: text
+    required: false
+    hint: Đoạn giới thiệu hiển thị trên trang dự án, không phải Meta Description dành cho Google.
+  - label: Chủ đầu tư
+    name: developer
+    widget: string
+    required: false
+  - label: Vị trí dự án
+    name: location
+    widget: string
+    required: false
+  - label: Hình thức sở hữu
+    name: ownership
+    widget: select
+    required: false
+    options:
+    - Sở hữu lâu dài
+    - Sở hữu 50 năm
+    - Khác / Theo pháp lý dự án
+    hint: Chọn theo hồ sơ pháp lý chính thức của dự án. Để trống nếu chưa xác minh.
+  - label: Khu vực tham chiếu dự án
+    name: district
+    widget: select
+    required: false
+    options: &id019
+    - Hải Châu
+    - Sơn Trà
+    - Ngũ Hành Sơn
+    - Thanh Khê
+    - Liên Chiểu
+    - Cẩm Lệ
+    - Hòa Vang
+    - Khu vực khác
+    hint: Giữ khu vực tham chiếu tìm kiếm và dự án liên quan; không nhất thiết là quận / huyện hành chính cũ.
+  - label: Quận / Huyện cũ
+    name: oldDistrict
+    widget: string
+    required: false
+  - label: Phường / Xã cũ
+    name: oldWard
+    widget: string
+    required: false
+  - label: Phường / Xã hiện hành
+    name: ward
+    widget: string
+    required: false
+  - label: Tổng diện tích dự án
+    name: totalArea
+    widget: string
+    required: false
+    hint: 'Ví dụ: 2,5 ha hoặc 25.000 m²'
+  - label: Số tòa
+    name: towerCount
+    widget: string
+    required: false
+  - label: Số căn hộ / biệt thự
+    name: unitCount
+    widget: string
+    required: false
+  - label: Thời gian bàn giao dự kiến
+    name: handoverDate
+    widget: string
+    required: false
+  - label: Mật độ xây dựng
+    name: buildingDensity
+    widget: string
+    required: false
+  - label: MỞ ĐẦU CỐ ĐỊNH — Tổng quan dự án (giao diện 2 cột)
+    name: introSlogan
+    widget: object
+    required: false
+    collapsed: false
+    hint: 'Tiêu đề hai màu ở phần mở đầu. Đoạn văn lấy từ trường Mô tả dự án; cột phải lấy tự động từ thông số dự án.'
+    fields:
+    - label: Dòng tiêu đề màu xanh
+      name: firstLine
+      widget: string
+      required: false
+      hint: 'Ví dụ: Một góc nhìn khác về'
+    - label: Dòng tiêu đề màu vàng
+      name: highlight
+      widget: string
+      required: false
+      hint: 'Ví dụ: không gian sống.'
+    - label: Dòng tiêu đề bổ sung
+      name: lastLine
+      widget: string
+      required: false
+  - label: SECTION BUILDER — Chọn kiểu A–H
+    name: contentLayers
+    widget: list
+    required: false
+    collapsed: true
+    typeKey: type
+    summary: '{{fields.adminLabel}} — {{fields.heading}}'
+    hint: 'Khi thêm Section, chọn A–H; chỉ trường phù hợp kiểu được chọn hiển thị. Giữ nguyên dữ liệu Section cũ.'
+    types:
+    - label: 'A — Ảnh trái/phải, 1 ảnh'
+      name: split
+      widget: object
+      summary: '{{fields.adminLabel}} — {{fields.heading}}'
+      fields:
+      - { label: Hiển thị Section, name: enabled, widget: boolean, default: true, required: false }
+      - { label: Tên Section trong CMS, name: adminLabel, widget: string, required: false }
+      - label: Liên kết menu điều hướng
+        name: navTarget
+        widget: select
+        default: none
+        required: false
+        options:
+        - { label: Không gắn menu, value: none }
+        - { label: Tổng quan, value: overview }
+        - { label: Hình ảnh, value: gallery }
+        - { label: Mặt bằng, value: floorplan }
+        - { label: Vị trí, value: location }
+        - { label: Sản phẩm, value: products }
+        - { label: Liên hệ, value: contact }
+      - { label: Tiêu đề Section H2, name: heading, widget: string, required: false }
+      - { label: Phụ đề Section H3, name: subheading, widget: string, required: false }
+      - { label: Nội dung Section, name: text, widget: markdown, required: false }
+      - { label: URL bài báo cho nút Xem thêm, name: articleUrl, widget: string, required: false, hint: 'Bỏ trống để ẩn nút Xem thêm.' }
+      - label: Vị trí ảnh
+        name: imageSide
+        widget: select
+        required: false
+        default: auto
+        options:
+        - { label: Tự động xen kẽ, value: auto }
+        - { label: Bên trái, value: left }
+        - { label: Bên phải, value: right }
+      - label: 'Ảnh chính (tối đa 1)'
+        name: images
+        widget: list
+        required: false
+        collapsed: true
+        min: 0
+        max: 1
+        summary: '{{fields.captionTitle}}'
+        fields:
+        - { label: Ảnh, name: image, widget: image }
+        - { label: Alt Text ảnh, name: imageAlt, widget: string, required: false }
+    - label: 'B — Gallery nổi chữ hoặc tiến độ'
+      name: text-gallery
+      widget: object
+      summary: '{{fields.adminLabel}} — {{fields.heading}}'
+      fields:
+      - { label: Hiển thị Section, name: enabled, widget: boolean, default: true, required: false }
+      - { label: Tên Section trong CMS, name: adminLabel, widget: string, required: false }
+      - label: Liên kết menu điều hướng
+        name: navTarget
+        widget: select
+        default: none
+        required: false
+        options:
+        - { label: Không gắn menu, value: none }
+        - { label: Tổng quan, value: overview }
+        - { label: Hình ảnh, value: gallery }
+        - { label: Mặt bằng, value: floorplan }
+        - { label: Vị trí, value: location }
+        - { label: Sản phẩm, value: products }
+        - { label: Liên hệ, value: contact }
+      - { label: Tiêu đề Section H2, name: heading, widget: string, required: false }
+      - label: Kiểu gallery
+        name: galleryStyle
+        widget: select
+        required: false
+        hint: 'Nếu để trống, dữ liệu tiến độ cũ vẫn hiển thị dạng 3 ảnh.'
+        options:
+        - { label: Chữ H3 và mô tả nổi trên ảnh trượt, value: overlay }
+        - { label: Tiến độ 3 ảnh trên hàng, hơn 3 ảnh mới trượt, value: progress-three }
+      - { label: Nội dung Section, name: text, widget: markdown, required: false }
+      - label: 'Ảnh gallery, H3 và mô tả từng ảnh'
+        name: images
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.captionTitle}}'
+        fields:
+        - { label: Ảnh, name: image, widget: image }
+        - { label: Tiêu đề ảnh H3, name: captionTitle, widget: string, required: false }
+        - { label: Mô tả ảnh, name: caption, widget: text, required: false }
+        - { label: Alt Text ảnh, name: imageAlt, widget: string, required: false }
+    - label: 'C — 4 ảnh tràn toàn chiều ngang'
+      name: four-images
+      widget: object
+      summary: '{{fields.adminLabel}} — {{fields.heading}}'
+      fields:
+      - { label: Hiển thị Section, name: enabled, widget: boolean, default: true, required: false }
+      - { label: Tên Section trong CMS, name: adminLabel, widget: string, required: false }
+      - label: Liên kết menu điều hướng
+        name: navTarget
+        widget: select
+        default: none
+        required: false
+        options:
+        - { label: Không gắn menu, value: none }
+        - { label: Tổng quan, value: overview }
+        - { label: Hình ảnh, value: gallery }
+        - { label: Mặt bằng, value: floorplan }
+        - { label: Vị trí, value: location }
+        - { label: Sản phẩm, value: products }
+        - { label: Liên hệ, value: contact }
+      - { label: Tiêu đề Section H2, name: heading, widget: string, required: false }
+      - { label: Mô tả chung, name: text, widget: markdown, required: false }
+      - label: 'Bộ đúng 4 ảnh'
+        name: images
+        widget: list
+        required: false
+        collapsed: true
+        min: 4
+        max: 4
+        summary: '{{fields.captionTitle}}'
+        fields:
+        - { label: Ảnh, name: image, widget: image }
+        - { label: Tiêu đề ảnh H3, name: captionTitle, widget: string, required: false }
+        - { label: Mô tả ảnh, name: caption, widget: text, required: false }
+        - { label: Alt Text ảnh, name: imageAlt, widget: string, required: false }
+    - label: 'D — Ảnh lớn toàn chiều ngang'
+      name: full-image
+      widget: object
+      summary: '{{fields.adminLabel}} — {{fields.heading}}'
+      fields:
+      - { label: Hiển thị Section, name: enabled, widget: boolean, default: true, required: false }
+      - { label: Tên Section trong CMS, name: adminLabel, widget: string, required: false }
+      - label: Liên kết menu điều hướng
+        name: navTarget
+        widget: select
+        default: none
+        required: false
+        options:
+        - { label: Không gắn menu, value: none }
+        - { label: Tổng quan, value: overview }
+        - { label: Hình ảnh, value: gallery }
+        - { label: Mặt bằng, value: floorplan }
+        - { label: Vị trí, value: location }
+        - { label: Sản phẩm, value: products }
+        - { label: Liên hệ, value: contact }
+      - { label: Tiêu đề Section H2, name: heading, widget: string, required: false }
+      - { label: Nội dung Section, name: text, widget: markdown, required: false }
+      - label: 'Ảnh lớn duy nhất'
+        name: images
+        widget: list
+        required: false
+        collapsed: true
+        min: 0
+        max: 1
+        summary: '{{fields.captionTitle}}'
+        fields:
+        - { label: Ảnh, name: image, widget: image }
+        - { label: Alt Text ảnh, name: imageAlt, widget: string, required: false }
+    - label: 'E — Văn bản bốn vùng 2×2'
+      name: rich-text
+      widget: object
+      summary: '{{fields.adminLabel}} — {{fields.heading}}'
+      fields:
+      - { label: Hiển thị Section, name: enabled, widget: boolean, default: true, required: false }
+      - { label: Tên Section trong CMS, name: adminLabel, widget: string, required: false }
+      - label: Liên kết menu điều hướng
+        name: navTarget
+        widget: select
+        default: none
+        required: false
+        options:
+        - { label: Không gắn menu, value: none }
+        - { label: Tổng quan, value: overview }
+        - { label: Hình ảnh, value: gallery }
+        - { label: Mặt bằng, value: floorplan }
+        - { label: Vị trí, value: location }
+        - { label: Sản phẩm, value: products }
+        - { label: Liên hệ, value: contact }
+      - label: Tối đa 5 vùng nội dung
+        name: richTextRegions
+        widget: list
+        required: false
+        collapsed: true
+        min: 0
+        max: 5
+        summary: '{{fields.heading}}'
+        hint: 'Mỗi vùng có H2 riêng; nút Xem thêm tự xuất hiện nếu nội dung dài.'
+        fields:
+        - { label: Tiêu đề vùng H2, name: heading, widget: string }
+        - { label: Nội dung vùng, name: text, widget: markdown, required: false }
+      - { label: Tiêu đề Section cũ (dự phòng), name: heading, widget: string, required: false }
+      - { label: Văn bản chuyên sâu cũ (không xóa), name: text, widget: markdown, required: false }
+    - label: 'F — Google Maps và tiện ích'
+      name: map-amenities
+      widget: object
+      summary: '{{fields.adminLabel}} — {{fields.heading}}'
+      fields:
+      - { label: Hiển thị Section, name: enabled, widget: boolean, default: true, required: false }
+      - { label: Tên Section trong CMS, name: adminLabel, widget: string, required: false }
+      - label: Liên kết menu điều hướng
+        name: navTarget
+        widget: select
+        default: none
+        required: false
+        options:
+        - { label: Không gắn menu, value: none }
+        - { label: Tổng quan, value: overview }
+        - { label: Hình ảnh, value: gallery }
+        - { label: Mặt bằng, value: floorplan }
+        - { label: Vị trí, value: location }
+        - { label: Sản phẩm, value: products }
+        - { label: Liên hệ, value: contact }
+      - { label: Tiêu đề Section H2, name: heading, widget: string, required: false }
+      - { label: Phụ đề Section H3, name: subheading, widget: string, required: false }
+      - { label: Nội dung Section, name: text, widget: markdown, required: false }
+      - { label: HTML nhúng Google Maps, name: mapEmbed, widget: text, required: false }
+      - label: Danh sách tiện ích
+        name: amenities
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.name}}'
+        fields:
+        - { label: Tên địa điểm, name: name, widget: string }
+        - { label: Khoảng cách, name: distance, widget: string, required: false }
+        - { label: Thời gian di chuyển, name: travelTime, widget: string, required: false }
+        - { label: Ghi chú, name: note, widget: text, required: false }
+    - label: 'G — Mặt bằng dạng TAB'
+      name: tabs
+      widget: object
+      summary: '{{fields.adminLabel}} — {{fields.heading}}'
+      fields:
+      - { label: Hiển thị Section, name: enabled, widget: boolean, default: true, required: false }
+      - { label: Tên Section trong CMS, name: adminLabel, widget: string, required: false }
+      - label: Liên kết menu điều hướng
+        name: navTarget
+        widget: select
+        default: none
+        required: false
+        options:
+        - { label: Không gắn menu, value: none }
+        - { label: Tổng quan, value: overview }
+        - { label: Hình ảnh, value: gallery }
+        - { label: Mặt bằng, value: floorplan }
+        - { label: Vị trí, value: location }
+        - { label: Sản phẩm, value: products }
+        - { label: Liên hệ, value: contact }
+      - { label: Tiêu đề Section H2, name: heading, widget: string, required: false }
+      - { label: Nội dung Section, name: text, widget: markdown, required: false }
+      - label: Danh sách Tab
+        name: tabs
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+        - { label: Tên nút Tab ngắn, name: tabLabel, widget: string, required: false, hint: 'Ví dụ Tổng thể, Tầng điển hình, Căn hộ.' }
+        - { label: Tiêu đề nội dung H3, name: title, widget: string }
+        - { label: Ảnh Tab, name: image, widget: image, required: false }
+        - { label: Alt ảnh, name: imageAlt, widget: string, required: false }
+        - { label: Nội dung Tab, name: text, widget: markdown, required: false }
+    - label: 'H — CHỈ dự án Vinhomes Hải Vân Bay (4 phân khu)'
+      name: hai-van-zones
+      widget: object
+      summary: '{{fields.adminLabel}} — 4 phân khu'
+      fields:
+      - { label: Hiển thị Section, name: enabled, widget: boolean, default: true, required: false }
+      - { label: Tên Section trong CMS, name: adminLabel, widget: string, required: false }
+      - label: Liên kết menu điều hướng
+        name: navTarget
+        widget: select
+        default: none
+        required: false
+        options:
+        - { label: Không gắn menu, value: none }
+        - { label: Tổng quan, value: overview }
+        - { label: Hình ảnh, value: gallery }
+        - { label: Mặt bằng, value: floorplan }
+        - { label: Vị trí, value: location }
+        - { label: Sản phẩm, value: products }
+        - { label: Liên hệ, value: contact }
+      - { label: Ghi chú quản trị, name: adminNote, widget: string, required: false, hint: 'Chỉ sử dụng tại Vinhomes Hải Vân Bay. Ảnh phân khu quản lý ở nhóm Ảnh 4 phân khu bên dưới. Để trống tiêu đề/mô tả sẽ dùng nội dung mặc định.' }
+      - { label: 'H3 phân khu Tinh Vân', name: tinhVanTitle, widget: string, required: false, hint: 'Tiêu đề H3 trên thẻ Tinh Vân; không nhập ###. Để trống dùng Tinh Vân.' }
+      - { label: 'Mô tả phân khu Tinh Vân', name: tinhVanDescription, widget: text, required: false, hint: 'Đoạn mô tả nằm dưới H3 Tinh Vân; không nhập thêm H2/H3.' }
+      - { label: 'H3 phân khu Bạch Vân', name: bachVanTitle, widget: string, required: false, hint: 'Tiêu đề H3 trên thẻ Bạch Vân; không nhập ###. Để trống dùng Bạch Vân.' }
+      - { label: 'Mô tả phân khu Bạch Vân', name: bachVanDescription, widget: text, required: false, hint: 'Đoạn mô tả nằm dưới H3 Bạch Vân; không nhập thêm H2/H3.' }
+      - { label: 'H3 phân khu Đảo Ngọc', name: daoNgocTitle, widget: string, required: false, hint: 'Tiêu đề H3 trên thẻ Đảo Ngọc; không nhập ###. Để trống dùng Đảo Ngọc.' }
+      - { label: 'Mô tả phân khu Đảo Ngọc', name: daoNgocDescription, widget: text, required: false, hint: 'Đoạn mô tả nằm dưới H3 Đảo Ngọc; không nhập thêm H2/H3.' }
+      - { label: 'H3 phân khu Vịnh Mây', name: vinhMayTitle, widget: string, required: false, hint: 'Tiêu đề H3 trên thẻ Vịnh Mây; không nhập ###. Để trống dùng Vịnh Mây.' }
+      - { label: 'Mô tả phân khu Vịnh Mây', name: vinhMayDescription, widget: text, required: false, hint: 'Đoạn mô tả nằm dưới H3 Vịnh Mây; không nhập thêm H2/H3.' }
+  - label: Ảnh 4 phân khu Vinhomes Hải Vân Bay (chỉ dành cho Hải Vân Bay)
+    name: haiVanZoneImages
+    condition: { field: slug, value: vinhomes-hai-van-bay }
+    widget: object
+    required: false
+    collapsed: true
+    hint: Chỉ dành cho Vinhomes Hải Vân Bay. Giữ nguyên chức năng 4 phân khu và đếm sản phẩm tự động.
+    fields:
+    - label: Ảnh phân khu Tinh Vân
+      name: tinhVan
+      widget: image
+      required: false
+    - label: Ảnh phân khu Bạch Vân
+      name: bachVan
+      widget: image
+      required: false
+    - label: Ảnh phân khu Đảo Ngọc
+      name: daoNgoc
+      widget: image
+      required: false
+    - label: Ảnh phân khu Vịnh Mây
+      name: vinhMay
+      widget: image
+      required: false
+  - label: Ảnh slideshow banner dự án
+    name: gallery
+    widget: list
+    required: false
+    hint: 'Ảnh dùng cho banner đầu trang, không dùng cho Section Hình ảnh.'
+    field:
+      label: Ảnh banner
+      name: image
+      widget: image
+  - *id006
+  - *seoPreviewAlt
+  - *id007
+  - *id008
+  - label: Logo dự án (hiển thị trong dải logo Footer)
+    name: logo
+    widget: image
+    required: false
+    hint: Ưu tiên PNG/WebP nền trong suốt, ảnh ngang rõ nét.
+  - label: Alt Text logo dự án
+    name: logoAlt
+    widget: string
+    required: false
+  - label: Trạng thái phân phối
+    name: distributionStatus
+    widget: select
+    default: dang-phan-phoi
+    options:
+    - label: Đang phân phối
+      value: dang-phan-phoi
+    - label: Sắp mở bán
+      value: sap-mo-ban
+    - label: Ngừng phân phối
+      value: ngung-phan-phoi
+  - label: Hiển thị logo trong Footer
+    name: showLogoInFooter
+    widget: boolean
+    default: true
+  - label: Thứ tự logo Footer (số nhỏ ưu tiên trước)
+    name: logoOrder
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+  - label: Hiển thị dự án trong menu dropdown
+    name: showInMenu
+    widget: boolean
+    default: true
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+- name: nha-dat-tho-cu
+  label: Nhà đất thổ cư
+  label_singular: Nhà đất thổ cư
+  folder: src/content/nha-dat-tho-cu
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{fields.cmsGeneratedSlug}}'
+  identifier_field: title
+  view_filters: *listingTransactionFilters
+  view_groups: *listingTransactionGroups
+  fields:
+  - *loanCalculator
+  - *id002
+  - *customSlugV1
+  - *generatedSlugV1
+  - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
+  - *id003
+  - *id004
+  - label: Từ khóa SEO chính
+    name: focusKeyword
+    widget: string
+    required: false
+    hint: 'Chỉ phục vụ quản trị SEO; không xuất meta keywords.'
+  - label: Từ khóa SEO phụ
+    name: secondaryKeywords
+    widget: list
+    required: false
+    hint: 'Dán toàn bộ từ khóa phụ vào một ô; phân cách bằng dấu phẩy (,).'
+  - label: Câu hỏi thường gặp (FAQ)
+    name: faq
+    widget: list
+    required: false
+    collapsed: true
+    hint: 'Không bắt buộc. Để trống vẫn đăng được; nếu thêm FAQ, nhập đủ câu hỏi và câu trả lời.'
+    summary: '{{fields.question}}'
+    fields:
+    - { label: Câu hỏi, name: question, widget: string }
+    - { label: Câu trả lời, name: answer, widget: text }
+  - *suitableAudienceV3
+  - *priceHistoryV3
+  - *marketPricesV3
+  - label: Meta Description riêng
+    name: seoDescription
+    widget: text
+    required: false
+    hint: 'Để trống sẽ dùng mô tả ngắn hiện tại. Viết tự nhiên, khoảng 140–160 ký tự.'
+  - label: Thuộc dự án (nếu có)
+    name: project
+    widget: relation
+    required: false
+    collection: du-an
+    search_fields: *id028
+    value_field: '{{slug}}'
+    display_fields: *id029
+  - label: Ghim nổi bật trong dự án
+    name: pinOnProject
+    widget: boolean
+    default: false
+    required: false
+    hint: 'Chỉ áp dụng khi sản phẩm thuộc một dự án. Độc lập với ghim trang chủ.'
+  - label: Thứ tự ghim trong dự án
+    name: projectPinOrder
+    widget: hidden
+    required: false
+  - label: Phân khu Vinhomes Hải Vân Bay
+    name: subdivision
+    condition: { field: project, value: vinhomes-hai-van-bay }
+    widget: select
+    required: false
+    hint: Chỉ chọn khi sản phẩm thuộc dự án Vinhomes Hải Vân Bay.
+    options:
+    - { label: Tinh Vân, value: tinh-van }
+    - { label: Bạch Vân, value: bach-van }
+    - { label: Đảo Ngọc, value: dao-ngoc }
+    - { label: Vịnh Mây, value: vinh-may }
+  - label: Loại hình sản phẩm trong Vinhomes Hải Vân Bay
+    name: projectPropertyType
+    condition: { field: project, value: vinhomes-hai-van-bay }
+    widget: select
+    required: false
+    hint: Chỉ chọn khi sản phẩm thuộc dự án Vinhomes Hải Vân Bay.
+    options:
+    - { label: Biệt thự đơn lập, value: biet-thu-don-lap }
+    - { label: Biệt thự song lập, value: biet-thu-song-lap }
+    - { label: Biệt thự liền kề, value: biet-thu-lien-ke }
+    - { label: Shophouse, value: shophouse }
+    - { label: Căn hộ cao tầng, value: can-ho-cao-tang }
+    - { label: Resort, value: resort }
+  - label: Mã sản phẩm trong dự án
+    name: productCode
+    condition: { field: project, value: vinhomes-hai-van-bay }
+    widget: string
+    required: false
+    hint: Ví dụ TV-001, chỉ dùng cho sản phẩm thuộc dự án.
+  - label: Loại tài sản
+    name: propertyType
+    widget: select
+    required: false
+    options:
+    - label: Nhà riêng
+      value: nha-rieng
+    - label: Đất thổ cư
+      value: dat-tho-cu
+  - label: Hình thức giao dịch
+    name: transaction
+    widget: select
+    options:
+    - label: Bán
+      value: ban
+    - label: Cho thuê
+      value: cho-thue
+    default: ban
+  - *id018
+  - *priceConfirmedV2
+  - *statusConfirmedV2
+  - label: Quận / Khu vực cũ
+    name: district
+    widget: select
+    options: *id030
+    required: false
+  - label: Địa chỉ
+    name: address
+    widget: string
+    required: false
+  - label: HTML nhúng Google Maps
+    name: googleMapsEmbed
+    widget: text
+    required: false
+    hint: 'Dán mã iframe từ Google Maps → Chia sẻ → Nhúng bản đồ, hoặc URL nhúng HTTPS. Để trống sẽ tự tạo bản đồ theo địa chỉ và phường; không cần nhập tọa độ.'
+  - label: Giá bán hoặc cho thuê
+    name: price
+    widget: string
+    required: false
+  - *id023
+  - label: Diện tích đất
+    name: area
+    widget: string
+    required: false
+  - *id022
+  - *id020
+  - *oldWardField
+  - label: Mặt tiền (m)
+    name: frontage
+    widget: string
+    required: false
+    hint: 'Ví dụ: 5,5 m.'
+  - label: Đường vào (m)
+    name: roadWidth
+    widget: number
+    value_type: float
+    min: 0
+    required: false
+    hint: Chiều rộng đường vào tính bằng mét, ví dụ 5.5.
+  - *id024
+  - *id025
+  - label: Số tầng
+    name: floors
+    widget: cnd-floors
+    required: false
+    hint: 'Chọn Nhà mê lửng (1,5 tầng) nếu có một tầng trệt và một tầng lửng. Để trống nếu không áp dụng.'
+  - *id026
+  - *id027
+  - label: Hướng
+    name: direction
+    widget: select
+    required: false
+    options: *id001
+  - *id005
+  - *richGalleryV2
+  - *id006
+  - *seoPreviewAlt
+  - label: Video đại diện (URL HTTPS)
+    name: contentVideoUrl
+    widget: string
+    required: false
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *highlightTagsV2
+  - *id014
+  - *id015
+- name: bai-viet
+  label: Tin tức và bài viết SEO
+  label_singular: Tin tức và bài viết SEO
+  folder: src/content/bai-viet
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{fields.cmsGeneratedSlug}}'
+  identifier_field: title
+  fields:
+  - *loanCalculator
+  - label: Tác giả bài viết
+    name: articleAuthor
+    widget: select
+    required: false
+    options:
+    - {label: Ban biên tập, value: editorial}
+    - {label: Chuyên viên trong hồ sơ thương hiệu, value: specialist}
+    hint: Chỉ chọn chuyên viên nếu thực sự là tác giả. Để trống nếu chưa xác định.
+  - *id002
+  - *customSlugV1
+  - *generatedSlugV1
+  - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
+  - *id003
+  - *id004
+  - label: Từ khóa SEO chính
+    name: focusKeyword
+    widget: string
+    required: false
+    hint: 'Chỉ phục vụ quản trị SEO; không xuất meta keywords.'
+  - label: Từ khóa SEO phụ
+    name: secondaryKeywords
+    widget: list
+    required: false
+    hint: 'Dán toàn bộ từ khóa phụ vào một ô; phân cách bằng dấu phẩy (,).'
+  - label: Câu hỏi thường gặp (FAQ)
+    name: faq
+    widget: list
+    required: false
+    collapsed: true
+    hint: 'Không bắt buộc. Để trống vẫn đăng được; nếu thêm FAQ, nhập đủ câu hỏi và câu trả lời.'
+    summary: '{{fields.question}}'
+    fields:
+    - { label: Câu hỏi, name: question, widget: string }
+    - { label: Câu trả lời, name: answer, widget: text }
+  - label: Meta Description riêng
+    name: seoDescription
+    widget: text
+    required: false
+    hint: 'Để trống sẽ dùng mô tả ngắn hiện tại. Viết tự nhiên, khoảng 140–160 ký tự.'
+  - label: Danh mục bài viết
+    name: category
+    widget: select
+    required: false
+    options:
+    - label: Tin thị trường
+      value: thi-truong
+    - label: Thông tin dự án
+      value: du-an
+    - label: Căn hộ Đà Nẵng
+      value: can-ho
+    - label: Nhà đất thổ cư
+      value: tho-cu
+    - label: Hạ tầng và quy hoạch
+      value: ha-tang-quy-hoach
+    - label: Phân tích và đầu tư
+      value: dau-tu
+    - label: Pháp lý và chính sách
+      value: phap-ly
+    - label: Kinh nghiệm mua bán
+      value: kinh-nghiem
+  - label: Tin tức thuộc dự án (tự động liên kết)
+    name: project
+    widget: relation
+    required: false
+    collection: du-an
+    search_fields: *id028
+    value_field: '{{slug}}'
+    display_fields: *id029
+    hint: Chọn dự án để bài viết tự động xuất hiện trong phần Tin tức về dự án.
+  - label: Các dự án liên quan (chọn nhiều)
+    name: relatedProjects
+    widget: relation
+    collection: du-an
+    multiple: true
+    required: false
+    search_fields: *id028
+    value_field: '{{slug}}'
+    display_fields: *id029
+    hint: Bài viết xuất hiện trong Tin tức của tất cả dự án đã chọn. Không cần chọn lại dự án chính.
+  - { label: Tuyến đường liên quan, name: relatedStreets, widget: list, required: false, hint: 'Nhập tên đường, phân cách bằng dấu phẩy. Ví dụ Lê Hữu Trác, Lương Thế Vinh.' }
+  - { label: Phường liên quan, name: relatedWards, widget: list, required: false, hint: 'Nhập tên phường hiện hành, phân cách bằng dấu phẩy.' }
+  - { label: Quận / khu vực cũ liên quan, name: relatedDistricts, widget: list, required: false, hint: 'Nhập tên khu vực, phân cách bằng dấu phẩy.' }
+  - label: Danh mục bất động sản liên quan
+    name: relatedLocationCategories
+    widget: select
+    multiple: true
+    required: false
+    options:
+    - { label: Nhà đất thổ cư, value: nha-dat-tho-cu }
+    - { label: Căn hộ, value: can-ho }
+    - { label: Cho thuê, value: cho-thue }
+    hint: 'Để trống để tự nhận diện danh mục theo chủ đề bài viết.'
+  - *id006
+  - *seoPreviewAlt
+  - label: Video đại diện (URL HTTPS)
+    name: contentVideoUrl
+    widget: string
+    required: false
+    pattern: ['^https://[^\s]+$', 'Dùng URL HTTPS không có khoảng trắng.']
+    hint: 'Dán link YouTube hoặc Shorts: video hiển thị đầu bài, thumbnail dùng cho thẻ và chia sẻ. Nếu dùng MP4/WebM trực tiếp, hãy tải thêm ảnh đại diện. Video không tự phát.'
+  - label: Ảnh đại diện (không bắt buộc nếu nội dung đã có ảnh)
+    name: image
+    widget: image
+    required: false
+    hint: 'Nếu để trống, dùng thumbnail YouTube hoặc ảnh đầu tiên trong nội dung. Nếu không có ảnh nào, vẫn lưu nháp được nhưng không thể công bố.'
+  - *id008
+  - label: Ngày đăng
+    name: date
+    widget: datetime
+    required: false
+    date_format: YYYY-MM-DD
+    time_format: HH:mm
+    format: YYYY-MM-DDTHH:mm:ss
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+
+  - label: Ghim tin nổi bật tại trang Tin tức
+    name: newsHubFeatured
+    widget: boolean
+    required: false
+    default: false
+    hint: Độc lập với ghim trang chủ. Tối đa 6 tin hiển thị tại cột bên phải.
+  - label: Thứ tự ghim tin nổi bật tại trang Tin tức
+    name: newsHubOrder
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+    hint: Số nhỏ ưu tiên trước.
+  - label: Ghim bài kinh nghiệm theo danh mục
+    name: sidebarCategories
+    widget: select
+    multiple: true
+    required: false
+    options:
+    - { label: Căn hộ, value: can-ho }
+    - { label: Nhà đất thổ cư, value: nha-dat-tho-cu }
+    - { label: Cho thuê, value: cho-thue }
+    - { label: Dự án, value: du-an }
+    hint: 'Ưu tiên bài viết ở sidebar đúng danh mục Cho thuê hoặc Nhà đất thổ cư. Có thể chọn nhiều danh mục; mục khác giữ cách hiển thị hiện tại.'
+  - label: Thứ tự ghim bài kinh nghiệm
+    name: sidebarPinOrder
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+    hint: Số nhỏ ưu tiên trước trong từng danh mục.
+  - label: Nội dung Markdown truyền thống
+    name: body
+    widget: markdown-gfm
+    required: false
+    hint: Hỗ trợ đoạn văn, H2–H4, danh sách, liên kết, ảnh và bảng Markdown GFM. Ảnh đầu tiên tự dùng cho thẻ và chia sẻ nếu chưa có ảnh đại diện.
+- name: seo-khu-vuc
+  label: Quản lý SEO khu vực
+  files:
+  - name: seo-can-ho
+    label: Căn hộ
+    file: src/data/location-seo/can-ho.json
+    format: json
+    fields:
+    - { label: Nhóm, name: category, widget: hidden, default: 'can-ho' }
+    - label: Theo quận cũ
+      name: quan
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: &locationSeoProfileFields
+      - { label: Đường dẫn trang (tự động), name: path, widget: cnd-location-readonly }
+      - { label: Slug (tự động), name: slug, widget: cnd-location-readonly }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: H1, name: heading, widget: string, required: false }
+      - { label: Meta Description, name: seoDescription, widget: text, required: false }
+      - { label: Mô tả ngắn đầu trang (1–2 câu), name: intro, widget: string, required: false }
+      - { label: Từ khóa chính, name: focusKeyword, widget: string, required: false }
+      - { label: Từ khóa phụ, name: secondaryKeywords, widget: list, required: false }
+      - label: Nội dung chuyên sâu sau sản phẩm
+        name: sections
+        widget: list
+        required: false
+        fields:
+        - { label: Tiêu đề H2, name: heading, widget: string }
+        - { label: Nội dung, name: text, widget: text }
+      - { label: Ảnh thực tế tuyến đường, name: image, widget: image, required: false }
+      - { label: ALT ảnh, name: imageAlt, widget: string, required: false }
+      - label: FAQ
+        name: faq
+        widget: list
+        required: false
+        fields:
+        - { label: Câu hỏi, name: question, widget: string }
+        - { label: Câu trả lời, name: answer, widget: text }
+    - label: Theo phường
+      name: phuong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo tên đường
+      name: duong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+  - name: seo-cho-thue
+    label: Cho thuê
+    file: src/data/location-seo/cho-thue.json
+    format: json
+    fields:
+    - { label: Nhóm, name: category, widget: hidden, default: 'cho-thue' }
+    - label: Theo quận cũ
+      name: quan
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo phường
+      name: phuong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo tên đường
+      name: duong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+  - name: seo-nha-dat-tho-cu
+    label: Mua bán nhà đất
+    file: src/data/location-seo/nha-dat-tho-cu.json
+    format: json
+    fields:
+    - { label: Nhóm, name: category, widget: hidden, default: 'nha-dat-tho-cu' }
+    - label: Theo quận cũ
+      name: quan
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo phường
+      name: phuong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+    - label: Theo tên đường
+      name: duong
+      widget: list
+      required: false
+      collapsed: true
+      allow_add: false
+      summary: '{{fields.heading}} — {{fields.path}}'
+      hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
+      fields: *locationSeoProfileFields
+- name: ghim-danh-muc
+  label: Ghim nổi bật danh mục
+  files:
+  - name: danh-muc
+    label: Nhà đất và Cho thuê (tối đa 6 tin mỗi nhóm)
+    file: src/data/category-pins.json
+    format: json
+    fields:
+    - { label: Dùng danh sách ghim riêng cho Nhà đất, name: customLand, widget: boolean, default: false, hint: 'Bật để dùng danh sách bên dưới, kể cả khi để trống. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước. Có thể dùng Quản lý sản phẩm nổi bật để tìm nhanh theo ảnh, giá, diện tích.' }
+    - label: Nhà đất đang bán nổi bật (tối đa 6)
+      name: land
+      widget: list
+      max: 6
+      required: false
+      summary: '{{fields.house}}'
+      fields:
+      - { label: Nhà đất, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], filters: [{field: transaction, values: [ban]}, {field: listingStatus, values: [available]}] }
+    - { label: Dùng danh sách ghim riêng cho Cho thuê, name: customRentals, widget: boolean, default: false, hint: 'Bật để dùng danh sách bên dưới. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước. Có thể dùng Quản lý sản phẩm nổi bật để tìm nhanh.' }
+    - label: Cho thuê nổi bật (tổng tối đa 6 nhà và căn hộ)
+      name: rentals
+      widget: list
+      max: 6
+      required: false
+      hint: 'Mỗi dòng chỉ chọn một nhà hoặc một căn hộ. Kéo thả để đổi thứ tự. Chỉ tin đang cho thuê và còn giao dịch được hiển thị.'
+      fields:
+      - { label: Nhà cho thuê, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false, filters: [{field: transaction, values: [cho-thue, cho-thue-ngay]}, {field: listingStatus, values: [available]}] }
+      - { label: Căn hộ cho thuê, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false, filters: [{field: transaction, values: [cho-thue, cho-thue-ngay]}, {field: listingStatus, values: [available]}] }
+- name: cai-dat-trang-chu
+  label: Cài đặt trang chủ
+  files:
+  - name: trang-chu
+    label: Banner và giao diện trang chủ
+    file: src/data/homepage.json
+    format: json
+    fields:
+    - label: Logo website (Header desktop và mobile)
+      name: siteLogo
+      widget: image
+      required: false
+      hint: Nên dùng PNG/WebP nền trong suốt, logo rõ nét.
+    - label: Favicon website (biểu tượng trên tab trình duyệt)
+      name: siteFavicon
+      widget: image
+      required: false
+      hint: Ưu tiên PNG vuông 512x512 hoặc SVG. Nếu để trống dùng favicon mặc định.
+    - label: Ảnh SEO trang chủ và danh mục (tùy chọn)
+      name: seoImages
+      widget: object
+      required: false
+      hint: Để trống hệ thống tự chọn ảnh đang có trong trang. Nên chọn ảnh thực tế đã xuất hiện trên trang tương ứng.
+      fields:
+      - label: Trang chủ
+        name: home
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Căn hộ
+        name: apartments
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Nhà đất thổ cư
+        name: land
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Cho thuê
+        name: rentals
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Dự án
+        name: projects
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+      - label: Tin tức
+        name: news
+        widget: object
+        required: false
+        fields:
+        - { label: Ảnh SEO, name: image, widget: image, required: false }
+        - { label: ALT ảnh SEO, name: imageAlt, widget: string, required: false }
+    - label: Ảnh đại diện căn hộ theo khu vực
+      name: areaImages
+      widget: object
+      required: false
+      fields:
+      - label: Ảnh căn hộ Sơn Trà
+        name: sonTra
+        widget: image
+        required: false
+      - label: Ảnh căn hộ Ngũ Hành Sơn
+        name: nguHanhSon
+        widget: image
+        required: false
+      - label: Ảnh căn hộ Hải Châu
+        name: haiChau
+        widget: image
+        required: false
+    - label: Ảnh đại diện nhà đất thổ cư theo khu vực
+      name: landAreaImages
+      widget: object
+      required: false
+      fields:
+      - label: Ảnh nhà đất Sơn Trà
+        name: sonTra
+        widget: image
+        required: false
+      - label: Ảnh nhà đất Hải Châu
+        name: haiChau
+        widget: image
+        required: false
+      - label: Ảnh nhà đất Thanh Khê
+        name: thanhKhe
+        widget: image
+        required: false
+    - label: Ảnh đại diện cho thuê theo khu vực (căn hộ và nhà đất)
+      name: rentalAreaImages
+      widget: object
+      required: false
+      fields:
+      - label: Ảnh cho thuê Sơn Trà
+        name: sonTra
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Hải Châu
+        name: haiChau
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Thanh Khê
+        name: thanhKhe
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Ngũ Hành Sơn
+        name: nguHanhSon
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Liên Chiểu
+        name: lienChieu
+        widget: image
+        required: false
+      - label: Ảnh cho thuê Cẩm Lệ
+        name: camLe
+        widget: image
+        required: false
+    - label: Banner quảng cáo cố định hai bên (desktop)
+      name: floatingBanners
+      widget: object
+      required: false
+      collapsed: false
+      hint: Banner xuất hiện khi cuộn qua đầu trang và mờ dần gần cuối trang.
+      fields:
+      - label: Banner bên trái
+        name: left
+        widget: object
+        required: false
+        fields:
+        - label: Bật banner trái
+          name: enabled
+          widget: boolean
+          default: false
+        - label: Ảnh banner trái (JPG, PNG, WebP hoặc GIF)
+          name: image
+          widget: image
+          required: false
+        - label: Liên kết khi nhấn
+          name: link
+          widget: string
+          required: false
+          hint: 'Ví dụ: /du-an/capital-square/ hoặc https://example.com'
+        - label: Mô tả ảnh
+          name: alt
+          widget: string
+          required: false
+      - label: Banner bên phải
+        name: right
+        widget: object
+        required: false
+        fields:
+        - label: Bật banner phải
+          name: enabled
+          widget: boolean
+          default: false
+        - label: Ảnh banner phải (JPG, PNG, WebP hoặc GIF)
+          name: image
+          widget: image
+          required: false
+        - label: Liên kết khi nhấn
+          name: link
+          widget: string
+          required: false
+          hint: 'Ví dụ: /can-ho/ hoặc https://example.com'
+        - label: Mô tả ảnh
+          name: alt
+          widget: string
+          required: false
+    - label: Video nền banner chính (MP4/WebM)
+      name: bannerVideo
+      widget: file
+      required: false
+      hint: Video ngắn 6–12 giây, nên dưới 5 MB. Để trống sẽ dùng ảnh dự phòng.
+    - label: Ảnh dự phòng cho video nền
+      name: bannerVideoPoster
+      widget: image
+      required: false
+      hint: Hiển thị khi video chưa chạy, bị lỗi hoặc trên điện thoại.
+    - label: Danh sách slide banner trang chủ (dữ liệu cũ, không còn chạy slideshow)
+      name: bannerSlides
+      widget: list
+      required: false
+      hint: Có thể thêm nhiều slide. Khi chưa có slide, giao diện tiếp tục dùng banner cũ cho đến khi cập nhật code Astro.
+      fields:
+      - label: Bật hiển thị
+        name: enabled
+        widget: boolean
+        default: true
+      - label: Ảnh desktop
+        name: image
+        widget: image
+      - label: Ảnh mobile (không bắt buộc)
+        name: mobileImage
+        widget: image
+        required: false
+      - label: Alt Text hình ảnh
+        name: imageAlt
+        widget: string
+      - label: Dòng chữ nhỏ
+        name: eyebrow
+        widget: string
+        required: false
+      - label: Tiêu đề slide
+        name: title
+        widget: string
+      - label: Mô tả
+        name: description
+        widget: text
+        required: false
+      - label: Chữ nút
+        name: buttonText
+        widget: string
+        required: false
+      - label: Liên kết nút
+        name: buttonLink
+        widget: string
+        required: false
+    - label: Ảnh banner trang chủ
+      name: bannerImage
+      widget: image
+      required: false
+      hint: Ảnh ngang khoảng 1920x900px, JPG hoặc WebP
+    - label: Alt Text ảnh banner
+      name: bannerAlt
+      widget: string
+      required: false
+      hint: Mô tả đúng nội dung ảnh, không nhồi từ khóa
+    - label: Dòng chữ nhỏ trên banner
+      name: bannerEyebrow
+      widget: string
+      required: false
+    - label: Tiêu đề chính
+      name: bannerTitle
+      widget: string
+    - label: Mô tả banner
+      name: bannerDescription
+      widget: text
+      required: false
+    - label: Chữ nút chính
+      name: primaryButtonText
+      widget: string
+      required: false
+    - label: Đường dẫn nút chính
+      name: primaryButtonLink
+      widget: string
+      required: false
+    - label: Chữ nút liên hệ
+      name: secondaryButtonText
+      widget: string
+      required: false
+    - label: Đường dẫn nút liên hệ
+      name: secondaryButtonLink
+      widget: string
+      required: false
+    - label: Chiều cao banner (px)
+      name: bannerHeight
+      widget: number
+      value_type: int
+      min: 350
+      max: 850
+      step: 10
+      default: 610
+    - label: Kích thước tiêu đề (px)
+      name: bannerTitleSize
+      widget: number
+      value_type: int
+      min: 32
+      max: 80
+      step: 2
+      default: 56
+    - label: Chiều rộng nội dung (px)
+      name: bannerContentWidth
+      widget: number
+      value_type: int
+      min: 800
+      max: 1400
+      step: 50
+      default: 1200
+    - label: Vị trí ảnh banner
+      name: bannerPosition
+      widget: select
+      options:
+      - label: Phía trên
+        value: top
+      - label: Chính giữa
+        value: center
+      - label: Phía dưới
+        value: bottom
+      default: center
+    - label: Độ tối ảnh nền (%)
+      name: bannerOverlay
+      widget: number
+      value_type: int
+      min: 0
+      max: 80
+      step: 5
+      default: 45
+    - label: Màu nút chính
+      name: primaryButtonColor
+      widget: string
+      default: '#D4A85E'
+      hint: 'Nhập mã màu HEX, ví dụ #D4A85E'
+    - label: Căn chỉnh nội dung
+      name: bannerTextAlign
+      widget: select
+      options:
+      - label: Căn trái
+        value: left
+      - label: Căn giữa
+        value: center
+      - label: Căn phải
+        value: right
+      default: left
+    - label: Thời gian tự chuyển slide (giây)
+      name: slideInterval
+      widget: number
+      value_type: int
+      min: 3
+      max: 12
+      default: 5
+      required: false
+
+- name: entity-seo
+  label: Quản lý thương hiệu & Entity SEO
+  files:
+  - name: brand
+    label: Thương hiệu và chuyên viên
+    file: src/data/brand.json
+    format: json
+    fields:
+    - label: Tên thương hiệu
+      name: name
+      widget: string
+      required: false
+    - label: Hotline quốc tế (+84...)
+      name: phone
+      widget: string
+      required: false
+    - label: Email
+      name: email
+      widget: string
+      required: false
+    - label: URL Zalo liên hệ
+      name: zalo
+      widget: string
+      required: false
+    - label: Địa chỉ văn phòng công khai
+      name: address
+      widget: string
+      required: false
+    - label: Năm thành lập thương hiệu
+      name: founded
+      widget: string
+      required: false
+    - label: Tên chuyên viên
+      name: personName
+      widget: string
+      required: false
+    - label: Chức danh
+      name: jobTitle
+      widget: string
+      required: false
+    - label: Ảnh chuyên viên
+      name: personImage
+      widget: image
+      required: false
+    - label: Giới thiệu và kinh nghiệm chuyên viên
+      name: bio
+      widget: text
+      required: false
+    - label: Số năm kinh nghiệm
+      name: experience
+      widget: string
+      required: false
+    - label: Thông tin chứng chỉ hành nghề công khai
+      name: credential
+      widget: string
+      required: false
+    - label: Hồ sơ chính thức của thương hiệu (sameAs)
+      name: social
+      widget: object
+      required: false
+      fields:
+      - label: Facebook
+        name: facebook
+        widget: string
+        required: false
+      - label: YouTube
+        name: youtube
+        widget: string
+        required: false
+      - label: TikTok
+        name: tiktok
+        widget: string
+        required: false
+      - label: Threads
+        name: threads
+        widget: string
+        required: false
+      - label: Instagram
+        name: instagram
+        widget: string
+        required: false
+      - label: Google Business Profile
+        name: google
+        widget: string
+        required: false
+      - label: Website hoặc hồ sơ khác cùng thực thể
+        name: other
+        widget: list
+        required: false
+        label_singular: Hồ sơ
+        hint: Chỉ thêm URL HTTPS của hồ sơ chính thức đại diện cho cùng thực thể, không thêm website vệ tinh chỉ để tạo backlink.
+        field:
+          label: URL hồ sơ
+          name: url
+          widget: string
+    - label: Hồ sơ chính thức của chuyên viên (sameAs)
+      name: personSocial
+      widget: object
+      required: false
+      fields:
+      - label: Facebook
+        name: facebook
+        widget: string
+        required: false
+      - label: YouTube
+        name: youtube
+        widget: string
+        required: false
+      - label: TikTok
+        name: tiktok
+        widget: string
+        required: false
+      - label: Threads
+        name: threads
+        widget: string
+        required: false
+      - label: Instagram
+        name: instagram
+        widget: string
+        required: false
+      - label: Google Business Profile
+        name: google
+        widget: string
+        required: false
+      - label: Website hoặc hồ sơ khác cùng thực thể
+        name: other
+        widget: list
+        required: false
+        label_singular: Hồ sơ
+        hint: Chỉ thêm URL HTTPS của hồ sơ chính thức đại diện cho cùng thực thể, không thêm website vệ tinh chỉ để tạo backlink.
+        field:
+          label: URL hồ sơ
+          name: url
+          widget: string
+ }
   view_groups: &listingTransactionGroups
   - { label: Hình thức giao dịch, field: transaction }
   fields:

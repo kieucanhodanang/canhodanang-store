@@ -145,7 +145,6 @@ const linkedProject = !region && data.project
   ? (await getCollection('du-an')).find(item => item.id === data.project && item.data.status === 'published')
   : undefined;
 const projectName = linkedProject?.data.title || (data.project || '');
-const normalizeRelatedDistrict = (value: unknown) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
 const relatedApartments = !region && entry ? relatedListings(entry, await getCollection('can-ho')) : [];
 const relatedNews = data.project ? (await getNewsCollection()).filter(item => item.data.status === 'published' && (item.data.project === data.project || (item.data.relatedProjects ?? []).includes(data.project))).sort((a,b)=>Number(b.data.date??0)-Number(a.data.date??0)).slice(0,3) : [];
 
@@ -154,16 +153,11 @@ const saleApartmentsForSidebar = !region ? (await getCollection('can-ho')).filte
 ) : [];
 const allProjectsForSidebar = !region ? (await getCollection('du-an')).filter(item => item.data.status === 'published') : [];
 const projectSaleCounts = new Map<string, number>();
-const districtSaleCounts = new Map<string, number>();
-const sidebarDistricts = [{slug:'son-tra',name:'Sơn Trà'},{slug:'hai-chau',name:'Hải Châu'},{slug:'thanh-khe',name:'Thanh Khê'},{slug:'ngu-hanh-son',name:'Ngũ Hành Sơn'}];
 for (const item of saleApartmentsForSidebar) {
   if (item.data.project) projectSaleCounts.set(item.data.project, (projectSaleCounts.get(item.data.project) || 0) + 1);
-  const district = sidebarDistricts.find(area => normalizeRelatedDistrict(area.name) === normalizeRelatedDistrict(item.data.district));
-  if (district) districtSaleCounts.set(district.slug, (districtSaleCounts.get(district.slug) || 0) + 1);
 }
 const sidebarProjects = allProjectsForSidebar.filter(item => projectSaleCounts.has(item.id))
   .sort((a, b) => (projectSaleCounts.get(b.id) || 0) - (projectSaleCounts.get(a.id) || 0));
-const sidebarRegions = sidebarDistricts.filter(area => districtSaleCounts.has(area.slug)).sort((a,b) => (districtSaleCounts.get(b.slug) || 0) - (districtSaleCounts.get(a.slug) || 0));
 const seoTitle = region ? (regionProfile?.seoTitle?.trim() || regionSeoTitle) : (data.seoTitle || data.title);
 const seoDescription = region ? (regionProfile?.seoDescription?.trim() || regionSeoDescription) : (data.seoDescription?.trim() || data.description || `Thông tin ${data.title}. Liên hệ 0869 437 415 để được tư vấn.`);
 const locationLine = [data.address, data.ward, data.district].filter(Boolean).join(' · ');

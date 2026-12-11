@@ -260,7 +260,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     return '/' + r.collection + '/' + slug + '/';
   }
   function matchSearch(r) {
-    const hay=norm([r.title,r.slug,r.price,r.area,r.address,r.district,r.ward,r.oldWard,r.project,r.collection,r.transaction,...r.tags].join(' ').replace(/-/g,' '));
+    const hay=norm([r.title,r.slug,r.price,r.area,r.area.replace('.',','),r.area.replace(',','.'),r.address,r.district,r.ward,r.oldWard,r.project,r.collection,r.transaction,...r.tags].join(' ').replace(/-/g,' '));
     if(state.query&&!state.query.replace(/-/g,' ').split(/\s+/).every(q=>hay.includes(q)))return false;
     const district=$('district-filter').value, ward=$('ward-filter').value, type=$('type-filter').value, price=$('price-filter').value, pin=$('pin-filter').value;
     if(district&&norm(r.district)!==district)return false;
@@ -280,7 +280,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     const row = el('div', 'entry');
     const main = el('div', 'entry-main');
     const thumb=el('img','entry-thumb');thumb.alt='';thumb.loading='lazy';thumb.src=/^(?:\/(?!\/)|https:\/\/)/.test(r.image)?r.image:'/images/property-placeholder.svg';thumb.addEventListener('error',()=>{thumb.hidden=true;});row.append(thumb);
-    const list=mode==='home'?pinnedFor(group):categoryPins(mode);const pinned=list.includes(r), position=list.indexOf(r)+1;
+    const list=mode==='home'?pinnedFor(group):categoryPins(mode);const pinned=list.includes(r), rank=list.indexOf(r)+1;
     const editable=mode==='home'||!!state.categoryDraft?.[modeFlag(mode)];
     const title = el('div', 'entry-title');
     const link = el('a', '', r.title); link.href = urlFor(r); link.target = '_blank'; link.rel = 'noopener noreferrer';
@@ -289,11 +289,11 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     if (mode==='home'&&!r.active) title.append(el('span', 'pill warn', stateLabel(r)));
     main.append(title);
     main.append(el('div','entry-price',[r.price,r.area?(r.area.replace(/m2$/i,'m²')+(/m²|m2|mét vuông/i.test(r.area)?'':' m²')):''].filter(Boolean).join(' · ')));
-    main.append(el('div','entry-meta',[r.collection==='du-an'?'Dự án':r.collection==='can-ho'?'Căn hộ':'Nhà đất',r.address,r.ward,r.district].filter(Boolean).join(' · ')||r.slug));
+    main.append(el('div','entry-meta',[r.collection==='du-an'?'Dự án':r.collection==='can-ho'?'Căn hộ':'Nhà đất',r.address,r.ward,r.oldWard&&r.oldWard!==r.ward?'phường cũ '+r.oldWard:'',r.district].filter(Boolean).join(' · ')||r.slug));
     if(r.tags.length){const tags=el('div','entry-tags');r.tags.forEach(tag=>tags.append(el('span','',tag)));main.append(tags);}
     const tools = el('div', 'entry-tools');
     if (pinned) {
-      const currentIndex=mode==='home'?position-1:state.categoryDraft[mode].findIndex(p=>samePin(p,r));
+      const currentIndex=mode==='home'||!editable?rank-1:state.categoryDraft[mode].findIndex(p=>samePin(p,r));
       const moveTo=i=>mode==='home'?move(r,i):categoryMove(r,mode,i);
       const position = el('label', 'position', 'Vị trí');
       const select = el('select');
@@ -336,7 +336,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     const label=el('label','category-mode'), check=el('input');check.type='checkbox';check.checked=custom;check.disabled=state.busy;check.addEventListener('change',()=>changeCategoryMode(mode,check.checked));label.append(check,document.createTextNode('Dùng danh sách ghim riêng'));panel.append(label);
     panel.append(el('p','subline',custom?'Danh sách này độc lập với trang chủ. Ghim tối đa 6 tin; kéo thả hoặc chọn vị trí.':'Đang lấy tối đa 6 tin từ ghim trang chủ. Bật danh sách riêng để chọn sản phẩm độc lập.'));
     const group={id:mode,matches:r=>eligible(r,mode)};
-    if(pins.length)pins.forEach(r=>panel.append(rowFor(r,group,custom?cfg[mode].length:pins.length,mode)));else panel.append(el('p','empty','Chưa có sản phẩm ghim.'));
+    const shownPins=pins.filter(matchSearch);if(shownPins.length)shownPins.forEach(r=>panel.append(rowFor(r,group,custom?cfg[mode].length:pins.length,mode)));else panel.append(el('p','empty',pins.length?'Không có tin ghim khớp bộ lọc.':'Chưa có sản phẩm ghim.'));
     if(custom){const invalid=cfg[mode].filter(p=>!all.some(r=>samePin(p,r)));if(invalid.length){const warn=el('p','note','Có '+invalid.length+' mục ghim không còn đủ điều kiện hiển thị.');const clear=el('button','small danger','Bỏ mục không hợp lệ');clear.disabled=state.busy;clear.addEventListener('click',()=>{cfg[mode]=cfg[mode].filter(p=>all.some(r=>samePin(p,r)));render();});warn.append(clear);panel.append(warn);}}
     const available=all.filter(r=>!pins.includes(r)&&matchSearch(r)).sort((a,b)=>date(b.updated)-date(a.updated)||a.title.localeCompare(b.title,'vi'));
     const list=el('details');list.open=true;list.append(el('summary','','Sản phẩm có thể ghim ('+available.length+')'));if(available.length)available.forEach(r=>list.append(rowFor(r,group,pins.length,mode)));else list.append(el('p','empty','Không có sản phẩm phù hợp.'));panel.append(list);area.append(panel);

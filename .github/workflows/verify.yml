@@ -31,6 +31,8 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: npm run build
+      - name: Check pin manager search and category isolation
+        run: node scripts/test-pin-manager.mjs
       - name: Check generated ward pages and grouped SEO profiles
         run: node scripts/test-ward-seo-links.mjs
       - name: Check six newest homepage listings and badges
