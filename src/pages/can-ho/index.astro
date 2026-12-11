@@ -5,7 +5,7 @@ import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
 import { categorySeoImage } from '../../utils/seoImage';
-import { collectionSchema } from '../../utils/structuredData';
+import { collectionSchema, listingOffer } from '../../utils/structuredData';
 import ListingFilterSidebar from '../../components/ListingFilterSidebar.astro';
 import CategorySearchFilter from '../../components/CategorySearchFilter.astro';
 import { formatListingPrice } from '../../utils/formatListingPrice';
@@ -42,6 +42,23 @@ const imageFor = (data: { image?: string | null; gallery?: string[] | null }) =>
   const candidates = [data.image, ...(data.gallery || [])];
   return candidates.find((value) => typeof value === 'string' && (value.startsWith('/') || value.startsWith('https://'))) || '';
 };
+const projectPriceGroups = new Map<string, { name: string; href: string; types: Set<string>; prices: number[] }>();
+const publishedProjects = new Map(projects.filter(item => item.data.status === 'published').map(item => [item.id, item.data.title]));
+for (const item of apartments) {
+  const data = item.data;
+  if (!listingOffer(data, '', '')) continue;
+  const projectId = data.project && publishedProjects.has(data.project) ? data.project : '';
+  const name = projectId ? publishedProjects.get(projectId)! : String(data.manualProjectName || '').trim();
+  if (!name) continue;
+  const key = projectId || name.toLocaleLowerCase('vi');
+  const group = projectPriceGroups.get(key) || { name, href: projectId ? '/du-an/' + encodeURIComponent(projectId) + '/' : '', types: new Set<string>(), prices: [] };
+  const type = String(data.apartmentType || '').trim() || (data.bedrooms ? data.bedrooms + 'PN' : '');
+  if (type) group.types.add(type);
+  group.prices.push(Number(data.priceValue));
+  projectPriceGroups.set(key, group);
+}
+const priceNumber = (value: number) => value.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
+const projectNews = (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && [item.data.project, ...(item.data.relatedProjects || [])].some(id => id && projectPriceGroups.has(id))).sort((a,b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
 const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:"/can-ho/"}], apartments.map(item => ({name:item.data.title,href:'/can-ho/'+encodeURIComponent(item.id)+'/'})));
 ---
 <Base {...categorySeoImage("apartments", apartments.slice(0, pageSize), "Căn hộ Đà Nẵng đang bán", imageFor)} schemaPage={collection.page} schemaNodes={collection.nodes} title="Mua Bán Căn Hộ Đà Nẵng – Giá Bán & Dự Án" description={description}>
@@ -97,6 +114,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
       </div>
     </section>
     <section class="listing-container compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường căn hộ Đà Nẵng</h2><p class="category-intro">Tìm mua căn hộ Đà Nẵng theo ngân sách, số phòng ngủ, diện tích và vị trí, từ 1PN+ đến 2PN, 3PN, căn góc và căn sân vườn. Nếu ưu tiên gần biển hoặc sông Hàn, tham khảo <a href="/can-ho/son-tra/">căn hộ Sơn Trà</a> và <a href="/can-ho/ngu-hanh-son/">căn hộ Ngũ Hành Sơn</a>; nếu cần sinh hoạt tại trung tâm, xem <a href="/can-ho/hai-chau/">căn hộ Hải Châu</a>. Đối chiếu giá chào bán, mặt bằng, pháp lý, phí quản lý và thông tin tại <a href="/du-an/">trang dự án</a> trước khi lựa chọn.</p><p class="category-section-description">Đối chiếu giá chào, diện tích và số phòng ngủ của từng căn; dùng bộ lọc dự án để thu hẹp danh sách theo nhu cầu.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#mua" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh căn hộ và nhà đất cùng ngân sách →</a></p></section>
+    {projectPriceGroups.size > 0 && <section class="listing-container compact-seo-copy" aria-label="Giá chào bán căn hộ tham khảo"><h2>Giá Bán Căn Hộ Đà Nẵng Theo Dự Án</h2><table class="category-price-table"><thead><tr><th scope="col">Dự án</th><th scope="col">Loại căn</th><th scope="col">Tỷ đồng</th><th scope="col">Số tin</th></tr></thead><tbody>{[...projectPriceGroups.values()].map(group => <tr><td>{group.href ? <a href={group.href}>{group.name}</a> : group.name}</td><td>{[...group.types].join(', ') || 'Xem tin'}</td><td>{priceNumber(Math.min(...group.prices) / 1000)}{Math.min(...group.prices) !== Math.max(...group.prices) ? ' – ' + priceNumber(Math.max(...group.prices) / 1000) : ''}</td><td>{group.prices.length}</td></tr>)}</tbody></table><p>Giá chào từ các căn đang đăng có giá xác định được, không đại diện cho toàn bộ giỏ hàng. Kiểm tra từng tin để đối chiếu VAT, kinh phí bảo trì, chiết khấu và điều kiện thanh toán; các mức giá có thể khác cơ sở tính.</p>{projectNews.length > 0 && <p>Đọc thêm: {projectNews.map((item,index) => <>{index > 0 && ' · '}<a href={'/tin-tuc/' + encodeURIComponent(item.id) + '/'}>{item.data.title}</a></>)}</p>}</section>}
     <section class="listing-contact"><div class="listing-container contact-inner"><div><h2>Cần tư vấn căn hộ Đà Nẵng?</h2><p>Liên hệ để được hỗ trợ tìm căn hộ phù hợp với nhu cầu và ngân sách.</p></div><a href="tel:0869437415">Gọi 0869 437 415</a></div></section>
   </main>
 </Base>
@@ -295,4 +313,5 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
   .category-section-description{font-size:14px;line-height:1.7;color:#63788a;margin:7px 0 0;max-width:none}
 
 .compact-seo-copy{margin:24px 0 12px;color:#526b80;line-height:1.75;font-size:14px}.compact-seo-copy p{margin:0 0 10px;line-height:1.75}.compact-seo-copy a{color:#1a5d8c;text-decoration:underline;text-underline-offset:2px}.compact-seo-copy h2{font-size:20px;line-height:1.4;margin:0 0 8px}.compact-sort-text{font-size:13px}@media(max-width:767px){.compact-sort-text{display:none}.compact-seo-copy h2{font-size:18px}.compact-seo-copy{font-size:13px}}.listing-hero{background:#f6f8fb;color:#173a58;padding:16px 0 0}.listing-hero .breadcrumb{color:#617789;margin:10px 0 9px;font-size:12px}.listing-hero h1{font-size:26px;line-height:1.35;font-weight:650;margin:0 0 8px}.listing-section{padding:8px 0 26px}.section-heading,.section-heading>div:first-child{margin-bottom:8px}.section-heading h2{font-size:18px;font-weight:650}.section-heading{gap:10px}.listing-sort-row select{min-height:34px;font-size:13px}.listing-hero .listing-container :global(.category-search-filter){margin-bottom:12px}@media(max-width:767px){.listing-hero{padding:12px 0 0}.listing-hero h1{font-size:20px}.listing-section{padding:6px 0 20px}.section-heading h2{font-size:16px}}
+.category-price-table{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:inherit;table-layout:auto}.category-price-table th,.category-price-table td{padding:6px;border-bottom:1px solid #dce4e8;text-align:left;overflow-wrap:anywhere}.category-price-table th{color:#173a58}.mobile-load-more[hidden],.property-card-shell[hidden]{display:none!important}
 </style>
