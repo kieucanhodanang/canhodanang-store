@@ -161,6 +161,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "tran-cao-van",
+    "name": "Trần Cao Vân",
+    "districts": [
+      "Thanh Khê"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "trung-nu-vuong",
     "name": "Trưng Nữ Vương",
     "districts": [
