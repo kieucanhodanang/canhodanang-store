@@ -1,8 +1,9 @@
 ---
-title: "Bán Nhà Mê Lửng Kiệt 266 Hoàng Diệu, Hải Châu – 40m², Kiệt 3m, 2 Phòng Ngủ"
-description: "Nhà mê lửng đúc kiệt 266 Hoàng Diệu gần vòng xoay ngã 6 Nguyễn Văn Linh, đất 40m², ngang 3,9m, 2 phòng ngủ, 2 WC, sổ đã hoàn công. Giá 2,35 tỷ đồng."
-seoTitle: "Bán Nhà Kiệt 266 Hoàng Diệu Đà Nẵng – 40m², 2PN"
-seoDescription: "Bán nhà kiệt 266 Hoàng Diệu Đà Nẵng, kiệt 3m, đất 40m², mê lửng đúc, 2PN, 2WC, gần ngã 6 Nguyễn Văn Linh. Sổ đã hoàn công, giá 2,35 tỷ."
+title: Bán Nhà Mê Lửng Kiệt 266 Hoàng Diệu, Hải Châu – 40m², Kiệt 3m, 2 Phòng Ngủ
+description: Nhà mê lửng đúc kiệt 266 Hoàng Diệu gần vòng xoay ngã 6 Nguyễn Văn
+  Linh, đất 40m², ngang 3,9m, 2 phòng ngủ, 2 WC, sổ đã hoàn công. Giá 2,35 tỷ
+  đồng.
+seoTitle: Bán Nhà Kiệt 266 Hoàng Diệu Đà Nẵng – 40m², 2PN
 focusKeyword: bán nhà kiệt 266 Hoàng Diệu Đà Nẵng
 secondaryKeywords:
   - bán nhà kiệt Hoàng Diệu Đà Nẵng
@@ -12,50 +13,61 @@ secondaryKeywords:
   - bán nhà gần Nguyễn Văn Linh Đà Nẵng
 faq:
   - question: Nhà kiệt 266 Hoàng Diệu có giá bao nhiêu?
-    answer: Giá chào bán 2,35 tỷ đồng, tương đương 58,75 triệu đồng/m² đất, bao gồm công trình hiện hữu. Chủ có thể bớt lộc cho khách thiện chí.
+    answer: Giá chào bán 2,35 tỷ đồng, tương đương 58,75 triệu đồng/m² đất, bao gồm
+      công trình hiện hữu. Chủ có thể bớt lộc cho khách thiện chí.
   - question: Kiệt 266 Hoàng Diệu rộng bao nhiêu?
-    answer: Kiệt có lộ giới 3m theo biển kiệt và thông tin nguồn hàng. Nên xem thực tế lối tiếp cận đến nhà.
+    answer: Kiệt có lộ giới 3m theo biển kiệt và thông tin nguồn hàng. Nên xem thực
+      tế lối tiếp cận đến nhà.
   - question: Căn nhà có bao nhiêu phòng ngủ?
-    answer: Nhà có 2 phòng ngủ, 2 WC, phòng khách, bếp và phòng thờ; mỗi tầng có một phòng ngủ và một WC.
+    answer: Nhà có 2 phòng ngủ, 2 WC, phòng khách, bếp và phòng thờ; mỗi tầng có một
+      phòng ngủ và một WC.
   - question: Nhà đã hoàn công chưa?
-    answer: Theo thông tin nguồn hàng, đất ở toàn bộ 40m², sổ đã hoàn công, chủ sẵn sàng công chứng. Khách mua nên đối chiếu hồ sơ gốc trước khi đặt cọc.
+    answer: Theo thông tin nguồn hàng, đất ở toàn bộ 40m², sổ đã hoàn công, chủ sẵn
+      sàng công chứng. Khách mua nên đối chiếu hồ sơ gốc trước khi đặt cọc.
   - question: Nhà có phù hợp cho thuê nguyên căn không?
-    answer: Có thể cân nhắc khai thác cho thuê nguyên căn nhờ vị trí trung tâm và công năng 2 phòng ngủ. Chưa có thông tin giá thuê thực tế của căn này.
-suitableAudience: |-
-  - **Gia đình trẻ mua nhà lần đầu:** Ngân sách dưới 3 tỷ, cần nhà có hai phòng ngủ và có thể vào ở ngay.
+    answer: Có thể cân nhắc khai thác cho thuê nguyên căn nhờ vị trí trung tâm và
+      công năng 2 phòng ngủ. Chưa có thông tin giá thuê thực tế của căn này.
+suitableAudience: >-
+  - **Gia đình trẻ mua nhà lần đầu:** Ngân sách dưới 3 tỷ, cần nhà có hai phòng
+  ngủ và có thể vào ở ngay.
+
   - **Người làm việc tại trung tâm Hải Châu:** Ưu tiên kết nối Nguyễn Văn Linh và tiện ích dân sinh.
+
   - **Phụ huynh mua nhà cho con:** Cần nơi ở ổn định tại trung tâm Đà Nẵng.
+
   - **Nhà đầu tư tích sản:** Muốn sở hữu nhà đất trung tâm, có thể nghiên cứu khai thác thuê nguyên căn.
+seoDescription: Bán nhà kiệt 266 Hoàng Diệu Đà Nẵng, kiệt 3m, đất 40m², mê lửng
+  đúc, 2PN, 2WC, gần ngã 6 Nguyễn Văn Linh. Sổ đã hoàn công, giá 2,35 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
+priceConfirmedAt: 2026-12-11
 district: Hải Châu
 address: Hoàng Diệu
-price: "2,35 Tỷ"
+price: 2,35 Tỷ
 priceValue: "2350"
 area: "40"
 areaValue: "40"
-frontage: "3,9m"
+frontage: 3,9m
 roadWidth: 3
-legal: Sổ đã hoàn công
+legal: Sổ hồng lâu dài
 floors: 1.5
 bedrooms: 2
 bathrooms: 2
 galleryItems:
   - image: /uploads/phong-khach-cau-thang-hoang-dieu.webp
-    imageAlt: "Phòng khách và cầu thang dẫn lên gác lửng nhà kiệt 266 Hoàng Diệu Hải Châu"
+    imageAlt: Phòng khách và cầu thang dẫn lên gác lửng nhà kiệt 266 Hoàng Diệu Hải Châu
   - image: /uploads/phong-ngu-hoang-dieu.webp
-    imageAlt: "Phòng ngủ có máy lạnh và tủ quần áo nhà kiệt 266 Hoàng Diệu Đà Nẵng"
+    imageAlt: Phòng ngủ có máy lạnh và tủ quần áo nhà kiệt 266 Hoàng Diệu Đà Nẵng
   - image: /uploads/phong-tho-gac-lung-hoang-dieu.webp
-    imageAlt: "Không gian phòng thờ và lan can gác lửng nhà kiệt 266 Hoàng Diệu"
+    imageAlt: Không gian phòng thờ và lan can gác lửng nhà kiệt 266 Hoàng Diệu
   - image: /uploads/bien-kiet-266-hoang-dieu.webp
-    imageAlt: "Biển kiệt 266 Hoàng Diệu ghi lộ giới 3m"
+    imageAlt: Biển kiệt 266 Hoàng Diệu ghi lộ giới 3m
   - image: /uploads/loi-di-kiet-hoang-dieu.webp
-    imageAlt: "Lối đi trong kiệt 266 Hoàng Diệu khu dân cư Hải Châu"
+    imageAlt: Lối đi trong kiệt 266 Hoàng Diệu khu dân cư Hải Châu
 image: /uploads/phong-khach-cau-thang-hoang-dieu.webp
-imageAlt: "Phòng khách và cầu thang dẫn lên gác lửng nhà kiệt 266 Hoàng Diệu Hải Châu"
+imageAlt: Phòng khách và cầu thang dẫn lên gác lửng nhà kiệt 266 Hoàng Diệu Hải Châu
 date: 2026-12-11T12:45:00
-priceConfirmedAt: 2026-12-11
 status: published
 showOnHome: true
 featured: false
