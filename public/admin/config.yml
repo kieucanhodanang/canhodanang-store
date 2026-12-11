@@ -1436,7 +1436,7 @@ collections:
       required: false
       summary: '{{fields.house}}'
       fields:
-      - { label: Nhà đất, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title] }
+      - { label: Nhà đất, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], filters: [{field: transaction, values: [ban]}, {field: listingStatus, values: [available]}] }
     - { label: Dùng danh sách ghim riêng cho Cho thuê, name: customRentals, widget: boolean, default: false, hint: 'Bật để dùng danh sách bên dưới. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước.' }
     - label: Cho thuê nổi bật (tổng tối đa 6 nhà và căn hộ)
       name: rentals
@@ -1445,8 +1445,8 @@ collections:
       required: false
       hint: 'Mỗi dòng chỉ chọn một nhà hoặc một căn hộ. Kéo thả để đổi thứ tự. Chỉ tin đang cho thuê và còn giao dịch được hiển thị.'
       fields:
-      - { label: Nhà cho thuê, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false }
-      - { label: Căn hộ cho thuê, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false }
+      - { label: Nhà cho thuê, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false, filters: [{field: transaction, values: [cho-thue, cho-thue-ngay]}, {field: listingStatus, values: [available]}] }
+      - { label: Căn hộ cho thuê, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false, filters: [{field: transaction, values: [cho-thue, cho-thue-ngay]}, {field: listingStatus, values: [available]}] }
 - name: cai-dat-trang-chu
   label: Cài đặt trang chủ
   files:

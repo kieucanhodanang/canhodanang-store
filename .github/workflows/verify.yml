@@ -64,5 +64,14 @@ jobs:
             const hrefs=cards.map(card=>card.match(/href="([^"]+)"/)?.[1]);assert.equal(new Set(hrefs).size,hrefs.length,'Duplicate cards: '+path);
             if(featured.length)assert.ok(html.indexOf('id="'+sectionId+'"')<html.indexOf('id="'+gridId+'"'),'Featured section order: '+path);
           }
+          for(const path of ['dist/cho-thue/index.html','dist/nha-dat-tho-cu/index.html']){
+            const content=await readFile(path,'utf8');
+            const sidebar=content.match(/<aside[^>]*class="[^"]*listing-sidebar[^"]*"[\s\S]*?<\/aside>/)?.[0]||'';
+            assert.ok(sidebar.includes('Theo giá'),'Price sidebar missing: '+path);
+            assert.ok(sidebar.includes('gia-tu='),'Price links missing: '+path);
+            assert.ok(!sidebar.includes('category-recommended-list'),'Duplicate recommendation sidebar: '+path);
+            assert.ok(sidebar.indexOf('Theo giá')<sidebar.indexOf('quận cũ'),'Price must precede area: '+path);
+            if(sidebar.includes('Theo tên đường'))assert.ok(sidebar.includes('/duong/'),'Street links missing: '+path);
+          }
           console.log('Location controls, shared cards, menu and listing dates present; URL retained.');
           NODE
