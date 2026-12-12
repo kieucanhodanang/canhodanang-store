@@ -2,7 +2,9 @@
 title: Bán Villa 3 Tầng Đường Núi Thành, Hải Châu – 225m², Ngang 9m
 customSlug: ban-villa-3-tang-nui-thanh-hai-chau-225m2-ngang-9m
 cmsGeneratedSlug: ban-villa-3-tang-nui-thanh-hai-chau-225m2-ngang-9m
-description: Bán villa 3 tầng khu vực đường Núi Thành, Hải Châu, Đà Nẵng. Đất vuông vức 225m², ngang 9m, đường trước nhà 5,5m, vỉa hè 3m, 6PN, 7WC, hoàn công đầy đủ, gần bệnh viện và sông Hàn. Giá 23 tỷ.
+description: Bán villa 3 tầng khu vực đường Núi Thành, Hải Châu, Đà Nẵng. Đất
+  vuông vức 225m², ngang 9m, đường trước nhà 5,5m, vỉa hè 3m, 6PN, 7WC, hoàn
+  công đầy đủ, gần bệnh viện và sông Hàn. Giá 23 tỷ.
 seoTitle: Bán Villa Núi Thành Hải Châu 225m², Ngang 9m, 6PN
 focusKeyword: bán villa Núi Thành Hải Châu
 secondaryKeywords:
@@ -19,22 +21,29 @@ faq:
   - question: Đường trước villa rộng bao nhiêu?
     answer: Đường trước nhà rộng 5,5m, vỉa hè 3m, thuận tiện tiếp cận bằng ô tô.
   - question: Villa có bao nhiêu phòng ngủ và phòng vệ sinh?
-    answer: Villa 3 tầng có 6 phòng ngủ, 7 phòng vệ sinh, phòng khách, bếp, sân trước và khu để xe máy.
+    answer: Villa 3 tầng có 6 phòng ngủ, 7 phòng vệ sinh, phòng khách, bếp, sân
+      trước và khu để xe máy.
   - question: Villa Núi Thành giá bao nhiêu?
     answer: Giá chào bán hiện tại là 23 tỷ đồng.
   - question: Pháp lý căn villa thế nào?
     answer: Đã kiểm tra sổ chính chủ, nhà đã hoàn công đầy đủ.
   - question: Villa có phù hợp khai thác cho thuê không?
-    answer: Với 6 phòng ngủ và diện tích 225m², căn nhà có thể được cân nhắc cho thuê dài hạn hoặc cải tạo theo nhu cầu khai thác phù hợp.
-suitableAudience: |-
-  **Gia đình nhiều thế hệ:** Cần 6 phòng ngủ, không gian sinh hoạt rộng và sân riêng.
+    answer: Với 6 phòng ngủ và diện tích 225m², căn nhà có thể được cân nhắc cho
+      thuê dài hạn hoặc cải tạo theo nhu cầu khai thác phù hợp.
+suitableAudience: >-
+  **Gia đình nhiều thế hệ:** Cần 6 phòng ngủ, không gian sinh hoạt rộng và sân
+  riêng.
+
 
   **Khách hàng ưu tiên quỹ đất lớn:** Muốn sở hữu thửa đất vuông vức 225m², ngang 9m tại khu vực Hải Châu.
 
+
   **Người mua có nhu cầu cải tạo villa theo sở thích:** Có lợi thế diện tích đất lớn và chiều ngang rộng để tổ chức lại không gian.
 
+
   **Nhà đầu tư khai thác dài hạn:** Quan tâm đến công năng nhiều phòng ngủ, đường ô tô và vị trí kết nối khu vực sông Hàn.
-seoDescription: Bán villa 3 tầng Núi Thành, Hải Châu, 225m² ngang 9m, đường 5,5m, vỉa hè 3m, 6PN, 7WC, hoàn công đầy đủ. Giá 23 tỷ, gần sông Hàn.
+seoDescription: Bán villa 3 tầng Núi Thành, Hải Châu, 225m² ngang 9m, đường
+  5,5m, vỉa hè 3m, 6PN, 7WC, hoàn công đầy đủ. Giá 23 tỷ, gần sông Hàn.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
@@ -45,12 +54,34 @@ price: 23 Tỷ
 priceValue: "23000"
 area: "225"
 areaValue: "225"
+ward: Hòa Cường
+oldWard: Hòa Cường Bắc
 frontage: 9 m
 roadWidth: 5.5
+interior: Đầy đủ nội thất
 legal: Khác
 floors: 3
 bedrooms: 6
 bathrooms: 7
+galleryItems:
+  - image: /uploads/khong-gian-tang-tret-villa-nui-thanh.webp
+    imageAlt: Không gian tầng trệt rộng rãi của villa 225m² ngang 9m tại khu vực Núi
+      Thành Hải Châu
+  - image: /uploads/cau-thang-go-villa-nui-thanh-hai-chau.webp
+    imageAlt: Cầu thang gỗ và không gian sinh hoạt tầng trệt villa ngang 9m đường
+      Núi Thành Đà Nẵng
+  - image: /uploads/phong-khach-villa-nui-thanh-225m2.webp
+    imageAlt: Phòng khách rộng rãi tại villa 3 tầng diện tích 225m² đường Núi Thành
+      Hải Châu
+  - image: /uploads/phong-sinh-hoat-san-go-villa-nui-thanh.webp
+    imageAlt: Không gian sinh hoạt lát sàn gỗ trong villa 6 phòng ngủ đường Núi
+      Thành Hải Châu
+  - image: /uploads/khu-de-xe-va-san-truoc-villa-nui-thanh.webp
+    imageAlt: Khu vực để xe và sân phía trước villa diện tích lớn đường Núi Thành
+      Hải Châu Đà Nẵng
+image: /uploads/khong-gian-tang-tret-villa-nui-thanh.webp
+imageAlt: Villa 3 tầng diện tích 225m² ngang 9m đường Núi Thành Hải Châu Đà
+  Nẵng, hoàn công đầy đủ
 date: 2026-12-12T16:00:00
 status: published
 showOnHome: true
