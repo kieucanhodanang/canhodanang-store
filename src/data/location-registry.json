@@ -161,6 +161,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "nui-thanh",
+    "name": "Núi Thành",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "ong-ich-khiem",
     "name": "Ông Ích Khiêm",
     "districts": [
