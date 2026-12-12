@@ -77,7 +77,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
       <div class="hub-toolbar">
         <nav class="hub-tabs" aria-label="Chuyên mục tin tức">
           <a href="/tin-tuc/" aria-current={!category?'page':undefined}>Tất cả</a>
-          {active.map(c=><a class:list={[c.slug==='phong-thuy'&&'hub-feng-shui']} href={categoryUrl(c.slug,articles)} aria-current={category?.slug===c.slug?'page':undefined}>{c.slug==='phong-thuy'&&<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>}<span>{c.label}</span></a>)}
+          {active.map(c=><a class:list={[c.slug==='phong-thuy'&&'hub-feng-shui']} href={categoryUrl(c.slug,articles)} aria-current={category?.slug===c.slug?'page':undefined}>{c.slug==='phong-thuy'&&<span class="hub-hot" aria-hidden="true">HOT</span>}<span>{c.label}</span></a>)}
         </nav>
         <form class="hub-search-form" role="search" data-news-search hidden>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
@@ -227,12 +227,12 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
     .hub-search-results{max-width:900px}
     .news-hub.is-searching .hub-layout,.news-hub.is-searching .hub-topic,.news-hub.is-searching .hub-budget{display:none}
     @media(max-width:600px){.hub-toolbar{gap:18px;margin:13px 0 21px}.hub-search-form{flex-basis:clamp(145px,44vw,185px);height:34px;gap:6px;padding:0 10px}.hub-search-form input{font-size:13px}}
-    .hub-tabs a.hub-feng-shui{position:relative;display:inline-flex;align-items:center;gap:6px;align-self:center;overflow:hidden;padding:7px 12px;margin:4px 0;border:1px solid #b9853c;border-radius:999px;color:#884027;background:linear-gradient(110deg,#fff4dc,#f6dfb0);line-height:1.35}
-    .hub-tabs a.hub-feng-shui[aria-current="page"],.hub-tabs a.hub-feng-shui:hover{background:linear-gradient(110deg,#843b2b,#a45e28);color:#fff;border-color:#843b2b}
-    .hub-feng-shui svg{flex:none}
-    .hub-feng-shui::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffffa0 50%,transparent 70%);transform:translateX(-110%);animation:hub-feng-shui-shine 3s ease-in-out 3;pointer-events:none}
-    @keyframes hub-feng-shui-shine{0%,35%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
-    @media(prefers-reduced-motion:reduce){.hub-feng-shui::after{animation:none}}
+    .hub-toolbar .hub-tabs{padding-top:15px}
+    .hub-tabs a.hub-feng-shui{position:relative;color:#b42324}
+    .hub-tabs a.hub-feng-shui:hover,.hub-tabs a.hub-feng-shui[aria-current="page"]{color:#8f1c1d}
+    .hub-hot{position:absolute;top:-10px;left:50%;transform:translateX(-50%) scale(1);transform-origin:center;font-size:9px;font-weight:800;letter-spacing:.45px;line-height:12px;color:#d52229;pointer-events:none;animation:hub-hot-pulse 1.5s ease-in-out infinite}
+    @keyframes hub-hot-pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.24)}}
+    @media(prefers-reduced-motion:reduce){.hub-hot{animation:none}}
     .hub-search-toggle{display:none}
     .hub-empty-feng-shui{padding:16px 0;color:#526575;line-height:1.7;font-size:14px}
     .hub-empty-feng-shui h3{color:#17364d;font-size:18px;margin:0 0 8px}
@@ -240,7 +240,6 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
     @media(max-width:600px){
       .hub-toolbar{gap:8px}
       .hub-toolbar .hub-tabs{flex:1 1 0;gap:14px}
-      .hub-tabs a.hub-feng-shui{padding:6px 9px;gap:4px}
       .hub-search-form{flex:0 0 36px;width:36px;height:36px;padding:0;gap:0;justify-content:center}
       .hub-search-form>svg{display:none}
       .hub-search-toggle{display:grid;place-items:center;flex:none;width:34px;height:34px;border:0;background:transparent;color:inherit;padding:0;border-radius:50%;cursor:pointer}
