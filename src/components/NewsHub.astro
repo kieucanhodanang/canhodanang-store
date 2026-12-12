@@ -232,6 +232,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
     .hub-tabs a.hub-feng-shui:hover,.hub-tabs a.hub-feng-shui[aria-current="page"]{color:#8f1c1d}
     .hub-hot{position:absolute;top:-10px;left:50%;transform:translateX(-50%) scale(1);transform-origin:center;font-size:9px;font-weight:800;letter-spacing:.45px;line-height:12px;color:#d52229;pointer-events:none;animation:hub-hot-pulse 1.5s ease-in-out infinite}
     @keyframes hub-hot-pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.24)}}
+    .hub-feng-shui[aria-current="page"] .hub-hot{animation:none}
     @media(prefers-reduced-motion:reduce){.hub-hot{animation:none}}
     .hub-search-toggle{display:none}
     .hub-empty-feng-shui{padding:16px 0;color:#526575;line-height:1.7;font-size:14px}
