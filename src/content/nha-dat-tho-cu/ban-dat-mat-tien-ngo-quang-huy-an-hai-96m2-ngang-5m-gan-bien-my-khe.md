@@ -2,9 +2,10 @@
 title: Bán Đất Mặt Tiền Ngô Quang Huy, An Hải – 96m², Ngang 5m, Cách Biển 200m
 customSlug: ban-dat-mat-tien-ngo-quang-huy-an-hai-96m2-ngang-5m-gan-bien-my-khe
 cmsGeneratedSlug: ban-dat-mat-tien-ngo-quang-huy-an-hai-96m2-ngang-5m-gan-bien-my-khe
-description: Bán đất mặt tiền Ngô Quang Huy, khu vực An Hải, Đà Nẵng, gần Hồ Nghinh và Vương Thừa Vũ, cách biển Mỹ Khê khoảng 200m. Diện tích 96m², ngang 5m, dài 19,2m, đất vuông vức, giá 9,5 tỷ đồng.
+description: Bán đất mặt tiền Ngô Quang Huy, khu vực An Hải, Đà Nẵng, gần Hồ
+  Nghinh và Vương Thừa Vũ, cách biển Mỹ Khê khoảng 200m. Diện tích 96m², ngang
+  5m, dài 19,2m, đất vuông vức, giá 9,5 tỷ đồng.
 seoTitle: Bán Đất Mặt Tiền Ngô Quang Huy 96m², Gần Biển Mỹ Khê
-seoDescription: Bán đất mặt tiền Ngô Quang Huy, An Hải, 96m², ngang 5m, cách biển Mỹ Khê 200m, gần Hồ Nghinh. Giá 9,5 tỷ, tiềm năng xây căn hộ dịch vụ.
 focusKeyword: bán đất Ngô Quang Huy Đà Nẵng
 secondaryKeywords:
   - bán đất mặt tiền Ngô Quang Huy
@@ -20,36 +21,48 @@ faq:
   - question: Giá bán lô đất Ngô Quang Huy là bao nhiêu?
     answer: Giá chào 9,5 tỷ đồng, tương đương khoảng 98,96 triệu đồng/m².
   - question: Lô đất này có phù hợp xây căn hộ dịch vụ hoặc khách sạn không?
-    answer: Vị trí gần biển và nhiều cơ sở lưu trú phù hợp nghiên cứu mô hình căn hộ dịch vụ hoặc khách sạn. Quy mô công trình thực hiện theo quy hoạch và giấy phép.
+    answer: Vị trí gần biển và nhiều cơ sở lưu trú phù hợp nghiên cứu mô hình căn hộ
+      dịch vụ hoặc khách sạn. Quy mô công trình thực hiện theo quy hoạch và giấy
+      phép.
   - question: Khu vực xung quanh lô đất đã có hoạt động cho thuê chưa?
-    answer: Đối diện lô đất là dãy 13 villa liền kề đang khai thác cho thuê, một lợi thế khi nghiên cứu nhu cầu lưu trú trong khu vực.
+    answer: Đối diện lô đất là dãy 13 villa liền kề đang khai thác cho thuê, một lợi
+      thế khi nghiên cứu nhu cầu lưu trú trong khu vực.
   - question: Lô đất Ngô Quang Huy đã được kiểm tra sổ chưa?
     answer: Lô đất đã được kiểm tra sổ chính chủ.
-suitableAudience: |-
-  - **Nhà đầu tư căn hộ dịch vụ:** Tìm đất ngang 5m tại khu vực gần biển, có thể nghiên cứu phương án bố trí căn hộ cho thuê.
+suitableAudience: >-
+  - **Nhà đầu tư căn hộ dịch vụ:** Tìm đất ngang 5m tại khu vực gần biển, có thể
+  nghiên cứu phương án bố trí căn hộ cho thuê.
+
   - **Nhà đầu tư lưu trú:** Muốn khảo sát khả năng xây dựng khách sạn quy mô phù hợp trong khu vực tập trung dịch vụ du lịch.
+
   - **Khách hàng mua đất tích sản:** Ưu tiên quỹ đất vuông vức gần Hồ Nghinh, ngân sách dưới 10 tỷ.
+
   - **Khách hàng xây nhà ở gần biển:** Quan tâm vị trí kết nối thuận tiện với các tuyến phố ven biển.
+seoDescription: Bán đất mặt tiền Ngô Quang Huy, An Hải, 96m², ngang 5m, cách
+  biển Mỹ Khê 200m, gần Hồ Nghinh. Giá 9,5 tỷ, tiềm năng xây căn hộ dịch vụ.
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Sơn Trà
-ward: An Hải
 address: Ngô Quang Huy
 price: 9,5 Tỷ
 priceValue: 9500
 area: "96"
 areaValue: 96
+ward: An Hải
+oldWard: Phước Mỹ
 frontage: "5"
-legal: Đã kiểm tra sổ chính chủ
+roadWidth: 5.5
+legal: Sổ hồng lâu dài
 galleryItems:
   - image: /uploads/dat-ngo-quang-huy-96m2-hien-trang.webp
-    imageAlt: Hiện trạng lô đất vuông vức 96m² ngang 5m mặt tiền Ngô Quang Huy gần biển Mỹ Khê Đà Nẵng
+    imageAlt: Hiện trạng lô đất vuông vức 96m² ngang 5m mặt tiền Ngô Quang Huy gần
+      biển Mỹ Khê Đà Nẵng
   - image: /uploads/dat-ngo-quang-huy-96m2-mat-tien.webp
     imageAlt: Tuyến đường Ngô Quang Huy trước lô đất gần Hồ Nghinh khu vực An Hải Đà Nẵng
+ogImage: /uploads/dat-ngo-quang-huy-96m2-hien-trang.webp
 image: /uploads/dat-ngo-quang-huy-96m2-hien-trang.webp
 imageAlt: Hiện trạng lô đất mặt tiền Ngô Quang Huy 96m² gần biển Mỹ Khê Đà Nẵng
-ogImage: /uploads/dat-ngo-quang-huy-96m2-hien-trang.webp
 date: 2026-12-12T08:55:00
 status: published
 showOnHome: true
