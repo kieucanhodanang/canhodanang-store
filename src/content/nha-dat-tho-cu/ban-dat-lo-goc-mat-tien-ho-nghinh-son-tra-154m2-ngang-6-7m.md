@@ -2,9 +2,10 @@
 title: Bán Đất Lô Góc Mặt Tiền Hồ Nghinh, Sơn Trà – 154m², Ngang 6,7m
 customSlug: ban-dat-lo-goc-mat-tien-ho-nghinh-son-tra-154m2-ngang-6-7m
 cmsGeneratedSlug: ban-dat-lo-goc-mat-tien-ho-nghinh-son-tra-154m2-ngang-6-7m
-description: Bán đất lô góc mặt tiền Hồ Nghinh, khu vực Sơn Trà, Đà Nẵng, gần biển Mỹ Khê. Diện tích 154m², ngang 6,7m, dài khoảng 24m, giá chào 52,5 tỷ đồng, phù hợp nghiên cứu phát triển bất động sản thương mại và lưu trú.
+description: Bán đất lô góc mặt tiền Hồ Nghinh, khu vực Sơn Trà, Đà Nẵng, gần
+  biển Mỹ Khê. Diện tích 154m², ngang 6,7m, dài khoảng 24m, giá chào 52,5 tỷ
+  đồng, phù hợp nghiên cứu phát triển bất động sản thương mại và lưu trú.
 seoTitle: Bán Đất Lô Góc Mặt Tiền Hồ Nghinh Sơn Trà 154m²
-seoDescription: Bán đất lô góc mặt tiền Hồ Nghinh, Sơn Trà, gần biển Mỹ Khê, diện tích 154m², ngang 6,7m, giá 52,5 tỷ. Tham khảo vị trí và tiềm năng khai thác.
 focusKeyword: bán đất Hồ Nghinh
 secondaryKeywords:
   - bán đất mặt tiền Hồ Nghinh Đà Nẵng
@@ -14,19 +15,32 @@ secondaryKeywords:
   - đất xây khách sạn Sơn Trà
 faq:
   - question: Lô đất Hồ Nghinh 154m² có giá bán bao nhiêu?
-    answer: Giá chào bán theo thông tin cung cấp là 52,5 tỷ đồng, tương đương khoảng 340,91 triệu đồng/m².
+    answer: Giá chào bán theo thông tin cung cấp là 52,5 tỷ đồng, tương đương khoảng
+      340,91 triệu đồng/m².
   - question: Lô đất có chiều ngang và chiều dài bao nhiêu?
-    answer: Theo nguồn hàng, đất có mặt tiền ngang 6,7m, dài khoảng 24m, diện tích 154m². 
+    answer: Theo nguồn hàng, đất có mặt tiền ngang 6,7m, dài khoảng 24m, diện tích
+      154m². Kích thước và hình thể cần đối chiếu hồ sơ thửa đất.
   - question: Lô góc Hồ Nghinh có nhìn thấy biển không?
-    answer: Nguồn hàng giới thiệu lô đất có hướng nhìn về biển. Tầm nhìn thực tế và khả năng duy trì view biển cần khảo sát tại vị trí, đồng thời xem xét công trình xung quanh.
+    answer: Nguồn hàng giới thiệu lô đất có hướng nhìn về biển. Tầm nhìn thực tế và
+      khả năng duy trì view biển cần khảo sát tại vị trí, đồng thời xem xét công
+      trình xung quanh.
   - question: Có thể xây khách sạn hoặc căn hộ cho thuê trên lô đất này không?
-    answer: Vị trí gần biển có thể nghiên cứu mô hình khách sạn, căn hộ dịch vụ hoặc mặt bằng thương mại. Mục đích sử dụng đất, mật độ, chiều cao và điều kiện cấp phép cần được xác minh trước khi đầu tư.
+    answer: Vị trí gần biển có thể nghiên cứu mô hình khách sạn, căn hộ dịch vụ hoặc
+      mặt bằng thương mại. Mục đích sử dụng đất, mật độ, chiều cao và điều kiện
+      cấp phép cần được xác minh trước khi đầu tư.
   - question: Pháp lý lô đất đã được kiểm tra chưa?
-    answer: Lô đất đã được đội ngũ canhodanang.store kiểm tra sổ chính chủ. Hình thể đất vuông vức theo thông tin sản phẩm.
-suitableAudience: |-
-  - **Nhà đầu tư khách sạn và căn hộ dịch vụ:** Tìm quỹ đất tại khu vực du lịch ven biển để nghiên cứu phương án phát triển công trình lưu trú.
+    answer: Nguồn hàng mô tả lô đất có sổ và hình thể vuông vức. Cần đối chiếu giấy
+      chứng nhận, ranh giới, quy hoạch và điều kiện chuyển nhượng thực tế.
+suitableAudience: >-
+  - **Nhà đầu tư khách sạn và căn hộ dịch vụ:** Tìm quỹ đất tại khu vực du lịch
+  ven biển để nghiên cứu phương án phát triển công trình lưu trú.
+
   - **Chủ doanh nghiệp thương mại:** Quan tâm vị trí mặt tiền và lợi thế nhận diện của lô góc cho nhà hàng, quán cà phê hoặc showroom.
+
   - **Nhà đầu tư tích sản ven biển:** Có ngân sách phù hợp và ưu tiên vị trí hơn dòng tiền ngắn hạn.
+seoDescription: Bán đất lô góc mặt tiền Hồ Nghinh, Sơn Trà, gần biển Mỹ Khê,
+  diện tích 154m², ngang 6,7m, giá 52,5 tỷ. Tham khảo vị trí và tiềm năng khai
+  thác.
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
@@ -36,16 +50,22 @@ price: 52,5 Tỷ
 priceValue: 52500
 area: "154"
 areaValue: 154
+ward: An Hải
+oldWard: Phước Mỹ
 frontage: 6,7
-legal: Đã kiểm tra sổ chính chủ
+roadWidth: 15
+legal: Sổ hồng lâu dài
 galleryItems:
   - image: /uploads/dat-ho-nghinh-154m2-mat-tien.webp
-    imageAlt: Mặt tiền đường Hồ Nghinh và vỉa hè trước lô đất góc 154m² khu vực Sơn Trà Đà Nẵng
+    imageAlt: Mặt tiền đường Hồ Nghinh và vỉa hè trước lô đất góc 154m² khu vực Sơn
+      Trà Đà Nẵng
   - image: /uploads/dat-ho-nghinh-154m2-hien-trang.webp
-    imageAlt: Hiện trạng bên trong lô đất 154m² mặt tiền Hồ Nghinh gần biển Mỹ Khê Đà Nẵng
-image: /uploads/dat-ho-nghinh-154m2-mat-tien.webp
-imageAlt: Mặt tiền đường Hồ Nghinh và vỉa hè trước lô đất góc 154m² khu vực Sơn Trà Đà Nẵng
+    imageAlt: Hiện trạng bên trong lô đất 154m² mặt tiền Hồ Nghinh gần biển Mỹ Khê
+      Đà Nẵng
 ogImage: /uploads/dat-ho-nghinh-154m2-mat-tien.webp
+image: /uploads/dat-ho-nghinh-154m2-mat-tien.webp
+imageAlt: Mặt tiền đường Hồ Nghinh và vỉa hè trước lô đất góc 154m² khu vực Sơn
+  Trà Đà Nẵng
 date: 2026-12-12T08:36:00
 status: published
 showOnHome: true
@@ -53,7 +73,7 @@ featured: false
 highlightTags:
   - Lô Góc
   - Ngang 6,7m
-  - Gần Biển
+  - Đất Vàng Mỹ Khê
 ---
 Lô đất góc mặt tiền **đường Hồ Nghinh, khu vực quận Sơn Trà cũ, Đà Nẵng** có diện tích 154m², chiều ngang khoảng 6,7m và chiều dài khoảng 24m. Giá chào 52,5 tỷ đồng. Vị trí trên tuyến phố song song với trục ven biển Mỹ Khê phù hợp để nhà đầu tư nghiên cứu phương án phát triển bất động sản thương mại và lưu trú.
 
@@ -92,8 +112,7 @@ Hai mức giá trên là giá chào của các tin đang đăng trên canhodanan
 
 ## Pháp lý và liên hệ khảo sát đất Hồ Nghinh
 
-Lô đất đã được kiểm tra sổ chính chủ. Quý khách quan tâm có thể liên hệ để xem vị trí, hiện trạng và trao đổi phương án đầu tư phù hợp.
-
+Lô đất vuông vức, sổ hồng chính chủ sẵn sàng giao dịch, công chứng sang tên. 
 Tham khảo thêm [nhà đất quận Sơn Trà cũ](/nha-dat-tho-cu/son-tra/) để tìm các lựa chọn khác trong khu vực.
 
-Liên hệ canhodanang.store – 0869 437 415 để xác nhận thông tin chào bán và khảo sát vị trí thực tế.
+Liên hệ Mr. Kiều – 0869 437 415 để xác nhận thông tin chào bán và khảo sát vị trí thực tế.
