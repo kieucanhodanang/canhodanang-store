@@ -6,8 +6,8 @@ const {category,district,backHref,backLabel}=Astro.props;
 const key=placeKey(district).replace(/^(quan|huyen) /,'');
 const region=districtRecords.find(d=>d.category===category&&placeKey(d.name)===key);
 const label=category==='nha-dat-tho-cu'?'nhà đất':category==='can-ho'?'căn hộ':'cho thuê';
-const full=region?'Xem thêm '+(category==='cho-thue'?'bất động sản cho thuê':label+' đang bán')+' tại '+region.name+', Đà Nẵng':'';
-const short=region?'Xem thêm '+label+' '+region.name:'';
+const full=region?'Xem thêm '+(category==='cho-thue'?'bất động sản cho thuê':label+' đang bán')+' tại quận '+region.name+' cũ, Đà Nẵng':'';
+const short=region?'Xem thêm '+label+' quận '+region.name+' cũ':'';
 ---
 <nav class="detail-back-links" aria-label="Xem thêm sản phẩm">
  {region&&<a class="detail-region-link" href={locationProfilePath(region)}><span class="desktop-label">{full}</span><span class="mobile-label">{short}</span></a>}

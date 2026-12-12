@@ -292,7 +292,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
           </PropertyDetail>
 
       {linkedProject && <aside class="linked-project"><h2>Dự án liên quan</h2><a href={`/du-an/${linkedProject.id}/`}>{linkedProject.data.title} →</a><p>{linkedProject.data.location}</p></aside>}
-      <RelatedProperties kind="can-ho" items={relatedApartments} district={data.district} transaction={data.transaction} news={relatedNews} />
+      <RelatedProperties kind="can-ho" items={relatedApartments} ward={data.ward} transaction={data.transaction} news={relatedNews} />
       <DetailBackLinks category={isRent?"cho-thue":"can-ho"} district={data.district} backHref={isRent?"/cho-thue/":"/can-ho/"} backLabel={isRent?"Xem tất cả bất động sản cho thuê":"Xem các căn hộ khác"} />
         </div>
         <aside class="property-sidebar" aria-label="Tư vấn và danh mục căn hộ">
