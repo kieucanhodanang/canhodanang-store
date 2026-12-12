@@ -8,6 +8,11 @@ export function streetName(data) {
   // Keep numbered street names, e.g. Nại Hiên Đông 9 and Mỹ Khê 8.
   const explicit = /^(?:(?:đường|mặt\s+tiền)\s+|(?:kiệt|hẻm|ngõ)\s+(?:k\s*)?(?:\d+[a-z]?(?:\/\d+[a-z]?)*\s*[-–:]?\s+)?|k\s*\d+[a-z]?(?:\/\d+[a-z]?)*\s*[-–:]?\s+|số\s+\d+[a-z]?(?:\/\d+[a-z]?)*\s+)+/iu;
   name = name.replace(explicit, '').trim();
+  // A bare leading house number is also an address prefix (72 Hàm Nghi).
+  // Do not reinterpret date-style street names as a house number + street.
+  if (!/^\d{1,2}\s+th[aá]ng\s+\d{1,2}\b/iu.test(name)) {
+    name = name.replace(/^\d+[a-z]?(?:\/\d+[a-z]?)*\s*[-–:]?\s+(?=\p{L})/iu, '').trim();
+  }
   const key = placeKey(name);
   if (!key || key.length < 4 || /^(kiet|hem|ngo|khu|lo|can|toa|phuong|xa|quan|huyen|du an|gan|mat tien|kdt|chung cu|\d+)\b/.test(key) || [data.ward,data.district,'Đà Nẵng'].some(v=>placeKey(v)===key)) return '';
   if (!/\p{L}/u.test(name) || /[;/]/.test(name)) return '';
