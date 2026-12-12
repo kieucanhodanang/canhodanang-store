@@ -108,7 +108,7 @@ const schemaNodes = [propertySchema, ...(offerSchema ? [offerSchema] : []), brea
             <Content />
           </PropertyDetail>
           {project && <aside class="linked-project"><h2>Sản phẩm thuộc dự án</h2><a href={categoryHref}>{project.data.title} →</a><p>{project.data.location}</p></aside>}
-          <RelatedProperties kind="nha-dat-tho-cu" items={relatedLand} district={data.district} transaction={data.transaction} news={relatedNews} />
+          <RelatedProperties kind="nha-dat-tho-cu" items={relatedLand} ward={data.ward} transaction={data.transaction} news={relatedNews} />
           <DetailBackLinks category={isRent?'cho-thue':'nha-dat-tho-cu'} district={project?null:data.district} backHref={categoryHref} backLabel={backLabel} />
         </main>
         <aside class="property-sidebar" aria-label="Tư vấn và danh mục theo khu vực">

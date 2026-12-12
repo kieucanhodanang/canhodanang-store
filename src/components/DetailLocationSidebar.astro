@@ -14,7 +14,7 @@ const rows=collections.flat().filter(x=>x.data.status!=='draft'&&x.data.listingS
 const key=(v:unknown)=>placeKey(v).replace(/^(quan|huyen) /,'');
 const districts=districtRecords.filter(d=>d.category===category).map(d=>({name:'Quận '+d.name,href:locationProfilePath(d),count:rows.filter(x=>key(x.data.district)===key(d.name)).length})).filter(d=>d.count>0).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'vi'));
 ---
-{[{title:label+' theo phường',items:wards,dimension:'ward'},{title:label+' theo quận cũ',items:districts,dimension:'district'}].filter(g=>g.items.length).map(g=><section class="detail-location-links" data-detail-location={g.dimension}><h2>{g.title}</h2><ul>{g.items.map(x=><li><a href={x.href}><span>{x.name}</span><small>{x.count} {countLabel}</small></a></li>)}</ul></section>)}
+{[{title:label+' theo phường',items:wards,dimension:'ward'},{title:label+' theo quận cũ',items:districts,dimension:'district'}].filter(g=>g.items.length).map(g=><section class="detail-location-links" data-detail-location={g.dimension}><h2>{g.title}</h2><ul>{g.items.map(x=><li><a href={x.href}><span>{x.name}</span><small>{`${x.count} ${countLabel}`}</small></a></li>)}</ul></section>)}
 <style>
 .detail-location-links{background:#fff;border:1px solid #e0e7ef;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px #102c4915;min-width:0}
 .detail-location-links h2{margin:0;padding:15px;background:#eff5fa;color:#173d62;font-size:18px}

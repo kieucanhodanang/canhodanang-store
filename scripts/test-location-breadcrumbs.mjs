@@ -58,6 +58,22 @@ if(process.argv.includes('--dist')){
   const listing=nodes.find(n=>[n['@type']].flat().includes('RealEstateListing'));
   if(!listing)continue;
   listings++;
+  // Related ward link must not duplicate the old-district navigation.
+  const anchors=[...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+  const wardLink=anchors.find(m=>(attrs(m[1]).class||'').split(/\s+/).includes('related-more'));
+  const districtLink=anchors.find(m=>(attrs(m[1]).class||'').split(/\s+/).includes('detail-region-link'));
+  if(wardLink){
+   const u=new URL(decode(attrs(wardLink[1]).href),site);
+   assert.ok(u.pathname.includes('/phuong/')||u.searchParams.has('phuong-hien-tai'),file+' related-more must target current ward');
+   if(u.pathname.includes('/phuong/'))assert.ok(known.has(u.pathname),file+' unknown ward group');
+   await access('dist'+decodeURIComponent(u.pathname)+'index.html');
+   if(districtLink)assert.notEqual(u.href,new URL(decode(attrs(districtLink[1]).href),site).href,file+' duplicate ward/district links');
+  }
+  if(districtLink)assert.match(districtLink[2],/quận\s+[^<]+\s+cũ/iu,file+' old-district link label missing');
+  for(const section of html.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)){
+   if(!(attrs(section[1]).class||'').split(/\s+/).includes('detail-location-links'))continue;
+   for(const small of section[2].matchAll(/<small\b[^>]*>([\s\S]*?)<\/small>/gi))assert.match(small[1],/^\s*\d+\s+(?:tin|căn)\s/iu,file+' missing space in listing count');
+  }
   const schema=nodes.find(n=>n['@id']===listing.breadcrumb?.['@id']);
   assert.ok(schema,file+' missing BreadcrumbList');
   const nav=[...html.matchAll(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/gi)].find(m=>(attrs(m[1]).class||'').split(/\s+/).includes('breadcrumbs'));
