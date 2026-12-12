@@ -37,12 +37,12 @@ suitableAudience: Căn hộ phù hợp với gia đình trẻ muốn sở hữu 
   thuê.
 seoDescription: Bán chung cư BlueHouse Sơn Trà, đường Phạm Huy Thông, tầng 6,
   diện tích 51,2m², 2PN, full nội thất, giá 2,15 tỷ, dòng tiền 13 triệu/tháng.
-manualProjectName: Chung cư BlueHouse
+manualProjectName: BlueHouse Sơn Trà
 pinOnProject: false
 transaction: ban
 listingStatus: available
 priceConfirmedAt: 2026-12-04
-listingConfirmedAt: ""
+listingConfirmedAt: 2026-12-12
 price: 2,15 Tỷ
 priceValue: "2150"
 area: 51,2
@@ -57,6 +57,10 @@ district: Sơn Trà
 ward: Sơn Trà
 oldWard: Nại Hiên Đông
 address: Phạm Huy Thông
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.4851554027327!2d108.22609497576079!3d16.092184738822077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142181bcd74ccdd%3A0x32ff2e8d687c8c57!2zQ2h1bmcgY8awIEJsdWUgSG91c2UsIETGsMahbmcgTMOibSwgU8ahbiBUcsOgLCDEkMOgIE7hurVuZyA1NTAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1797063341223!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 legal: Sổ hồng lâu dài
 interior: Đầy đủ nội thất
 galleryItems:
@@ -75,6 +79,7 @@ galleryItems:
 image: /uploads/phong-khach-can-ho-bluehouse.jpg
 imageAlt: Phòng khách căn hộ BlueHouse đường Phạm Huy Thông Sơn Trà Đà Nẵng
 date: 2026-12-04T16:26:00
+updatedAt: 2026-12-12T15:15:00
 status: published
 showOnHome: true
 featured: true
