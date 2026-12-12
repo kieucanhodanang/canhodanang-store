@@ -2,7 +2,9 @@
 title: Bán Nhà 3 Tầng Kiệt 374 Núi Thành, Hải Châu – Kiệt Ô Tô Tránh 5m
 customSlug: ban-nha-3-tang-kiet-374-nui-thanh-hai-chau-o-to-tranh-5m-28m2
 cmsGeneratedSlug: ban-nha-3-tang-kiet-374-nui-thanh-hai-chau-o-to-tranh-5m-28m2
-description: Nhà 3 tầng kiệt 374 Núi Thành, Hòa Cường, Hải Châu, diện tích 28m², ngang 4,1m, 3PN, 3WC, các phòng ngủ có ban công. Kiệt ô tô tránh 5m, chính chủ đời đầu, giá 4,5 tỷ.
+description: Nhà 3 tầng kiệt 374 Núi Thành, Hòa Cường, Hải Châu, diện tích 28m²,
+  ngang 4,1m, 3PN, 3WC, các phòng ngủ có ban công. Kiệt ô tô tránh 5m, chính chủ
+  đời đầu, giá 4,5 tỷ.
 seoTitle: Bán Nhà Kiệt 374 Núi Thành Hải Châu, 3 Tầng, Kiệt 5m
 focusKeyword: bán nhà kiệt 374 Núi Thành
 secondaryKeywords:
@@ -18,22 +20,29 @@ faq:
   - question: Kiệt 374 Núi Thành rộng bao nhiêu?
     answer: Đường trước nhà rộng 5m, ô tô tránh nhau, thuận tiện ra vào.
   - question: Nhà có bao nhiêu phòng ngủ và phòng vệ sinh?
-    answer: Nhà 3 tầng, 3 mê, có 3 phòng ngủ và 3 phòng vệ sinh. Các phòng ngủ đều có ban công thoáng.
+    answer: Nhà 3 tầng, 3 mê, có 3 phòng ngủ và 3 phòng vệ sinh. Các phòng ngủ đều
+      có ban công thoáng.
   - question: Nhà thuộc phường nào?
-    answer: Phường Hòa Cường hiện nay, trước đây thuộc phường Hòa Cường Bắc, quận Hải Châu, Đà Nẵng.
+    answer: Phường Hòa Cường hiện nay, trước đây thuộc phường Hòa Cường Bắc, quận
+      Hải Châu, Đà Nẵng.
   - question: Nhà đã qua đầu tư mua bán chưa?
     answer: Nhà chính chủ đời đầu, chưa qua đầu tư.
   - question: Pháp lý căn nhà ra sao?
     answer: Đã kiểm tra sổ chính chủ.
-suitableAudience: |-
-  **Gia đình mua ở thực:** Cần 3 phòng ngủ, 3WC và không gian riêng cho từng thành viên.
+suitableAudience: >-
+  **Gia đình mua ở thực:** Cần 3 phòng ngủ, 3WC và không gian riêng cho từng
+  thành viên.
+
 
   **Khách hàng sử dụng ô tô:** Ưu tiên kiệt rộng 5m, thuận tiện ra vào và đỗ xe theo điều kiện thực tế.
 
+
   **Người làm việc tại trung tâm Hải Châu:** Cần kết nối thuận tiện khu vực Núi Thành, đường 2/9 và Hòa Cường.
 
+
   **Khách hàng ngân sách khoảng 4–5 tỷ:** Ưu tiên nhà có sẵn công năng, chính chủ đời đầu và vị trí trung tâm.
-seoDescription: Bán nhà kiệt 374 Núi Thành, Hải Châu, 28m², 3 tầng, 3PN, 3WC, ban công thoáng, kiệt ô tô tránh 5m, chính chủ đời đầu. Giá 4,5 tỷ.
+seoDescription: Bán nhà kiệt 374 Núi Thành, Hải Châu, 28m², 3 tầng, 3PN, 3WC,
+  ban công thoáng, kiệt ô tô tránh 5m, chính chủ đời đầu. Giá 4,5 tỷ.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
@@ -48,10 +57,32 @@ ward: Hòa Cường
 oldWard: Hòa Cường Bắc
 frontage: 4,1 m
 roadWidth: 5
-legal: Khác
+interior: Đầy đủ nội thất
+legal: Sổ hồng lâu dài
 floors: 3
 bedrooms: 3
 bathrooms: 3
+galleryItems:
+  - imageAlt: Không gian bàn ăn và cầu thang tay vịn gỗ trong nhà 3 tầng kiệt 374
+      Núi Thành Hải Châu
+    image: /uploads/nha-kiet-374-nui-thanh-ban-an-cau-thang.webp
+  - imageAlt: Phòng ngủ có ban công thoáng trong nhà 3 tầng kiệt ô tô Núi Thành Hải Châu
+    image: /uploads/nha-kiet-374-nui-thanh-phong-ngu-ban-cong.webp
+  - imageAlt: Hệ tủ bếp gỗ trong nhà chính chủ đời đầu đường Núi Thành phường Hòa Cường
+    image: /uploads/nha-kiet-374-nui-thanh-tu-bep-go.webp
+  - imageAlt: Đường kiệt rộng thoáng trong khu dân cư quy hoạch hiện đại tại kiệt
+      374 Núi Thành
+    image: /uploads/nha-kiet-374-nui-thanh-duong-khu-dan-cu.webp
+  - imageAlt: Kiệt ô tô tránh nhau rộng 5m tại kiệt 374 Núi Thành Hải Châu Đà Nẵng
+    image: /uploads/nha-kiet-374-nui-thanh-kiet-o-to-5m.webp
+  - imageAlt: Phòng ngủ đón ánh sáng tự nhiên tại nhà 3 tầng kiệt 374 Núi Thành Đà Nẵng
+    image: /uploads/nha-kiet-374-nui-thanh-phong-ngu-sang.webp
+  - imageAlt: Không gian phòng ngủ sáng và tủ quần áo tại nhà kiệt 374 Núi Thành Hòa
+      Cường Bắc cũ
+    image: /uploads/nha-kiet-374-nui-thanh-phong-ngu-tu-trang.webp
+image: /uploads/nha-kiet-374-nui-thanh-ban-an-cau-thang.webp
+imageAlt: Nhà 3 tầng chính chủ đời đầu kiệt 374 Núi Thành, đường ô tô tránh 5m,
+  Hòa Cường, Hải Châu, Đà Nẵng
 date: 2026-12-12T17:00:00
 status: published
 showOnHome: true
