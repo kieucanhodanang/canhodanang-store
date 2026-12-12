@@ -347,7 +347,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
             </select>
           </div>
           <div class="search-results-list" id="search-results-list" aria-live="polite"></div>
-          <nav class="results-pagination" id="results-pagination" aria-label="Phân trang kết quả tìm kiếm"></nav>
+          <nav class="site-pagination" id="results-pagination" aria-label="Phân trang kết quả tìm kiếm"></nav>
         </div>
         <aside class="results-sidebar" aria-label="Khám phá thêm bất động sản">
           <div id="home-filter-dock"></div><div id="search-sidebar-content"></div>
@@ -356,7 +356,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
 
     </div>
   </section>
-  <script is:inline>
+  <script>
+    import { renderPagination } from "../utils/pagination.mjs";
     (() => {
       const video = document.querySelector('.hero-video');
       if (video) {
@@ -708,26 +709,11 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
            card.innerHTML = `<a class="cnd-property-card cnd-property-card--default" href="${escapeHTML(item.url)}"><div class="cnd-card-photo">${image}${badgeHTML}${item.featured||item.hasVideo?`<div class="home-card-status-badges" aria-label="Trạng thái sản phẩm">${item.featured?'<span class="home-card-featured-badge">Nổi Bật</span>':''}${item.hasVideo?'<span class="home-card-video-badge">Video</span>':''}</div>`:''}</div><div class="cnd-card-body"><h3 class="cnd-card-title">${escapeHTML(item.title)}</h3>${address?`<p class="cnd-card-address" title="${escapeHTML(address)}"><span>${escapeHTML(address)}</span></p>`:''}<div class="listing-meta-icons">${details}</div><div class="cnd-card-footer"><strong class="cnd-card-price">${escapeHTML(shownPrice)}</strong>${dateBadge}</div></div></a>`;
            list.append(card);
          });
-         if (totalPages > 1) {
-           const addPageButton = (label, page, disabled = false, active = false) => {
-             const button = document.createElement('button');
-             button.type = 'button'; button.textContent = label;
-             button.disabled = disabled;
-             if (active) { button.className = 'active'; button.setAttribute('aria-current', 'page'); }
-             button.setAttribute('aria-label', label === '‹' ? 'Trang trước' : label === '›' ? 'Trang sau' : `Trang ${page}`);
-             button.addEventListener('click', () => {
-               currentPage = page;
-               render(false);
-               requestAnimationFrame(() => list.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' }));
-             });
-             pagination.append(button);
-           };
-           addPageButton('‹', currentPage - 1, currentPage === 1);
-           const first = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
-           const last = Math.min(totalPages, first + 4);
-           for (let page = first; page <= last; page++) addPageButton(String(page), page, false, page === currentPage);
-           addPageButton('›', currentPage + 1, currentPage === totalPages);
-         }
+         renderPagination(pagination,currentPage,totalPages,(n:number)=>{
+           currentPage=n;
+           render(false);
+           requestAnimationFrame(()=>list.scrollIntoView({behavior:reduceMotion?'instant':'smooth',block:'start'}));
+         });
       };
       form?.addEventListener('submit',(event)=>{
         event.preventDefault();

@@ -65,17 +65,14 @@ const rentalFaq = [
 const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động sản cho thuê",href:"/cho-thue/"}], apartments.map(item => ({name:item.data.title,href:listingUrl(item.rentalType,item.id,item.data.transaction)})));
 ---
 <Base {...categorySeoImage("rentals", apartments.slice(0, pageSize), "Nhà và căn hộ cho thuê Đà Nẵng", imageFor)} schemaPage={collection.page} schemaNodes={collection.nodes} title="Cho Thuê Nhà & Căn Hộ Đà Nẵng – Giá Thuê, Vị Trí" description={description}>
-  <main>
+  <main class="rental-listing-page">
+    <div class="listing-container">
     <section class="listing-hero">
-      <div class="listing-container">
         <CategorySearchFilter kind="rental" isRegion={false} listings={apartments} projects={[]} />
         <nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span>Bất động sản cho thuê</span></nav>
         <h1>Căn Hộ & Nhà Đất Cho Thuê Đà Nẵng</h1>
-      </div>
     </section>
-
     <section class="listing-section" aria-label="Danh sách bất động sản cho thuê">
-      <div class="listing-container">
         <div class="rental-listing-layout"><div class="rental-listing-primary">
         {featuredItems.length > 0 && <section class="category-featured-section" id="rental-featured-section" aria-labelledby="rental-featured-section-heading"><h2 id="rental-featured-section-heading">Bất động sản cho thuê nổi bật</h2><div class="listing-grid" id="rental-featured-grid">
               {featuredItems.map((item, index) => {
@@ -108,11 +105,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
               })}
             </div>
             {totalPages > 1 && (
-              <nav class="pagination" aria-label="Phân trang căn hộ cho thuê" id="rental-pagination">
-                <button type="button" data-action="prev" aria-label="Trang trước">‹ Trước</button>
-                <span id="pagination-numbers" class="page-numbers"></span>
-                <button type="button" data-action="next" aria-label="Trang sau">Sau ›</button>
-              </nav>
+              <nav class="site-pagination" aria-label="Phân trang căn hộ cho thuê" id="rental-pagination"></nav>
             )}
             <button type="button" id="rental-mobile-more" class="mobile-load-more" hidden>Xem thêm 20 sản phẩm</button>
             <p class="page-summary" id="rental-page-summary" aria-live="polite">Hiển thị {Math.min(pageSize, recentItems.length)} / {recentItems.length} tin khác</p>
@@ -121,27 +114,28 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
         ) : (
           <div class="empty-state"><h2>Đang cập nhật căn hộ</h2><p>Hiện chưa có căn hộ cho thuê phù hợp. Anh/chị có thể liên hệ để được tư vấn.</p></div>
         )}
-        </div><ListingFilterSidebar categoryNavigation={true} listings={apartments} kind="rental" areaLinks={areaLinks} /></div>
-      </div>
-    </section>
-    <section class="listing-container compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường cho thuê Đà Nẵng</h2><p class="category-intro">Tìm nhà nguyên căn, căn hộ và bất động sản cho thuê tại Đà Nẵng theo ngân sách, diện tích, nội thất, số phòng ngủ và kỳ hạn thuê. Xem <a href="/cho-thue/son-tra/">nhà thuê Sơn Trà</a> nếu ưu tiên gần biển, <a href="/cho-thue/hai-chau/">cho thuê Hải Châu</a> nếu cần di chuyển tới trung tâm, hoặc tham khảo <a href="/cho-thue/thanh-khe/">Thanh Khê</a> và <a href="/cho-thue/ngu-hanh-son/">Ngũ Hành Sơn</a>. Trước khi đặt cọc, xác nhận đơn vị giá thuê, tiền cọc, phí điện nước, mục đích sử dụng và điều khoản bàn giao.</p><p class="category-section-description">So sánh nhà nguyên căn và căn hộ theo cùng kỳ hạn thuê, số phòng ngủ và tình trạng nội thất trước khi liên hệ.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#thue" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh giá thuê theo ngân sách →</a></p></section>
-    <div class="listing-container compact-seo-copy">
+    <section class="compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường cho thuê Đà Nẵng</h2><p class="category-intro">Tìm nhà nguyên căn, căn hộ và bất động sản cho thuê tại Đà Nẵng theo ngân sách, diện tích, nội thất, số phòng ngủ và kỳ hạn thuê. Xem <a href="/cho-thue/son-tra/">nhà thuê Sơn Trà</a> nếu ưu tiên gần biển, <a href="/cho-thue/hai-chau/">cho thuê Hải Châu</a> nếu cần di chuyển tới trung tâm, hoặc tham khảo <a href="/cho-thue/thanh-khe/">Thanh Khê</a> và <a href="/cho-thue/ngu-hanh-son/">Ngũ Hành Sơn</a>. Trước khi đặt cọc, xác nhận đơn vị giá thuê, tiền cọc, phí điện nước, mục đích sử dụng và điều khoản bàn giao.</p><p class="category-section-description">So sánh nhà nguyên căn và căn hộ theo cùng kỳ hạn thuê, số phòng ngủ và tình trạng nội thất trước khi liên hệ.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#thue" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh giá thuê theo ngân sách →</a></p></section>
+    <div class="compact-seo-copy">
       {rentalPriceGroups.length > 0 && <section aria-label="Giá chào thuê tham khảo"><h2>Giá Thuê Nhà Và Căn Hộ Đà Nẵng Tham Khảo</h2><table class="category-price-table"><thead><tr><th scope="col">Loại hình</th><th scope="col">Triệu đồng/tháng</th><th scope="col">Số tin</th></tr></thead><tbody>{rentalPriceGroups.map(group => <tr><td>{group.label}</td><td>{priceNumber(group.min)}{group.count > 1 && group.max !== group.min ? ' – ' + priceNumber(group.max) : ''}</td><td>{group.count}</td></tr>)}</tbody></table><p>Giá chào thuê từ các tin còn trống đang đăng trên canhodanang.store có giá tháng xác định được. Một tin chỉ là một ví dụ, không phải khoảng giá đại diện thị trường; không bao gồm tin thuê ngày.</p></section>}
       <p>Vui lòng xác nhận tình trạng còn trống, tiền cọc, kỳ thanh toán, phí quản lý, điện nước và internet với chủ nhà trước khi đặt cọc.</p>
       <ContentExtras faq={rentalFaq} />
+    </div>
+        </div><ListingFilterSidebar categoryNavigation={true} listings={apartments} kind="rental" areaLinks={areaLinks} /></div>
+    </section>
     </div>
     <section class="listing-contact"><div class="listing-container contact-inner"><div><h2>Cần thuê căn hộ hoặc nhà đất tại Đà Nẵng?</h2><p>Liên hệ để được tư vấn bất động sản cho thuê phù hợp nhu cầu và ngân sách.</p></div><a href="tel:0869437415">Gọi 0869 437 415</a></div></section>
   </main>
 </Base>
 
-<script is:inline>
+<script>
+    import { renderPagination } from '../../utils/pagination.mjs';
   (() => {
     const grid=document.getElementById('rental-grid');if(!grid)return;
     const cards=[...grid.querySelectorAll('[data-listing-index]')];
     const featuredSection=document.getElementById('rental-featured-section');
     const featuredCards=[...document.querySelectorAll('#rental-featured-grid [data-featured-slot]')];
     const pagination=document.getElementById('rental-pagination');
-    const numbers=document.getElementById('pagination-numbers');
+
     const sort=document.getElementById('sort-rentals');
     const summary=document.getElementById('rental-page-summary');
     const counter=document.getElementById('rental-result-count');
@@ -198,18 +192,8 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
       if(counter)counter.textContent=`${filtered.length+featuredMatches.length} bất động sản`;
       if(summary)summary.textContent=filtered.length?`Hiển thị ${start+1}–${Math.min(start+(mobile?mobileLimit:pageSize),filtered.length)} / ${filtered.length} tin khác`:(featuredMatches.length?'Không có tin khác':'Không có bất động sản phù hợp');
       if(empty)empty.hidden=filtered.length+featuredMatches.length!==0; if(empty&&!empty.hidden)empty.textContent='Không tìm thấy bất động sản phù hợp. Hãy thử xóa lọc hoặc đổi từ khóa.';
-      if(pagination)pagination.hidden=mobile||totalPages<=1;
+      renderPagination(pagination,currentPage,totalPages,go,mobile);
       if(more){more.hidden=!mobile||mobileLimit>=filtered.length;more.textContent=`Xem thêm ${Math.min(20,Math.max(0,filtered.length-mobileLimit))} sản phẩm`;}
-      numbers?.replaceChildren();
-      for(let n=1;n<=totalPages&&totalPages>1;n++){
-        const button=document.createElement('button');
-        button.type='button';button.textContent=String(n);button.className=n===currentPage?'active':'';
-        if(n===currentPage)button.setAttribute('aria-current','page');
-        button.addEventListener('click',()=>go(n));numbers?.append(button);
-      }
-      const previous=pagination?.querySelector('[data-action="prev"]'),next=pagination?.querySelector('[data-action="next"]');
-      if(previous)previous.disabled=currentPage===1;
-      if(next)next.disabled=currentPage===totalPages;
       if(scroll)grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
     };
     const apply=(resetPage=true)=>{
@@ -237,8 +221,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
     sort?.addEventListener('change',()=>apply());
     more?.addEventListener('click',()=>{mobileLimit+=20;render();});
     matchMedia('(max-width:760px)').addEventListener('change',()=>{mobileLimit=20;apply();});
-    pagination?.querySelector('[data-action="prev"]')?.addEventListener('click',()=>go(currentPage-1));
-    pagination?.querySelector('[data-action="next"]')?.addEventListener('click',()=>go(currentPage+1));
     addEventListener('popstate',()=>{currentPage=readPage();render();});
     currentPage=readPage();apply(false);
   })();
@@ -304,4 +286,20 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Bất động s�
   .listing-container.compact-seo-copy{width:calc(100% - 16px);margin-inline:auto}
   .category-price-table th,.category-price-table td{padding:6px 4px;word-break:normal;overflow-wrap:anywhere}
 }
+/* Match the buying/land listing shell, not a separate full-width editorial area. */
+.rental-listing-page{background:#f5f8fb;color:#19334d;min-height:65vh;padding:16px 0 0}
+.rental-listing-page .listing-container{width:100%;max-width:1200px;padding:0 20px;margin:0 auto}
+.rental-listing-page .listing-hero,.rental-listing-page .listing-section{background:transparent;padding:0}
+.rental-listing-page .listing-hero h1{margin:0 0 10px}
+.rental-listing-page .listing-hero :global(.category-search-filter){margin-bottom:12px}
+.rental-listing-page .rental-listing-layout{grid-template-columns:minmax(0,7fr) minmax(250px,3fr);gap:24px;align-items:start}
+.rental-listing-page .rental-listing-primary{min-width:0}
+.rental-listing-page .section-heading{margin-bottom:10px}
+.rental-listing-page .compact-seo-copy{margin:24px 0 12px;min-width:0;overflow-wrap:anywhere}
+.rental-listing-page .listing-contact{margin-top:28px}
+@media(min-width:768px) and (max-width:900px){.rental-listing-page .listing-grid{gap:16px}}
+@media(min-width:901px) and (max-width:1023px){.rental-listing-page .listing-grid{gap:24px}}
+@media(max-width:760px){.rental-listing-page .rental-listing-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:767px){.rental-listing-page{padding-top:12px}}
+@media(max-width:600px){.rental-listing-page .listing-container{padding:0 14px}}
 </style>

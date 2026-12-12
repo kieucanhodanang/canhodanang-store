@@ -96,11 +96,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
                 );
               })}
             </div>
-            <nav class="pagination" aria-label="Phân trang căn hộ" id="apartment-pagination" hidden>
-              <button type="button" data-action="prev" aria-label="Trang trước">‹ Trước</button>
-              <span id="pagination-numbers" class="page-numbers"></span>
-              <button type="button" data-action="next" aria-label="Trang sau">Sau ›</button>
-            </nav>
+            <nav class="site-pagination" aria-label="Phân trang căn hộ" id="apartment-pagination" hidden></nav>
             <button type="button" class="mobile-load-more" id="mobile-load-more" hidden>Xem thêm 20 sản phẩm</button>
             <p class="page-summary" id="apartment-page-summary" aria-live="polite"></p>
             <p class="empty-filter" id="empty-filter" hidden></p>
@@ -119,13 +115,14 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
   </main>
 </Base>
 
-<script is:inline>
+<script>
+    import { renderPagination } from '../../utils/pagination.mjs';
   (() => {
     const grid = document.getElementById('apartment-grid');
     if (!grid) return;
     const cards = [...grid.querySelectorAll('[data-listing-index]')];
     const pagination = document.getElementById('apartment-pagination');
-    const numbers = document.getElementById('pagination-numbers');
+
     const summary = document.getElementById('apartment-page-summary');
     const count = document.getElementById('result-count');
     const sort = document.getElementById('sort-listings');
@@ -175,17 +172,8 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
       const start = mobile?0:(page-1)*size;
       const visible = new Set(filtered.slice(start,start+(mobile?mobileLimit:size)));
       cards.forEach(card => {card.hidden = !visible.has(card);});
-      numbers.replaceChildren();
-      pagination.hidden = mobile || pages <= 1;
+      renderPagination(pagination, page, pages, go, mobile);
       if(loadMore){loadMore.hidden=!mobile||mobileLimit>=filtered.length;loadMore.textContent=`Xem thêm ${Math.min(20,Math.max(0,filtered.length-mobileLimit))} sản phẩm`;}
-      for(let n=1;n<=pages && pages>1;n++){
-        const btn = document.createElement('button');
-        btn.type='button'; btn.textContent=String(n); btn.className=n===page?'active':'';
-        if(n===page)btn.setAttribute('aria-current','page');
-        btn.addEventListener('click',()=>go(n));numbers.append(btn);
-      }
-      pagination.querySelector('[data-action="prev"]').disabled=page===1;
-      pagination.querySelector('[data-action="next"]').disabled=page===pages;
       count.textContent=`${filtered.length} căn hộ`;
       summary.textContent=filtered.length?`Hiển thị ${start+1}–${Math.min(start+(mobile?mobileLimit:size),filtered.length)} / ${filtered.length} căn hộ`:'Không có căn hộ phù hợp';
       empty.hidden=filtered.length!==0;
@@ -215,8 +203,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
     sort?.addEventListener('change',()=>apply());
     loadMore?.addEventListener('click',()=>{mobileLimit+=20;render();});
     matchMedia('(max-width:760px)').addEventListener('change',()=>{mobileLimit=20;render();});
-    pagination.querySelector('[data-action="prev"]').addEventListener('click',()=>go(page-1));
-    pagination.querySelector('[data-action="next"]').addEventListener('click',()=>go(page+1));
     addEventListener('popstate',()=>{page=readPage();render();});
     page=readPage();apply(false);
   })();
