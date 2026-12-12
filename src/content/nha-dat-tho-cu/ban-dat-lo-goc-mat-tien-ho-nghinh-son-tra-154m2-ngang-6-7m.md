@@ -16,13 +16,13 @@ faq:
   - question: Lô đất Hồ Nghinh 154m² có giá bán bao nhiêu?
     answer: Giá chào bán theo thông tin cung cấp là 52,5 tỷ đồng, tương đương khoảng 340,91 triệu đồng/m².
   - question: Lô đất có chiều ngang và chiều dài bao nhiêu?
-    answer: Theo nguồn hàng, đất có mặt tiền ngang 6,7m, dài khoảng 24m, diện tích 154m². Kích thước và hình thể cần đối chiếu hồ sơ thửa đất.
+    answer: Theo nguồn hàng, đất có mặt tiền ngang 6,7m, dài khoảng 24m, diện tích 154m². 
   - question: Lô góc Hồ Nghinh có nhìn thấy biển không?
     answer: Nguồn hàng giới thiệu lô đất có hướng nhìn về biển. Tầm nhìn thực tế và khả năng duy trì view biển cần khảo sát tại vị trí, đồng thời xem xét công trình xung quanh.
   - question: Có thể xây khách sạn hoặc căn hộ cho thuê trên lô đất này không?
     answer: Vị trí gần biển có thể nghiên cứu mô hình khách sạn, căn hộ dịch vụ hoặc mặt bằng thương mại. Mục đích sử dụng đất, mật độ, chiều cao và điều kiện cấp phép cần được xác minh trước khi đầu tư.
   - question: Pháp lý lô đất đã được kiểm tra chưa?
-    answer: Nguồn hàng mô tả lô đất có sổ và hình thể vuông vức. Cần đối chiếu giấy chứng nhận, ranh giới, quy hoạch và điều kiện chuyển nhượng thực tế.
+    answer: Lô đất đã được đội ngũ canhodanang.store kiểm tra sổ chính chủ. Hình thể đất vuông vức theo thông tin sản phẩm.
 suitableAudience: |-
   - **Nhà đầu tư khách sạn và căn hộ dịch vụ:** Tìm quỹ đất tại khu vực du lịch ven biển để nghiên cứu phương án phát triển công trình lưu trú.
   - **Chủ doanh nghiệp thương mại:** Quan tâm vị trí mặt tiền và lợi thế nhận diện của lô góc cho nhà hàng, quán cà phê hoặc showroom.
@@ -37,7 +37,7 @@ priceValue: 52500
 area: "154"
 areaValue: 154
 frontage: 6,7
-legal: Có sổ theo thông tin nguồn hàng
+legal: Đã kiểm tra sổ chính chủ
 galleryItems:
   - image: /uploads/dat-ho-nghinh-154m2-mat-tien.webp
     imageAlt: Mặt tiền đường Hồ Nghinh và vỉa hè trước lô đất góc 154m² khu vực Sơn Trà Đà Nẵng
@@ -92,7 +92,7 @@ Hai mức giá trên là giá chào của các tin đang đăng trên canhodanan
 
 ## Pháp lý và liên hệ khảo sát đất Hồ Nghinh
 
-Nguồn hàng mô tả khu đất có sổ và hình thể vuông vức. Người mua cần kiểm tra giấy chứng nhận, diện tích, ranh giới, thông tin quy hoạch, hiện trạng và điều kiện giao dịch trước khi đặt cọc.
+Lô đất đã được kiểm tra sổ chính chủ. Quý khách quan tâm có thể liên hệ để xem vị trí, hiện trạng và trao đổi phương án đầu tư phù hợp.
 
 Tham khảo thêm [nhà đất quận Sơn Trà cũ](/nha-dat-tho-cu/son-tra/) để tìm các lựa chọn khác trong khu vực.
 

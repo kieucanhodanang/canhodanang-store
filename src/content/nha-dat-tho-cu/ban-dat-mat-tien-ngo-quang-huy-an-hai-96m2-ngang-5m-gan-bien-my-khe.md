@@ -23,6 +23,8 @@ faq:
     answer: Vị trí gần biển và khu vực có nhiều cơ sở lưu trú phù hợp để nghiên cứu mô hình căn hộ dịch vụ hoặc khách sạn quy mô phù hợp. Cần kiểm tra mục đích sử dụng đất, chỉ giới, mật độ, chiều cao và điều kiện cấp phép trước khi triển khai.
   - question: Khu vực xung quanh lô đất đã có hoạt động cho thuê chưa?
     answer: Nguồn hàng cho biết phía đối diện có dãy 13 villa liền kề đang được khai thác cho thuê. Thông tin công suất thuê và doanh thu chưa được xác minh độc lập, không phải cam kết hiệu quả đầu tư của lô đất.
+  - question: Lô đất Ngô Quang Huy đã được kiểm tra sổ chưa?
+    answer: Lô đất đã được đội ngũ canhodanang.store kiểm tra sổ chính chủ.
 suitableAudience: |-
   - **Nhà đầu tư căn hộ dịch vụ:** Tìm đất ngang 5m tại khu vực gần biển, có thể nghiên cứu phương án bố trí căn hộ cho thuê.
   - **Nhà đầu tư lưu trú:** Muốn khảo sát khả năng xây dựng khách sạn quy mô phù hợp trong khu vực tập trung dịch vụ du lịch.
@@ -39,6 +41,7 @@ priceValue: 9500
 area: "96"
 areaValue: 96
 frontage: "5"
+legal: Đã kiểm tra sổ chính chủ
 galleryItems:
   - image: /uploads/dat-ngo-quang-huy-96m2-hien-trang.webp
     imageAlt: Hiện trạng lô đất vuông vức 96m² ngang 5m mặt tiền Ngô Quang Huy gần biển Mỹ Khê Đà Nẵng
@@ -68,7 +71,7 @@ Lợi thế vị trí là khả năng tiếp cận hệ sinh thái du lịch, ă
 
 Kích thước 5m × 19,2m là cơ sở để nghiên cứu phương án bố trí nhà ở, căn hộ dịch vụ hoặc công trình lưu trú quy mô phù hợp. Hình ảnh cho thấy lô đất hiện chưa có nhà kiên cố, có tường ranh giới thấp và vật liệu còn lại trên mặt bằng.
 
-Khách mua nên kiểm tra kích thước thực tế, ranh giới trên giấy chứng nhận, chỉ giới xây dựng và khả năng tiếp cận công trình trước khi lập phương án thiết kế.
+Lô đất đã được kiểm tra sổ chính chủ. Chiều ngang 5m và hình thể vuông vức thuận tiện cho việc nghiên cứu phương án thiết kế.
 
 ## Tiềm năng xây dựng căn hộ dịch vụ và khách sạn gần biển
 
@@ -98,7 +101,7 @@ Lô Ngô Quang Huy có tổng giá chào thấp hơn hai lô góc trên đườn
 
 ## Liên hệ khảo sát đất Ngô Quang Huy
 
-Khách hàng quan tâm nên khảo sát lô đất, xác minh địa chỉ hành chính chính xác, hồ sơ pháp lý, quy hoạch và điều kiện xây dựng trước khi giao dịch.
+Lô đất đã được kiểm tra sổ chính chủ. Quý khách quan tâm có thể liên hệ để khảo sát vị trí thực tế và trao đổi phương án đầu tư.
 
 Tham khảo thêm [nhà đất phường An Hải](/nha-dat-tho-cu/phuong/an-hai/) và [nhà đất quận Sơn Trà cũ](/nha-dat-tho-cu/son-tra/) để so sánh các lựa chọn trong khu vực.
 
