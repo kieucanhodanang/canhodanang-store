@@ -42,6 +42,15 @@
   },
   {
     "category": "cho-thue",
+    "dimension": "duong",
+    "slug": "ham-nghi",
+    "name": "Hàm Nghi",
+    "districts": [
+      "Thanh Khê"
+    ]
+  },
+  {
+    "category": "cho-thue",
     "dimension": "phuong",
     "slug": "an-hai",
     "name": "An Hải",
