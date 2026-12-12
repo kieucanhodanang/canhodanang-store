@@ -82,11 +82,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:
           <p class="empty-filter" id="rental-region-empty" hidden></p>
           <button type="button" id="region-mobile-more" class="mobile-load-more" hidden>Xem thêm 20 sản phẩm</button>
           {totalPages > 1 && (
-            <nav class="pagination" id="pagination" aria-label="Phân trang bất động sản cho thuê" data-total-pages={totalPages}>
-              <button type="button" data-action="previous" disabled>‹ Trước</button>
-              <span id="page-status" aria-live="polite">Trang 1 / {totalPages}</span>
-              <button type="button" data-action="next">Sau ›</button>
-            </nav>
+            <nav class="site-pagination" id="pagination" aria-label="Phân trang bất động sản cho thuê" data-total-pages={totalPages}></nav>
           )}
         </>
       ) : (
@@ -99,14 +95,14 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:
     </div>
   </main>
   <script>
+    import { renderPagination } from '../../utils/pagination.mjs';
     const grid=document.querySelector<HTMLElement>('#property-grid');
     if(grid){
       const cards=Array.from(grid.querySelectorAll<HTMLElement>('.property-card'));
       const order=new Map(cards.map((card,index)=>[card,index]));
       const sort=document.querySelector<HTMLSelectElement>('#sort-listings');
       const pagination=document.querySelector<HTMLElement>('#pagination');
-      const prev=pagination?.querySelector<HTMLButtonElement>('[data-action="previous"]'),next=pagination?.querySelector<HTMLButtonElement>('[data-action="next"]');
-      const status=document.querySelector<HTMLElement>('#page-status'),counter=document.querySelector<HTMLElement>('#rental-region-count'),empty=document.querySelector<HTMLElement>('#rental-region-empty');
+      const counter=document.querySelector<HTMLElement>('#rental-region-count'),empty=document.querySelector<HTMLElement>('#rental-region-empty');
       const number=(card:HTMLElement,key:string)=>{const raw=card.dataset[key as keyof DOMStringMap];return raw===undefined||raw===''?null:Number(raw);};
       const mobile=()=>matchMedia('(max-width:760px)').matches;
       const more=document.querySelector<HTMLButtonElement>('#region-mobile-more');
@@ -116,9 +112,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:
         const visible=new Set(filtered.slice(mobile()?0:(current-1)*12,mobile()?mobileLimit:current*12));
         if(more){more.hidden=!mobile()||mobileLimit>=filtered.length;more.textContent=`Xem thêm ${Math.min(20,Math.max(0,filtered.length-mobileLimit))} sản phẩm`;}
         cards.forEach(card=>{card.hidden=!visible.has(card);});
-        if(pagination)pagination.hidden=mobile()||pages<=1;
-        if(prev)prev.disabled=current===1;if(next)next.disabled=current===pages;
-        if(status)status.textContent=`Trang ${current} / ${pages}`;
+        renderPagination(pagination,current,pages,(n:number)=>{current=n;show(true);},mobile());
         if(counter)counter.textContent=`Có ${filtered.length} bất động sản cho thuê phù hợp`;
         if(empty)empty.hidden=filtered.length!==0; if(empty&&!empty.hidden)empty.textContent='Không tìm thấy bất động sản phù hợp. Hãy thử xóa lọc hoặc đổi từ khóa.';
         if(scroll)grid?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
@@ -141,8 +135,6 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Cho thuê",href:
       sort?.addEventListener('change',apply);
       more?.addEventListener('click',()=>{mobileLimit+=20;show();});
       matchMedia('(max-width:760px)').addEventListener('change',()=>{mobileLimit=20;apply();});
-      prev?.addEventListener('click',()=>{if(current>1){current--;show(true);}});
-      next?.addEventListener('click',()=>{if(current<pages){current++;show(true);}});
       apply();
     }
   </script>

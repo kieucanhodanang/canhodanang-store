@@ -66,11 +66,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Dự án",href:"
             </div>
             <p id="project-location-empty" hidden>Không có dự án phù hợp với địa chỉ này.</p>
             {projects.length > 12 && (
-              <nav class="project-pagination" id="project-pagination" aria-label="Phân trang dự án">
-                <button type="button" id="project-prev" disabled>← Trước</button>
-                <span id="project-page-info" aria-live="polite">Trang 1 / {Math.ceil(projects.length / 12)}</span>
-                <button type="button" id="project-next">Tiếp →</button>
-              </nav>
+              <nav class="site-pagination" id="project-pagination" aria-label="Phân trang dự án"></nav>
             )}
           </>
         ) : (
@@ -83,10 +79,8 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Dự án",href:"
 </Base>
 
 <script>
+  import { renderPagination } from '../../utils/pagination.mjs';
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
-  const prev = document.getElementById('project-prev') as HTMLButtonElement | null;
-  const next = document.getElementById('project-next') as HTMLButtonElement | null;
-  const info = document.getElementById('project-page-info');
   const pagination = document.getElementById('project-pagination');
   const pageSize = 12;
   const params = new URLSearchParams(location.search);
@@ -112,13 +106,9 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Dự án",href:"
       const index = matchedIndex.get(card);
       card.hidden = index === undefined || index < (currentPage - 1) * pageSize || index >= currentPage * pageSize;
     });
-    if (prev) prev.disabled = currentPage === 1;
-    if (next) next.disabled = currentPage === totalPages;
-    if (info) info.textContent = `Trang ${currentPage} / ${totalPages}`;
+    renderPagination(pagination,currentPage,totalPages,(n:number)=>showPage(n,true));
     if (scroll) document.querySelector('.project-section')?.scrollIntoView({ behavior: 'auto', block: 'start' });
   };
-  prev?.addEventListener('click', () => showPage(currentPage - 1, true));
-  next?.addEventListener('click', () => showPage(currentPage + 1, true));
   showPage(1);
 </script>
 

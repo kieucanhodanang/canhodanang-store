@@ -899,3 +899,16 @@ img[title="cnd-width-75"]{width:75%}
     min-width: 0;
   }
 }
+
+/* Unified pagination: static archive links and dynamic listing buttons. */
+.site-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;margin:28px 0 0;max-width:100%;font-size:14px;line-height:1.25}
+.site-pagination[hidden],.site-pagination:empty{display:none!important}
+.site-pagination .site-page-item,.site-pagination .site-page-gap{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:34px;padding:0 8px;white-space:nowrap;font-family:inherit;font-size:inherit;font-weight:500;line-height:1.25;color:#244b6c;text-decoration:none;border:1px solid #dce4eb;border-radius:3px;background:#fff}
+.site-pagination .site-page-item{cursor:pointer}
+.site-pagination .site-page-arrow{padding:0 10px;min-width:60px}
+.site-pagination .site-page-gap{border-color:transparent;background:transparent;min-width:19px;padding:0 3px}
+.site-pagination .site-page-item[aria-current="page"]{color:#94551b;border-color:#f4cfa7;background:#ffe7ce;font-weight:700;cursor:default}
+.site-pagination .site-page-item:not([disabled]):not([aria-disabled="true"]):not([aria-current="page"]):hover{color:#94551b;background:#fff2e3;border-color:#e9bb87}
+.site-pagination .site-page-item:disabled,.site-pagination .site-page-item[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.site-pagination .site-page-item:focus-visible{outline:2px solid #a97935;outline-offset:2px}
+@media(max-width:600px){.site-pagination{gap:3px;margin-top:20px;font-size:12px}.site-pagination .site-page-item{min-width:27px;height:32px;padding:0 6px}.site-pagination .site-page-arrow{min-width:48px;padding:0 5px}.site-pagination .site-page-gap{min-width:13px;height:32px;padding:0 1px}}

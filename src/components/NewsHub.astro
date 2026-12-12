@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { paginationItems } from '../utils/pagination.mjs';
 import { categorySeoImage } from '../utils/seoImage';
 import NewsHubCard from './NewsHubCard.astro';
 import { getCollection } from 'astro:content';
@@ -100,11 +101,12 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
             {items.map((entry,i)=><NewsHubCard entry={entry} projectNames={projectNames} layout={first?(i===0?'hero':i<=5?'row':'tile'):'row'} imageCategory={true}/>)}
           </div>
           {!items.length&&(category?.slug==='phong-thuy'?<div class="hub-empty-feng-shui"><h3>Chọn nhà đất phù hợp với nhu cầu sống</h3><p>Chuyên mục sẽ cập nhật kiến thức về hướng nhà, ban công căn hộ, đất nở hậu và bố trí không gian theo quan niệm phong thủy, kết hợp các yếu tố thực tế như ánh sáng, thông gió và công năng.</p><p>Trong thời gian chờ bài viết mới, tham khảo <a href="/nha-dat-tho-cu/">nhà đất đang bán</a> hoặc <a href="/can-ho/">căn hộ đang bán tại Đà Nẵng</a>.</p></div>:<p>Đang cập nhật tin tức.</p>)}
-          <nav class="hub-pagination" aria-label="Phân trang tin tức">
-            {previous&&<a href={previous} class="hub-prev">← Trang trước</a>}
-            {next&&<a href={next} class="hub-more" data-news-more>Xem thêm</a>}
-            {!first&&<span class="hub-page-count">Trang {page}/{total}</span>}
-          </nav>
+          {total>1&&<nav class="site-pagination" aria-label="Phân trang tin tức">
+            {previous?<a class="site-page-item site-page-arrow" href={previous} aria-label="Trang trước">‹ Trước</a>:<span class="site-page-item site-page-arrow" aria-disabled="true">‹ Trước</span>}
+            {paginationItems(page,total).map(n=>typeof n==='number'?(n===page?<span class="site-page-item" aria-current="page" aria-label={'Trang '+n}>{n}</span>:<a class="site-page-item" href={newsPageUrl(base,n)} aria-label={'Trang '+n}>{n}</a>):<span class="site-page-gap" aria-hidden="true">…</span>)}
+            {next?<a class="site-page-item site-page-arrow" href={next} aria-label="Trang sau">Sau ›</a>:<span class="site-page-item site-page-arrow" aria-disabled="true">Sau ›</span>}
+          </nav>}
+          {next&&<div class="hub-pagination"><a href={next} class="hub-more" data-news-more>Xem thêm</a></div>}
           <p class="hub-load-status" aria-live="polite" data-news-status></p>
         </section>
         {home&&<aside class="hub-sidebar" aria-label="Tin tức chọn lọc">
