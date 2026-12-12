@@ -4,6 +4,17 @@ import { join } from 'node:path';
 import { streetName, placeKey } from '../src/utils/streetName.mjs';
 
 for(const [address,expected] of [
+ ['Hàm Nghi','Hàm Nghi'],
+ ['72 Hàm Nghi','Hàm Nghi'],
+ ['Số 72 Hàm Nghi','Hàm Nghi'],
+ ['72A Hàm Nghi','Hàm Nghi'],
+ ['72/3 Hàm Nghi, Thanh Khê','Hàm Nghi'],
+ ['125 Nguyễn Văn Linh','Nguyễn Văn Linh'],
+ ['Kiệt 88 Lương Thế Vinh','Lương Thế Vinh'],
+ ['72',''],
+ ['2 Tháng 9',''],
+ ['30 Tháng 4',''],
+ ['72 Chung cư Hoàng Anh Gia Lai',''],
  ['K71 Lê Hữu Trác','Lê Hữu Trác'],
  ['Kiệt Lê Hữu Trác','Lê Hữu Trác'],
  ['K199 Nguyễn Phước Nguyên','Nguyễn Phước Nguyên'],
@@ -23,6 +34,9 @@ for(const [address,expected] of [
 assert.equal(streetName({address:'Lê Hữu Trác',project:'test'}),'');
 assert.equal(streetName({address:'Sơn Trà',district:'Sơn Trà'}),'');
 assert.equal(placeKey('Nguyễn Công Trữ'),placeKey('Nguyễn Công Trứ'));
+// The three HAGL rental listings must share the same location key.
+const hamNghiAddresses = ['Hàm Nghi', '72 Hàm Nghi', '72 Hàm Nghi'];
+assert.deepEqual(hamNghiAddresses.map(address => placeKey(streetName({address, ward:'Thanh Khê', district:'Thanh Khê'}))), ['ham nghi','ham nghi','ham nghi']);
 console.log('Street grouping tests passed.');
 
 if(process.argv.includes('--dist')){
