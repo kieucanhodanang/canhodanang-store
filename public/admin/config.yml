@@ -1269,6 +1269,8 @@ collections:
     widget: select
     required: false
     options:
+    - label: Phong thủy
+      value: phong-thuy
     - label: Tin thị trường
       value: thi-truong
     - label: Thông tin dự án

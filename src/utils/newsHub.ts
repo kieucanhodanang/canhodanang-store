@@ -1,6 +1,7 @@
 import { getNewsCollection } from './newsCollection';
 
 export const categories = [
+  {slug:'phong-thuy', label:'Phong thủy', heading:'Phong Thủy Nhà Đất Và Căn Hộ', description:'Kiến thức phong thủy bất động sản: hướng nhà, hướng căn hộ, hình dáng thửa đất và cách lựa chọn không gian sống phù hợp với nhu cầu thực tế.'},
   {slug:'thi-truong', label:'Thị trường', heading:'Tin tức thị trường bất động sản Đà Nẵng', description:'Cập nhật giá nhà đất, giá căn hộ, nguồn cung và diễn biến thị trường bất động sản tại Đà Nẵng.'},
   {slug:'du-an', label:'Dự án', heading:'Tin tức dự án bất động sản Đà Nẵng', description:'Theo dõi tiến độ xây dựng, mặt bằng, chính sách bán hàng và thông tin mới của các dự án.'},
   {slug:'ha-tang-quy-hoach', label:'Hạ tầng & Quy hoạch', heading:'Hạ tầng và quy hoạch Đà Nẵng', description:'Thông tin về giao thông, quy hoạch đô thị và những thay đổi liên quan đến bất động sản.'},
@@ -18,7 +19,7 @@ export async function publishedNews() {
 }
 export const articleUrl = (id:string) => '/tin-tuc/'+encodeURIComponent(id)+'/';
 export const categoryLabel = (slug?:string|null) => categories.find(c=>c.slug===slug)?.label || 'Tin tức';
-export const activeCategories = (articles:NewsEntry[]) => categories.filter(c=>articles.some(a=>a.data.category===c.slug));
+export const activeCategories = (articles:NewsEntry[]) => categories.filter(c=>c.slug==='phong-thuy'||articles.some(a=>a.data.category===c.slug));
 export const categoryUrl = (slug:string, articles:NewsEntry[]) => articles.some(a=>a.id===slug)
   ? '/tin-tuc/chuyen-muc/'+slug+'/' : '/tin-tuc/'+slug+'/';
 export const PAGE_FIRST = 8, PAGE_MORE = 5;
