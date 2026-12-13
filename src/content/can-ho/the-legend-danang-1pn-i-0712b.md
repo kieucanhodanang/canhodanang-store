@@ -85,7 +85,7 @@ image: /uploads/phoi-canh-3d-can-ho-i-0712b-the-legend-danang.webp
 imageAlt: Phối cảnh 3D minh họa mặt bằng căn hộ 1PN I.0712B The Legend Danang 57,4m²
 date: 2026-12-13T18:16:00
 updatedAt: 2026-12-13T18:16:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
