@@ -68,17 +68,15 @@ const projectNews = (await getCollection('bai-viet')).filter(item => item.data.s
 const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:"/can-ho/"}], apartments.map(item => ({name:item.data.title,href:'/can-ho/'+encodeURIComponent(item.id)+'/'})));
 ---
 <Base {...categorySeoImage("apartments", apartments.slice(0, pageSize), "Căn hộ Đà Nẵng đang bán", imageFor)} schemaPage={collection.page} schemaNodes={collection.nodes} title="Mua Bán Căn Hộ Đà Nẵng – Giá Bán & Dự Án" description={description}>
-  <main>
+  <main class="apartment-listing-page">
+    <div class="listing-container apartment-category-container">
     <section class="listing-hero">
-      <div class="listing-container">
         <CategorySearchFilter kind="apartment" isRegion={false} listings={apartments} projects={projects.map(item=>({id:item.id,name:item.data.title}))} />
         <nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span>Căn hộ đang bán</span></nav>
         <h1>Căn Hộ Đà Nẵng Đang Bán</h1>
-      </div>
     </section>
 
     <section class="listing-section" aria-label="Danh sách căn hộ đang bán">
-      <div class="listing-container">
         <div class="listing-layout">
           <div class="listing-primary">
             {featuredItems.length > 0 && <section class="category-featured-section" id="apartment-featured-section" aria-labelledby="apartment-featured-heading"><h2 id="apartment-featured-heading">Căn hộ nổi bật</h2><div class="listing-grid" id="apartment-featured-grid">
@@ -125,10 +123,10 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
           </div>
           <ListingFilterSidebar categoryNavigation={true} listings={apartments} kind="apartment" areaLinks={areaLinks} projects={projects.map(item=>({id:item.id,name:item.data.title}))} />
         </div>
-      </div>
     </section>
-    <section class="listing-container compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường căn hộ Đà Nẵng</h2><p class="category-intro">Tìm mua căn hộ Đà Nẵng theo ngân sách, số phòng ngủ, diện tích và vị trí, từ 1PN+ đến 2PN, 3PN, căn góc và căn sân vườn. Nếu ưu tiên gần biển hoặc sông Hàn, tham khảo <a href="/can-ho/son-tra/">căn hộ Sơn Trà</a> và <a href="/can-ho/ngu-hanh-son/">căn hộ Ngũ Hành Sơn</a>; nếu cần sinh hoạt tại trung tâm, xem <a href="/can-ho/hai-chau/">căn hộ Hải Châu</a>. Đối chiếu giá chào bán, mặt bằng, pháp lý, phí quản lý và thông tin tại <a href="/du-an/">trang dự án</a> trước khi lựa chọn.</p><p class="category-section-description">Đối chiếu giá chào, diện tích và số phòng ngủ của từng căn; dùng bộ lọc dự án để thu hẹp danh sách theo nhu cầu.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#mua" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh căn hộ và nhà đất cùng ngân sách →</a></p></section>
-    {projectPriceGroups.size > 0 && <section class="listing-container compact-seo-copy" aria-label="Giá chào bán căn hộ tham khảo"><h2>Giá Bán Căn Hộ Đà Nẵng Theo Dự Án</h2><table class="category-price-table"><thead><tr><th scope="col">Dự án</th><th scope="col">Loại căn</th><th scope="col">Tỷ đồng</th><th scope="col">Số tin</th></tr></thead><tbody>{[...projectPriceGroups.values()].map(group => <tr><td>{group.href ? <a href={group.href}>{group.name}</a> : group.name}</td><td>{[...group.types].join(', ') || 'Xem tin'}</td><td>{priceNumber(Math.min(...group.prices) / 1000)}{Math.min(...group.prices) !== Math.max(...group.prices) ? ' – ' + priceNumber(Math.max(...group.prices) / 1000) : ''}</td><td>{group.prices.length}</td></tr>)}</tbody></table><p>Giá chào từ các căn đang đăng có giá xác định được, không đại diện cho toàn bộ giỏ hàng. Kiểm tra từng tin để đối chiếu VAT, kinh phí bảo trì, chiết khấu và điều kiện thanh toán; các mức giá có thể khác cơ sở tính.</p>{projectNews.length > 0 && <p>Đọc thêm: {projectNews.map((item,index) => <>{index > 0 && ' · '}<a href={articleUrl(item)}>{item.data.title}</a></>)}</p>}</section>}
+    <section class="compact-seo-copy" aria-label="Thông tin thị trường"><h2>Tổng quan thị trường căn hộ Đà Nẵng</h2><p class="category-intro">Tìm mua căn hộ Đà Nẵng theo ngân sách, số phòng ngủ, diện tích và vị trí, từ 1PN+ đến 2PN, 3PN, căn góc và căn sân vườn. Nếu ưu tiên gần biển hoặc sông Hàn, tham khảo <a href="/can-ho/son-tra/">căn hộ Sơn Trà</a> và <a href="/can-ho/ngu-hanh-son/">căn hộ Ngũ Hành Sơn</a>; nếu cần sinh hoạt tại trung tâm, xem <a href="/can-ho/hai-chau/">căn hộ Hải Châu</a>. Đối chiếu giá chào bán, mặt bằng, pháp lý, phí quản lý và thông tin tại <a href="/du-an/">trang dự án</a> trước khi lựa chọn.</p><p class="category-section-description">Đối chiếu giá chào, diện tích và số phòng ngủ của từng căn; dùng bộ lọc dự án để thu hẹp danh sách theo nhu cầu.</p><p style="margin:12px 0 0"><a href="/so-sanh-ngan-sach/#mua" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#8e632b;color:#fff;text-decoration:none;font-weight:700;font-size:14px">So sánh căn hộ và nhà đất cùng ngân sách →</a></p></section>
+    {projectPriceGroups.size > 0 && <section class="compact-seo-copy" aria-label="Giá chào bán căn hộ tham khảo"><h2>Giá Bán Căn Hộ Đà Nẵng Theo Dự Án</h2><table class="category-price-table"><thead><tr><th scope="col">Dự án</th><th scope="col">Loại căn</th><th scope="col">Tỷ đồng</th><th scope="col">Số tin</th></tr></thead><tbody>{[...projectPriceGroups.values()].map(group => <tr><td>{group.href ? <a href={group.href}>{group.name}</a> : group.name}</td><td>{[...group.types].join(', ') || 'Xem tin'}</td><td>{priceNumber(Math.min(...group.prices) / 1000)}{Math.min(...group.prices) !== Math.max(...group.prices) ? ' – ' + priceNumber(Math.max(...group.prices) / 1000) : ''}</td><td>{group.prices.length}</td></tr>)}</tbody></table><p>Giá chào từ các căn đang đăng có giá xác định được, không đại diện cho toàn bộ giỏ hàng. Kiểm tra từng tin để đối chiếu VAT, kinh phí bảo trì, chiết khấu và điều kiện thanh toán; các mức giá có thể khác cơ sở tính.</p>{projectNews.length > 0 && <p>Đọc thêm: {projectNews.map((item,index) => <>{index > 0 && ' · '}<a href={articleUrl(item)}>{item.data.title}</a></>)}</p>}</section>}
+    </div>
     <section class="listing-contact"><div class="listing-container contact-inner"><div><h2>Cần tư vấn căn hộ Đà Nẵng?</h2><p>Liên hệ để được hỗ trợ tìm căn hộ phù hợp với nhu cầu và ngân sách.</p></div><a href="tel:0869437415">Gọi 0869 437 415</a></div></section>
   </main>
 </Base>
@@ -345,4 +343,18 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Căn hộ",href:
 @media(min-width:1024px){.listing-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(max-width:900px){.listing-grid{gap:16px}}
 @media(max-width:767px){.listing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.listing-layout{grid-template-columns:1fr}.listing-layout :global(.listing-sidebar){display:grid!important;order:1!important}.listing-container{width:calc(100% - 28px)}}
+/* Match the single continuous container of the buying and rental pages. */
+.apartment-listing-page{background:#f5f8fb;color:#19334d;min-height:65vh;padding:16px 0 0}
+.apartment-listing-page .listing-container{box-sizing:border-box;width:100%;max-width:1200px;padding:0 20px;margin:0 auto}
+.apartment-listing-page .listing-hero,.apartment-listing-page .listing-section{background:transparent;padding:0}
+.apartment-listing-page .listing-hero h1{margin:0 0 10px}
+.apartment-listing-page .listing-hero :global(.category-search-filter){margin-bottom:12px}
+.apartment-listing-page .listing-layout{grid-template-columns:minmax(0,7fr) minmax(250px,3fr);gap:24px;align-items:start}
+.apartment-listing-page .listing-primary{min-width:0}
+.apartment-listing-page .section-heading{margin-bottom:10px}
+.apartment-listing-page .compact-seo-copy{margin:24px 0 12px;min-width:0;overflow-wrap:anywhere}
+.apartment-listing-page .listing-contact{margin-top:28px}
+@media(max-width:760px){.apartment-listing-page .listing-layout{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:767px){.apartment-listing-page{padding-top:12px}}
+@media(max-width:600px){.apartment-listing-page .listing-container{padding:0 14px}}
 </style>
