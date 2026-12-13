@@ -16,3 +16,14 @@ assert.deepEqual(fengShuiTools.map(t=>t.id),['xem-huong-nha','xem-tuoi-xay-nha',
 assert.equal(new Set(fengShuiTools.map(t=>t.kind)).size,4);
 assert.match(fengShuiTools.find(t=>t.kind==='office').directionLabel,/cửa chính/);
 assert.match(fengShuiTools.find(t=>t.kind==='desk').directionLabel,/mặt khi ngồi/);
+
+import {toolOffset,toolScrollY,activeToolIndex} from '../src/utils/fengShuiScroll.mjs';
+assert.equal(toolOffset(58,42),116);
+assert.equal(toolScrollY(1000,206,58,42),1090);
+assert.equal(toolScrollY(1000,206,84,42),1064);
+assert.equal(activeToolIndex([-900,-200,116,800],58,42),2);
+assert.equal(activeToolIndex([-900,-200,206,800],58,42,2),2);
+assert.equal(activeToolIndex([-900,-200,206,800],58,42),1);
+assert.equal(activeToolIndex([-1200,-900,-200,116],58,42),3);
+assert.equal(toolScrollY(100,20,84,42),0);
+assert.equal(toolScrollY(1000,900,58,42,1200),1200);
