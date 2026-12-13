@@ -1,41 +1,63 @@
 ---
+articleAuthor: editorial
 title: "Chính Sách Bán Hàng The Legend Danang Tháng 12/2026: 5 Phương Án Thanh Toán"
-customSlug: "chinh-sach-ban-hang-the-legend-danang"
-cmsGeneratedSlug: "chinh-sach-ban-hang-the-legend-danang"
+customSlug: chinh-sach-ban-hang-the-legend-danang
+cmsGeneratedSlug: chinh-sach-ban-hang-the-legend-danang
+description: "Cập nhật chính sách bán hàng The Legend Danang tháng 12/2026: so
+  sánh 5 phương án thanh toán, chiết khấu đến 9,5%, hỗ trợ lãi suất và ưu đãi
+  nội thất."
+seoTitle: Chính Sách Bán Hàng The Legend Danang Tháng 12/2026
+focusKeyword: chính sách bán hàng The Legend Danang
+secondaryKeywords:
+  - chính sách thanh toán The Legend Đà Nẵng
+  - tiến độ thanh toán The Legend Danang
+  - chiết khấu thanh toán sớm The Legend Danang
+  - vay ngân hàng mua căn hộ The Legend Đà Nẵng
+  - ưu đãi căn hộ The Legend Danang tháng 12/2026
+faq:
+  - question: The Legend Danang có bao nhiêu phương án thanh toán?
+    answer: "Theo thông tin phân phối cập nhật ngày 08/12/2026, có 5 lựa chọn: thanh
+      toán thông thường, thanh toán sớm 50%, 70%, 95% và phương án vay ngân
+      hàng. Chính sách được dẫn từ ngày 01/10/2026."
+  - question: Thanh toán sớm The Legend Danang được chiết khấu bao nhiêu?
+    answer: Mức công bố tháng 10/2026 lần lượt là 5,5%, 6,5% và 9,5% với phương án
+      thanh toán sớm 50%, 70% và 95%. Cần xác nhận mức áp dụng trên phiếu tính
+      giá của từng căn.
+  - question: Mua căn hộ The Legend Danang cần bao nhiêu vốn tự có?
+    answer: Với phương án vay tối đa 70% giá trị sản phẩm đủ điều kiện, người mua
+      cần tối thiểu 30% phần giá trị làm cơ sở vay, cộng các khoản không được
+      tài trợ và chi phí phát sinh.
+  - question: The Legend Danang hỗ trợ lãi suất trong bao lâu?
+    answer: Chương trình công bố hỗ trợ lãi suất 0% trong 18 tháng theo điều kiện
+      phê duyệt và giải ngân. Thời điểm bắt đầu, lãi suất sau ưu đãi và nghĩa vụ
+      trả gốc căn cứ hợp đồng vay.
+  - question: Căn 1PN The Legend Danang có ưu đãi nội thất bao nhiêu?
+    answer: Thông tin phân phối ngày 08/12/2026 nêu gói hoàn thiện 300 triệu đồng
+      cho căn 1PN và 1PN+; quyền lợi thực tế và khả năng cộng dồn phụ thuộc mã
+      căn và điều kiện chương trình.
+  - question: Giá 7,28 tỷ của căn I.0712B có được trừ thêm 9,5% không?
+    answer: Không nên tự trừ thêm. Đây là giá theo phương án thanh toán sớm trong
+      giỏ hàng được cung cấp, chưa xác định tỷ lệ thanh toán cụ thể hay các
+      khoản ưu đãi đã tính.
+seoDescription: "Cập nhật chính sách bán hàng The Legend Danang tháng 12/2026: 5
+  phương án thanh toán, chiết khấu tới 9,5%, vay tối đa 70% và hỗ trợ lãi suất
+  18 tháng."
 newsUrlCategory: du-an
 category: du-an
-articleAuthor: editorial
 project: the-legend-danang
-description: "Cập nhật chính sách bán hàng The Legend Danang tháng 12/2026: so sánh 5 phương án thanh toán, chiết khấu đến 9,5%, hỗ trợ lãi suất và ưu đãi nội thất."
-seoTitle: "Chính Sách Bán Hàng The Legend Danang Tháng 12/2026"
-focusKeyword: "chính sách bán hàng The Legend Danang"
-secondaryKeywords:
-  - "chính sách thanh toán The Legend Đà Nẵng"
-  - "tiến độ thanh toán The Legend Danang"
-  - "chiết khấu thanh toán sớm The Legend Danang"
-  - "vay ngân hàng mua căn hộ The Legend Đà Nẵng"
-  - "ưu đãi căn hộ The Legend Danang tháng 12/2026"
-seoDescription: "Cập nhật chính sách bán hàng The Legend Danang tháng 12/2026: 5 phương án thanh toán, chiết khấu tới 9,5%, vay tối đa 70% và hỗ trợ lãi suất 18 tháng."
+relatedStreets: []
+relatedLocationCategories:
+  - can-ho
 image: /uploads/du-an-the-legend-city-danang.webp
-imageAlt: "Phối cảnh dự án The Legend Danang tại đầu cầu Rồng Đà Nẵng"
-faq:
-  - question: "The Legend Danang có bao nhiêu phương án thanh toán?"
-    answer: "Theo thông tin phân phối cập nhật ngày 08/12/2026, có 5 lựa chọn: thanh toán thông thường, thanh toán sớm 50%, 70%, 95% và phương án vay ngân hàng. Chính sách được dẫn từ ngày 01/10/2026."
-  - question: "Thanh toán sớm The Legend Danang được chiết khấu bao nhiêu?"
-    answer: "Mức công bố tháng 10/2026 lần lượt là 5,5%, 6,5% và 9,5% với phương án thanh toán sớm 50%, 70% và 95%. Cần xác nhận mức áp dụng trên phiếu tính giá của từng căn."
-  - question: "Mua căn hộ The Legend Danang cần bao nhiêu vốn tự có?"
-    answer: "Với phương án vay tối đa 70% giá trị sản phẩm đủ điều kiện, người mua cần tối thiểu 30% phần giá trị làm cơ sở vay, cộng các khoản không được tài trợ và chi phí phát sinh."
-  - question: "The Legend Danang hỗ trợ lãi suất trong bao lâu?"
-    answer: "Chương trình công bố hỗ trợ lãi suất 0% trong 18 tháng theo điều kiện phê duyệt và giải ngân. Thời điểm bắt đầu, lãi suất sau ưu đãi và nghĩa vụ trả gốc căn cứ hợp đồng vay."
-  - question: "Căn 1PN The Legend Danang có ưu đãi nội thất bao nhiêu?"
-    answer: "Thông tin phân phối ngày 08/12/2026 nêu gói hoàn thiện 300 triệu đồng cho căn 1PN và 1PN+; quyền lợi thực tế và khả năng cộng dồn phụ thuộc mã căn và điều kiện chương trình."
-  - question: "Giá 7,28 tỷ của căn I.0712B có được trừ thêm 9,5% không?"
-    answer: "Không nên tự trừ thêm. Đây là giá theo phương án thanh toán sớm trong giỏ hàng được cung cấp, chưa xác định tỷ lệ thanh toán cụ thể hay các khoản ưu đãi đã tính."
-date: "2026-12-13T18:30:00"
+imageAlt: Phối cảnh dự án The Legend Danang tại đầu cầu Rồng Đà Nẵng
+date: 2026-12-13T18:30:00
 status: draft
 showOnHome: true
 featured: false
 newsHubFeatured: false
+sidebarCategories:
+  - du-an
+  - can-ho
 ---
 
 Khi lựa chọn căn hộ tại [The Legend Danang](/du-an/the-legend-danang/), điều tôi thường quan tâm cùng khách hàng không chỉ là giá bán cuối cùng mà còn là số vốn cần chuẩn bị ở từng thời điểm. Cùng một mã căn, phương án thanh toán khác nhau có thể dẫn đến mức giá và áp lực dòng tiền khác nhau.
@@ -52,7 +74,7 @@ Bài viết cập nhật ngày **13/12/2026**, tổng hợp chính sách công b
 | Thanh toán sớm 95% | 9,5% | Mức chiết khấu thanh toán cao nhất trong bảng tham khảo |
 | Vay ngân hàng | 0% lãi suất trong 18 tháng | Vay tối đa 70% theo điều kiện |
 
-Mức chiết khấu thanh toán sớm và hỗ trợ tài chính cũng được thông tin trên [Báo Đấu thầu](https://baodauthau.vn/khai-mo-co-hoi-kinh-doanh-giua-tam-diem-thuong-mai-da-nang-post210081.html). Phương án thông thường 2% được ghi nhận trong [bản cập nhật của đơn vị phân phối ngày 08/12/2026](https://greathouse.com.vn/phieu-tinh-gia-the-legend-da-nang/).
+Mức chiết khấu thanh toán sớm và hỗ trợ tài chính cũng được thông tin trên [Báo Đấu thầu](https://baodauthau.vn/khai-mo-co-hoi-kinh-doanh-giua-tam-diem-thuong-mai-da-nang-post210081.html). Phương án thông thường 2% được ghi nhận trong bản cập nhật của đơn vị phân phối ngày 08/12/2026
 
 ### Thanh toán sớm tiết kiệm được bao nhiêu?
 
