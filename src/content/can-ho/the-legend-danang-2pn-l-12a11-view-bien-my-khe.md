@@ -1,24 +1,20 @@
 ---
-title: Bán Căn Hộ 2PN The Legend Danang L.12A11 View Biển Mỹ Khê
+title: "Bán Căn Hộ 2PN The Legend Danang L.12A11 View Sông Hàn Và Cầu Rồng"
 customSlug: the-legend-danang-2pn-l-12a11-view-bien-my-khe
 cmsGeneratedSlug: the-legend-danang-2pn-l-12a11-view-bien-my-khe
-description: Căn L.12A11 tầng 12A tòa Legacy The Legend Danang, 2PN 2WC, 71,4m²,
-  ban công Đông Bắc view Võ Văn Kiệt và biển Mỹ Khê. Giá 8,85 tỷ.
-seoTitle: Bán Căn Hộ 2PN The Legend Danang L.12A11 View Biển Mỹ Khê
-focusKeyword: căn hộ The Legend Danang view biển Mỹ Khê
+description: "Căn L.12A11 tầng 12A tòa Legacy The Legend Danang, 2PN 2WC, 71,4m², ban công Tây Nam view sông Hàn và cầu Rồng. Giá 8,85 tỷ."
+seoTitle: "Bán Căn Hộ 2PN The Legend Danang L.12A11 View Sông Hàn"
+focusKeyword: "căn hộ 2PN The Legend Danang view sông Hàn"
 secondaryKeywords:
-  - bán căn hộ 2PN The Legend Danang
-  - căn hộ L.12A11 The Legend Danang
-  - căn hộ The Legend Danang view Võ Văn Kiệt
-  - căn hộ ban công Đông Bắc The Legend Đà Nẵng
-  - căn hộ 2 phòng ngủ tòa Legacy
+  - "bán căn hộ 2PN The Legend Danang"
+  - "căn hộ L.12A11 The Legend Danang"
+  - "căn hộ The Legend Danang view cầu Rồng"
+  - "căn hộ ban công Tây Nam tòa Legacy"
 faq:
   - question: Căn L.12A11 The Legend Danang thuộc tòa nào, tầng mấy?
     answer: Căn thuộc tòa Legacy (L), tầng 12A, trục căn L.11.
   - question: Căn L.12A11 có view gì?
-    answer: Ban công hướng Đông Bắc, hướng nhìn đường Võ Văn Kiệt và biển Mỹ Khê.
-      Hình ảnh phối cảnh minh họa hướng nhìn, không phải ảnh chụp thực tế từ căn
-      hộ đã bàn giao.
+    answer: "Ban công Tây Nam, hướng nhìn sông Hàn và cầu Rồng. Phối cảnh minh họa hướng nhìn, không phải ảnh chụp thực tế từ căn hộ đã bàn giao."
   - question: Căn hộ L.12A11 có diện tích và công năng như thế nào?
     answer: Diện tích 71,4m², thiết kế 2 phòng ngủ và 2 phòng vệ sinh.
   - question: The Legend Danang bàn giao căn hộ như thế nào?
@@ -35,12 +31,10 @@ suitableAudience: >-
   - **Gia đình mua để ở:** Cần 2 phòng ngủ, 2 vệ sinh và không gian sinh hoạt
   riêng tư.
 
-  - **Khách ưu tiên cảnh quan:** Muốn ban công Đông Bắc, hướng nhìn đường Võ Văn Kiệt và biển Mỹ Khê.
+  - **Khách ưu tiên cảnh quan:** Muốn ban công Tây Nam, hướng nhìn sông Hàn và cầu Rồng.
 
   - **Khách mua tích sản dài hạn:** Quan tâm căn hộ cao cấp tại vị trí đầu cầu Rồng, ưu tiên công năng và hướng nhìn.
-seoDescription: Bán căn L.12A11 The Legend Danang, 2PN 2WC, 71,4m², tầng 12A,
-  ban công Đông Bắc view Võ Văn Kiệt và biển Mỹ Khê. Giá 8,85 tỷ, bàn giao liền
-  tường.
+seoDescription: "Bán căn L.12A11 The Legend Danang, 2PN 2WC, 71,4m², tầng 12A, ban công Tây Nam view sông Hàn và cầu Rồng. Giá 8,85 tỷ, bàn giao liền tường."
 project: the-legend-danang
 pinOnProject: false
 transaction: ban
@@ -62,7 +56,7 @@ googleMapsEmbed: <iframe
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
 legal: Sở hữu lâu dài
-balconyDirection: Đông Bắc
+balconyDirection: "Tây Nam"
 interior: Hoàn thiện liền tường theo danh mục vật liệu cao cấp
 galleryItems:
   - image: /uploads/phoi-canh-3d-can-l-12a11-the-legend-danang.webp
@@ -72,31 +66,29 @@ galleryItems:
     imageAlt: Mặt bằng tầng điển hình The Legend Danang đánh dấu trục căn L.11 tòa
       Legacy diện tích 71,4m²
   - image: /uploads/vi-tri-can-l-12a11-the-legend-danang-view-bien-my-khe.webp
-    imageAlt: Phối cảnh dự án The Legend Danang đánh dấu vị trí căn L.12A11 tòa
-      Legacy hướng Võ Văn Kiệt và biển Mỹ Khê
+    imageAlt: "Phối cảnh The Legend Danang đánh dấu căn L.12A11 tòa Legacy, ban công Tây Nam hướng sông Hàn và cầu Rồng"
   - image: /uploads/mat-bang-tien-ich-tang-3-the-legend-danang.webp
     imageAlt: Tổng mặt bằng tiện ích tầng 3 The Legend Danang với hồ bơi vô cực và
       không gian thư giãn
 ogImage: /uploads/phoi-canh-3d-can-l-12a11-the-legend-danang.webp
 ogImageAlt: Phối cảnh 3D minh họa căn hộ 2PN 2WC L.12A11 The Legend Danang diện tích 71,4m²
 image: /uploads/vi-tri-can-l-12a11-the-legend-danang-view-bien-my-khe.webp
-imageAlt: Phối cảnh dự án The Legend Danang đánh dấu vị trí căn L.12A11 tòa
-  Legacy hướng Võ Văn Kiệt và biển Mỹ Khê
+imageAlt: "Phối cảnh The Legend Danang đánh dấu căn L.12A11 tòa Legacy, ban công Tây Nam hướng sông Hàn và cầu Rồng"
 date: 2026-12-13T19:18:00
-status: published
+status: "draft"
 showOnHome: true
 featured: true
 highlightTags:
-  - View Biển Mỹ Khê
-  - View Võ Văn Kiệt
-  - Đông Bắc Mát Mẻ
+  - "View Sông Hàn"
+  - "View Cầu Rồng"
+  - "2PN 2WC"
 ---
 
-Giới thiệu căn **L.12A11 tòa Legacy, The Legend Danang** tại tầng 12A, thiết kế 2 phòng ngủ, 2 phòng vệ sinh trên diện tích 71,4m². Điểm nổi bật là **ban công Đông Bắc mát mẻ, view đường Võ Văn Kiệt và biển Mỹ Khê**. Giá chào 8,85 tỷ đồng, bàn giao hoàn thiện liền tường theo danh mục vật liệu cao cấp.
+Giới thiệu căn **L.12A11 tòa Legacy, The Legend Danang** tại tầng 12A, thiết kế 2 phòng ngủ, 2 phòng vệ sinh trên diện tích 71,4m². Điểm nổi bật là **ban công Tây Nam, view sông Hàn và cầu Rồng**. Giá chào 8,85 tỷ đồng, bàn giao hoàn thiện liền tường theo danh mục vật liệu cao cấp.
 
-## Ban Công Đông Bắc, View Võ Văn Kiệt Và Biển Mỹ Khê
+## Ban Công Tây Nam View Sông Hàn Và Cầu Rồng
 
-Với khách hàng ưu tiên hướng ban công và cảnh quan, căn L.12A11 là lựa chọn đáng cân nhắc trong nhóm 2PN của tòa Legacy. Hướng Đông Bắc thường đón ánh sáng buổi sáng và hạn chế nắng trực tiếp từ phía Tây vào buổi chiều. Vị trí tầng 12A hướng nhìn trục Võ Văn Kiệt và biển Mỹ Khê, kết nối cảnh quan đô thị với không gian ven biển.
+Căn L.12A11 tại tầng 12A tòa Legacy có ban công Tây Nam hướng nhìn sông Hàn và cầu Rồng. Đây là điểm nổi bật cho khách ưu tiên cảnh quan ven sông khi lựa chọn căn hộ 2 phòng ngủ tại The Legend Danang. Với hướng Tây Nam, có thể lựa chọn rèm và giải pháp kiểm soát nhiệt phù hợp vào buổi chiều.
 
 Phối cảnh mặt ngoài trong thư viện minh họa vị trí căn hộ trên tòa tháp; góc nhìn và độ mở thực tế phụ thuộc hiện trạng công trình sau khi hoàn thành.
 
@@ -116,6 +108,6 @@ Giá chào **8,85 tỷ đồng**, tương đương khoảng **123,95 triệu đ�
 
 The Legend Danang tọa lạc tại khu đất A20 Võ Văn Kiệt, phường An Hải, kết nối thuận tiện về trung tâm qua cầu Rồng và về phía biển Mỹ Khê. Mặt bằng tiện ích tầng 3 giới thiệu hồ bơi vô cực 50m, hồ bơi trẻ em, gym, yoga, golf 3D và các không gian thư giãn.
 
-Khách có thể xem thêm [tổng quan và mặt bằng dự án The Legend Danang](/du-an/the-legend-danang/), so sánh với [căn 1PN I.0712B](/can-ho/the-legend-danang-1pn-i-0712b/) và [căn 1PN+ I.0509 view cầu Rồng](/can-ho/the-legend-danang-1pn-plus-i-0509-view-cau-rong/) để chọn diện tích và hướng nhìn phù hợp.
+Khách có thể xem thêm [tổng quan và mặt bằng dự án The Legend Danang](/du-an/the-legend-danang/), so sánh với [căn 1PN I.0712B](/can-ho/the-legend-danang-1pn-i-0712b/) và [căn 1PN+ I.0509 view biển và nội khu](/can-ho/the-legend-danang-1pn-plus-i-0509-view-cau-rong/) để chọn diện tích và hướng nhìn phù hợp.
 
 Liên hệ tư vấn căn hộ: **Mr. Kiều - 0869 437 415**.
