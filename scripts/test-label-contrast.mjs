@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const global=readFileSync('src/styles/global.css','utf8');
+const card=readFileSync('src/styles/property-card.css','utf8');
+const lum=hex=>{const h=hex.replace('#','');const v=(h.length===3?h.split('').map(x=>x+x):h.match(/../g)).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2];};
+const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+const rule=(css,selector)=>{const i=css.indexOf(selector+'{');assert.ok(i>=0,'Missing '+selector);return css.slice(i+selector.length+1,css.indexOf('}',i));};
+const fg=body=>body.match(/(?:^|;)color:(#[0-9a-f]{3,6})(?:;|$)/i)?.[1];
+const backgrounds=body=>body.match(/(?:^|;)background:([^;]+)/)?.[1]?.match(/#[0-9a-f]{3,6}/gi)||[];
+const check=(name,foreground,body)=>{assert.ok(foreground,name+' missing text color');const colors=backgrounds(body);assert.ok(colors.length,name+' missing background');for(const color of colors){const value=ratio(foreground,color);assert.ok(value>=4.5,name+' '+color+' contrast '+value.toFixed(2));console.log(name+' '+color+': '+value.toFixed(2)+':1');}};
+const labels=rule(global,'.listing-highlight-labels>span');check('Highlight',fg(labels),labels);
+const ribbon=rule(global,'.listing-video-ribbon');check('Video ribbon',fg(ribbon),ribbon);
+const status=rule(card,':is(.cnd-card-photo,.home-image)>.home-card-status-badges>span');for(const name of ['.home-card-featured-badge','.home-card-video-badge'])check(name,fg(status),rule(card,name));
