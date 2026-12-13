@@ -82,7 +82,7 @@ galleryItems:
       không gian thư giãn
 ogImage: /uploads/phoi-canh-3d-can-i-0509-the-legend-danang.webp
 ogImageAlt: Phối cảnh 3D minh họa căn hộ 1PN+ I.0509 The Legend Danang diện tích 60,9m²
-image: /uploads/vi-tri-can-i-0509-the-legend-danang-view-cau-rong.webp
+image: /uploads/phoi-canh-3d-can-i-0509-the-legend-danang.webp
 imageAlt: Phối cảnh The Legend Danang đánh dấu căn I.0509 tầng 5, ban công Đông
   Bắc hướng biển và nội khu
 date: 2026-12-13T19:00:00
