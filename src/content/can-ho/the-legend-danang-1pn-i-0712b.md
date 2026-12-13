@@ -74,9 +74,11 @@ galleryItems:
   - image: /uploads/mat-bang-tien-ich-tang-3-the-legend-danang.webp
     imageAlt: Tổng mặt bằng tiện ích tầng 3 The Legend Danang với hồ bơi và không
       gian thư giãn
+  - image: /uploads/bo-doi-ho-boi-vo-cuc-legend-danang.jpg
+    imageAlt: Bộ đôi hồ bơi vô cực ở tầng trên cùng của Legend Danang
 ogImage: /uploads/phoi-canh-3d-can-ho-i-0712b-the-legend-danang.webp
 ogImageAlt: Phối cảnh 3D minh họa mặt bằng căn hộ 1PN I.0712B The Legend Danang 57,4m²
-image: /uploads/vi-tri-can-ho-i-0712b-toa-infinity-the-legend-danang.webp
+image: /uploads/phoi-canh-3d-can-ho-i-0712b-the-legend-danang.webp
 imageAlt: Phối cảnh tòa Infinity đánh dấu vị trí căn hộ I.0712B tầng 7 The Legend Danang
 date: 2026-12-13T18:16:00
 updatedAt: 2026-12-13T18:16:00
