@@ -35,12 +35,12 @@ highlightTags:
   - "View Cầu Rồng"
   - "View Sông Hàn"
 image: /uploads/vi-tri-can-i-1008-the-legend-danang-view-cau-rong.webp
-imageAlt: "Phối cảnh The Legend Danang đánh dấu vị trí căn góc I.1008 tầng 10 hướng cầu Rồng và sông Hàn"
+imageAlt: "Phối cảnh The Legend Danang đánh dấu căn góc I.1008 tầng 10, ban công Tây Nam hướng cầu Rồng và sông Hàn"
 ogImage: /uploads/phoi-canh-3d-can-i-1008-the-legend-danang.webp
 ogImageAlt: "Phối cảnh 3D minh họa căn góc 3PN I.1008 The Legend Danang diện tích 108,5m²"
 galleryItems:
   - image: /uploads/vi-tri-can-i-1008-the-legend-danang-view-cau-rong.webp
-    imageAlt: "Phối cảnh The Legend Danang đánh dấu vị trí căn góc I.1008 tầng 10 hướng cầu Rồng và sông Hàn"
+    imageAlt: "Phối cảnh The Legend Danang đánh dấu căn góc I.1008 tầng 10, ban công Tây Nam hướng cầu Rồng và sông Hàn"
   - image: /uploads/mat-bang-tang-5-12-can-i-1008-the-legend-danang.webp
     imageAlt: "Mặt bằng minh họa tầng 5 đến 12 The Legend Danang đánh dấu căn góc I.08 diện tích 108,5m²"
   - image: /uploads/phoi-canh-3d-can-i-1008-the-legend-danang.webp
@@ -65,7 +65,7 @@ suitableAudience: |-
   - **Khách ưu tiên cảnh quan:** Muốn sở hữu căn góc hướng nhìn cầu Rồng và sông Hàn ngay trung tâm Đà Nẵng.
   - **Khách mua căn hộ cao cấp để tích sản:** Quan tâm vị trí góc, diện tích lớn và giá trị sử dụng lâu dài.
 date: "2026-12-13T20:18:00"
-status: draft
+status: "draft"
 showOnHome: true
 featured: false
 pinOnProject: false
@@ -95,6 +95,6 @@ Căn hộ bàn giao **hoàn thiện liền tường theo danh mục vật liệu
 
 The Legend Danang nằm tại khu đất A20 Võ Văn Kiệt, phường An Hải, kết nối trung tâm thành phố qua cầu Rồng và trục ven biển Mỹ Khê. Mặt bằng tiện ích tầng 3 giới thiệu hồ bơi vô cực 50m, hồ bơi trẻ em, gym, yoga, golf 3D và các không gian thư giãn.
 
-Khách có thể xem [tổng quan dự án The Legend Danang](/du-an/the-legend-danang/), tham khảo [căn 1PN+ I.0509 view cầu Rồng](/can-ho/the-legend-danang-1pn-plus-i-0509-view-cau-rong/) hoặc [căn 2PN L.12A11 view biển Mỹ Khê](/can-ho/the-legend-danang-2pn-l-12a11-view-bien-my-khe/) để so sánh công năng và ngân sách.
+Khách có thể xem [tổng quan dự án The Legend Danang](/du-an/the-legend-danang/), tham khảo [căn 1PN+ I.0509 view biển và nội khu](/can-ho/the-legend-danang-1pn-plus-i-0509-view-cau-rong/) hoặc [căn 2PN L.12A11 view sông Hàn và cầu Rồng](/can-ho/the-legend-danang-2pn-l-12a11-view-bien-my-khe/) để so sánh công năng và ngân sách.
 
 Liên hệ tư vấn căn hộ: **Mr. Kiều - 0869 437 415**.
