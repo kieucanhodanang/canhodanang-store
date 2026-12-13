@@ -74,7 +74,7 @@ Bài viết cập nhật ngày **13/12/2026**, tổng hợp chính sách công b
 | Thanh toán sớm 95% | 9,5% | Mức chiết khấu thanh toán cao nhất trong bảng tham khảo |
 | Vay ngân hàng | 0% lãi suất trong 18 tháng | Vay tối đa 70% theo điều kiện |
 
-Mức chiết khấu thanh toán sớm và hỗ trợ tài chính cũng được thông tin trên [Báo Đấu thầu](https://baodauthau.vn/khai-mo-co-hoi-kinh-doanh-giua-tam-diem-thuong-mai-da-nang-post210081.html). Phương án thông thường 2% được ghi nhận trong [bản cập nhật của đơn vị phân phối ngày 08/12/2026](https://greathouse.com.vn/phieu-tinh-gia-the-legend-da-nang/).
+Mức chiết khấu thanh toán sớm và hỗ trợ tài chính cũng được thông tin trên [Báo Đấu thầu](https://baodauthau.vn/khai-mo-co-hoi-kinh-doanh-giua-tam-diem-thuong-mai-da-nang-post210081.html). Phương án thông thường 2% được ghi nhận trong bản cập nhật của đơn vị phân phối ngày 08/12/2026
 
 ### Thanh toán sớm tiết kiệm được bao nhiêu?
 
