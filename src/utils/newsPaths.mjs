@@ -35,6 +35,7 @@ export function articleRouteCategory(entry) {
   if (isLegacyNews(entry.id)) return null;
   const category = entry.data.newsUrlCategory;
   if (!newsCategorySlugs.includes(category)) throw new Error('Tin tức mới '+entry.id+' phải có newsUrlCategory hợp lệ, cố định khi tạo bài.');
+  if(category==='phong-thuy'&&entry.id==='tien-ich-ho-tro') throw new Error('Slug tien-ich-ho-tro được dành riêng cho trang công cụ phong thủy.');
   return category;
 }
 export function articleUrl(entry) {
