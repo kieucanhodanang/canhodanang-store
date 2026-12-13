@@ -10,3 +10,9 @@ assert.equal(calculateBatTrach(1999,'nu').palace,'Cấn');
 for(let y=1900;y<=2099;y++)for(const sex of ['nam','nu']){const r=calculateBatTrach(y,sex);assert.equal(r.sectors.length,8);assert.equal(r.sectors.filter(s=>s.good).length,4);assert.equal(new Set(r.sectors.map(s=>s.name)).size,8);assert.deepEqual(r.sectors.map(s=>s.direction),directions);}
 for(const args of [[NaN,'nam'],[1995.5,'nam'],[1899,'nam'],[2100,'nu'],[1995,'x'],[1995,'nam','x']])assert.throws(()=>calculateBatTrach(...args));
 console.log('Bat Trach calculator regression tests passed');
+
+import {fengShuiTools} from '../src/utils/fengShuiTools.mjs';
+assert.deepEqual(fengShuiTools.map(t=>t.id),['xem-huong-nha','xem-tuoi-xay-nha','huong-van-phong','huong-ban-lam-viec']);
+assert.equal(new Set(fengShuiTools.map(t=>t.kind)).size,4);
+assert.match(fengShuiTools.find(t=>t.kind==='office').directionLabel,/cửa chính/);
+assert.match(fengShuiTools.find(t=>t.kind==='desk').directionLabel,/mặt khi ngồi/);
