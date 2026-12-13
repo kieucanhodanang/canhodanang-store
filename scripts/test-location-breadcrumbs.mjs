@@ -32,6 +32,8 @@ for(const [address,expected] of [
  assert.equal(streetName({address}),expected,address);
 }
 assert.equal(streetName({address:'Lê Hữu Trác',project:'test'}),'');
+assert.equal(streetName({address:'Võ Văn Kiệt',project:'the-legend-danang'},{allowProject:true}),'Võ Văn Kiệt');
+assert.equal(streetName({address:'The Legend Danang',project:'the-legend-danang'},{allowProject:true}),'');
 assert.equal(streetName({address:'Sơn Trà',district:'Sơn Trà'}),'');
 assert.equal(placeKey('Nguyễn Công Trữ'),placeKey('Nguyễn Công Trứ'));
 // The three HAGL rental listings must share the same location key.
