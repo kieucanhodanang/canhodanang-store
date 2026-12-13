@@ -79,10 +79,12 @@ galleryItems:
       gian thư giãn
   - image: /uploads/bo-doi-ho-boi-vo-cuc-legend-danang.jpg
     imageAlt: Bộ đôi hồ bơi vô cực ở tầng trên cùng của Legend Danang
-ogImage: /uploads/phoi-canh-3d-can-ho-i-0712b-the-legend-danang.webp
-ogImageAlt: Phối cảnh 3D minh họa mặt bằng căn hộ 1PN I.0712B The Legend Danang 57,4m²
-image: /uploads/phoi-canh-3d-can-ho-i-0712b-the-legend-danang.webp
-imageAlt: Phối cảnh 3D minh họa mặt bằng căn hộ 1PN I.0712B The Legend Danang 57,4m²
+ogImage: /uploads/chi-can-i.0712b-tren-toa-i.webp
+ogImageAlt: căn 1PN I.0712B 57,4m² tầng 7 The Legend Danang, ban công Tây Nam
+  hướng cầu Rồng và sông Hàn
+image: /uploads/chi-can-i.0712b-tren-toa-i.webp
+imageAlt: căn 1PN I.0712B 57,4m² tầng 7 The Legend Danang, ban công Tây Nam
+  hướng cầu Rồng và sông Hàn
 date: 2026-12-13T18:16:00
 updatedAt: 2026-12-13T18:16:00
 status: published
