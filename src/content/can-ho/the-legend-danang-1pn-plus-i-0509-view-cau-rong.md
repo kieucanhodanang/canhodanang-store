@@ -1,18 +1,22 @@
 ---
-title: "Bán Căn Hộ 1PN+ The Legend Danang I.0509 View Biển Và Nội Khu"
+title: Bán Căn Hộ 1PN+ The Legend Danang I.0509 View Biển Và Nội Khu
 customSlug: the-legend-danang-1pn-plus-i-0509-view-cau-rong
 cmsGeneratedSlug: the-legend-danang-1pn-plus-i-0509-view-cau-rong
-description: "Căn I.0509 tầng 5 tòa Infinity The Legend Danang, 1PN+ 60,9m², ban công Đông Bắc view biển và nội khu, kế bên căn góc. Giá thanh toán sớm 9,02 tỷ."
-seoTitle: "Bán Căn Hộ 1PN+ The Legend Danang I.0509 View Biển"
-focusKeyword: "căn hộ 1PN+ The Legend Danang view biển"
+description: Căn I.0509 tầng 5 tòa Infinity The Legend Danang, 1PN+ 60,9m², ban
+  công Đông Bắc view biển và nội khu, kế bên căn góc. Giá thanh toán sớm 9,02
+  tỷ.
+seoTitle: Bán Căn Hộ 1PN+ The Legend Danang I.0509 View Biển
+focusKeyword: căn hộ 1PN+ The Legend Danang view biển
 secondaryKeywords:
-  - "căn hộ The Legend Danang view nội khu"
-  - "căn hộ I.0509 tòa Infinity"
-  - "căn hộ ban công Đông Bắc The Legend Danang"
-  - "bán căn hộ 1PN+ The Legend Đà Nẵng"
+  - căn hộ The Legend Danang view nội khu
+  - căn hộ I.0509 tòa Infinity
+  - căn hộ ban công Đông Bắc The Legend Danang
+  - bán căn hộ 1PN+ The Legend Đà Nẵng
 faq:
   - question: Căn I.0509 The Legend Danang có view gì?
-    answer: "Căn tầng 5 tòa Infinity có ban công Đông Bắc, hướng nhìn biển và nội khu. Phối cảnh chỉ minh họa hướng nhìn, không phải ảnh chụp từ căn hộ đã bàn giao."
+    answer: Căn tầng 5 tòa Infinity có ban công Đông Bắc, hướng nhìn biển và nội
+      khu. Phối cảnh chỉ minh họa hướng nhìn, không phải ảnh chụp từ căn hộ đã
+      bàn giao.
   - question: Căn I.0509 có phải căn góc không?
     answer: Không. Căn nằm tại trục I.09, kế bên căn góc I.08 trên mặt bằng tòa
       Infinity.
@@ -27,17 +31,20 @@ faq:
   - question: The Legend Danang dự kiến bàn giao khi nào?
     answer: Theo hồ sơ dự án trên website, dự kiến bàn giao tháng 3/2028; thời điểm
       cụ thể căn cứ hợp đồng và thông báo chủ đầu tư.
-  - question: "Tiêu chuẩn bàn giao căn I.0509 là gì?"
-    answer: "Hoàn thiện liền tường theo danh mục vật liệu cao cấp; chi tiết thiết bị và vật liệu theo danh mục bàn giao của chủ đầu tư."
+  - question: Tiêu chuẩn bàn giao căn I.0509 là gì?
+    answer: Hoàn thiện liền tường theo danh mục vật liệu cao cấp; chi tiết thiết bị
+      và vật liệu theo danh mục bàn giao của chủ đầu tư.
 suitableAudience: >-
-  - **Khách ưu tiên cảnh quan:** Muốn căn hộ ban công Đông Bắc, view biển và nội khu.
+  - **Khách ưu tiên cảnh quan:** Muốn căn hộ ban công Đông Bắc, view biển và nội
+  khu.
 
   - **Người độc thân hoặc gia đình nhỏ:** Cần một phòng ngủ riêng cùng không gian đa năng phục vụ làm việc và sinh hoạt.
 
   - **Khách có nguồn vốn sẵn:** Quan tâm mức giá thanh toán sớm và muốn lựa chọn căn hộ cao cấp theo hướng nhìn.
 
   - **Nhà đầu tư dài hạn:** Ưu tiên vị trí trung tâm và đặc điểm cảnh quan khi lựa chọn bất động sản tích sản hoặc khai thác sau bàn giao.
-seoDescription: "Bán căn I.0509 The Legend Danang, 1PN+ 60,9m², tầng 5, ban công Đông Bắc view biển và nội khu. Giá thanh toán sớm 9,02 tỷ."
+seoDescription: Bán căn I.0509 The Legend Danang, 1PN+ 60,9m², tầng 5, ban công
+  Đông Bắc view biển và nội khu. Giá thanh toán sớm 9,02 tỷ.
 project: the-legend-danang
 pinOnProject: false
 transaction: ban
@@ -59,31 +66,33 @@ googleMapsEmbed: <iframe
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
 legal: Sở hữu lâu dài
-balconyDirection: "Đông Bắc"
-interior: "Hoàn thiện liền tường theo danh mục vật liệu cao cấp"
+balconyDirection: Đông Bắc
+interior: Hoàn thiện liền tường theo danh mục vật liệu cao cấp
 galleryItems:
   - image: /uploads/phoi-canh-3d-can-i-0509-the-legend-danang.webp
     imageAlt: Phối cảnh 3D minh họa căn hộ 1PN+ I.0509 The Legend Danang diện tích 60,9m²
   - image: /uploads/mat-bang-tang-5-12-can-i-0509-the-legend-danang.webp
     imageAlt: Mặt bằng minh họa tầng 5 đến 12 The Legend Danang đánh dấu căn I.09
       tòa Infinity kế bên căn góc
-  - image: /uploads/vi-tri-can-i-0509-the-legend-danang-view-cau-rong.webp
-    imageAlt: "Phối cảnh The Legend Danang đánh dấu căn I.0509 tầng 5, ban công Đông Bắc hướng biển và nội khu"
+  - image: /uploads/chi-can-i.0509.webp
+    imageAlt: Phối cảnh The Legend Danang đánh dấu căn I.0509 tầng 5, ban công Đông
+      Bắc hướng biển và nội khu
   - image: /uploads/mat-bang-tien-ich-tang-3-the-legend-danang.webp
     imageAlt: Tổng mặt bằng tiện ích tầng 3 The Legend Danang với hồ bơi vô cực và
       không gian thư giãn
 ogImage: /uploads/phoi-canh-3d-can-i-0509-the-legend-danang.webp
 ogImageAlt: Phối cảnh 3D minh họa căn hộ 1PN+ I.0509 The Legend Danang diện tích 60,9m²
 image: /uploads/vi-tri-can-i-0509-the-legend-danang-view-cau-rong.webp
-imageAlt: "Phối cảnh The Legend Danang đánh dấu căn I.0509 tầng 5, ban công Đông Bắc hướng biển và nội khu"
+imageAlt: Phối cảnh The Legend Danang đánh dấu căn I.0509 tầng 5, ban công Đông
+  Bắc hướng biển và nội khu
 date: 2026-12-13T19:00:00
-status: "draft"
+status: published
 showOnHome: true
 featured: true
 highlightTags:
-  - "View Biển"
-  - "View Nội Khu"
-  - "Kế Bên Căn Góc"
+  - View Biển
+  - View Nội Khu
+  - Kế Bên Căn Góc
 ---
 
 Điểm tôi đánh giá cao nhất ở căn **I.0509 The Legend Danang** là ban công Đông Bắc hướng nhìn về **biển và nội khu**, tại dự án The Legend Danang. Căn nằm ở tầng 5 tòa Infinity, kế bên căn góc, thuộc dòng 1PN+ diện tích 60,9m². Giá theo phương án thanh toán sớm là **9,02 tỷ đồng**.
