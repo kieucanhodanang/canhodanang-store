@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import homepage from '../data/homepage.json';
 import { brand, organization, person } from '../utils/brand';
 import optimizedAssets from '../data/optimized-assets.json';
+import { defaultCover, homepageImage } from '../utils/socialCovers.mjs';
 const optimizedLogo = (source, variant = 'logo') => optimizedAssets[source]?.[variant] || source;
 
 interface Props {
@@ -27,8 +28,8 @@ interface Props {
 const {
   title = 'Căn Hộ Đà Nẵng | Mua Bán, Cho Thuê & Dự Án',
   description = 'Thông tin căn hộ Đà Nẵng mua bán, cho thuê, dự án bất động sản và thị trường nhà đất.',
-  image = '/uploads/can-ho-da-nang-cap-nhat-moi-nhat.png',
-  imageAlt = 'Căn Hộ Đà Nẵng',
+  image: requestedImage,
+  imageAlt: requestedImageAlt,
   socialDescription,
   noindex = false,
   type = 'website',
@@ -56,9 +57,22 @@ const canonicalPath = pathname === '/' || pathname.endsWith('/') || /\/[^/]+\.[a
   ? pathname
   : `${pathname}/`;
 const canonicalUrl = new URL(canonicalPath, siteUrl).href;
+const fallbackCover = defaultCover(canonicalPath);
+const usableImage = (value?: string) => {
+  const v = value?.trim();
+  if (!v || /placeholder|\.svg(?:$|\?)/i.test(v)) return false;
+  if (pathname !== '/' && (v === homepageImage || v === siteUrl + homepageImage)) return false;
+  if (v.startsWith('/') && !v.startsWith('//')) {
+    try { const path = decodeURIComponent(v.split('?')[0]); return !path.split('/').includes('..') && existsSync(resolve('public', path.slice(1))); } catch { return false; }
+  }
+  return /^https:\/\//i.test(v);
+};
+const useRequested = usableImage(requestedImage);
+const image = useRequested ? requestedImage!.trim() : fallbackCover.image;
 const socialImage = (optimizedAssets as Record<string, { social?: string }>)[image]?.social;
-const previewAlt = imageAlt?.trim() || title;
-const imageUrl = new URL(socialImage || image || '/uploads/can-ho-da-nang-cap-nhat-moi-nhat.png', siteUrl).href;
+const generatedCover = image.startsWith('/social-covers/');
+const previewAlt = (useRequested ? requestedImageAlt?.trim() : fallbackCover.imageAlt) || title;
+const imageUrl = new URL(socialImage || image, siteUrl).href;
 // Social previews use the existing content summary, independent of SEO metadata.
 const shareText = (socialDescription?.trim() || description).replace(/\s+/g, ' ').trim();
 const shareLimit = 160;
@@ -157,9 +171,9 @@ const structuredData = {
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:secure_url" content={imageUrl} />
     <meta property="og:image:alt" content={previewAlt} />
-    {socialImage && <meta property="og:image:width" content="1200" />}
-    {socialImage && <meta property="og:image:height" content="630" />}
-    {socialImage && <meta property="og:image:type" content="image/jpeg" />}
+    {(socialImage || generatedCover) && <meta property="og:image:width" content="1200" />}
+    {(socialImage || generatedCover) && <meta property="og:image:height" content="630" />}
+    {(socialImage || generatedCover) && <meta property="og:image:type" content="image/jpeg" />}
     {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
