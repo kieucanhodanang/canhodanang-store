@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { paginationItems } from '../utils/pagination.mjs';
 import { categorySeoImage } from '../utils/seoImage';
 import NewsHubCard from './NewsHubCard.astro';
 import { getCollection } from 'astro:content';
@@ -17,7 +16,6 @@ const home=!category&&first;
 const items=pageItems(filtered,page);
 const total=pageCount(filtered.length);
 const next=page<total?newsPageUrl(base,page+1):null;
-const previous=page>1?newsPageUrl(base,page-1):null;
 const headline=category?.heading||'Tin Tức Bất Động Sản Đà Nẵng';
 const description=category?.description||'Cập nhật tin tức bất động sản Đà Nẵng: giá nhà đất theo khu vực, tiến độ và mặt bằng dự án, pháp lý, chính sách vay vốn và kinh nghiệm mua bán, cho thuê.';
 const title=(category?headline:'Tin Tức Bất Động Sản Đà Nẵng: Giá, Tiến Độ & Pháp Lý')+(first?'':' – Trang '+page);
@@ -101,13 +99,8 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
             {items.map((entry,i)=><NewsHubCard entry={entry} projectNames={projectNames} layout={first?(i===0?'hero':i<=5?'row':'tile'):'row'} imageCategory={true}/>)}
           </div>
           {!items.length&&(category?.slug==='phong-thuy'?<div class="hub-empty-feng-shui"><h3>Chọn nhà đất phù hợp với nhu cầu sống</h3><p>Chuyên mục sẽ cập nhật kiến thức về hướng nhà, ban công căn hộ, đất nở hậu và bố trí không gian theo quan niệm phong thủy, kết hợp các yếu tố thực tế như ánh sáng, thông gió và công năng.</p><p>Trong thời gian chờ bài viết mới, tham khảo <a href="/nha-dat-tho-cu/">nhà đất đang bán</a> hoặc <a href="/can-ho/">căn hộ đang bán tại Đà Nẵng</a>.</p></div>:<p>Đang cập nhật tin tức.</p>)}
-          {total>1&&<nav class="site-pagination" aria-label="Phân trang tin tức">
-            {previous?<a class="site-page-item site-page-arrow" href={previous} aria-label="Trang trước">‹ Trước</a>:<span class="site-page-item site-page-arrow" aria-disabled="true">‹ Trước</span>}
-            {paginationItems(page,total).map(n=>typeof n==='number'?(n===page?<span class="site-page-item" aria-current="page" aria-label={'Trang '+n}>{n}</span>:<a class="site-page-item" href={newsPageUrl(base,n)} aria-label={'Trang '+n}>{n}</a>):<span class="site-page-gap" aria-hidden="true">…</span>)}
-            {next?<a class="site-page-item site-page-arrow" href={next} aria-label="Trang sau">Sau ›</a>:<span class="site-page-item site-page-arrow" aria-disabled="true">Sau ›</span>}
-          </nav>}
           {next&&<div class="hub-pagination"><a href={next} class="hub-more" data-news-more>Xem thêm</a></div>}
-          <p class="hub-load-status" aria-live="polite" data-news-status></p>
+          <p class="hub-load-status" role="status" aria-live="polite" data-news-status></p>
         </section>
         {home&&<aside class="hub-sidebar" aria-label="Tin tức chọn lọc">
           <section><h2>Tin tức bất động sản nổi bật</h2>{featured.map(entry=><NewsHubCard entry={entry} projectNames={projectNames} layout="mini"/>)}</section>
@@ -200,15 +193,14 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
         const incoming=doc.querySelector('[data-news-list]');
         if(!incoming||!incoming.children.length)throw Error('Không có tin');
         const existing=new Set(Array.from(list.querySelectorAll('[data-hub-article]')).map(el=>el.getAttribute('data-hub-article')));
-        let added=0;
-        for(const card of Array.from(incoming.children)){
+                for(const card of Array.from(incoming.children)){
           if(existing.has(card.getAttribute('data-hub-article')))continue;
-          list.append(document.importNode(card,true));added++;
+          list.append(document.importNode(card,true));
         }
         const next=doc.querySelector<HTMLAnchorElement>('[data-news-more]');
         if(next){more.href=new URL(next.getAttribute('href')||'',url).href;more.textContent='Xem thêm';}
         else{more.hidden=true;more.style.display='none';}
-        if(status)status.textContent=added?'Đã hiển thị thêm '+added+' tin.':'Đã hiển thị tất cả tin.';
+        if(status)status.textContent='';
       }catch{window.location.assign(url);}
       finally{loading=false;more.removeAttribute('aria-busy');}
     });
