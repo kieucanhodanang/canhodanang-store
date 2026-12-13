@@ -1,23 +1,18 @@
 ---
-title: Bán Căn Hộ 1PN+ The Legend Danang I.0509 View Cầu Rồng Và Sông Hàn
+title: "Bán Căn Hộ 1PN+ The Legend Danang I.0509 View Biển Và Nội Khu"
 customSlug: the-legend-danang-1pn-plus-i-0509-view-cau-rong
 cmsGeneratedSlug: the-legend-danang-1pn-plus-i-0509-view-cau-rong
-description: Căn I.0509 tầng 5 tòa Infinity The Legend Danang, 1PN+ 60,9m², ban
-  công Tây Bắc view sông Hàn và cầu Rồng, kế bên căn góc. Giá thanh toán sớm
-  9,02 tỷ.
-seoTitle: Bán Căn Hộ 1PN+ The Legend Danang View Cầu Rồng I.0509
-focusKeyword: căn hộ The Legend Danang view cầu Rồng
+description: "Căn I.0509 tầng 5 tòa Infinity The Legend Danang, 1PN+ 60,9m², ban công Đông Bắc view biển và nội khu, kế bên căn góc. Giá thanh toán sớm 9,02 tỷ."
+seoTitle: "Bán Căn Hộ 1PN+ The Legend Danang I.0509 View Biển"
+focusKeyword: "căn hộ 1PN+ The Legend Danang view biển"
 secondaryKeywords:
-  - bán căn hộ 1PN+ The Legend Danang
-  - căn hộ The Legend Danang view sông Hàn
-  - căn hộ I.0509 tòa Infinity
-  - căn hộ ban công Tây Bắc The Legend Đà Nẵng
-  - bán căn hộ view cầu Rồng Đà Nẵng
+  - "căn hộ The Legend Danang view nội khu"
+  - "căn hộ I.0509 tòa Infinity"
+  - "căn hộ ban công Đông Bắc The Legend Danang"
+  - "bán căn hộ 1PN+ The Legend Đà Nẵng"
 faq:
   - question: Căn I.0509 The Legend Danang có view gì?
-    answer: Căn tầng 5 tòa Infinity có ban công Tây Bắc, hướng nhìn về sông Hàn và
-      cầu Rồng. Hình ảnh phối cảnh minh họa hướng nhìn, không phải ảnh chụp thực
-      tế từ căn hộ đã bàn giao.
+    answer: "Căn tầng 5 tòa Infinity có ban công Đông Bắc, hướng nhìn biển và nội khu. Phối cảnh chỉ minh họa hướng nhìn, không phải ảnh chụp từ căn hộ đã bàn giao."
   - question: Căn I.0509 có phải căn góc không?
     answer: Không. Căn nằm tại trục I.09, kế bên căn góc I.08 trên mặt bằng tòa
       Infinity.
@@ -32,18 +27,17 @@ faq:
   - question: The Legend Danang dự kiến bàn giao khi nào?
     answer: Theo hồ sơ dự án trên website, dự kiến bàn giao tháng 3/2028; thời điểm
       cụ thể căn cứ hợp đồng và thông báo chủ đầu tư.
+  - question: "Tiêu chuẩn bàn giao căn I.0509 là gì?"
+    answer: "Hoàn thiện liền tường theo danh mục vật liệu cao cấp; chi tiết thiết bị và vật liệu theo danh mục bàn giao của chủ đầu tư."
 suitableAudience: >-
-  - **Khách ưu tiên cảnh quan:** Muốn căn hộ hướng sông Hàn và cầu Rồng, tại vị
-  trí đầu cầu Rồng.
+  - **Khách ưu tiên cảnh quan:** Muốn căn hộ ban công Đông Bắc, view biển và nội khu.
 
   - **Người độc thân hoặc gia đình nhỏ:** Cần một phòng ngủ riêng cùng không gian đa năng phục vụ làm việc và sinh hoạt.
 
   - **Khách có nguồn vốn sẵn:** Quan tâm mức giá thanh toán sớm và muốn lựa chọn căn hộ cao cấp theo hướng nhìn.
 
   - **Nhà đầu tư dài hạn:** Ưu tiên vị trí trung tâm và đặc điểm cảnh quan khi lựa chọn bất động sản tích sản hoặc khai thác sau bàn giao.
-seoDescription: Bán căn I.0509 The Legend Danang, 1PN+ 60,9m², tầng 5 tòa
-  Infinity, ban công Tây Bắc view cầu Rồng và sông Hàn. Giá thanh toán sớm 9,02
-  tỷ.
+seoDescription: "Bán căn I.0509 The Legend Danang, 1PN+ 60,9m², tầng 5, ban công Đông Bắc view biển và nội khu. Giá thanh toán sớm 9,02 tỷ."
 project: the-legend-danang
 pinOnProject: false
 transaction: ban
@@ -65,7 +59,8 @@ googleMapsEmbed: <iframe
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
 legal: Sở hữu lâu dài
-balconyDirection: Tây Bắc
+balconyDirection: "Đông Bắc"
+interior: "Hoàn thiện liền tường theo danh mục vật liệu cao cấp"
 galleryItems:
   - image: /uploads/phoi-canh-3d-can-i-0509-the-legend-danang.webp
     imageAlt: Phối cảnh 3D minh họa căn hộ 1PN+ I.0509 The Legend Danang diện tích 60,9m²
@@ -73,37 +68,37 @@ galleryItems:
     imageAlt: Mặt bằng minh họa tầng 5 đến 12 The Legend Danang đánh dấu căn I.09
       tòa Infinity kế bên căn góc
   - image: /uploads/vi-tri-can-i-0509-the-legend-danang-view-cau-rong.webp
-    imageAlt: Phối cảnh The Legend Danang đánh dấu vị trí căn I.0509 tầng 5 hướng
-      cầu Rồng và sông Hàn
+    imageAlt: "Phối cảnh The Legend Danang đánh dấu căn I.0509 tầng 5, ban công Đông Bắc hướng biển và nội khu"
   - image: /uploads/mat-bang-tien-ich-tang-3-the-legend-danang.webp
     imageAlt: Tổng mặt bằng tiện ích tầng 3 The Legend Danang với hồ bơi vô cực và
       không gian thư giãn
 ogImage: /uploads/phoi-canh-3d-can-i-0509-the-legend-danang.webp
 ogImageAlt: Phối cảnh 3D minh họa căn hộ 1PN+ I.0509 The Legend Danang diện tích 60,9m²
 image: /uploads/vi-tri-can-i-0509-the-legend-danang-view-cau-rong.webp
-imageAlt: Phối cảnh The Legend Danang đánh dấu vị trí căn I.0509 tầng 5 hướng
-  cầu Rồng và sông Hàn
+imageAlt: "Phối cảnh The Legend Danang đánh dấu căn I.0509 tầng 5, ban công Đông Bắc hướng biển và nội khu"
 date: 2026-12-13T19:00:00
-status: published
+status: "draft"
 showOnHome: true
 featured: true
 highlightTags:
-  - View Cầu Rồng
-  - View Sông Hàn
-  - Kế Bên Căn Góc
+  - "View Biển"
+  - "View Nội Khu"
+  - "Kế Bên Căn Góc"
 ---
 
-Điểm tôi đánh giá cao nhất ở căn **I.0509 The Legend Danang** là ban công Tây Bắc hướng nhìn về **cầu Rồng và sông Hàn**, ngay tại khu vực đầu cầu Rồng. Căn nằm ở tầng 5 tòa Infinity, kế bên căn góc, thuộc dòng 1PN+ diện tích 60,9m². Giá theo phương án thanh toán sớm là **9,02 tỷ đồng**.
+Điểm tôi đánh giá cao nhất ở căn **I.0509 The Legend Danang** là ban công Đông Bắc hướng nhìn về **biển và nội khu**, tại dự án The Legend Danang. Căn nằm ở tầng 5 tòa Infinity, kế bên căn góc, thuộc dòng 1PN+ diện tích 60,9m². Giá theo phương án thanh toán sớm là **9,02 tỷ đồng**.
 
-## View Cầu Rồng Và Sông Hàn Từ Căn I.0509
+## Ban Công Đông Bắc View Biển Và Nội Khu
 
-Với khách ưu tiên cảnh quan khi chọn căn hộ The Legend Danang, I.0509 là một lựa chọn đáng cân nhắc nhờ hướng ban công Tây Bắc và vị trí trục I.09. Căn hướng về hai biểu tượng của trung tâm thành phố: cầu Rồng và sông Hàn.
+I.0509 thuộc trục I.09 tòa Infinity, ban công Đông Bắc hướng biển và nội khu. Hướng Đông Bắc thường hạn chế nắng trực tiếp từ phía Tây vào buổi chiều, phù hợp khách ưu tiên không gian ở dễ chịu.
 
-Ở tầng 5, trải nghiệm cảnh quan khác với các căn tầng cao: gần hơn với không gian đô thị ven sông. Hình phối cảnh đánh dấu căn hộ giúp hình dung vị trí trên công trình; độ mở và góc nhìn thực tế phụ thuộc cao độ, công trình xung quanh và hiện trạng sau bàn giao.
+Ở tầng 5, căn có hướng nhìn về cảnh quan nội khu kết hợp hướng biển. Hình phối cảnh đánh dấu căn giúp hình dung vị trí trên công trình; độ mở thực tế phụ thuộc cao độ, công trình xung quanh và hiện trạng sau bàn giao.
 
 ## Mặt Bằng Căn 1PN+ Kế Bên Căn Góc
 
 Trên sơ đồ tầng 5–12, I.09 nằm ngay kế bên căn góc I.08 của tòa Infinity. Đây không phải căn góc. Với diện tích 60,9m², loại hình 1PN+ có phòng ngủ chính và không gian bổ sung linh hoạt, phù hợp nhu cầu làm việc tại nhà hoặc sinh hoạt của gia đình nhỏ.
+
+Căn hộ bàn giao **hoàn thiện liền tường theo danh mục vật liệu cao cấp**. Chi tiết thiết bị và vật liệu căn cứ danh mục bàn giao của chủ đầu tư.
 
 Phối cảnh 3D trong thư viện được tạo để minh họa cách tổ chức không gian, không phải bản vẽ kỹ thuật, hình ảnh thực tế hay tiêu chuẩn nội thất bàn giao. Sơ đồ đã xử lý hình ảnh cũng chỉ dùng để minh họa vị trí; bản vẽ chính thức là cơ sở đối chiếu khi giao dịch.
 
