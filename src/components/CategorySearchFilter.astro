@@ -61,12 +61,15 @@ const priceMax=rent?50:20;
 .category-filter-actions button{border:0;border-radius:4px;background:#173a58;color:white;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:760px){.category-search-filter{margin-bottom:14px}.category-search-row button{padding:10px 13px}.category-search-row button span{display:none}.category-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-filter-grid select{font-size:16px}.category-range-grid{grid-template-columns:1fr;gap:12px}}
 </style>
-<script is:inline>
+<script>
+import { createListingSearch } from '../utils/listingLocationMatch.mjs';
 (()=>{
  const start=()=>{
   const panel=document.querySelector('[data-category-filter]');
   if(!panel)return;
   const cards=[...document.querySelectorAll('[data-category-card]')];
+  const locationRow=card=>({title:card.dataset.categoryTitle,address:card.dataset.categoryAddress,project:card.dataset.categoryProject,projectName:card.dataset.categoryProjectName,ward:card.dataset.categoryWard,oldWard:card.dataset.categoryOldWard,district:card.dataset.categoryDistrict,searchType:card.dataset.categoryType==='can-ho'||panel.dataset.kind==='apartment'?'can ho chung cu':'nha dat tho cu'});
+  const inventory=cards.map(locationRow);
   const toggle=panel.querySelector('[data-category-toggle]'),fields=panel.querySelector('.category-filter-fields');
   const setExpanded=expanded=>{fields.hidden=!expanded;toggle.setAttribute('aria-expanded',String(expanded));};
   const field=k=>panel.querySelector('[data-field="'+k+'"]'),value=k=>{const el=field(k);return el&&!el.disabled?el.value||'':'';};
@@ -106,12 +109,13 @@ const priceMax=rent?50:20;
    keyword=keyword.replace(/\b(\d+(?:[.,]\d+)?)\s*(ty|ti|trieu)(?:\s*dong)?\b/g,(_,n,u)=>{const amount=Number(n.replace(',','.'));wantedPrice=panel.dataset.kind==='rental'?(u==='trieu'?amount:amount*1000):(u==='trieu'?amount/1000:amount);return ' ';});
    keyword=keyword.replace(/^(?:\s*(?:muon|tim|mua|ban|cho thue|thue)\b)+\s*/,'');
    const tokens=norm(keyword).split(' ').filter(Boolean);
+   const matchesKeyword=createListingSearch(tokens,inventory);
    cards.forEach(card=>{
     const d=card.dataset;const price=d.categoryPrice===''?'':panel.dataset.kind==='rental'?d.categoryPrice:Number(d.categoryPrice)/1000;
     const rentalPriceActive=panel.dataset.kind==='rental'&&(pr.lo!==0||pr.hi!==pr.max);
     const regionQuery=panel.dataset.region==='1';
     const ok=(!regionQuery||(!query.get('loai')||d.categoryType===query.get('loai'))&&(!query.get('ky-han')||d.categoryTerm===query.get('ky-han'))&&(!query.get('phuong-hien-tai')||matchPlace(d.categoryWard,query.get('phuong-hien-tai')))&&(!query.get('phuong-cu')||matchPlace(d.categoryOldWard,query.get('phuong-cu'))))
-      &&tokens.every(t=>norm(d.categoryKeywords).includes(t))&&(wantedBeds===null||d.categoryBeds!==''&&+d.categoryBeds===wantedBeds)&&(wantedPrice===null||price!==''&&Math.abs(+price-wantedPrice)<=1&&(panel.dataset.kind!=='rental'||d.categoryTerm===(term||'cho-thue')))&&(!value('district')||matchPlace(d.categoryDistrict,value('district')))&&(!value('ward')||matchPlace(d.categoryWard,value('ward')))&&(!value('type')||d.categoryType===value('type'))&&(!value('project')||d.categoryProject===value('project'))&&(!term||d.categoryTerm===term)&&(!value('beds')||d.categoryBeds!==''&&(value('beds')==='4'?+d.categoryBeds>=4:d.categoryBeds===value('beds')))&&(!value('floors')||d.categoryFloors!==''&&(value('floors')==='4'?+d.categoryFloors>=4:+d.categoryFloors===+value('floors')))&&(!rentalPriceActive||d.categoryTerm===(term||'cho-thue'))&&pass(price,pr)&&pass(d.categoryArea,ar);
+      &&matchesKeyword(locationRow(card))&&(wantedBeds===null||d.categoryBeds!==''&&+d.categoryBeds===wantedBeds)&&(wantedPrice===null||price!==''&&Math.abs(+price-wantedPrice)<=1&&(panel.dataset.kind!=='rental'||d.categoryTerm===(term||'cho-thue')))&&(!value('district')||matchPlace(d.categoryDistrict,value('district')))&&(!value('ward')||matchPlace(d.categoryWard,value('ward')))&&(!value('type')||d.categoryType===value('type'))&&(!value('project')||d.categoryProject===value('project'))&&(!term||d.categoryTerm===term)&&(!value('beds')||d.categoryBeds!==''&&(value('beds')==='4'?+d.categoryBeds>=4:d.categoryBeds===value('beds')))&&(!value('floors')||d.categoryFloors!==''&&(value('floors')==='4'?+d.categoryFloors>=4:+d.categoryFloors===+value('floors')))&&(!rentalPriceActive||d.categoryTerm===(term||'cho-thue'))&&pass(price,pr)&&pass(d.categoryArea,ar);
     card.dataset.unifiedMatch=ok?'1':'0';
    });
    const active=[...panel.querySelectorAll('select[data-field]')].filter(el=>el.value).length+Number(pr.lo!==0||pr.hi!==pr.max)+Number(ar.lo!==0||ar.hi!==ar.max);

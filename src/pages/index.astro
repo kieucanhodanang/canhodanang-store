@@ -358,6 +358,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
     </div>
   </section>
   <script>
+      import { createListingSearch } from '../utils/listingLocationMatch.mjs';
     import { renderPagination } from "../utils/pagination.mjs";
     (() => {
       const video = document.querySelector('.hero-video');
@@ -551,14 +552,14 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
           (!land&&item.bedrooms!=null?metaItem('bed',item.bedrooms===0?'Studio':item.bedrooms+' PN','Phòng ngủ'):'')+
           (!land?(item.type==='can-ho'?(item.apartmentFloor?metaItem('floor','Tầng '+item.apartmentFloor,'Tầng căn hộ'):''):(item.floors!=null?metaItem('floor',(item.floors===1.5?'Nhà mê lửng':item.floors>1&&item.floors%1===0.5?Math.floor(item.floors)+' tầng + lửng':format(item.floors)+' tầng'),'Số tầng'):'')):(item.frontage?metaItem('width','Ngang '+String(item.frontage).replace(/\s*m$/i,'')+' m','Mặt tiền'):''));
       };
-      const renderSidebar=(relevant,matched)=>{
+      const renderSidebar=(relevant,matched,hasKeyword=false)=>{
         const rank=(a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(a.featuredOrder??999999)-(b.featuredOrder??999999)||(b.publishedAt||0)-(a.publishedAt||0);
         const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong><small'+(mode!=='can-ho'?' class="sidebar-listing-price"':'')+'>'+escapeHTML(mode==='can-ho'?(item.place||''):[item.priceText,item.compactArea].filter(Boolean).join(' · '))+'</small></span></a>';
         let selected=[],heading='',link='',label='';
         if(mode==='can-ho'){
           const ps=JSON.parse(section.dataset.searchProjects||'[]');
           const projectIds=new Set(matched.map(x=>x.project).filter(Boolean));
-          selected=ps.sort((a,b)=>Number(projectIds.has(b.url.split('/').filter(Boolean).pop()))-Number(projectIds.has(a.url.split('/').filter(Boolean).pop()))).slice(0,4);
+          selected=(hasKeyword?ps.filter(p=>projectIds.has(p.url.split('/').filter(Boolean).pop())):ps).sort((a,b)=>Number(projectIds.has(b.url.split('/').filter(Boolean).pop()))-Number(projectIds.has(a.url.split('/').filter(Boolean).pop()))).slice(0,4);
           heading='Dự án được quan tâm';link='/du-an/';label='Xem tất cả dự án';
         }else{
           selected=matched.filter(i=>i.featured&&i.showOnHome!==false).sort(rank).slice(0,4);
@@ -629,14 +630,13 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         const search = parseSearch(filterKeyword.value);
         const minP = Number(priceMin.value), maxP = Number(priceMax.value);
         const minA = Number(areaMin.value), maxA = Number(areaMax.value);
+        const matchesKeyword=createListingSearch(search.tokens,items);
         const matched = items.filter(item => {
           if (mode === 'cho-thue' && !['cho-thue','cho-thue-ngay'].includes(item.transaction)) return false;
           if (mode === 'nha-dat-tho-cu' && (item.type === 'can-ho' || item.transaction !== 'ban')) return false;
           if (mode === 'can-ho' && (item.type !== 'can-ho' || item.transaction !== 'ban')) return false;
-          const searchableText = normalize([item.title,item.description,item.projectName,item.district,item.ward,item.oldWard,item.address,
-            item.type === 'can-ho' ? 'can ho chung cu' : 'nha dat tho cu',
-            item.bedrooms === null ? '' : `${item.bedrooms} phong ngu ${item.bedrooms} pn`].join(' '));
-          if (search.tokens.some(token => !searchableText.includes(token))) return false;
+          const searchType=item.type==='can-ho'?'can ho chung cu':'nha dat tho cu '+String(item.propertyType||'');
+          if(!matchesKeyword({...item,searchType}))return false;
           if (search.requestedBedrooms !== null && item.bedrooms !== search.requestedBedrooms) return false;
           if (mode==='can-ho' && project.value && item.project !== project.value) return false;
           if (ward.value && normalize(item.ward)!==normalize(ward.value)) return false;
@@ -672,7 +672,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
           }
           return newestFirst(a, b);
         });
-        renderSidebar(relevant,matched);
+        renderSidebar(search.tokens.length?matched:relevant,matched,search.tokens.length>0);
         count.textContent = `${matched.length} kết quả`;
          list.replaceChildren();
          pagination.replaceChildren();
