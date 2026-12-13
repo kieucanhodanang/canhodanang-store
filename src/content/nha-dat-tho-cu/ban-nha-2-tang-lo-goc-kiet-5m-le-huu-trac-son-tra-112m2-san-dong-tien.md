@@ -2,7 +2,10 @@
 title: Bán Nhà 2 Tầng Lô Góc Kiệt 5m Lê Hữu Trác 112m², Sơn Trà – Sẵn Dòng Tiền
 customSlug: ban-nha-2-tang-lo-goc-kiet-5m-le-huu-trac-son-tra-112m2-san-dong-tien
 cmsGeneratedSlug: ban-nha-2-tang-lo-goc-kiet-5m-le-huu-trac-son-tra-112m2-san-dong-tien
-description: Nhà 2 tầng lô góc kiệt ô tô 5m Lê Hữu Trác, diện tích 112m², ngang 6,8m, gần Võ Văn Kiệt. Hiện có 5 phòng đang khai thác cho thuê, tổng dòng tiền 20 triệu/tháng. Khu vực nhiều căn hộ dịch vụ cho khách nước ngoài thuê, chủ cần bán nhanh, giá 12,5 tỷ.
+description: Nhà 2 tầng lô góc kiệt ô tô 5m Lê Hữu Trác, diện tích 112m², ngang
+  6,8m, gần Võ Văn Kiệt. Hiện có 5 phòng đang khai thác cho thuê, tổng dòng tiền
+  20 triệu/tháng. Khu vực nhiều căn hộ dịch vụ cho khách nước ngoài thuê, chủ
+  cần bán nhanh, giá 12,5 tỷ.
 seoTitle: Bán Nhà Lô Góc Kiệt 5m Lê Hữu Trác 112m², Sơn Trà
 focusKeyword: bán nhà kiệt Lê Hữu Trác Đà Nẵng
 secondaryKeywords:
@@ -16,23 +19,36 @@ secondaryKeywords:
   - nhà cho thuê khách nước ngoài Đà Nẵng
 faq:
   - question: Nhà kiệt Lê Hữu Trác 112m² giá bao nhiêu?
-    answer: Giá chào bán 12,5 tỷ đồng, tương đương khoảng 111,61 triệu đồng/m² tính theo diện tích đất, bao gồm nhà 2 tầng hiện hữu.
+    answer: Giá chào bán 12,5 tỷ đồng, tương đương khoảng 111,61 triệu đồng/m² tính
+      theo diện tích đất, bao gồm nhà 2 tầng hiện hữu.
   - question: Dòng tiền cho thuê hiện tại của căn nhà là bao nhiêu?
-    answer: Tổng tiền thuê hiện tại 20 triệu đồng/tháng. Tầng trệt có 3 phòng cho thuê tổng cộng 12 triệu/tháng, tầng 2 cho thuê nguyên căn 8 triệu/tháng.
+    answer: Tổng tiền thuê hiện tại 20 triệu đồng/tháng. Tầng trệt có 3 phòng cho
+      thuê tổng cộng 12 triệu/tháng, tầng 2 cho thuê nguyên căn 8 triệu/tháng.
   - question: Tỷ suất cho thuê của căn nhà là bao nhiêu?
-    answer: Với tiền thuê hiện tại 240 triệu đồng/năm và giá chào 12,5 tỷ, tỷ suất cho thuê gộp khoảng 1,92%/năm, chưa trừ chi phí, thuế hoặc thời gian trống phòng.
+    answer: Với tiền thuê hiện tại 240 triệu đồng/năm và giá chào 12,5 tỷ, tỷ suất
+      cho thuê gộp khoảng 1,92%/năm, chưa trừ chi phí, thuế hoặc thời gian trống
+      phòng.
   - question: Kiệt Lê Hữu Trác này có ô tô vào được không?
-    answer: Có. Đường kiệt trải nhựa rộng 5m, ô tô tiếp cận và có thể đậu đỗ theo thông tin hiện tại của sản phẩm.
+    answer: Có. Đường kiệt trải nhựa rộng 5m, ô tô tiếp cận và có thể đậu đỗ theo
+      thông tin hiện tại của sản phẩm.
   - question: Vị trí có phù hợp kinh doanh căn hộ cho khách nước ngoài thuê không?
-    answer: Nhà gần trục Võ Văn Kiệt, xung quanh tập trung nhiều tòa căn hộ dịch vụ có khách nước ngoài lưu trú. Lô góc ngang 6,8m là lợi thế để nghiên cứu cải tạo hoặc phát triển mô hình cho thuê, tùy quy hoạch, giấy phép và chi phí đầu tư.
+    answer: Nhà gần trục Võ Văn Kiệt, xung quanh tập trung nhiều tòa căn hộ dịch vụ
+      có khách nước ngoài lưu trú. Lô góc ngang 6,8m là lợi thế để nghiên cứu
+      cải tạo hoặc phát triển mô hình cho thuê, tùy quy hoạch, giấy phép và chi
+      phí đầu tư.
   - question: Pháp lý căn nhà như thế nào?
     answer: Sổ hồng lâu dài, đã kiểm tra sổ chính chủ.
-suitableAudience: |-
-  - **Nhà đầu tư muốn có dòng tiền ngay:** Căn nhà đang khai thác cho thuê với tổng tiền thuê 20 triệu/tháng.
+suitableAudience: >-
+  - **Nhà đầu tư muốn có dòng tiền ngay:** Căn nhà đang khai thác cho thuê với
+  tổng tiền thuê 20 triệu/tháng.
+
   - **Nhà đầu tư căn hộ dịch vụ:** Quan tâm quỹ đất lô góc 112m², ngang 6,8m, kiệt ô tô, gần Võ Văn Kiệt.
+
   - **Khách hàng mua nhà kết hợp cho thuê:** Có thể cân nhắc sử dụng một phần công trình và khai thác phần còn lại sau khi sắp xếp hợp đồng thuê hiện hữu.
+
   - **Nhà đầu tư tích sản dài hạn:** Ưu tiên vị trí gần trục giao thông lớn, khu vực có thị trường cho thuê khách nước ngoài.
-seoDescription: Bán nhà 2 tầng lô góc kiệt ô tô 5m Lê Hữu Trác, Sơn Trà, 112m², ngang 6,8m, gần Võ Văn Kiệt. Sẵn dòng tiền 20 triệu/tháng, giá 12,5 tỷ.
+seoDescription: Bán nhà 2 tầng lô góc kiệt ô tô 5m Lê Hữu Trác, Sơn Trà, 112m²,
+  ngang 6,8m, gần Võ Văn Kiệt. Sẵn dòng tiền 20 triệu/tháng, giá 12,5 tỷ.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
@@ -47,23 +63,28 @@ ward: An Hải
 oldWard: An Hải Đông
 frontage: 6,8 m
 roadWidth: 5
-floors: 2
+interior: Đầy đủ nội thất
 legal: Sổ hồng lâu dài
+floors: 2
+bedrooms: 2
+bathrooms: 2
 galleryItems:
-  - image: ""
+  - image: /uploads/phong-khach-nha-lo-goc-le-huu-trac-112m2.webp
     imageAlt: Phòng khách và khu bếp nhà 2 tầng lô góc kiệt Lê Hữu Trác Sơn Trà Đà Nẵng
-  - image: ""
-    imageAlt: Đường kiệt nhựa 5m ô tô đậu đỗ tại khu nhà Lê Hữu Trác gần Võ Văn Kiệt Đà Nẵng
-  - image: ""
+  - image: /uploads/noi-that-nha-2-tang-le-huu-trac.webp
+    imageAlt: Nội thất không gian sinh hoạt nhà 2 tầng đường Lê Hữu Trác phường An
+      Hải Đà Nẵng
+  - image: /uploads/kiet-o-to-5m-le-huu-trac-son-tra.webp
+    imageAlt: Đường kiệt nhựa 5m ô tô đậu đỗ tại khu nhà Lê Hữu Trác gần Võ Văn Kiệt
+      Đà Nẵng
+  - image: /uploads/loi-vao-nha-cho-thue-le-huu-trac.webp
     imageAlt: Không gian lối vào và khu để xe của nhà cho thuê đường Lê Hữu Trác Sơn Trà
-  - image: ""
-    imageAlt: Nội thất không gian sinh hoạt nhà 2 tầng đường Lê Hữu Trác phường An Hải Đà Nẵng
-image: ""
-imageAlt: Phòng khách nhà lô góc 112m² kiệt ô tô 5m Lê Hữu Trác Sơn Trà Đà Nẵng
 ogImage: ""
 ogImageAlt: Kiệt ô tô 5m Lê Hữu Trác gần tuyến Võ Văn Kiệt khu vực Sơn Trà Đà Nẵng
-date: "2026-12-13"
-status: draft
+image: /uploads/phong-khach-nha-lo-goc-le-huu-trac-112m2.webp
+imageAlt: Phòng khách nhà lô góc 112m² kiệt ô tô 5m Lê Hữu Trác Sơn Trà Đà Nẵng
+date: 2026-12-13T12:34:00
+status: published
 showOnHome: true
 featured: false
 highlightTags:
