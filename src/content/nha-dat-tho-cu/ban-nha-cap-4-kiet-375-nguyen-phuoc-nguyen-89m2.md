@@ -1,65 +1,93 @@
 ---
-title: "Bán Nhà Cấp 4 Kiệt 375 Nguyễn Phước Nguyên, 89m², Cách Ô Tô 5m"
-customSlug: "ban-nha-cap-4-kiet-375-nguyen-phuoc-nguyen-89m2"
-cmsGeneratedSlug: "ban-nha-cap-4-kiet-375-nguyen-phuoc-nguyen-89m2"
-description: "Nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên, diện tích 89m², ngang 5,2m, cách vị trí đỗ ô tô đúng 5m. Nhà còn ở tốt, giá chào vừa giảm 200 triệu đồng."
-seoTitle: "Bán Nhà Kiệt 375 Nguyễn Phước Nguyên, 89m², Gần Ô Tô"
-focusKeyword: "bán nhà kiệt Nguyễn Phước Nguyên Đà Nẵng"
+title: Bán Nhà Cấp 4 Kiệt 375 Nguyễn Phước Nguyên, 89m², Cách Ô Tô 5m
+customSlug: ban-nha-cap-4-kiet-375-nguyen-phuoc-nguyen-89m2
+cmsGeneratedSlug: ban-nha-cap-4-kiet-375-nguyen-phuoc-nguyen-89m2
+description: Nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên, diện tích 89m², ngang 5,2m,
+  cách vị trí đỗ ô tô đúng 5m. Nhà còn ở tốt, giá chào vừa giảm 200 triệu đồng.
+seoTitle: Bán Nhà Kiệt 375 Nguyễn Phước Nguyên, 89m², Gần Ô Tô
+focusKeyword: bán nhà kiệt Nguyễn Phước Nguyên Đà Nẵng
 secondaryKeywords:
-  - "bán nhà Nguyễn Phước Nguyên Đà Nẵng"
-  - "bán nhà cấp 4 Nguyễn Phước Nguyên"
-  - "bán nhà phường An Khê"
-  - "bán nhà Thanh Khê dưới 3,5 tỷ"
-  - "bán nhà kiệt 375 Nguyễn Phước Nguyên"
-seoDescription: "Bán nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên, An Khê, Thanh Khê cũ, Đà Nẵng. Đất 89m², ngang 5,2m, cách chỗ đỗ ô tô 5m, giá giảm còn 3,4 tỷ."
+  - bán nhà Nguyễn Phước Nguyên Đà Nẵng
+  - bán nhà cấp 4 Nguyễn Phước Nguyên
+  - bán nhà phường An Khê
+  - bán nhà Thanh Khê dưới 3,5 tỷ
+  - bán nhà kiệt 375 Nguyễn Phước Nguyên
+faq:
+  - question: Nhà kiệt 375 Nguyễn Phước Nguyên có đỗ ô tô sát nhà được không?
+    answer: Vị trí đỗ ô tô cách nhà đúng 5m. Không phải nhà có ô tô vào tận cửa.
+      Kiệt thông Nguyễn Đình Tựu, cách mặt tiền Nguyễn Phước Nguyên khoảng 50m.
+  - question: Kiệt 375 Nguyễn Phước Nguyên thuộc phường nào?
+    answer: Nhà thuộc phường An Khê hiện nay, trước đây thuộc phường An Khê, quận
+      Thanh Khê, Đà Nẵng.
+  - question: Nhà Nguyễn Phước Nguyên này đã giảm giá bao nhiêu?
+    answer: Giá chào ban đầu ngày 25/11/2026 là 3,6 tỷ đồng, cập nhật ngày
+      13/12/2026 còn 3,4 tỷ đồng, giảm 200 triệu đồng, tương đương khoảng 5,56%.
+  - question: Nhà cấp 4 này có thể mua để ở ngay không?
+    answer: Nhà hiện trạng còn sử dụng tốt, có sân lát gạch, cửa kính, nền gạch và
+      điều hòa thể hiện trong hình ảnh. Người mua có thể bố trí thêm đồ nội thất
+      theo nhu cầu.
+suitableAudience: >-
+  - **Gia đình mua nhà ở thực:** Ưu tiên diện tích đất rộng, nhà một tầng còn sử
+  dụng tốt và thuận tiện sinh hoạt gần chợ, trường học.
+
+  - **Khách có ô tô:** Chấp nhận đi bộ 5m từ vị trí đỗ xe đến nhà.
+
+  - **Người mua tích sản:** Muốn sở hữu 89m² đất tại khu vực An Khê, có thể sử dụng nhà hiện hữu hoặc cải tạo theo nhu cầu.
+priceHistory:
+  - date: 2026-11-25
+    price: 3,6 tỷ
+    value: "3600"
+    note: Giá chào ban đầu.
+  - date: 2026-12-13
+    price: 3,4 tỷ
+    value: "3400"
+    note: Giá chào cập nhật, giảm 200 triệu đồng.
+seoDescription: Bán nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên, An Khê, Thanh Khê
+  cũ, Đà Nẵng. Đất 89m², ngang 5,2m, cách chỗ đỗ ô tô 5m, giá giảm còn 3,4 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-district: "Thanh Khê"
-ward: "An Khê"
-oldWard: "An Khê"
-address: "Kiệt 375 Nguyễn Phước Nguyên, phường An Khê, quận Thanh Khê (cũ), Đà Nẵng"
-price: "3,4 tỷ"
+district: Thanh Khê
+address: Kiệt 375 Nguyễn Phước Nguyên, phường An Khê, quận Thanh Khê (cũ), Đà Nẵng
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.2840542676186!2d108.18269117576003!3d16.050742939931197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219095a561be3%3A0xa0db56cf9eaed299!2zMzc1IE5ndXnhu4VuIFBoxrDhu5tjIE5ndXnDqm4sIEFuIEtow6osIMSQw6AgTuG6tW5nIDU1MDAwMCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1797158901002!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+price: 3,4 tỷ
 priceValue: "3400"
-area: "89 m²"
+area: 89 m²
 areaValue: "89"
-frontage: "5,2"
+ward: An Khê
+oldWard: An Khê
+frontage: 5,2
+interior: Nội thất cơ bản
+legal: Sổ hồng lâu dài
 floors: 1
-interior: "Nội thất cơ bản"
-legal: "Sổ hồng lâu dài"
-priceHistory:
-  - date: "2026-11-25"
-    price: "3,6 tỷ"
-    value: "3600"
-    note: "Giá chào ban đầu."
-  - date: "2026-12-13"
-    price: "3,4 tỷ"
-    value: "3400"
-    note: "Giá chào cập nhật, giảm 200 triệu đồng."
-faq:
-  - question: "Nhà kiệt 375 Nguyễn Phước Nguyên có đỗ ô tô sát nhà được không?"
-    answer: "Vị trí đỗ ô tô cách nhà đúng 5m. Không phải nhà có ô tô vào tận cửa. Kiệt thông Nguyễn Đình Tựu, cách mặt tiền Nguyễn Phước Nguyên khoảng 50m."
-  - question: "Kiệt 375 Nguyễn Phước Nguyên thuộc phường nào?"
-    answer: "Nhà thuộc phường An Khê hiện nay, trước đây thuộc phường An Khê, quận Thanh Khê, Đà Nẵng."
-  - question: "Nhà Nguyễn Phước Nguyên này đã giảm giá bao nhiêu?"
-    answer: "Giá chào ban đầu ngày 25/11/2026 là 3,6 tỷ đồng, cập nhật ngày 13/12/2026 còn 3,4 tỷ đồng, giảm 200 triệu đồng, tương đương khoảng 5,56%."
-  - question: "Nhà cấp 4 này có thể mua để ở ngay không?"
-    answer: "Nhà hiện trạng còn sử dụng tốt, có sân lát gạch, cửa kính, nền gạch và điều hòa thể hiện trong hình ảnh. Người mua có thể bố trí thêm đồ nội thất theo nhu cầu."
-suitableAudience: |-
-  - **Gia đình mua nhà ở thực:** Ưu tiên diện tích đất rộng, nhà một tầng còn sử dụng tốt và thuận tiện sinh hoạt gần chợ, trường học.
-  - **Khách có ô tô:** Chấp nhận đi bộ 5m từ vị trí đỗ xe đến nhà.
-  - **Người mua tích sản:** Muốn sở hữu 89m² đất tại khu vực An Khê, có thể sử dụng nhà hiện hữu hoặc cải tạo theo nhu cầu.
-highlightTags:
-  - "Giảm 200 Triệu"
-  - "Cách Ô Tô 5m"
-  - "Ngang 5,2m"
-imageAlt: "Sân lát gạch và cửa kính nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên An Khê"
-ogImageAlt: "Không gian bên trong nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên Thanh Khê"
-date: "2026-12-13T17:15:00"
-updatedAt: "2026-12-13T17:15:00"
-status: draft
+bedrooms: 2
+bathrooms: 1
+galleryItems:
+  - image: /uploads/san-nha-cap-4-kiet-375-nguyen-phuoc-nguyen.jpg
+    imageAlt: Sân nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên An Khê
+  - image: /uploads/khong-gian-nha-kiet-375-nguyen-phuoc-nguyen.jpg
+    imageAlt: Không gian bên trong nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên
+  - image: /uploads/phong-nha-cap-4-nguyen-phuoc-nguyen.jpg
+    imageAlt: Phòng nhà cấp 4 đường Nguyễn Phước Nguyên Thanh Khê
+  - image: /uploads/phong-tam-nha-kiet-375-nguyen-phuoc-nguyen.jpg
+    imageAlt: Khu vực tắm vách kính nhà kiệt 375 Nguyễn Phước Nguyên
+  - image: /uploads/kiet-o-to-375-nguyen-phuoc-nguyen-an-khe.jpg
+    imageAlt: Kiệt 375 ô tô cách nhà 5m Nguyễn Phước Nguyên An Khê
+ogImageAlt: Không gian bên trong nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên Thanh Khê
+image: /uploads/san-nha-cap-4-kiet-375-nguyen-phuoc-nguyen.jpg
+imageAlt: Sân lát gạch và cửa kính nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên An Khê
+date: 2026-12-13T18:16:00
+updatedAt: 2026-12-13T18:16:00
+status: published
 showOnHome: true
 featured: false
+highlightTags:
+  - Giảm 200 Triệu
+  - Cách Ô Tô 5m
+  - Ngang 5,2m
 ---
 
 Tôi đang giới thiệu căn **nhà cấp 4 kiệt 375 Nguyễn Phước Nguyên**, phường An Khê, với diện tích đất 89m², chiều ngang 5,2m và vị trí đỗ ô tô cách nhà đúng 5m. Giá chào vừa giảm 200 triệu đồng, từ 3,6 tỷ xuống còn **3,4 tỷ đồng**.
