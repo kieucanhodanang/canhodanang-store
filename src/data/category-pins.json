@@ -2,5 +2,7 @@
   "customLand": false,
   "land": [],
   "customRentals": false,
-  "rentals": []
+  "rentals": [],
+  "customApartments": false,
+  "apartments": []
 }
