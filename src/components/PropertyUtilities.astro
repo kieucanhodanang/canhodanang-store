@@ -1,0 +1,15 @@
+---
+import { directions } from '../utils/batTrach.mjs';
+interface Props { direction?:string|null }
+const { direction }=Astro.props;
+const href='/tien-ich/xem-phong-thuy-theo-tuoi/'+(direction&&directions.includes(direction)?'?huong='+encodeURIComponent(direction):'');
+---
+<section class="property-utilities" aria-label="Tiện ích hỗ trợ"><h2>Tiện ích hỗ trợ</h2><ul>
+<li><a href={href}>Xem phong thủy theo tuổi</a></li>
+<li><a href="/tin-tuc/phong-thuy/">Tin tức phong thủy</a></li>
+</ul></section>
+<style>
+.property-utilities{background:#fff;border:1px solid #e0e7ef;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px #102c4915;min-width:0}
+.property-utilities h2{margin:0;padding:15px;background:#eff5fa;color:#173d62;font-size:18px}
+.property-utilities ul{list-style:none;margin:0;padding:5px 14px}.property-utilities li+li{border-top:1px solid #e6edf2}.property-utilities a{display:block;padding:13px 0;color:#174b73;text-decoration:none;font-size:14px;font-weight:600}.property-utilities a:hover,.property-utilities a:focus-visible{color:#936724;text-decoration:underline}
+</style>
