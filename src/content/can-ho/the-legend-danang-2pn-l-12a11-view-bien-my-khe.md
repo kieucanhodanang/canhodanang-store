@@ -1,20 +1,22 @@
 ---
-title: "Bán Căn Hộ 2PN The Legend Danang L.12A11 View Sông Hàn Và Cầu Rồng"
+title: Bán Căn Hộ 2PN The Legend Danang L.12A11 View Sông Hàn Và Cầu Rồng
 customSlug: the-legend-danang-2pn-l-12a11-view-bien-my-khe
 cmsGeneratedSlug: the-legend-danang-2pn-l-12a11-view-bien-my-khe
-description: "Căn L.12A11 tầng 12A tòa Legacy The Legend Danang, 2PN 2WC, 71,4m², ban công Tây Nam view sông Hàn và cầu Rồng. Giá 8,85 tỷ."
-seoTitle: "Bán Căn Hộ 2PN The Legend Danang L.12A11 View Sông Hàn"
-focusKeyword: "căn hộ 2PN The Legend Danang view sông Hàn"
+description: Căn L.12A11 tầng 12A tòa Legacy The Legend Danang, 2PN 2WC, 71,4m²,
+  ban công Tây Nam view sông Hàn và cầu Rồng. Giá 8,85 tỷ.
+seoTitle: Bán Căn Hộ 2PN The Legend Danang L.12A11 View Sông Hàn
+focusKeyword: căn hộ 2PN The Legend Danang view sông Hàn
 secondaryKeywords:
-  - "bán căn hộ 2PN The Legend Danang"
-  - "căn hộ L.12A11 The Legend Danang"
-  - "căn hộ The Legend Danang view cầu Rồng"
-  - "căn hộ ban công Tây Nam tòa Legacy"
+  - bán căn hộ 2PN The Legend Danang
+  - căn hộ L.12A11 The Legend Danang
+  - căn hộ The Legend Danang view cầu Rồng
+  - căn hộ ban công Tây Nam tòa Legacy
 faq:
   - question: Căn L.12A11 The Legend Danang thuộc tòa nào, tầng mấy?
     answer: Căn thuộc tòa Legacy (L), tầng 12A, trục căn L.11.
   - question: Căn L.12A11 có view gì?
-    answer: "Ban công Tây Nam, hướng nhìn sông Hàn và cầu Rồng. Phối cảnh minh họa hướng nhìn, không phải ảnh chụp thực tế từ căn hộ đã bàn giao."
+    answer: Ban công Tây Nam, hướng nhìn sông Hàn và cầu Rồng. Phối cảnh minh họa
+      hướng nhìn, không phải ảnh chụp thực tế từ căn hộ đã bàn giao.
   - question: Căn hộ L.12A11 có diện tích và công năng như thế nào?
     answer: Diện tích 71,4m², thiết kế 2 phòng ngủ và 2 phòng vệ sinh.
   - question: The Legend Danang bàn giao căn hộ như thế nào?
@@ -34,7 +36,8 @@ suitableAudience: >-
   - **Khách ưu tiên cảnh quan:** Muốn ban công Tây Nam, hướng nhìn sông Hàn và cầu Rồng.
 
   - **Khách mua tích sản dài hạn:** Quan tâm căn hộ cao cấp tại vị trí đầu cầu Rồng, ưu tiên công năng và hướng nhìn.
-seoDescription: "Bán căn L.12A11 The Legend Danang, 2PN 2WC, 71,4m², tầng 12A, ban công Tây Nam view sông Hàn và cầu Rồng. Giá 8,85 tỷ, bàn giao liền tường."
+seoDescription: Bán căn L.12A11 The Legend Danang, 2PN 2WC, 71,4m², tầng 12A,
+  ban công Tây Nam view sông Hàn và cầu Rồng. Giá 8,85 tỷ, bàn giao liền tường.
 project: the-legend-danang
 pinOnProject: false
 transaction: ban
@@ -56,7 +59,7 @@ googleMapsEmbed: <iframe
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
 legal: Sở hữu lâu dài
-balconyDirection: "Tây Nam"
+balconyDirection: Tây Nam
 interior: Hoàn thiện liền tường theo danh mục vật liệu cao cấp
 galleryItems:
   - image: /uploads/phoi-canh-3d-can-l-12a11-the-legend-danang.webp
@@ -65,23 +68,25 @@ galleryItems:
   - image: /uploads/mat-bang-tang-dien-hinh-can-l-12a11-the-legend-danang.webp
     imageAlt: Mặt bằng tầng điển hình The Legend Danang đánh dấu trục căn L.11 tòa
       Legacy diện tích 71,4m²
-  - image: /uploads/vi-tri-can-l-12a11-the-legend-danang-view-bien-my-khe.webp
-    imageAlt: "Phối cảnh The Legend Danang đánh dấu căn L.12A11 tòa Legacy, ban công Tây Nam hướng sông Hàn và cầu Rồng"
+  - image: /uploads/chi-can-l.12a11-huong-cau-rong-va-song-han.webp
+    imageAlt: Phối cảnh The Legend Danang đánh dấu căn L.12A11 tòa Legacy, ban công
+      Tây Nam hướng sông Hàn và cầu Rồng
   - image: /uploads/mat-bang-tien-ich-tang-3-the-legend-danang.webp
     imageAlt: Tổng mặt bằng tiện ích tầng 3 The Legend Danang với hồ bơi vô cực và
       không gian thư giãn
-ogImage: /uploads/phoi-canh-3d-can-l-12a11-the-legend-danang.webp
-ogImageAlt: Phối cảnh 3D minh họa căn hộ 2PN 2WC L.12A11 The Legend Danang diện tích 71,4m²
-image: /uploads/vi-tri-can-l-12a11-the-legend-danang-view-bien-my-khe.webp
-imageAlt: "Phối cảnh The Legend Danang đánh dấu căn L.12A11 tòa Legacy, ban công Tây Nam hướng sông Hàn và cầu Rồng"
+ogImage: ""
+ogImageAlt: ""
+image: /uploads/chi-can-l.12a11-huong-cau-rong-va-song-han.webp
+imageAlt: Phối cảnh The Legend Danang đánh dấu căn L.12A11 tòa Legacy, ban công
+  Tây Nam hướng sông Hàn và cầu Rồng
 date: 2026-12-13T19:18:00
-status: "draft"
+status: published
 showOnHome: true
 featured: true
 highlightTags:
-  - "View Sông Hàn"
-  - "View Cầu Rồng"
-  - "2PN 2WC"
+  - View Sông Hàn
+  - View Cầu Rồng
+  - 2PN 2WC
 ---
 
 Giới thiệu căn **L.12A11 tòa Legacy, The Legend Danang** tại tầng 12A, thiết kế 2 phòng ngủ, 2 phòng vệ sinh trên diện tích 71,4m². Điểm nổi bật là **ban công Tây Nam, view sông Hàn và cầu Rồng**. Giá chào 8,85 tỷ đồng, bàn giao hoàn thiện liền tường theo danh mục vật liệu cao cấp.
