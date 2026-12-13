@@ -46,7 +46,8 @@ updatedAt: 2026-12-13T15:54:00
 status: published
 showOnHome: true
 featured: false
-newsHubFeatured: false
+newsHubFeatured: true
+newsHubOrder: 2
 sidebarCategories:
   - nha-dat-tho-cu
 sidebarPinOrder: 1
