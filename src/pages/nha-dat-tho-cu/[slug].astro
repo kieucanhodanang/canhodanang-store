@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { canonicalPath, listingOffer } from '../../utils/structuredData';
 import PropertyDetail from '../../components/PropertyDetail.astro';
 import RelatedProperties from '../../components/RelatedProperties.astro';
+import { getNewsCollection } from '../../utils/newsCollection';
+import { selectListingNews } from '../../utils/listingNews.mjs';
 import DetailLocationSidebar from '../../components/DetailLocationSidebar.astro';
 import DetailBackLinks from '../../components/DetailBackLinks.astro';
 import { relatedListings } from '../../utils/relatedListings';
@@ -24,7 +26,7 @@ const project = data.project
   ? (await getCollection('du-an')).find(item => item.id === data.project && item.data.status === 'published')
   : undefined;
 const relatedLand = relatedListings(entry, await getCollection('nha-dat-tho-cu'));
-const relatedNews = data.project ? (await getCollection('bai-viet')).filter(item => item.data.status === 'published' && (item.data.project === data.project || (item.data.relatedProjects ?? []).includes(data.project))).sort((a,b)=>Number(b.data.date??0)-Number(a.data.date??0)).slice(0,3) : [];
+const relatedNews = selectListingNews(data, await getNewsCollection());
 const siteUrl = 'https://canhodanang.store';
 const pageUrl = canonicalPath(Astro.url.pathname);
 const absoluteImage = (path: string) => new URL(path, siteUrl).href;

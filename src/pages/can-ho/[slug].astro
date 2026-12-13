@@ -2,6 +2,7 @@
 import PropertyCard from '../../components/PropertyCard.astro';
 import ListingHighlightLabels from '../../components/ListingHighlightLabels.astro';
 import { getNewsCollection } from '../../utils/newsCollection';
+import { selectListingNews } from '../../utils/listingNews.mjs';
 import ListingMeta from '../../components/ListingMeta.astro';
 import ListingLocation from '../../components/ListingLocation.astro';
 import Base from '../../layouts/Base.astro';
@@ -146,7 +147,7 @@ const linkedProject = !region && data.project
   : undefined;
 const projectName = linkedProject?.data.title || (data.project || '');
 const relatedApartments = !region && entry ? relatedListings(entry, await getCollection('can-ho')) : [];
-const relatedNews = data.project ? (await getNewsCollection()).filter(item => item.data.status === 'published' && (item.data.project === data.project || (item.data.relatedProjects ?? []).includes(data.project))).sort((a,b)=>Number(b.data.date??0)-Number(a.data.date??0)).slice(0,3) : [];
+const relatedNews = !region && entry ? selectListingNews(data, await getNewsCollection()) : [];
 
 const saleApartmentsForSidebar = !region ? (await getCollection('can-ho')).filter(item =>
   item.data.status === 'published' && item.data.listingStatus === 'available' && item.data.transaction === 'ban'
