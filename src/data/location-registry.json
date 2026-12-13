@@ -2,6 +2,24 @@
   {
     "category": "can-ho",
     "dimension": "duong",
+    "slug": "tran-hung-dao",
+    "name": "Trần Hưng Đạo",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "can-ho",
+    "dimension": "duong",
+    "slug": "truong-sa",
+    "name": "Trường Sa",
+    "districts": [
+      "Ngũ Hành Sơn"
+    ]
+  },
+  {
+    "category": "can-ho",
+    "dimension": "duong",
     "slug": "vo-van-kiet",
     "name": "Võ Văn Kiệt",
     "districts": [
