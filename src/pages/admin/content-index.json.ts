@@ -11,7 +11,7 @@ export const prerender = true;
 const groups = ['du-an', 'can-ho', 'nha-dat-tho-cu', 'bai-viet'];
 const keys = ['title','transaction','status','listingStatus','showOnHome','featured','featuredOrder',
   'date','price','priceValue','area','areaValue','address','location','district','ward','oldWard','project','image','highlightTags','focusKeyword','secondaryKeywords',
-  'seoTitle','seoDescription','description','contentVideoUrl'];
+  'seoTitle','seoDescription','description','contentVideoUrl','category','newsUrlCategory'];
 
 async function walk(dir: string): Promise<string[]> {
   const children = await readdir(dir, { withFileTypes: true });

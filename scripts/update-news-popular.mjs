@@ -24,7 +24,7 @@ else try{
   for(const row of report.rows||[]){
     const path=String(row.dimensionValues?.[0]?.value||'').replace(/\/?$/,'/');
     const views=Number(row.metricValues?.[0]?.value);
-    if(/^\/tin-tuc\/[^/]+\/$/.test(path)&&Number.isFinite(views)&&views>0)totals.set(path,(totals.get(path)||0)+views);
+    if(/^\/tin-tuc\/(?:[^/]+|(?:phong-thuy|thi-truong|du-an|ha-tang-quy-hoach|dau-tu|phap-ly|kinh-nghiem|can-ho|tho-cu)\/[^/]+)\/$/.test(path)&&Number.isFinite(views)&&views>0)totals.set(path,(totals.get(path)||0)+views);
   }
   const rows=[...totals].map(([path,views])=>({path,views})).sort((a,b)=>b.views-a.views);
   await write({generatedAt:new Date().toISOString(),period:empty.period,rows});

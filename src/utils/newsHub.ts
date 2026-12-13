@@ -20,7 +20,7 @@ export async function publishedNews() {
     .sort((a,b)=>b.data.date.getTime()-a.data.date.getTime() || a.id.localeCompare(b.id));
 }
 export const categoryLabel = (slug?:string|null) => categories.find(c=>c.slug===slug)?.label || 'Tin tức';
-export const activeCategories = (articles:NewsEntry[]) => categories.filter(c=>c.slug==='phong-thuy'||articles.some(a=>a.data.category===c.slug));
+export const activeCategories = (articles:NewsEntry[]) => categories.filter(c=>c.slug==='phong-thuy'||articles.some(a=>a.data.category===c.slug||(!isLegacyNews(a.id)&&a.data.newsUrlCategory===c.slug)));
 export const categoryUrl = (slug:string, articles:NewsEntry[]) => articles.some(a=>isLegacyNews(a.id)&&a.id===slug)
   ? '/tin-tuc/chuyen-muc/'+slug+'/' : '/tin-tuc/'+slug+'/';
 export const PAGE_FIRST = 8, PAGE_MORE = 5;

@@ -21,7 +21,7 @@ const norm=x=>String(x??'').normalize('NFC').trim().toLocaleLowerCase('vi').repl
 const has=(a,b)=>!!norm(b)&&norm(a).includes(norm(b));
 const slugOf=p=>p.split('/').slice(3).join('/').replace(/\.md$/i,'');
 const rental=d=>['cho-thue','cho-thue-ngay'].includes(d.transaction);
-const pathFor=(g,id,d)=>rental(d)&&['can-ho','nha-dat-tho-cu'].includes(g)?'/cho-thue/'+(g==='can-ho'?'can-ho':'nha')+'/'+encodeURIComponent(id)+'/':'/'+(g==='bai-viet'?'tin-tuc':g)+'/'+encodeURIComponent(id)+'/';
+const pathFor=(g,id,d)=>g==='bai-viet'?'/tin-tuc/'+(d.newsUrlCategory?encodeURIComponent(d.newsUrlCategory)+'/':'')+encodeURIComponent(id)+'/':rental(d)&&['can-ho','nha-dat-tho-cu'].includes(g)?'/cho-thue/'+(g==='can-ho'?'can-ho':'nha')+'/'+encodeURIComponent(id)+'/':'/'+g+'/'+encodeURIComponent(id)+'/';
 const keywordKey=x=>norm(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 const key=e=>keywordKey(e.d.focusKeyword);
 const urlKey=s=>{try{const u=new URL(s,site);return u.origin+u.pathname.replace(/\/+$/,'')+'/'}catch{return ''}};
