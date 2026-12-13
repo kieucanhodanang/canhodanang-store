@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {locationTier,createListingSearch} from '../src/utils/listingLocationMatch.mjs';
+const a={title:'Bán nhà kiệt 266 Hoàng Diệu',address:'Kiệt 266 Hoàng Diệu',ward:'Hòa Cường',district:'Hải Châu'};
+const b={title:'Bán nhà Hoàng Diệu',address:'Hoàng Diệu',ward:'Hòa Cường',district:'Hải Châu'};
+const c={title:'Nhà Núi Thành',address:'Núi Thành',ward:'Hòa Cường',district:'Hải Châu'};
+const d={title:'Nhà Trần Phú gần Hoàng Diệu',address:'Trần Phú',ward:'Hải Châu',district:'Hải Châu',description:'Gần Hoàng Diệu'};
+const e={title:'Nhà Sơn Trà',address:'Ngô Quyền',ward:'An Hải',district:'Sơn Trà',description:'Gần Hoàng Diệu'};
+const f={title:'Căn hộ Monarchy',project:'monarchy',projectName:'The Monarchy Đà Nẵng',ward:'An Hải',district:'Sơn Trà'};
+const g={title:'Căn hộ khác gần Monarchy',project:'other',ward:'Sơn Trà',district:'Sơn Trà',description:'Monarchy'};
+assert.equal(locationTier(a,b),2);assert.equal(locationTier(a,c),1);assert.equal(locationTier(a,d),0);assert.equal(locationTier(a,e),0);
+assert.equal(locationTier(f,{...f,ward:'Khác'}),3);assert.equal(locationTier(f,g),0);
+assert.equal(locationTier({manualProjectName:'Blue House',ward:'An Hải'},{manualProjectName:'Blue House',ward:'An Hải'}),3);
+const all=[a,b,c,d,e,f,g];
+assert.deepEqual(all.filter(createListingSearch(['hoang','dieu'],all)),[a,b]);
+assert.deepEqual(all.filter(createListingSearch(['monarchy'],all)),[f]);
+assert.deepEqual(all.filter(createListingSearch(['hoa','cuong'],all)),[a,b,c]);
+assert.deepEqual(all.filter(createListingSearch(['hoang','dieu','son','tra'],all)),[]);
+assert.deepEqual(all.filter(createListingSearch(['hoang','dieu','hai','chau'],all)),[a,b]);
+console.log('Listing location matching checks passed');
+
+assert.deepEqual([d,e].filter(createListingSearch(['hoang','dieu'],all)),[]);
+assert.deepEqual(all.filter(createListingSearch(['duong','khong','ton','tai'],all)),[]);
