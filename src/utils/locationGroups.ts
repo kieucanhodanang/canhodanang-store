@@ -24,7 +24,7 @@ async function buildGroups():Promise<LocationGroup[]>{
  for(const row of rows){
   const category=categoryOf(row.kind,row.data.transaction);
   for(const dimension of ['duong','phuong'] as const){
-   const name=dimension==='duong'?streetName(row.data):wardName(row.data);
+   const name=dimension==='duong'?streetName(row.data,{allowProject:row.kind==='can-ho'}):wardName(row.data);
    const slug=placeKey(name).replace(/ /g,'-');
    if(!slug)continue;
    const key=[category,dimension,slug].join('/');
@@ -38,15 +38,18 @@ async function buildGroups():Promise<LocationGroup[]>{
  return [...map.entries()].filter(([key,g])=>retained.has(key)||(g.dimension==='phuong'?g.items.length>=1:g.items.length>=3&&g.districts.length<=1)).map(([,g])=>g).map(g=>({...g,items:sortFeaturedFirst(g.items)})).sort((a,b)=>groupUrl(a).localeCompare(groupUrl(b)));
 }
 export function matchingGroup(groups:LocationGroup[],kind:Kind,data:any,dimension:Dimension){
- const name=dimension==='duong'?streetName(data):wardName(data);
+ const name=dimension==='duong'?streetName(data,{allowProject:kind==='can-ho'}):wardName(data);
  const slug=placeKey(name).replace(/ /g,'-');
  return groups.find(g=>g.category===categoryOf(kind,data.transaction)&&g.dimension===dimension&&g.slug===slug&&(dimension!=='duong'||!data.district||!g.districts.length||g.districts.some(x=>placeKey(x)===placeKey(data.district))));
 }
 
 // Breadcrumb destinations are existing static region pages or generated location groups.
-// Project listings keep their existing category/project navigation.
+// Project apartments keep existing navigation and gain a street link only when a group exists.
 export function listingLocationBreadcrumbs(groups:LocationGroup[],kind:Kind,data:any):{name:string;href:string}[]{
- if(data.project)return [];
+ if(data.project){
+  const street=kind==='can-ho'?matchingGroup(groups,kind,data,'duong'):undefined;
+  return street?[{name:street.name,href:groupUrl(street)}]:[];
+ }
  const category=categoryOf(kind,data.transaction);
  const districtKey=placeKey(data.district).replace(/^quan /,'');
  const regions:Record<string,string>={'son tra':'Sơn Trà','hai chau':'Hải Châu','thanh khe':'Thanh Khê','ngu hanh son':'Ngũ Hành Sơn'};

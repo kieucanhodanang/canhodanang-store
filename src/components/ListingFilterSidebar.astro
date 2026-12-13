@@ -14,7 +14,7 @@ const apt=kind==='apartment',rent=kind==='rental',label=rent?'cho thuê':apt?'c�
 const categoryKey=rent?'cho-thue':apt?'can-ho':'nha-dat-tho-cu';
 const groups=(await locationGroups()).filter(g=>g.category===categoryKey);
 const wardGroups=new Map(groups.filter(g=>g.dimension==='phuong').map(g=>[g.slug,g]));
-const streets=categoryNavigation?groups.filter(g=>g.category===categoryKey&&g.dimension==='duong').sort((a,b)=>b.items.length-a.items.length||a.name.localeCompare(b.name,'vi')):[];
+const streets=(categoryNavigation||apt)?groups.filter(g=>g.category===categoryKey&&g.dimension==='duong'&&(!apt||g.items.some(item=>listings.some(listing=>listing.id===item.id)))).sort((a,b)=>b.items.length-a.items.length||a.name.localeCompare(b.name,'vi')):[];
 const priceBands=rent?[{label:'Dưới 10 triệu/tháng',min:0,max:10},{label:'10 – dưới 15 triệu/tháng',min:10,max:15},{label:'15 – dưới 20 triệu/tháng',min:15,max:20},{label:'20 – dưới 30 triệu/tháng',min:20,max:30},{label:'Từ 30 triệu/tháng',min:30,max:null}]:[{label:'Dưới 3 tỷ',min:0,max:3},{label:'3 – dưới 5 tỷ',min:3,max:5},{label:'5 – dưới 7 tỷ',min:5,max:7},{label:'7 – dưới 10 tỷ',min:7,max:10},{label:'Từ 10 tỷ',min:10,max:null}];
 const priceLinks=priceBands.map(b=>({...b,href:base+'?gia-tu='+b.min+(b.max===null?'':'&gia-den='+b.max)+(rent?'&ky-han=cho-thue':''),count:listings.filter(item=>{const raw=item.data.priceValue;if(raw==null||raw==='')return false;const n=Number(raw)/(rent?1:1000);return Number.isFinite(n)&&n>=b.min&&(b.max===null||n<b.max)&&(!rent||item.data.transaction==='cho-thue');}).length}));
 const pinnedNews=(item:any)=>Boolean(item.data.sidebarCategories?.includes(categoryKey));
@@ -50,7 +50,7 @@ const relatedNews=(await getNewsCollection()).filter(item=>{
     <h2>{rent?'Cho thuê':apt?'Căn hộ':'Nhà đất'} theo quận cũ</h2>
     {linked.length?<ul>{linked.map(area=><li><a href={`${base}${area.slug}/`} aria-current={activeSlug===area.slug?'page':undefined}><span>{showOldDistrictPrefix(Astro.url.pathname) ? oldDistrictLabel(area.name) : area.name}</span><small>{area.count} {apt?'căn':'tin'}</small></a></li>)}</ul>:<p>Đang cập nhật danh sách theo khu vực.</p>}
   </nav>
-  {categoryNavigation && streets.length>0 && <nav class="area-links-box category-street-links" aria-label="Theo tên đường"><h2>{rent?'Cho thuê':'Nhà đất'} theo tên đường</h2><ul>{streets.map(g=><li><a href={groupUrl(g)}><span>{g.name}</span><small>{g.items.length} tin</small></a></li>)}</ul></nav>}
+  {(categoryNavigation||apt) && streets.length>0 && <nav class="area-links-box category-street-links" aria-label="Theo tên đường"><h2>{rent?'Cho thuê':apt?'Căn hộ':'Nhà đất'} theo tên đường</h2><ul>{streets.map(g=><li><a href={groupUrl(g)}><span>{g.name}</span><small>{g.items.length} {apt?'căn':'tin'}</small></a></li>)}</ul></nav>}
   {relatedNews.length>0 && <nav class="area-links-box category-news" aria-label="Bài viết liên quan"><h2>Kiến thức &amp; tin tức</h2><ul>{relatedNews.map(item=><li><a href={articleUrl(item)}>{item.data.title}</a></li>)}</ul></nav>}
 </aside>
 <style>

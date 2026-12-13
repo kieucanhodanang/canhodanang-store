@@ -9,7 +9,7 @@ const label=rent?'Cho thuê':category==='can-ho'?'Căn hộ':'Nhà đất';
 const countLabel=rent?'tin cho thuê':category==='can-ho'?'căn đang bán':'tin đang bán';
 const groups=await locationGroups();
 const wards=groups.filter(g=>g.category===category&&g.dimension==='phuong'&&g.items.length>0).map(g=>({name:g.name,href:groupUrl(g),count:g.items.length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'vi'));
-const streets=includeStreets&&category!=='can-ho'?groups.filter(g=>g.category===category&&g.dimension==='duong'&&g.items.length>0).map(g=>({name:g.name,href:groupUrl(g),count:g.items.length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'vi')):[];
+const streets=(includeStreets||category==='can-ho')?groups.filter(g=>g.category===category&&g.dimension==='duong'&&g.items.length>0).map(g=>({name:g.name,href:groupUrl(g),count:g.items.length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'vi')):[];
 const collections=rent?await Promise.all([getCollection('can-ho'),getCollection('nha-dat-tho-cu')]):[await getCollection(category==='can-ho'?'can-ho':'nha-dat-tho-cu')];
 const rows=collections.flat().filter(x=>x.data.status!=='draft'&&x.data.listingStatus==='available'&&(rent?['cho-thue','cho-thue-ngay'].includes(x.data.transaction):x.data.transaction==='ban')&&(category!=='nha-dat-tho-cu'||!x.data.project));
 const key=(v:unknown)=>placeKey(v).replace(/^(quan|huyen) /,'');
