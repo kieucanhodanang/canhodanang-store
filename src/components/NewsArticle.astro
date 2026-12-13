@@ -1,5 +1,8 @@
 ---
 import PropertyCard from './PropertyCard.astro';
+import DetailLocationSidebar from './DetailLocationSidebar.astro';
+import NewsHubCard from './NewsHubCard.astro';
+import { newsSidebarPlan, sellingProjects, sidebarNews } from '../utils/newsSidebar.mjs';
 import ListingPostedDate from "./ListingPostedDate.astro";
 import { getNewsCollection } from '../utils/newsCollection';
 import { locationGroups, groupUrl } from '../utils/locationGroups';
@@ -85,11 +88,13 @@ const formatApartmentPrice = (value: unknown) => {
   if (value === undefined || value === null || value === '') return 'Liên hệ';
   return String(value);
 };
-const isLandArticle = data.category === 'tho-cu';
+const sidebarPlan = newsSidebarPlan(data);
+const isLandArticle = data.category === 'tho-cu' || sidebarPlan.categories.includes('nha-dat-tho-cu');
 const linkedProject = data.project ? projects.find(item => item.id === data.project) : undefined;
 const linkedProjects = linkedProjectIds.map(id => projects.find(item => item.id === id)).filter((item): item is (typeof projects)[number] => Boolean(item));
 const consultantHeading = isLandArticle ? 'Mua nhà Đà Nẵng' : (linkedProject?.data.title || 'Bất động sản Đà Nẵng');
-const featuredProjects = [...projects].sort((a, b) => Number(linkedProjectIds.includes(b.id)) - Number(linkedProjectIds.includes(a.id))).slice(0, 8);
+const featuredProjects = sidebarPlan.projects ? sellingProjects(projects,data) : [];
+const sidebarArticles = sidebarNews(entry,articles,sidebarPlan.news,projects);
 const siteUrl = 'https://canhodanang.store';
 const pageUrl = canonicalPath(articleUrl(entry));
 const seoTitle = data.seoTitle?.trim() || data.title;
@@ -287,18 +292,20 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
         });
       </script>
     </article>
-    <aside class="news-sidebar" aria-label="Thông tin tư vấn và danh sách dự án">
+    <aside class="news-sidebar" aria-label="Thông tin tư vấn và nội dung liên quan">
       <div class="sidebar-sticky">
         <section class="consultant-card">
-          <div class="consultant-heading"><span>{isLandArticle ? 'Tư vấn bất động sản' : 'Nhận thông tin dự án'}</span><strong>{consultantHeading}</strong></div>
+          <div class="consultant-heading"><span>{sidebarPlan.projects && sidebarPlan.news==='projects' ? 'Nhận thông tin dự án' : 'Tư vấn bất động sản'}</span><strong>{consultantHeading}</strong></div>
           <div class="consultant-body">
             <div class="consultant-avatar"><img src="/uploads/tu-van-vien-vest.jpg" alt="Chuyên viên tư vấn bất động sản Đà Nẵng" loading="lazy" onerror="this.style.display='none'" /></div>
-            <h2>Mr. Kiều Nguyễn</h2><p>Hỗ trợ thông tin dự án và căn hộ</p>
+            <h2>Mr. Kiều Nguyễn</h2><p>{sidebarPlan.news==='projects'?'Hỗ trợ thông tin dự án và căn hộ':sidebarPlan.categories.length===1&&sidebarPlan.categories[0]==='cho-thue'?'Hỗ trợ tìm bất động sản cho thuê':isLandArticle?'Hỗ trợ thông tin mua bán nhà đất':'Hỗ trợ thông tin bất động sản Đà Nẵng'}</p>
             <a class="consultant-zalo" href="https://zalo.me/0869437415" target="_blank" rel="noopener noreferrer">Chat qua Zalo</a>
             <a class="consultant-call" href="tel:0869437415">☎ 0869 437 415</a>
           </div>
         </section>
-        {featuredProjects.length > 0 && <section class="sidebar-projects"><h2>Danh sách dự án</h2><ul>{featuredProjects.map(project => <li><a href={`/du-an/${project.id}/`}>{project.data.image && <img src={project.data.image} alt="" loading="lazy" />}<span>{project.data.title}</span><span aria-hidden="true">›</span></a></li>)}</ul><a class="all-projects" href="/du-an/">Xem tất cả dự án →</a></section>}
+        {featuredProjects.length > 0 && <section class="sidebar-projects" data-news-sidebar="projects"><h2>Dự án đang bán</h2><ul>{featuredProjects.map(project => <li><a href={`/du-an/${project.id}/`}>{project.data.image && <img src={project.data.image} alt="" loading="lazy" />}<span>{project.data.title}</span></a></li>)}</ul><a class="all-projects" href="/du-an/">Xem tất cả dự án</a></section>}
+        {sidebarPlan.categories.map(category=><DetailLocationSidebar category={category} includeStreets={category!=='can-ho'} />)}
+        {sidebarArticles.length>0 && <section class="sidebar-projects sidebar-news" data-news-sidebar={sidebarPlan.news}><h2>{sidebarPlan.news==='projects'?'Tin tức nổi bật':'Tin tức liên quan'}</h2><div class="sidebar-news-list">{sidebarArticles.map(article=><NewsHubCard entry={article} layout="mini" projectNames={projectNames}/>)}</div></section>}
       </div>
     </aside></div>
   </main>
@@ -311,7 +318,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
     .consultant-heading{background:linear-gradient(125deg,#10365e,#185d8c);color:#fff;padding:17px 14px;text-align:center;display:grid;gap:5px;font-size:16px}.consultant-heading strong{font-size:20px;color:#f4c16b;line-height:1.35}
     .consultant-body{padding:20px 16px;text-align:center}.consultant-avatar{width:150px;height:150px;margin:0 auto 14px;border:2px solid #b88b41;border-radius:50%;overflow:hidden;background:#edf3f8}.consultant-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
     .consultant-body h2{font-size:17px;margin:0 0 7px;color:#17334d}.consultant-body p{font-size:13px;color:#718092;margin:0 0 16px}.consultant-zalo,.consultant-call{display:block;padding:12px;border-radius:9px;font-weight:700;text-decoration:none;margin-top:9px}.consultant-zalo{border:1px solid #b9c9dc;color:#135c99}.consultant-call{background:#009d9f;color:#fff}
-    .sidebar-projects h2{margin:0;padding:15px;background:#eff5fa;color:#173d62;font-size:18px}.sidebar-projects ul{list-style:none;padding:5px 13px;margin:0}.sidebar-projects li+li{border-top:1px solid #e6edf2}.sidebar-projects li a{display:flex;gap:10px;align-items:center;padding:11px 0;color:#173d62;text-decoration:none;font-weight:650;font-size:13px}.sidebar-projects li img{width:62px;height:48px;object-fit:cover;border-radius:7px;flex-shrink:0}.sidebar-projects li a span:nth-last-child(2){flex:1}.sidebar-projects li a span:last-child{margin-left:auto;font-size:23px}.all-projects{display:block;text-align:center;margin:0 13px 14px;padding:11px;border:1px solid #9eb8d2;border-radius:8px;color:#145b90;text-decoration:none;font-weight:700;font-size:13px}
+    .sidebar-projects h2{margin:0;padding:15px;background:#eff5fa;color:#173d62;font-size:18px}.sidebar-projects ul{list-style:none;padding:5px 13px;margin:0}.sidebar-projects li+li{border-top:1px solid #e6edf2}.sidebar-projects li a{display:flex;gap:10px;align-items:center;padding:11px 0;color:#173d62;text-decoration:none;font-weight:650;font-size:13px}.sidebar-projects li img{width:62px;height:48px;object-fit:cover;border-radius:7px;flex-shrink:0}.sidebar-projects li a span{flex:1;min-width:0}.sidebar-news-list{padding:0 13px}.sidebar-news-list :global(.hub-mini:last-child){border-bottom:0}.all-projects{display:block;text-align:center;margin:0 13px 14px;padding:11px;border:1px solid #9eb8d2;border-radius:8px;color:#145b90;text-decoration:none;font-weight:700;font-size:13px}
     .news-apartments{margin-top:34px;padding-top:28px;border-top:1px solid #dce6ef}
     .news-apartments-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
     .news-apartments-heading h2{font-size:23px;line-height:1.4;color:#173b60;margin:0}
