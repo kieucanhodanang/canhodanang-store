@@ -48,7 +48,10 @@ export function createListingSearch(tokens,inventory){
   const title=[d.title,d.address,d.projectName,d.manualProjectName,d.project,d.ward,d.oldWard,d.district,d.searchType].filter(Boolean).join(' ');
   // Non-location search remains available, without incidental mentions in description.
   // Match whole words, not fragments such as "an" in "thanh".
-  if(!groups.size)return phrase(title,query)||tokens.every(t=>phrase(title,placeKey(t)));
+  if(!groups.size){
+   if(/^(duong|phuong|xa|quan|huyen|du an) /.test(query))return false;
+   return phrase(title,query)||tokens.every(t=>phrase(title,placeKey(t)));
+  }
   return rest.every(t=>phrase(title,t));
  };
 }

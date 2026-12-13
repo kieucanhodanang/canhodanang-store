@@ -17,3 +17,6 @@ assert.deepEqual(all.filter(createListingSearch(['hoa','cuong'],all)),[a,b,c]);
 assert.deepEqual(all.filter(createListingSearch(['hoang','dieu','son','tra'],all)),[]);
 assert.deepEqual(all.filter(createListingSearch(['hoang','dieu','hai','chau'],all)),[a,b]);
 console.log('Listing location matching checks passed');
+
+assert.deepEqual([d,e].filter(createListingSearch(['hoang','dieu'],all)),[]);
+assert.deepEqual(all.filter(createListingSearch(['duong','khong','ton','tai'],all)),[]);
