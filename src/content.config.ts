@@ -287,6 +287,8 @@ const baiViet = defineCollection({
     newsHubFeatured: z.boolean().default(false),
     newsHubOrder: optionalNumber,
     category: optionalText,
+    // URL category is fixed on the first save for new news articles.
+    newsUrlCategory: optionalText,
     project: optionalText,
     relatedProjects: z.array(z.string()).nullish(),
     relatedStreets: z.array(z.string()).nullish(),

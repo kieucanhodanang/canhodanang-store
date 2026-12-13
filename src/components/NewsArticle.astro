@@ -4,7 +4,7 @@ import ListingPostedDate from "./ListingPostedDate.astro";
 import { getNewsCollection } from '../utils/newsCollection';
 import { locationGroups, groupUrl } from '../utils/locationGroups';
 import { newsLocationGroups } from '../utils/locationNews';
-import { projectCategoryLabel, categories, categoryUrl } from '../utils/newsHub';
+import { projectCategoryLabel, categories, categoryUrl, articleUrl } from '../utils/newsHub';
 import ListingMeta from '../components/ListingMeta.astro';
 import LoanCalculator from '../components/LoanCalculator.astro';
 import ContentExtras from '../components/ContentExtras.astro';
@@ -91,7 +91,7 @@ const linkedProjects = linkedProjectIds.map(id => projects.find(item => item.id 
 const consultantHeading = isLandArticle ? 'Mua nhà Đà Nẵng' : (linkedProject?.data.title || 'Bất động sản Đà Nẵng');
 const featuredProjects = [...projects].sort((a, b) => Number(linkedProjectIds.includes(b.id)) - Number(linkedProjectIds.includes(a.id))).slice(0, 8);
 const siteUrl = 'https://canhodanang.store';
-const pageUrl = canonicalPath(Astro.url.pathname);
+const pageUrl = canonicalPath(articleUrl(entry));
 const seoTitle = data.seoTitle?.trim() || data.title;
 const description = data.description?.trim() || `Tin tức bất động sản Đà Nẵng: ${data.title}`;
 const image = data.ogImage || data.image || undefined;
@@ -269,7 +269,7 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
       </section>
       {relatedArticles.length > 0 && <section class="related-articles" aria-label="Bài viết liên quan">
         <h2>{relatedArticleHeading}</h2>
-        {relatedArticles.length > 0 ? <div class="related-list">{relatedArticles.map(item => <a class="related-item" href={`/tin-tuc/${item.id}/`}>{item.data.image ? <img src={item.data.image} alt={item.data.imageAlt || item.data.title} loading="lazy" /> : <span class="related-placeholder" aria-hidden="true">Tin tức</span>}<span class="related-info"><span class="related-category">{projectCategoryLabel(item,projectNames)}</span><time datetime={item.data.date.toISOString()}>{new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(item.data.date)}</time><strong>{item.data.title}</strong>{item.data.description && <span class="related-description">{item.data.description}</span>}</span></a>)}</div> : <p class="related-empty">Chưa có bài viết liên quan khác về dự án này.</p>}
+        {relatedArticles.length > 0 ? <div class="related-list">{relatedArticles.map(item => <a class="related-item" href={articleUrl(item)}>{item.data.image ? <img src={item.data.image} alt={item.data.imageAlt || item.data.title} loading="lazy" /> : <span class="related-placeholder" aria-hidden="true">Tin tức</span>}<span class="related-info"><span class="related-category">{projectCategoryLabel(item,projectNames)}</span><time datetime={item.data.date.toISOString()}>{new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(item.data.date)}</time><strong>{item.data.title}</strong>{item.data.description && <span class="related-description">{item.data.description}</span>}</span></a>)}</div> : <p class="related-empty">Chưa có bài viết liên quan khác về dự án này.</p>}
       </section>}
       <section class="related-articles" aria-label="Khám phá bất động sản"><h2>Khám phá bất động sản Đà Nẵng</h2><p>Tham khảo <a href="/can-ho/">căn hộ đang bán</a>, <a href="/nha-dat-tho-cu/">nhà đất đang bán</a> hoặc <a href="/cho-thue/">bất động sản cho thuê</a> theo nhu cầu. Xem thêm <a href="/tin-tuc/">kiến thức và tin tức thị trường</a>.</p></section>
       <script>

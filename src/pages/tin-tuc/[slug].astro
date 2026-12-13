@@ -1,10 +1,10 @@
 ---
 import NewsArticle from '../../components/NewsArticle.astro';
 import NewsHub from '../../components/NewsHub.astro';
-import { publishedNews, activeCategories, categoryUrl } from '../../utils/newsHub';
+import { publishedNews, activeCategories, categoryUrl, isLegacyNews } from '../../utils/newsHub';
 export async function getStaticPaths() {
   const articles = await publishedNews();
-  const articlePaths = articles.map(entry => ({ params: { slug: entry.id }, props: { entry, category: null } }));
+  const articlePaths = articles.filter(entry=>isLegacyNews(entry.id)).map(entry => ({ params: { slug: entry.id }, props: { entry, category: null } }));
   const categoryPaths = activeCategories(articles).filter(c => categoryUrl(c.slug, articles) === '/tin-tuc/' + c.slug + '/')
     .map(category => ({ params: { slug: category.slug }, props: { entry: null, category } }));
   return [...articlePaths, ...categoryPaths];
