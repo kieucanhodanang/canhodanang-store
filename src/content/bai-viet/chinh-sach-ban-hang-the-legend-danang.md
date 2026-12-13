@@ -50,8 +50,8 @@ relatedLocationCategories:
   - can-ho
 image: /uploads/du-an-the-legend-city-danang.webp
 imageAlt: Phối cảnh dự án The Legend Danang tại đầu cầu Rồng Đà Nẵng
-date: 2026-12-13T18:30:00
-status: draft
+date: 2026-12-13T19:07:00
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
