@@ -1,4 +1,6 @@
 import { getNewsCollection } from './newsCollection';
+import { isLegacyNews } from './newsPaths.mjs';
+export { articleUrl, articleRouteCategory, isLegacyNews } from './newsPaths.mjs';
 
 export const categories = [
   {slug:'phong-thuy', label:'Phong thủy', heading:'Phong Thủy Nhà Đất Và Căn Hộ', description:'Kiến thức phong thủy bất động sản: hướng nhà, hướng căn hộ, hình dáng thửa đất và cách lựa chọn không gian sống phù hợp với nhu cầu thực tế.'},
@@ -17,10 +19,9 @@ export async function publishedNews() {
   return (await getNewsCollection()).filter(a=>a.data.status==='published')
     .sort((a,b)=>b.data.date.getTime()-a.data.date.getTime() || a.id.localeCompare(b.id));
 }
-export const articleUrl = (id:string) => '/tin-tuc/'+encodeURIComponent(id)+'/';
 export const categoryLabel = (slug?:string|null) => categories.find(c=>c.slug===slug)?.label || 'Tin tức';
-export const activeCategories = (articles:NewsEntry[]) => categories.filter(c=>c.slug==='phong-thuy'||articles.some(a=>a.data.category===c.slug));
-export const categoryUrl = (slug:string, articles:NewsEntry[]) => articles.some(a=>a.id===slug)
+export const activeCategories = (articles:NewsEntry[]) => categories.filter(c=>c.slug==='phong-thuy'||articles.some(a=>a.data.category===c.slug||(!isLegacyNews(a.id)&&a.data.newsUrlCategory===c.slug)));
+export const categoryUrl = (slug:string, articles:NewsEntry[]) => articles.some(a=>isLegacyNews(a.id)&&a.id===slug)
   ? '/tin-tuc/chuyen-muc/'+slug+'/' : '/tin-tuc/'+slug+'/';
 export const PAGE_FIRST = 8, PAGE_MORE = 5;
 export const pageCount = (count:number) => 1 + Math.ceil(Math.max(0,count-PAGE_FIRST)/PAGE_MORE);

@@ -1264,10 +1264,12 @@ collections:
     widget: text
     required: false
     hint: 'Để trống sẽ dùng mô tả ngắn hiện tại. Viết tự nhiên, khoảng 140–160 ký tự.'
+  - { label: Danh mục URL cố định, name: newsUrlCategory, widget: hidden, required: false }
   - label: Danh mục bài viết
     name: category
     widget: select
     required: false
+    hint: 'Bài mới phải chọn danh mục. URL theo danh mục tại lần lưu đầu tiên; đổi danh mục hoặc tiêu đề sau đó không đổi URL.'
     options:
     - label: Phong thủy
       value: phong-thuy

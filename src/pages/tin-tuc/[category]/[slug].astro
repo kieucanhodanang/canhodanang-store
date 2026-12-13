@@ -1,0 +1,13 @@
+---
+import NewsArticle from '../../../components/NewsArticle.astro';
+import { publishedNews, articleRouteCategory, isLegacyNews } from '../../../utils/newsHub';
+export async function getStaticPaths() {
+  const articles = await publishedNews();
+  return articles.filter(entry=>!isLegacyNews(entry.id)).map(entry=>({
+    params: { category: articleRouteCategory(entry), slug: entry.id },
+    props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+---
+<NewsArticle entry={entry} />

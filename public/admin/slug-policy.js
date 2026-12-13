@@ -2,6 +2,7 @@
 (function (root) {
   'use strict';
   var supported = ['can-ho','nha-dat-tho-cu','du-an','bai-viet'];
+  var newsCategories = ["phong-thuy","thi-truong","du-an","ha-tang-quy-hoach","dau-tu","phap-ly","kinh-nghiem","can-ho","tho-cu"];
   var valid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   var placeholder = /^(?:draft|untitled|ban-nhap|bai-moi|new|test|chua-co-tieu-de)(?:-\d+)?$/;
   function slugify(value) {
@@ -64,6 +65,11 @@
     }
     // Do not use Astro's reserved frontmatter slug for listings/news:
     // Decap may append a collision suffix to their filename.
+    if (collection === 'bai-viet') {
+      var category = String(data.get('category') || '').trim();
+      if (newsCategories.indexOf(category) === -1) throw new Error('Chọn danh mục bài viết trước khi xuất bản để cố định URL.');
+      data = data.set('newsUrlCategory',category);
+    }
     return project ? data.set('slug',chosen) : data.set('cmsGeneratedSlug',chosen);
   }
   root.CNDSlugPolicy = {slugify:slugify,autoSlug:autoSlug,prepareEntry:prepareEntry,matchesSaved:matchesSaved};

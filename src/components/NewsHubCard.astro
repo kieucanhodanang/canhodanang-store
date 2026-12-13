@@ -18,7 +18,7 @@ const srcset=assets ? [assets.small&&assets.small+' 480w',assets.medium&&assets.
 const sizes=layout==='hero'?'(max-width: 800px) 100vw, 800px':layout==='row'?'(max-width: 600px) 33vw, 200px':layout==='mini'?'84px':'(max-width: 600px) 48vw, 400px';
 ---
 <article class:list={['hub-card','hub-'+layout]} data-hub-article={entry.id}>
-  <a class="hub-card-link" href={articleUrl(entry.id)}>
+  <a class="hub-card-link" href={articleUrl(entry)}>
     <div class="hub-image"><img src={image} srcset={srcset||undefined} sizes={sizes} alt={cardAlt(d.imageAlt,d.title)} width={layout==='mini'?160:800} height={layout==='mini'?110:450} loading={layout==='hero'?'eager':'lazy'} fetchpriority={layout==='hero'?'high':undefined} decoding="async" />{overlayCategory&&<span class="hub-image-category" title={overlayLabel}>{overlayLabel}</span>}</div>
     <div class="hub-body">
       <h3>{d.title}</h3>

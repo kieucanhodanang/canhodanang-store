@@ -191,6 +191,14 @@ console.log('Real-file gallery selection and insertion regression passed.');
   assert.throws(()=>policy.prepareEntry(entry('nha-dat-tho-cu',{...rental,customSlug:'url-khac'},false,'cho-thue-nha-ngo-quyen')),/cố định/);
   assert.throws(()=>policy.prepareEntry(entry('du-an',{slug:'url-khac'},false,'capital-square')),/cố định/);
   assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Bài mới'})),/chưa hợp lệ/);
+  assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Đất nở hậu là gì'})),/Chọn danh mục/);
+  const newsNew=policy.prepareEntry(entry('bai-viet',{title:'Đất nở hậu là gì',category:'phong-thuy'}));
+  assert.equal(newsNew.get('newsUrlCategory'),'phong-thuy');
+  assert.equal(newsNew.get('cmsGeneratedSlug'),'dat-no-hau-la-gi');
+  const oldNews=entry('bai-viet',{title:'Bài cũ',category:'du-an'},false,'bai-cu');
+  assert.equal(policy.prepareEntry(oldNews),oldNews.get('data'));
+  const editedNews=entry('bai-viet',{title:'Đất nở hậu',category:'kinh-nghiem',newsUrlCategory:'phong-thuy'},false,'dat-no-hau-la-gi');
+  assert.equal(policy.prepareEntry(editedNews).get('newsUrlCategory'),'phong-thuy');
   for(const check of [publicationProblems,browserProblems]){
     const input={...data,title:'Tin thử rất dài với nhiều thông tin bổ sung',cmsGeneratedSlug:'tin-thu'};
     assert.deepEqual(Array.from(check('bai-viet',input,'tin-thu')),[]);
