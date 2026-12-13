@@ -1,8 +1,8 @@
 ---
 const base='/tin-tuc/phong-thuy/tien-ich-ho-tro/';
-const tools=[['Xem hướng nhà','xem-huong-nha'],['Xem tuổi xây nhà','xem-tuoi-xay-nha'],['Hướng văn phòng','huong-van-phong']];
+import { fengShuiTools } from '../utils/fengShuiTools.mjs';
 ---
-<section class="feng-links"><h2>Tiện ích hỗ trợ</h2><ul>{tools.map(([label,id])=><li><a href={base+'#'+id}>{label}</a></li>)}</ul><a class="all-tools" href={base}>Xem tất cả tiện ích</a></section>
+<section class="feng-links"><h2>Tiện ích hỗ trợ</h2><ul>{fengShuiTools.map(({label,id})=><li><a href={base+'#'+id}>{label}</a></li>)}</ul><a class="all-tools" href={base}>Xem tất cả tiện ích</a></section>
 <style>
 .feng-links{border:1px solid #e0e7ef;border-radius:12px;background:#fff;overflow:hidden}.feng-links h2{margin:0;padding:15px;background:#eff5fa;font-size:18px;color:#173d62}.feng-links ul{margin:0;padding:0 14px;list-style:none}.feng-links li+li{border-top:1px solid #e6edf2}.feng-links li a{display:block;padding:13px 0;font-size:14px;font-weight:600;color:#174b73;text-decoration:none}.feng-links a:hover{text-decoration:underline;color:#936724}.all-tools{display:block;margin:8px 14px 14px;padding:10px;border:1px solid #b7c7d4;border-radius:6px;text-align:center;color:#174b73;font-size:13px;font-weight:600;text-decoration:none}
 </style>
