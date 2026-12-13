@@ -2,7 +2,10 @@
 title: Bán Đất Mặt Tiền Trần Hưng Đạo 118m², Sơn Trà – Nở Hậu, Kế Lô Góc
 customSlug: ban-dat-mat-tien-tran-hung-dao-son-tra-118m2-no-hau
 cmsGeneratedSlug: ban-dat-mat-tien-tran-hung-dao-son-tra-118m2-no-hau
-description: Đất mặt tiền Trần Hưng Đạo 118m², kế lô góc Jollibee, đối diện chung cư Monarchy. Ngang 5,9m nở hậu 6,1m, đường 10,5m, vỉa hè mỗi bên 5m. Vị trí ven sông Hàn giữa cầu Rồng và cầu Trần Thị Lý, phù hợp đầu tư thương mại và xây căn hộ dịch vụ. Giá 25,8 tỷ.
+description: Đất mặt tiền Trần Hưng Đạo 118m², kế lô góc Jollibee, đối diện
+  chung cư Monarchy. Ngang 5,9m nở hậu 6,1m, đường 10,5m, vỉa hè mỗi bên 5m. Vị
+  trí ven sông Hàn giữa cầu Rồng và cầu Trần Thị Lý, phù hợp đầu tư thương mại
+  và xây căn hộ dịch vụ. Giá 25,8 tỷ.
 seoTitle: Bán Đất Mặt Tiền Trần Hưng Đạo 118m², Sơn Trà, Nở Hậu
 focusKeyword: bán đất mặt tiền Trần Hưng Đạo Đà Nẵng
 secondaryKeywords:
@@ -17,29 +20,45 @@ secondaryKeywords:
   - đất xây căn hộ dịch vụ Sơn Trà
 faq:
   - question: Lô đất mặt tiền Trần Hưng Đạo này giá bao nhiêu?
-    answer: Giá chào bán 25,8 tỷ đồng cho diện tích 118m², tương đương khoảng 218,64 triệu đồng/m².
+    answer: Giá chào bán 25,8 tỷ đồng cho diện tích 118m², tương đương khoảng 218,64
+      triệu đồng/m².
   - question: Đất Trần Hưng Đạo này thuộc phường nào?
-    answer: Lô đất thuộc phường An Hải, thành phố Đà Nẵng, trước đây thuộc phường An Hải Tây, quận Sơn Trà.
+    answer: Lô đất thuộc phường An Hải, thành phố Đà Nẵng, trước đây thuộc phường An
+      Hải Tây, quận Sơn Trà.
   - question: Lô đất nở hậu như thế nào?
-    answer: Mặt tiền rộng 5,9m, phía sau mở rộng đến 6,1m. Theo quan niệm phong thủy truyền thống, đây là dáng đất nở hậu được nhiều người mua ưa chuộng.
+    answer: Mặt tiền rộng 5,9m, phía sau mở rộng đến 6,1m. Theo quan niệm phong thủy
+      truyền thống, đây là dáng đất nở hậu được nhiều người mua ưa chuộng.
   - question: Đường và vỉa hè trước lô đất rộng bao nhiêu?
-    answer: Đường rộng 10,5m, vỉa hè mỗi bên rộng 5m, thuận tiện tiếp cận và phát triển công năng thương mại.
+    answer: Đường rộng 10,5m, vỉa hè mỗi bên rộng 5m, thuận tiện tiếp cận và phát
+      triển công năng thương mại.
   - question: Lô đất có phải lô góc không?
-    answer: Không. Lô đất nằm ngay kế lô góc Jollibee, đối diện chung cư Monarchy, có lợi thế nhận diện thương mại từ vị trí gần góc đường.
+    answer: Không. Lô đất nằm ngay kế lô góc Jollibee, đối diện chung cư Monarchy,
+      có lợi thế nhận diện thương mại từ vị trí gần góc đường.
   - question: Có thể xây tòa căn hộ dịch vụ hoặc khách sạn trên đất không?
-    answer: Đây là vị trí đáng nghiên cứu để xây căn hộ dịch vụ, văn phòng hoặc công trình thương mại. Số tầng, mật độ và công năng cụ thể phải phù hợp quy hoạch được duyệt và giấy phép xây dựng.
-suitableAudience: |-
-  - **Nhà đầu tư bất động sản thương mại:** Ưu tiên mặt tiền trục đường ven sông Hàn, gần chung cư và các cơ sở kinh doanh hiện hữu.
+    answer: Đây là vị trí đáng nghiên cứu để xây căn hộ dịch vụ, văn phòng hoặc công
+      trình thương mại. Số tầng, mật độ và công năng cụ thể phải phù hợp quy
+      hoạch được duyệt và giấy phép xây dựng.
+suitableAudience: >-
+  - **Nhà đầu tư bất động sản thương mại:** Ưu tiên mặt tiền trục đường ven sông
+  Hàn, gần chung cư và các cơ sở kinh doanh hiện hữu.
+
   - **Nhà đầu tư căn hộ dịch vụ:** Muốn phát triển công trình cho thuê tại khu vực giữa cầu Rồng và cầu Trần Thị Lý.
+
   - **Doanh nghiệp cần mặt bằng:** Tìm vị trí có nhận diện tốt để nghiên cứu xây văn phòng, showroom hoặc cơ sở dịch vụ.
+
   - **Khách hàng tích sản dài hạn:** Ưu tiên quỹ đất mặt tiền trung tâm, nở hậu, hạ tầng đồng bộ.
-seoDescription: Bán đất mặt tiền Trần Hưng Đạo, Sơn Trà 118m², ngang 5,9m nở hậu 6,1m, kế Jollibee, đối diện Monarchy, đường 10,5m, vỉa hè 5m. Giá 25,8 tỷ.
+seoDescription: Bán đất mặt tiền Trần Hưng Đạo, Sơn Trà 118m², ngang 5,9m nở hậu
+  6,1m, kế Jollibee, đối diện Monarchy, đường 10,5m, vỉa hè 5m. Giá 25,8 tỷ.
 pinOnProject: false
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Sơn Trà
 address: Trần Hưng Đạo
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2711.1873057214943!2d108.23166896879303!3d16.05521927312359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142199b67cb2511%3A0xa8dafb7d867a0304!2zSm9sbGliZWUgxJDGsOG7nW5nIFRy4bqnbiBIxrBuZyDEkOG6oW8gLSDEkMOgIE7hurVuZw!5e0!3m2!1svi!2s!4v1797135252033!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 25,8 Tỷ
 priceValue: 25800
 area: "118"
@@ -50,24 +69,28 @@ frontage: 5,9 m
 roadWidth: 10.5
 legal: Sổ hồng lâu dài
 galleryItems:
-  - image: ""
-    imageAlt: Lô đất mặt tiền Trần Hưng Đạo 118m² kế lô góc Jollibee và khách sạn Euro Star, Sơn Trà Đà Nẵng
-  - image: ""
-    imageAlt: Vỉa hè rộng 5m và không gian thương mại đường Trần Hưng Đạo khu vực An Hải Tây cũ Đà Nẵng
-  - image: ""
-    imageAlt: Cổng khu đô thị Euro Village và cảnh quan khu vực đường Trần Hưng Đạo Sơn Trà Đà Nẵng
-image: ""
-imageAlt: Đất nở hậu mặt tiền Trần Hưng Đạo 118m² kế Jollibee, đối diện chung cư Monarchy Đà Nẵng
+  - image: /uploads/dat-mat-tien-tran-hung-dao-118m2-ke-jollibee.webp
+    imageAlt: Lô đất mặt tiền Trần Hưng Đạo 118m² kế lô góc Jollibee và khách sạn
+      Euro Star, Sơn Trà Đà Nẵng
+  - image: /uploads/via-he-tran-hung-dao-an-hai-son-tra.webp
+    imageAlt: Vỉa hè rộng 5m và không gian thương mại đường Trần Hưng Đạo khu vực An
+      Hải Tây cũ Đà Nẵng
+  - image: /uploads/khu-do-thi-euro-village-tran-hung-dao.webp
+    imageAlt: Cổng khu đô thị Euro Village và cảnh quan khu vực đường Trần Hưng Đạo
+      Sơn Trà Đà Nẵng
 ogImage: ""
 ogImageAlt: Cảnh quan vỉa hè và khu thương mại Trần Hưng Đạo gần chung cư Monarchy Đà Nẵng
-date: "2026-12-13"
-status: draft
+image: /uploads/dat-mat-tien-tran-hung-dao-118m2-ke-jollibee.webp
+imageAlt: Đất nở hậu mặt tiền Trần Hưng Đạo 118m² kế Jollibee, đối diện chung cư
+  Monarchy Đà Nẵng
+date: 2026-12-13
+status: published
 showOnHome: true
 featured: false
 highlightTags:
   - Mặt Tiền
   - Kế Lô Góc
-  - Trung Tâm Cầu Rồng và cầu Trần Thị Lý
+  - Trung Tâm Cầu Rồng
 ---
 ## Quỹ Đất Mặt Tiền Trần Hưng Đạo – Vị Trí Đắt Giá Ven Sông Hàn
 
