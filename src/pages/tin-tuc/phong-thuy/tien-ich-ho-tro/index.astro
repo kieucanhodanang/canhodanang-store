@@ -1,0 +1,109 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { directions } from '../../../../utils/batTrach.mjs';
+const polar=(r:number,deg:number)=>[200+r*Math.sin(deg*Math.PI/180),200-r*Math.cos(deg*Math.PI/180)].map(v=>v.toFixed(3)).join(' ');
+const wedge=(i:number)=>'M 200 200 L '+polar(188,i*45-22.5)+' A 188 188 0 0 1 '+polar(188,i*45+22.5)+' Z';
+const pos=(r:number,i:number)=>({x:200+r*Math.sin(i*Math.PI/4),y:200-r*Math.cos(i*Math.PI/4)});
+---
+<Base title="Tiện Ích Phong Thủy – Xem Hướng Nhà, Tuổi Xây Nhà, Hướng Văn Phòng" description="Ba công cụ phong thủy miễn phí: xem hướng nhà hợp tuổi, tuổi xây nhà theo Kim Lâu, Hoang Ốc, Tam Tai và hướng bàn làm việc theo Bát trạch.">
+<main class="feng-page">
+<nav class="feng-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href="/tin-tuc/">Tin tức</a> / <a href="/tin-tuc/phong-thuy/">Phong thủy</a> / Tiện ích hỗ trợ</nav>
+<h1>Tiện ích hỗ trợ phong thủy</h1>
+<p>Tra cứu theo năm sinh âm lịch. Chọn công cụ bên dưới để xem kết quả theo quan niệm truyền thống.</p><nav class="feng-tools" aria-label="Các công cụ phong thủy"><a href="#xem-huong-nha">Xem hướng nhà</a><a href="#xem-tuoi-xay-nha">Xem tuổi xây nhà</a><a href="#huong-van-phong">Hướng văn phòng</a></nav>
+{[{id:"xem-huong-nha",office:false}].map(tool=><section class="feng-tool-section" id={tool.id} data-feng-tool={tool.office?"office":"house"}><h2>Xem hướng nhà</h2><p>Đối chiếu hướng mặt tiền nhìn ra ngoài với cung phi của gia chủ.</p><div class="feng-layout">
+<section class="feng-card">
+<h3>{tool.office?"Thông tin người sử dụng":"Thông tin gia chủ"}</h3>
+<form data-feng-form>
+<label for={tool.id+"-year"}>Năm sinh âm lịch</label>
+<input id={tool.id+"-year"} name="year" type="number" min="1900" max="2099" step="1" required placeholder="Ví dụ: 1995" inputmode="numeric"/>
+<p class="hint">Nhập năm Can Chi tương ứng. Nếu sinh vào tháng 1 hoặc tháng 2 dương lịch, hãy kiểm tra năm âm lịch trước khi nhập. Công cụ dùng quy ước năm âm lịch theo Tết, không tự chuyển ngày sinh hoặc tính mốc Lập Xuân.</p>
+<fieldset><legend>Giới tính (theo quy ước Bát trạch)</legend><label><input type="radio" name="sex" value="nam" required checked/> Nam</label><label><input type="radio" name="sex" value="nu" required/> Nữ</label></fieldset>
+<label for={tool.id+"-direction"}>{tool.office?"Hướng mặt khi ngồi làm việc":"Hướng nhà"}</label>
+<select id={tool.id+"-direction"} name="direction"><option value="">Chưa biết / xem cả 8 hướng</option>{directions.map(d=><option value={d}>{d}</option>)}</select>
+<button type="submit">Xem kết quả</button>
+<p class="hint" data-feng-error role="status"></p>
+</form>
+<noscript>Cần bật JavaScript để tính kết quả.</noscript>
+</section>
+<section class="feng-card" data-feng-result hidden>
+<h2>Kết quả phong thủy Bát trạch</h2>
+<dl class="feng-facts"><div><dt>Năm sinh âm lịch</dt><dd data-result="year"></dd></div><div><dt>Can Chi</dt><dd data-result="canChi"></dd></div><div><dt>Cung phi</dt><dd data-result="palace"></dd></div><div><dt>Nhóm mệnh</dt><dd data-result="group"></dd></div><div><dt>Ngũ hành nạp âm</dt><dd data-result="napAm"></dd></div></dl>
+<p data-feng-selected class="feng-selected" role="status"></p>
+<h3>Vòng Bát quái theo cung phi</h3>
+<svg class="feng-compass" viewBox="0 0 400 400" role="img" aria-label="Vòng tám hướng, Bắc ở phía trên; chi tiết tương đương trong bảng bên dưới">
+{directions.map((d,i)=><g data-sector={i}><path d={wedge(i)} fill="#edf2f5" stroke="#fff" stroke-width="2"/><text {...pos(149,i)} text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700">{d}</text><text {...pos(111,i)} text-anchor="middle" dominant-baseline="middle" font-size="12" data-star={i}></text></g>)}
+<circle cx="200" cy="200" r="55" fill="#173d62" stroke="#fff" stroke-width="3"/><text x="200" y="193" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" data-center></text><text x="200" y="215" text-anchor="middle" fill="#fff" font-size="11">Cung phi</text>
+</svg>
+<div class="feng-table-wrap"><table><thead><tr><th>Hướng</th><th>Cung</th><th>Đánh giá</th></tr></thead><tbody data-feng-directions></tbody></table></div>
+</section>
+</div>
+</section>)}<section class="feng-tool-section" id="xem-tuoi-xay-nha"><h2>Xem tuổi xây nhà</h2><p>Đối chiếu tuổi mụ với Kim Lâu, Hoang Ốc và Tam Tai trong năm dự kiến khởi công.</p><div class="feng-layout"><section class="feng-card"><h3>Thông tin xây nhà</h3><form id="build-form"><label for="build-birth">Năm sinh âm lịch</label><input id="build-birth" name="birth" type="number" min="1900" max="2099" required step="1" placeholder="1995"/><label for="build-year">Năm xây nhà (âm lịch)</label><input id="build-year" name="year" type="number" min="1900" max="2099" required step="1" value={new Date().getFullYear()}/><button type="submit">Xem kết quả</button><p class="hint" data-build-error role="status"></p></form></section><section class="feng-card" data-build-result hidden><h3>Kết quả xem tuổi xây nhà</h3><p data-build-summary role="status"></p><dl class="feng-facts"><div><dt>Tuổi mụ</dt><dd data-build="age"></dd></div><div><dt>Kim Lâu</dt><dd data-build="kimLau"></dd></div><div><dt>Hoang Ốc</dt><dd data-build="hoangOc"></dd></div><div><dt>Tam Tai</dt><dd data-build="tamTai"></dd></div></dl><h3>Năm tham khảo trong 10 năm tiếp theo</h3><p data-build-next></p><p class="hint">Không phạm ba tiêu chí dân gian không đồng nghĩa với việc bảo đảm xây dựng an toàn hoặc thành công.</p></section></div></section>{[{id:"huong-van-phong",office:true}].map(tool=><section class="feng-tool-section" id={tool.id} data-feng-tool={tool.office?"office":"house"}><h2>Hướng văn phòng</h2><p>Xem hướng mặt người ngồi tại bàn làm việc theo cung phi Bát trạch; không phải đánh giá toàn bộ văn phòng.</p><div class="feng-layout">
+<section class="feng-card">
+<h3>{tool.office?"Thông tin người sử dụng":"Thông tin gia chủ"}</h3>
+<form data-feng-form>
+<label for={tool.id+"-year"}>Năm sinh âm lịch</label>
+<input id={tool.id+"-year"} name="year" type="number" min="1900" max="2099" step="1" required placeholder="Ví dụ: 1995" inputmode="numeric"/>
+<p class="hint">Nhập năm Can Chi tương ứng. Nếu sinh vào tháng 1 hoặc tháng 2 dương lịch, hãy kiểm tra năm âm lịch trước khi nhập. Công cụ dùng quy ước năm âm lịch theo Tết, không tự chuyển ngày sinh hoặc tính mốc Lập Xuân.</p>
+<fieldset><legend>Giới tính (theo quy ước Bát trạch)</legend><label><input type="radio" name="sex" value="nam" required checked/> Nam</label><label><input type="radio" name="sex" value="nu" required/> Nữ</label></fieldset>
+<label for={tool.id+"-direction"}>{tool.office?"Hướng mặt khi ngồi làm việc":"Hướng nhà"}</label>
+<select id={tool.id+"-direction"} name="direction"><option value="">Chưa biết / xem cả 8 hướng</option>{directions.map(d=><option value={d}>{d}</option>)}</select>
+<button type="submit">Xem kết quả</button>
+<p class="hint" data-feng-error role="status"></p>
+</form>
+<noscript>Cần bật JavaScript để tính kết quả.</noscript>
+</section>
+<section class="feng-card" data-feng-result hidden>
+<h2>Kết quả phong thủy Bát trạch</h2>
+<dl class="feng-facts"><div><dt>Năm sinh âm lịch</dt><dd data-result="year"></dd></div><div><dt>Can Chi</dt><dd data-result="canChi"></dd></div><div><dt>Cung phi</dt><dd data-result="palace"></dd></div><div><dt>Nhóm mệnh</dt><dd data-result="group"></dd></div><div><dt>Ngũ hành nạp âm</dt><dd data-result="napAm"></dd></div></dl>
+<p data-feng-selected class="feng-selected" role="status"></p>
+<h3>Vòng Bát quái theo cung phi</h3>
+<svg class="feng-compass" viewBox="0 0 400 400" role="img" aria-label="Vòng tám hướng, Bắc ở phía trên; chi tiết tương đương trong bảng bên dưới">
+{directions.map((d,i)=><g data-sector={i}><path d={wedge(i)} fill="#edf2f5" stroke="#fff" stroke-width="2"/><text {...pos(149,i)} text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700">{d}</text><text {...pos(111,i)} text-anchor="middle" dominant-baseline="middle" font-size="12" data-star={i}></text></g>)}
+<circle cx="200" cy="200" r="55" fill="#173d62" stroke="#fff" stroke-width="3"/><text x="200" y="193" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" data-center></text><text x="200" y="215" text-anchor="middle" fill="#fff" font-size="11">Cung phi</text>
+</svg>
+<div class="feng-table-wrap"><table><thead><tr><th>Hướng</th><th>Cung</th><th>Đánh giá</th></tr></thead><tbody data-feng-directions></tbody></table></div>
+</section>
+</div>
+</section>)}<section class="feng-card feng-explain"><h2>Cách xem hướng nhà theo tuổi</h2><p>Phương pháp Bát trạch truyền thống phân chia cung phi thành Đông tứ mệnh và Tây tứ mệnh. Bốn hướng được xem là thuận gồm Sinh khí, Thiên y, Diên niên và Phục vị; bốn hướng còn lại là Họa hại, Lục sát, Ngũ quỷ và Tuyệt mệnh.</p><p>Hướng nhà trong công cụ là hướng mặt tiền nhìn ra ngoài, không phải hướng tọa. Với căn hộ, cần phân biệt hướng cửa chính và ban công, tùy cách xem. Vòng Bát quái minh họa tám hướng, không phải la bàn đo hướng thực tế hoặc bản đồ 24 sơn.</p><p><strong>Lưu ý:</strong> Kết quả dựa trên quan niệm phong thủy dân gian, không có giá trị dự báo tài lộc, sức khỏe hoặc an toàn. Khi mua nhà, nên ưu tiên pháp lý, kết cấu, ánh sáng, thông gió, giao thông và nhu cầu sử dụng.</p><p>Đọc thêm <a href="/tin-tuc/phong-thuy/">Tin tức phong thủy</a> hoặc tham khảo <a href="/nha-dat-tho-cu/">nhà đất đang bán</a>, <a href="/can-ho/">căn hộ đang bán</a>.</p><p class="hint">Tham khảo phương pháp: <a href="https://www.daokeyi.com/vi/xiang/fengshui/bat-trach/" rel="noopener noreferrer">cách tính cung phi Bát trạch</a> và <a href="https://phongthuybaodia.com/phong-thuy-nha-o/huong-nha/" rel="noopener noreferrer">bảng tám hướng</a>. Cách tính tuổi xây nhà tham khảo <a href="https://xaydungthiengia.com/cong-cu/xem-tuoi-xay-nha/">Kim Lâu, Hoang Ốc, Tam Tai</a> theo vòng cung mốc chục tuổi; hướng văn phòng dùng hướng mặt người ngồi theo Bát trạch. Năm sinh và kết quả được xử lý tại trình duyệt, không gửi vào hệ thống tính toán bên ngoài.</p></section>
+</main>
+<script>
+import { calculateBatTrach,directions } from '../../../../utils/batTrach.mjs';
+import { calculateBuildingAge } from '../../../../utils/buildingAge.mjs';
+for(const tool of document.querySelectorAll<HTMLElement>('[data-feng-tool]')){
+const form=tool.querySelector<HTMLFormElement>('[data-feng-form]');
+const result=tool.querySelector<HTMLElement>('[data-feng-result]');
+const select=form?.querySelector<HTMLSelectElement>('[name=direction]');
+const preset=new URLSearchParams(location.search).get('huong');
+if(tool.dataset.fengTool==='house'&&select&&preset&&directions.includes(preset))select.value=preset;
+form?.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!result||!form)return;
+ const fd=new FormData(form);
+ const error=tool.querySelector('[data-feng-error]');
+ try{
+  const r=calculateBatTrach(Number(fd.get('year')),String(fd.get('sex')),String(fd.get('direction')||''));
+  const fields={year:r.year,canChi:r.canChi,palace:r.palace+' ('+r.element+')',group:r.group,napAm:r.napAm};
+  for(const [key,value] of Object.entries(fields)){const el=result.querySelector('[data-result="'+key+'"]');if(el)el.textContent=String(value);}
+  const selected=result.querySelector('[data-feng-selected]');
+  if(selected){selected.textContent=r.selected?'Hướng '+r.selected.direction+': '+r.selected.name+' – '+(r.selected.good?'hướng thuận':'hướng không thuận')+' theo Bát trạch.':'Chọn hướng để xem đánh giá riêng.';selected.classList.toggle('not-favourable',!!r.selected&&!r.selected.good);}
+  const center=result.querySelector('[data-center]');if(center)center.textContent=r.palace;
+  const tbody=result.querySelector('[data-feng-directions]');tbody?.replaceChildren();
+  r.sectors.forEach((s,i)=>{
+   const g=result.querySelector('[data-sector="'+i+'"]');
+   const path=g?.querySelector('path');path?.setAttribute('fill',s.good?'#dcefe2':'#f5e4dd');path?.setAttribute('stroke',r.selected?.direction===s.direction?'#b28435':'#fff');path?.setAttribute('stroke-width',r.selected?.direction===s.direction?'5':'2');
+   const star=g?.querySelector('[data-star]');if(star)star.textContent=s.name;
+   const tr=document.createElement('tr');if(r.selected?.direction===s.direction)tr.classList.add('chosen');
+   for(const value of [s.direction,s.name,s.good?'Hướng thuận':'Hướng không thuận']){const td=document.createElement('td');td.textContent=value;tr.append(td);}tbody?.append(tr);
+  });
+  if(error)error.textContent='';result.hidden=false;
+ }catch(err){result.hidden=true;if(error)error.textContent=err instanceof Error?err.message:'Thông tin chưa hợp lệ.';}
+});
+}
+const buildForm=document.querySelector<HTMLFormElement>('#build-form');
+const buildResult=document.querySelector<HTMLElement>('[data-build-result]');
+buildForm?.addEventListener('submit',e=>{e.preventDefault();if(!buildForm||!buildResult)return;const fd=new FormData(buildForm);const error=buildForm.querySelector('[data-build-error]');try{const birth=Number(fd.get('birth')),year=Number(fd.get('year'));const r=calculateBuildingAge(birth,year);const fields={age:r.age,kimLau:r.kimLau||'Không phạm',hoangOc:r.hoangOc+' – '+(r.hoangGood?'Thuận':'Không thuận'),tamTai:r.tamTai?'Phạm Tam Tai':'Không phạm'};for(const [key,value] of Object.entries(fields)){const el=buildResult.querySelector('[data-build="'+key+'"]');if(el)el.textContent=String(value);}const summary=buildResult.querySelector('[data-build-summary]');if(summary)summary.textContent=r.good?'Không phạm cả ba tiêu chí theo cách tính này.':'Có tiêu chí không thuận theo cách tính dân gian.';const next=buildResult.querySelector('[data-build-next]');const years=Array.from({length:10},(_,i)=>year+i+1).filter(y=>y<=2099&&calculateBuildingAge(birth,y).good);if(next)next.textContent=years.length?years.join(', '):'Không có năm phù hợp cả ba tiêu chí trong khoảng tra cứu.';if(error)error.textContent='';buildResult.hidden=false;}catch(err){buildResult.hidden=true;if(error)error.textContent=err instanceof Error?err.message:'Thông tin chưa hợp lệ.';}});
+</script>
+<style>
+.feng-page{max-width:1100px;margin:0 auto;padding:24px 18px 56px;color:#17364d}.feng-crumb{font-size:13px;color:#637789;margin-bottom:20px}.feng-page h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 12px}.feng-page p{line-height:1.65}.feng-layout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start;margin-top:24px}.feng-card{background:white;border:1px solid #e0e7ef;border-radius:14px;padding:22px;min-width:0}.feng-card h2{font-size:21px;margin:0 0 18px}.feng-card h3{font-size:17px;text-align:center}.feng-card form{display:grid;gap:10px}.feng-card label,.feng-card legend{font-weight:600;font-size:15px}.feng-card input[type=number],.feng-card select{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid #b7c7d4;border-radius:7px;padding:10px;box-sizing:border-box;background:#fff;color:#17364d}.feng-card fieldset{border:0;padding:0;margin:10px 0;display:flex;gap:22px}.feng-card legend{margin-bottom:8px}.feng-card button{background:#173d62;color:white;font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px;cursor:pointer;margin-top:6px}.feng-card .hint{font-size:13px;color:#62798b;margin:0}.feng-facts{display:grid;gap:8px;margin:0}.feng-facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e6edf2;padding-bottom:7px}.feng-facts dd{margin:0;font-weight:600;text-align:right}.feng-selected{background:#edf5ef;border-radius:7px;padding:12px;font-weight:600}.feng-selected.not-favourable{background:#f7eee8}.feng-compass{display:block;width:min(100%,400px);height:auto;margin:12px auto}.feng-table-wrap{overflow-x:auto}.feng-card table{border-collapse:collapse;width:100%;font-size:14px}.feng-card th,.feng-card :global(td){text-align:left;padding:9px;border-bottom:1px solid #e0e7ef}.feng-card th{background:#eff5fa}.feng-card :global(tr.chosen){background:#fff1d8;font-weight:700}.feng-explain{margin-top:22px}.feng-explain a,.feng-crumb a{color:#145b90}.feng-card[hidden]{display:none}@media(max-width:760px){.feng-layout{grid-template-columns:1fr}.feng-card{padding:16px}}
+.feng-tools{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.feng-tools a{border:1px solid #c8d5df;border-radius:7px;padding:10px 15px;color:#173d62;text-decoration:none;font-weight:600}.feng-tool-section{margin:30px 0;scroll-margin-top:110px}.feng-tool-section>h2{font-size:24px;margin:0 0 8px}.feng-tool-section>p{margin:0}.feng-card form h3{text-align:left}
+</style>

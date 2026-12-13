@@ -2,7 +2,7 @@
 import { directions } from '../utils/batTrach.mjs';
 interface Props { direction?:string|null }
 const { direction }=Astro.props;
-const href='/tien-ich/xem-phong-thuy-theo-tuoi/'+(direction&&directions.includes(direction)?'?huong='+encodeURIComponent(direction):'');
+const href='/tin-tuc/phong-thuy/tien-ich-ho-tro/'+(direction&&directions.includes(direction)?'?huong='+encodeURIComponent(direction):'')+'#xem-huong-nha';
 ---
 <section class="property-utilities" aria-label="Tiện ích hỗ trợ"><h2>Tiện ích hỗ trợ</h2><ul>
 <li><a href={href}>Xem phong thủy theo tuổi</a></li>
