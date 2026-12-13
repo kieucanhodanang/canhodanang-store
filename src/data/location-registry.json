@@ -1,6 +1,15 @@
 [
   {
     "category": "can-ho",
+    "dimension": "duong",
+    "slug": "vo-van-kiet",
+    "name": "Võ Văn Kiệt",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "can-ho",
     "dimension": "phuong",
     "slug": "an-hai",
     "name": "An Hải",
