@@ -85,7 +85,7 @@ ogImageAlt: Đường kiệt ô tô Trần Hưng Đạo gần cầu Sông Hàn k
 image: /uploads/canh-quan-duong-tran-hung-dao-ven-song-han.webp
 imageAlt: Lô đất trống 62m² ngang 6,5m kiệt ô tô Trần Hưng Đạo gần cầu Sông Hàn Đà Nẵng
 date: 2026-12-13
-status: draft
+status: published
 showOnHome: true
 featured: false
 ---
