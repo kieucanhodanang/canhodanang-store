@@ -1514,10 +1514,19 @@ collections:
   label: Ghim nổi bật danh mục
   files:
   - name: danh-muc
-    label: Nhà đất và Cho thuê (tối đa 6 tin mỗi nhóm)
+    label: Căn hộ, Nhà đất và Cho thuê (tối đa 6 tin mỗi nhóm)
     file: src/data/category-pins.json
     format: json
     fields:
+    - { label: Dùng danh sách ghim riêng cho Căn hộ, name: customApartments, widget: boolean, default: false, required: false, hint: 'Bật để chọn tối đa 6 căn hộ nổi bật riêng; tắt sẽ lấy ghim trang chủ.' }
+    - label: Căn hộ đang bán nổi bật (tối đa 6)
+      name: apartments
+      widget: list
+      max: 6
+      required: false
+      summary: '{{fields.apartment}}'
+      fields:
+      - { label: Căn hộ, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], filters: [{field: transaction, values: [ban]}, {field: listingStatus, values: [available]}] }
     - { label: Dùng danh sách ghim riêng cho Nhà đất, name: customLand, widget: boolean, default: false, hint: 'Bật để dùng danh sách bên dưới, kể cả khi để trống. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước. Có thể dùng Quản lý sản phẩm nổi bật để tìm nhanh theo ảnh, giá, diện tích.' }
     - label: Nhà đất đang bán nổi bật (tối đa 6)
       name: land
