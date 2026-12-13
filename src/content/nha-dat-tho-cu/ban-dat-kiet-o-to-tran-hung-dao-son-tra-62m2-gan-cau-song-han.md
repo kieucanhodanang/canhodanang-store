@@ -2,7 +2,9 @@
 title: Bán Đất Kiệt Ô Tô Trần Hưng Đạo 62m², Sơn Trà – Gần Cầu Sông Hàn
 customSlug: ban-dat-kiet-o-to-tran-hung-dao-son-tra-62m2-gan-cau-song-han
 cmsGeneratedSlug: ban-dat-kiet-o-to-tran-hung-dao-son-tra-62m2-gan-cau-song-han
-description: Bán đất kiệt ô tô Trần Hưng Đạo, diện tích 62m², ngang 6,5m, gần cầu Sông Hàn. Kiệt chạy song song đường Trần Hưng Đạo, thông ra An Đồn, khu vực tập trung khách sạn và căn hộ cho thuê. Đất trống, giá 4,9 tỷ đồng.
+description: Bán đất kiệt ô tô Trần Hưng Đạo, diện tích 62m², ngang 6,5m, gần
+  cầu Sông Hàn. Kiệt chạy song song đường Trần Hưng Đạo, thông ra An Đồn, khu
+  vực tập trung khách sạn và căn hộ cho thuê. Đất trống, giá 4,9 tỷ đồng.
 seoTitle: Bán Đất Kiệt Ô Tô Trần Hưng Đạo 62m², Sơn Trà, Gần Cầu Sông Hàn
 focusKeyword: bán đất kiệt Trần Hưng Đạo Đà Nẵng
 secondaryKeywords:
@@ -16,29 +18,48 @@ secondaryKeywords:
   - đất xây căn hộ cho thuê Đà Nẵng
 faq:
   - question: Lô đất kiệt Trần Hưng Đạo này giá bao nhiêu?
-    answer: Giá chào bán 4,9 tỷ đồng, diện tích 62m², tương đương khoảng 79,03 triệu đồng/m².
+    answer: Giá chào bán 4,9 tỷ đồng, diện tích 62m², tương đương khoảng 79,03 triệu
+      đồng/m².
   - question: Lô đất gần cầu Sông Hàn thuộc phường nào?
-    answer: Lô đất thuộc phường An Hải, Đà Nẵng, trước đây thuộc phường An Hải Bắc, quận Sơn Trà.
+    answer: Lô đất thuộc phường An Hải, Đà Nẵng, trước đây thuộc phường An Hải Bắc,
+      quận Sơn Trà.
   - question: Kiệt Trần Hưng Đạo có ô tô vào được không?
-    answer: Có. Đường kiệt trải nhựa, ô tô tiếp cận và có chỗ đậu đỗ theo thông tin nguồn hàng. Kiệt chạy song song với đường Trần Hưng Đạo và thông ra An Đồn.
+    answer: Có. Đường kiệt trải nhựa, ô tô tiếp cận và có chỗ đậu đỗ theo thông tin
+      nguồn hàng. Kiệt chạy song song với đường Trần Hưng Đạo và thông ra An
+      Đồn.
   - question: Đất ngang 6,5m có phù hợp xây căn hộ cho thuê không?
-    answer: Chiều ngang 6,5m là lợi thế để nghiên cứu bố trí mặt bằng căn hộ cho thuê hoặc nhà ở kết hợp khai thác. Quy mô xây dựng, số tầng và công năng cần phù hợp quy hoạch và giấy phép.
+    answer: Chiều ngang 6,5m là lợi thế để nghiên cứu bố trí mặt bằng căn hộ cho
+      thuê hoặc nhà ở kết hợp khai thác. Quy mô xây dựng, số tầng và công năng
+      cần phù hợp quy hoạch và giấy phép.
   - question: Căn hộ cho thuê khu vực ven sông Hàn có dòng tiền bao nhiêu?
-    answer: Theo thông tin thị trường khu vực, một số tòa căn hộ cho thuê có dòng tiền lên đến 150 triệu đồng/tháng. Đây là mức tham khảo của các công trình đang khai thác, không phải dòng tiền của lô đất trống này và không phải cam kết lợi nhuận.
+    answer: Theo thông tin thị trường khu vực, một số tòa căn hộ cho thuê có dòng
+      tiền lên đến 150 triệu đồng/tháng. Đây là mức tham khảo của các công trình
+      đang khai thác, không phải dòng tiền của lô đất trống này và không phải
+      cam kết lợi nhuận.
   - question: Pháp lý lô đất như thế nào?
-    answer: Sổ hồng lâu dài, đã kiểm tra sổ chính chủ. Chủ giữ sổ, thuận tiện trao đổi thủ tục công chứng khi thống nhất giao dịch.
-suitableAudience: |-
-  - **Nhà đầu tư xây căn hộ dịch vụ:** Quan tâm quỹ đất ngang rộng trong khu vực nhiều khách sạn, căn hộ cho thuê gần sông Hàn.
+    answer: Sổ hồng lâu dài, đã kiểm tra sổ chính chủ. Chủ giữ sổ, thuận tiện trao
+      đổi thủ tục công chứng khi thống nhất giao dịch.
+suitableAudience: >-
+  - **Nhà đầu tư xây căn hộ dịch vụ:** Quan tâm quỹ đất ngang rộng trong khu vực
+  nhiều khách sạn, căn hộ cho thuê gần sông Hàn.
+
   - **Khách hàng xây nhà ở:** Muốn sở hữu đất kiệt ô tô tại khu vực An Hải Bắc cũ, gần trung tâm thành phố và thuận tiện qua cầu Sông Hàn.
+
   - **Nhà đầu tư ngân sách dưới 5 tỷ:** Tìm đất trống tại khu vực trung tâm Sơn Trà, có thể chủ động phương án xây dựng.
+
   - **Nhà đầu tư tích sản:** Ưu tiên vị trí gần trục Trần Hưng Đạo, kết nối An Đồn và hạ tầng đô thị hiện hữu.
-seoDescription: Bán đất kiệt ô tô Trần Hưng Đạo, Sơn Trà 62m², ngang 6,5m, giá 4,9 tỷ. Gần cầu Sông Hàn, kiệt thông An Đồn, tiềm năng xây căn hộ cho thuê.
+seoDescription: Bán đất kiệt ô tô Trần Hưng Đạo, Sơn Trà 62m², ngang 6,5m, giá
+  4,9 tỷ. Gần cầu Sông Hàn, kiệt thông An Đồn, tiềm năng xây căn hộ cho thuê.
 pinOnProject: false
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Sơn Trà
 address: Trần Hưng Đạo
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d805.9600518752025!2d108.22913733028261!3d16.075153882056345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421900164e21b9%3A0x45e616b175972ac2!2zVOG6oXAgSMOzYSBDw7QgQuG7kW4!5e0!3m2!1svi!2s!4v1797135992455!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 4,9 Tỷ
 priceValue: 4900
 area: "62"
@@ -46,21 +67,24 @@ areaValue: 62
 ward: An Hải
 oldWard: An Hải Bắc
 frontage: 6,5 m
+roadWidth: 5
 legal: Sổ hồng lâu dài
 galleryItems:
-  - image: ""
+  - image: /uploads/dat-kiet-tran-hung-dao-62m2-an-hai.webp
     imageAlt: Hiện trạng lô đất trống 62m² kiệt ô tô Trần Hưng Đạo phường An Hải Đà Nẵng
-  - image: ""
-    imageAlt: Đường kiệt nhựa ô tô đậu đỗ gần mặt tiền Trần Hưng Đạo khu vực An Hải Bắc cũ Sơn Trà
-  - image: ""
-    imageAlt: Không gian đường kiệt Trần Hưng Đạo thông ra An Đồn với các công trình cao tầng lân cận
-  - image: ""
+  - image: /uploads/kiet-o-to-tran-hung-dao-son-tra.webp
+    imageAlt: Đường kiệt nhựa ô tô đậu đỗ gần mặt tiền Trần Hưng Đạo khu vực An Hải
+      Bắc cũ Sơn Trà
+  - image: /uploads/duong-kiet-tran-hung-dao-thong-an-don.webp
+    imageAlt: Không gian đường kiệt Trần Hưng Đạo thông ra An Đồn với các công trình
+      cao tầng lân cận
+  - image: /uploads/canh-quan-duong-tran-hung-dao-ven-song-han.webp
     imageAlt: Cảnh quan trục đường Trần Hưng Đạo ven sông Hàn Đà Nẵng
-image: ""
-imageAlt: Lô đất trống 62m² ngang 6,5m kiệt ô tô Trần Hưng Đạo gần cầu Sông Hàn Đà Nẵng
 ogImage: ""
 ogImageAlt: Đường kiệt ô tô Trần Hưng Đạo gần cầu Sông Hàn khu vực An Hải Bắc cũ
-date: "2026-12-13"
+image: /uploads/canh-quan-duong-tran-hung-dao-ven-song-han.webp
+imageAlt: Lô đất trống 62m² ngang 6,5m kiệt ô tô Trần Hưng Đạo gần cầu Sông Hàn Đà Nẵng
+date: 2026-12-13
 status: draft
 showOnHome: true
 featured: false
