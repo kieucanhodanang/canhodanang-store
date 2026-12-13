@@ -68,8 +68,13 @@ district: Thanh Khê
 ward: Thanh Khê
 oldWard: Thạc Gián
 address: 72 Hàm Nghi
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.058258578704!2d108.20777757576!3d16.06246633961759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219b401e0b025%3A0xda1728c19ce8cae2!2sChung%20c%C6%B0%20Ho%C3%A0ng%20Anh%20Gia%20Lai!5e0!3m2!1svi!2s!4v1797161455450!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 contentVideoUrl: https://youtu.be/7uMxRKRGwHc
 date: 2026-12-12T13:03:00
+updatedAt: 2026-12-13T18:31:00
 status: published
 showOnHome: true
 featured: false
