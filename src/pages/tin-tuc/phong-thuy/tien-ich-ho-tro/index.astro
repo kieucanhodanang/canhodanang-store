@@ -78,43 +78,73 @@ const buildForm=document.querySelector<HTMLFormElement>('#build-form');
 const buildResult=document.querySelector<HTMLElement>('[data-build-result]');
 buildForm?.addEventListener('submit',e=>{e.preventDefault();if(!buildForm||!buildResult)return;const fd=new FormData(buildForm);const error=buildForm.querySelector('[data-build-error]');try{const birth=Number(fd.get('birth')),year=Number(fd.get('year'));const r=calculateBuildingAge(birth,year);const fields={age:r.age,kimLau:r.kimLau||'Không phạm',hoangOc:r.hoangOc+' – '+(r.hoangGood?'Thuận':'Không thuận'),tamTai:r.tamTai?'Phạm Tam Tai':'Không phạm'};for(const [key,value] of Object.entries(fields)){const el=buildResult.querySelector('[data-build="'+key+'"]');if(el)el.textContent=String(value);}const summary=buildResult.querySelector('[data-build-summary]');if(summary)summary.textContent=r.good?'Không phạm cả ba tiêu chí theo cách tính này.':'Có tiêu chí không thuận theo cách tính dân gian.';const next=buildResult.querySelector('[data-build-next]');const years=Array.from({length:10},(_,i)=>year+i+1).filter(y=>y<=2099&&y-birth+1<=120&&calculateBuildingAge(birth,y).good);if(next)next.textContent=years.length?years.join(', '):'Không có năm phù hợp cả ba tiêu chí trong khoảng tra cứu.';if(error)error.textContent='';buildResult.hidden=false;}catch(err){buildResult.hidden=true;if(error)error.textContent=err instanceof Error?err.message:'Thông tin chưa hợp lệ.';}});
 
-// Keep the tool bar below the site's changing sticky header, including mobile.
+// Explicit navigation avoids adding the site's global 90px scroll padding twice.
+import { toolScrollY, activeToolIndex } from '../../../../utils/fengShuiScroll.mjs';
 const page=document.querySelector<HTMLElement>('.feng-page');
 const bar=page?.querySelector<HTMLElement>('.feng-tools');
 const header=document.querySelector<HTMLElement>('.site-gold-header');
 if(page&&bar&&header){
  const links=Array.from(bar.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
  const sections=links.map(a=>document.getElementById(a.hash.slice(1)));
- let active=-1,frame=0;
- const sync=()=>{
-  page.style.setProperty('--feng-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
-  page.style.setProperty('--feng-tabs-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
-  schedule();
- };
- function update(){
-  frame=0;
-  const edge=header.getBoundingClientRect().height+bar.getBoundingClientRect().height+24;
-  let next=0;
-  sections.forEach((section,i)=>{if(section&&section.getBoundingClientRect().top<=edge)next=i;});
+ let active=-1,frame=0,pending=-1,settleTimer=0;
+ const heights=()=>[header.getBoundingClientRect().height,bar.getBoundingClientRect().height] as const;
+ function paint(next:number){
   if(next===active)return;
   active=next;
   links.forEach((link,i)=>{if(i===next)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
   const link=links[next];
   if(link){const a=link.getBoundingClientRect(),b=bar!.getBoundingClientRect();if(a.left<b.left||a.right>b.right)bar!.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}
  }
+ function align(){
+  const section=sections[pending];if(!section)return;
+  const [h,t]=heights();
+  const maxY=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  const top=toolScrollY(window.scrollY,section.getBoundingClientRect().top,h,t,maxY);
+  if(Math.abs(top-window.scrollY)>1)window.scrollTo({top,behavior:'instant'});
+ }
+ function update(){
+  frame=0;
+  const [h,t]=heights();
+  paint(activeToolIndex(sections.map(section=>section?.getBoundingClientRect().top??Infinity),h,t,pending));
+ }
  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+ function release(){window.clearTimeout(settleTimer);pending=-1;schedule();}
+ function sync(){
+  const [h,t]=heights();
+  page!.style.setProperty('--feng-header-height',Math.ceil(h)+'px');
+  page!.style.setProperty('--feng-tabs-height',Math.ceil(t)+'px');
+  if(pending>=0)align();
+  schedule();
+ }
+ function navigate(i:number){
+  if(!sections[i])return;
+  window.clearTimeout(settleTimer);pending=i;paint(i);align();
+  // Header can shrink over 220ms; follow its changing height until it settles.
+  settleTimer=window.setTimeout(()=>{align();release();},400);
+ }
+ links.forEach((link,i)=>link.addEventListener('click',event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+  event.preventDefault();
+  if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+  navigate(i);
+ }));
+ function fromHash(){const i=links.findIndex(link=>link.hash===location.hash);if(i>=0)navigate(i);else release();}
  sync();
  if('ResizeObserver' in window){const observer=new ResizeObserver(sync);observer.observe(header);observer.observe(bar);}
  window.addEventListener('resize',sync,{passive:true});
  window.addEventListener('scroll',schedule,{passive:true});
- window.addEventListener('hashchange',schedule);
- const initial=sections.find(section=>section&&'#'+section.id===location.hash);
- if(initial){requestAnimationFrame(()=>{if(Math.abs(initial.getBoundingClientRect().top-(header.getBoundingClientRect().height+bar.getBoundingClientRect().height))<200)initial.scrollIntoView({block:'start',behavior:'instant'});schedule();});}
+ window.addEventListener('hashchange',fromHash);
+ window.addEventListener('popstate',fromHash);
+ window.addEventListener('wheel',release,{passive:true});
+ window.addEventListener('touchstart',release,{passive:true});
+ window.addEventListener('pointerdown',release,{passive:true});
+ window.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)&&!(event.target instanceof HTMLInputElement)&&!(event.target instanceof HTMLSelectElement)&&!(event.target instanceof HTMLTextAreaElement))release();});
+ if(location.hash)requestAnimationFrame(fromHash);
 }
 </script>
 <style>
 .feng-page{max-width:1100px;margin:0 auto;padding:24px 18px 56px;color:#17364d}.feng-crumb{font-size:13px;color:#637789;margin-bottom:20px}.feng-page h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 12px}.feng-page p{line-height:1.65}.feng-layout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start;margin-top:24px}.feng-card{background:white;border:1px solid #e0e7ef;border-radius:14px;padding:22px;min-width:0}.feng-card h2{font-size:21px;margin:0 0 18px}.feng-card h3{font-size:17px;text-align:center}.feng-card form{display:grid;gap:10px}.feng-card label,.feng-card legend{font-weight:600;font-size:15px}.feng-card input[type=number],.feng-card select{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid #b7c7d4;border-radius:7px;padding:10px;box-sizing:border-box;background:#fff;color:#17364d}.feng-card fieldset{border:0;padding:0;margin:10px 0;display:flex;gap:22px}.feng-card legend{margin-bottom:8px}.feng-card button{background:#173d62;color:white;font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px;cursor:pointer;margin-top:6px}.feng-card .hint{font-size:13px;color:#62798b;margin:0}.feng-facts{display:grid;gap:8px;margin:0}.feng-facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e6edf2;padding-bottom:7px}.feng-facts dd{margin:0;font-weight:600;text-align:right}.feng-selected{background:#edf5ef;border-radius:7px;padding:12px;font-weight:600}.feng-selected.not-favourable{background:#f7eee8}.feng-compass{display:block;width:min(100%,400px);height:auto;margin:12px auto}.feng-table-wrap{overflow-x:auto}.feng-card table{border-collapse:collapse;width:100%;font-size:14px}.feng-card th,.feng-card :global(td){text-align:left;padding:9px;border-bottom:1px solid #e0e7ef}.feng-card th{background:#eff5fa}.feng-card :global(tr.chosen){background:#fff1d8;font-weight:700}.feng-explain{margin-top:22px}.feng-explain a,.feng-crumb a{color:#145b90}.feng-card[hidden]{display:none}@media(max-width:760px){.feng-layout{grid-template-columns:1fr}.feng-card{padding:16px}}
-.feng-tools{position:sticky;top:var(--feng-header-height,85px);z-index:80;display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:24px;margin:22px 0;background:#fff;border-bottom:1px solid #dce3e9;box-shadow:0 4px 8px -8px #17364d66;scrollbar-width:thin}.feng-tools a{flex:none;padding:10px 0 12px;color:#30495c;text-decoration:none;font-size:14px;font-weight:600;border-bottom:3px solid transparent}.feng-tools a[aria-current=location]{border-color:#a97935;color:#80571e}.feng-tools a:hover{color:#80571e}.feng-tool-section{margin:30px 0;scroll-margin-top:calc(var(--feng-header-height,85px) + var(--feng-tabs-height,46px) + 16px)}@media(max-width:600px){
+.feng-tools{position:sticky;top:var(--feng-header-height,85px);z-index:80;display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:24px;margin:22px 0;background:#fff;border-bottom:1px solid #dce3e9;box-shadow:0 4px 8px -8px #17364d66;scrollbar-width:thin}.feng-tools a{flex:none;padding:10px 0 12px;color:#30495c;text-decoration:none;font-size:14px;font-weight:600;border-bottom:3px solid transparent}.feng-tools a[aria-current=location]{border-color:#a97935;color:#80571e}.feng-tools a:hover{color:#80571e}.feng-tool-section{margin:30px 0;scroll-margin-top:max(0px,calc(var(--feng-header-height,85px) + var(--feng-tabs-height,46px) + 16px - 90px))}@media(max-width:600px){
  .feng-tools{gap:6px;padding:5px 0;margin:15px 0 20px;background:#fff;border-bottom:1px solid #e4d6c0}
  .feng-tools a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;padding:5px 9px;font-size:12px;line-height:1.25;border:1px solid #e5d5bd;border-radius:6px;background:#f6eee1;color:#69491f}
  .feng-tools a[aria-current=location]{background:#80571e;color:#fff;border-color:#80571e}
