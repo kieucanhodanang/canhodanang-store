@@ -92,7 +92,7 @@ highlightTags:
   - Đông Bắc Mát Mẻ
 ---
 
-Tôi giới thiệu căn **L.12A11 tòa Legacy, The Legend Danang** tại tầng 12A, thiết kế 2 phòng ngủ, 2 phòng vệ sinh trên diện tích 71,4m². Điểm nổi bật là **ban công Đông Bắc mát mẻ, view đường Võ Văn Kiệt và biển Mỹ Khê**. Giá chào 8,85 tỷ đồng, bàn giao hoàn thiện liền tường theo danh mục vật liệu cao cấp.
+Giới thiệu căn **L.12A11 tòa Legacy, The Legend Danang** tại tầng 12A, thiết kế 2 phòng ngủ, 2 phòng vệ sinh trên diện tích 71,4m². Điểm nổi bật là **ban công Đông Bắc mát mẻ, view đường Võ Văn Kiệt và biển Mỹ Khê**. Giá chào 8,85 tỷ đồng, bàn giao hoàn thiện liền tường theo danh mục vật liệu cao cấp.
 
 ## Ban Công Đông Bắc, View Võ Văn Kiệt Và Biển Mỹ Khê
 
