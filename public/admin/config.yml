@@ -1320,7 +1320,7 @@ collections:
     - { label: Nhà đất thổ cư, value: nha-dat-tho-cu }
     - { label: Căn hộ, value: can-ho }
     - { label: Cho thuê, value: cho-thue }
-    hint: 'Để trống để tự nhận diện danh mục theo chủ đề bài viết.'
+    hint: 'Chọn mục đích bất động sản để hiển thị nhóm liên kết phù hợp ở sidebar bài viết. Có thể chọn nhiều. Nếu không chọn, bài dự án hiển thị dự án đang bán và tin nổi bật; bài khác hiển thị tin liên quan theo ngữ cảnh.'
   - *id006
   - *seoPreviewAlt
   - label: Video đại diện (URL HTTPS)

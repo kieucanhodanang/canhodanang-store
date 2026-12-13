@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { newsSidebarPlan,sellingProjects,sidebarNews } from '../src/utils/newsSidebar.mjs';
+const data=(x={})=>({status:'published',date:'2026-12-13',...x});
+const entry=(id,x)=>({id,data:data(x)});
+assert.deepEqual(newsSidebarPlan({category:'phong-thuy',relatedLocationCategories:['nha-dat-tho-cu']}),{categories:['nha-dat-tho-cu'],projects:false,news:null});
+assert.deepEqual(newsSidebarPlan({relatedLocationCategories:['can-ho']}),{categories:['can-ho'],projects:true,news:null});
+assert.deepEqual(newsSidebarPlan({relatedLocationCategories:['cho-thue']}),{categories:['cho-thue'],projects:false,news:null});
+assert.deepEqual(newsSidebarPlan({relatedLocationCategories:['cho-thue','can-ho','cho-thue']}),{categories:['can-ho','cho-thue'],projects:true,news:null});
+assert.deepEqual(newsSidebarPlan({category:'du-an',relatedLocationCategories:['can-ho']}),{categories:[],projects:true,news:'projects'});
+assert.equal(newsSidebarPlan({project:'x'}).news,'projects');
+assert.equal(newsSidebarPlan({category:'phong-thuy'}).news,'context');
+const projects=[entry('a',{distributionStatus:'dang-phan-phoi',featured:true,featuredOrder:1}),entry('b',{distributionStatus:'dang-phan-phoi'}),entry('c',{distributionStatus:'sap-mo-ban'}),entry('d',{distributionStatus:'dang-phan-phoi',status:'draft'})];
+assert.deepEqual(sellingProjects(projects,{project:'b'}).map(x=>x.id),['b','a']);
+const news=[entry('self',{category:'phong-thuy'}),entry('related',{category:'phong-thuy'}),entry('other',{category:'phap-ly'}),entry('pinned',{category:'du-an',newsHubFeatured:true}),entry('project',{project:'a'}),entry('draft',{category:'phong-thuy',status:'draft'})];
+assert.deepEqual(sidebarNews(news[0],news,'context').map(x=>x.id),['related']);
+assert.deepEqual(sidebarNews(news[0],news,'projects',projects).map(x=>x.id),['pinned','project']);
+assert.deepEqual(sidebarNews(news[0],news,null),[]);
+console.log('Contextual news sidebar checks passed');
