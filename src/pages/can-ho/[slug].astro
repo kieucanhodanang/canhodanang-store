@@ -17,6 +17,7 @@ import { formatListingPrice } from '../../utils/formatListingPrice';
 import PropertyDetail from '../../components/PropertyDetail.astro';
 import RelatedProperties from '../../components/RelatedProperties.astro';
 import DetailLocationSidebar from '../../components/DetailLocationSidebar.astro';
+import PropertyUtilities from '../../components/PropertyUtilities.astro';
 import DetailBackLinks from '../../components/DetailBackLinks.astro';
 import { relatedListings } from '../../utils/relatedListings';
 import { listingUrl } from '../../utils/listingUrl';
@@ -305,6 +306,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
               <a class="consultant-call property-contact-cta" href="tel:0869437415">☎ 0869 437 415</a>
             </div>
           </section>
+          <PropertyUtilities direction={data.direction} />
           {!isRent && <section class="sidebar-list"><h2>Dự án đang bán</h2>
             {sidebarProjects.length ? <ul>{sidebarProjects.map(project => <li><a href={`/du-an/${project.id}/`}><span>{project.data.title}</span><small>{projectSaleCounts.get(project.id)} căn đang bán</small></a></li>)}</ul> : <p>Chưa có căn hộ đang bán thuộc dự án.</p>}
           </section>

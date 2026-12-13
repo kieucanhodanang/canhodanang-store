@@ -4,6 +4,7 @@ import { canonicalPath, listingOffer } from '../../utils/structuredData';
 import PropertyDetail from '../../components/PropertyDetail.astro';
 import RelatedProperties from '../../components/RelatedProperties.astro';
 import DetailLocationSidebar from '../../components/DetailLocationSidebar.astro';
+import PropertyUtilities from '../../components/PropertyUtilities.astro';
 import DetailBackLinks from '../../components/DetailBackLinks.astro';
 import { relatedListings } from '../../utils/relatedListings';
 import { listingUrl } from '../../utils/listingUrl';
@@ -121,6 +122,7 @@ const schemaNodes = [propertySchema, ...(offerSchema ? [offerSchema] : []), brea
               <a class="consultant-call property-contact-cta" href="tel:0869437415">☎ 0869 437 415</a>
             </div>
           </section>
+          <PropertyUtilities direction={data.direction} />
           {!project && <DetailLocationSidebar category={isRent?'cho-thue':'nha-dat-tho-cu'} />}
         </aside>
       </div>

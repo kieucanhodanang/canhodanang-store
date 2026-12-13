@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {calculateBuildingAge as c} from '../src/utils/buildingAge.mjs';
+for(const [age,name] of [[10,'Nhất Cát'],[20,'Nhì Nghi'],[24,'Lục Hoang Ốc'],[30,'Tam Địa Sát'],[40,'Tứ Tấn Tài'],[50,'Ngũ Thọ Tử'],[60,'Lục Hoang Ốc'],[70,'Nhất Cát'],[100,'Tứ Tấn Tài']])assert.equal(c(1900,1899+age).hoangOc,name);
+assert.equal(c(1995,2026).tamTai,true);assert.equal(c(1995,2028).tamTai,false);assert.equal(c(1995,2026).age,32);assert.equal(c(1995,2026).kimLau,null);assert.equal(c(1995,2026).hoangOc,'Ngũ Thọ Tử');assert.equal(c(1996,2026).tamTai,false);assert.equal(c(1996,2026).kimLau,null);assert.throws(()=>c(2026,2025));console.log('Building age checks passed');

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FengShuiUtilities from './FengShuiUtilities.astro';
 import { categorySeoImage } from '../utils/seoImage';
 import NewsHubCard from './NewsHubCard.astro';
 import { getCollection } from 'astro:content';
@@ -13,6 +14,7 @@ const filtered=category?articles.filter(a=>a.data.category===category.slug):arti
 const base=category?categoryUrl(category.slug,articles):'/tin-tuc/';
 const first=page===1;
 const home=!category&&first;
+const fengShui=category?.slug==='phong-thuy';
 const items=pageItems(filtered,page);
 const total=pageCount(filtered.length);
 const next=page<total?newsPageUrl(base,page+1):null;
@@ -92,7 +94,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
         <div class="hub-feed" data-news-search-list></div>
       </section>
       {articles.map(entry=><template data-news-search-item data-search={[entry.data.title,entry.data.description,entry.id.replace(/-/g,' '),active.find(c=>c.slug===entry.data.category)?.label,...[entry.data.project,...(entry.data.relatedProjects||[])].map(id=>id?projectNames[id]:'')].filter(Boolean).join(' ')}><NewsHubCard entry={entry} projectNames={projectNames} layout="row" imageCategory={true}/></template>)}
-      <div class:list={['hub-layout',!home&&'hub-archive']}>
+      <div class:list={['hub-layout',!home&&!fengShui&&'hub-archive']}>
         <section class="hub-main" aria-labelledby="latest-heading">
           <div class="hub-section-heading"><h2 id="latest-heading">{home?'Tin tức bất động sản mới nhất':category?category.label+' – Bài viết mới nhất':'Tin tức đã đăng'}</h2><p>{home?filtered.length+' bài viết về thị trường, dự án, hạ tầng và chính sách tại Đà Nẵng.':filtered.length+' bài viết trong danh sách.'}</p></div>
           <div class="hub-feed" data-news-list>
@@ -102,6 +104,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
           {next&&<div class="hub-pagination"><a href={next} class="hub-more" data-news-more>Xem thêm</a></div>}
           <p class="hub-load-status" role="status" aria-live="polite" data-news-status></p>
         </section>
+        {fengShui&&<aside class="hub-sidebar" aria-label="Tiện ích hỗ trợ phong thủy"><FengShuiUtilities /></aside>}
         {home&&<aside class="hub-sidebar" aria-label="Tin tức chọn lọc">
           <section><h2>Tin tức bất động sản nổi bật</h2>{featured.map(entry=><NewsHubCard entry={entry} projectNames={projectNames} layout="mini"/>)}</section>
           {recommended.length>0&&<section class="hub-popular"><h2>Bài viết đáng đọc</h2>{hasRank&&<p class="hub-period">Theo lượt xem GA4 trong 30 ngày đã kết thúc, không lặp các tin đã giới thiệu ở khối khác.</p>}<ol>{recommended.map((entry,i)=><li>{hasRank&&<span class="hub-rank" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}<NewsHubCard entry={entry} projectNames={projectNames} layout="mini"/></li>)}</ol></section>}
