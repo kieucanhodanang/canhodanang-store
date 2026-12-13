@@ -79,7 +79,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
       <div class="hub-toolbar">
         <nav class="hub-tabs" aria-label="Chuyên mục tin tức">
           <a href="/tin-tuc/" aria-current={!category?'page':undefined}>Tất cả</a>
-          {active.map(c=><a class:list={[c.slug==='phong-thuy'&&'hub-feng-shui']} href={categoryUrl(c.slug,articles)} aria-current={category?.slug===c.slug?'page':undefined}>{c.slug==='phong-thuy'&&<span class="hub-hot" aria-hidden="true">HOT</span>}<span>{c.label}</span></a>)}
+          {active.map(c=>{const selected=category?.slug===c.slug;const highlight=c.slug==='phong-thuy'&&!selected;return <a class:list={[highlight&&'hub-feng-shui']} href={categoryUrl(c.slug,articles)} aria-current={selected?'page':undefined}>{highlight&&<span class="hub-hot" aria-hidden="true">HOT</span>}<span>{c.label}</span></a>})}
         </nav>
         <form class="hub-search-form" role="search" data-news-search hidden>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
@@ -227,7 +227,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
     @media(max-width:600px){.hub-toolbar{gap:18px;margin:13px 0 21px}.hub-search-form{flex-basis:clamp(145px,44vw,185px);height:34px;gap:6px;padding:0 10px}.hub-search-form input{font-size:13px}}
     .hub-toolbar .hub-tabs{padding-top:7px}
     .hub-tabs a.hub-feng-shui{position:relative;color:#b42324}
-    .hub-tabs a.hub-feng-shui:hover,.hub-tabs a.hub-feng-shui[aria-current="page"]{color:#8f1c1d}
+    .hub-tabs a.hub-feng-shui:hover{color:#8f1c1d}
     .hub-feng-shui>span:last-child{display:inline-block;transform-origin:center}
     .hub-hot{position:absolute;top:-5px;right:-9px;z-index:1;display:grid;place-items:center;box-sizing:border-box;width:35px;height:18px;padding:0 3px;background:#e51c23;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.1px;line-height:1;white-space:nowrap;pointer-events:none;transform-origin:center;clip-path:polygon(0% 49%,16% 36%,9% 15%,31% 27%,38% 0%,48% 23%,65% 3%,63% 29%,89% 11%,81% 34%,100% 39%,84% 53%,98% 72%,75% 72%,77% 96%,58% 81%,47% 100%,39% 79%,17% 95%,25% 73%,2% 77%,14% 60%)}
     .hub-feng-shui:not([aria-current="page"]) .hub-hot{animation:hub-hot-pulse 1.5s ease-in-out infinite}
@@ -235,6 +235,8 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
     @keyframes hub-hot-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.68}}
     @keyframes hub-feng-shui-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.60}}
     .hub-feng-shui:active .hub-hot,.hub-feng-shui:active>span:last-child{animation:none!important}
+    .hub-feng-shui:active .hub-hot{visibility:hidden}
+    .hub-tabs a.hub-feng-shui:active{color:#80571e}
     @media(prefers-reduced-motion:reduce){.hub-feng-shui:not([aria-current="page"]) .hub-hot,.hub-feng-shui:not([aria-current="page"])>span:last-child{animation:none}}
     .hub-search-toggle{display:none}
     .hub-empty-feng-shui{padding:16px 0;color:#526575;line-height:1.7;font-size:14px}
