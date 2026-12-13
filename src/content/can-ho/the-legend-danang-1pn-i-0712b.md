@@ -1,15 +1,17 @@
 ---
-title: "Bán Căn Hộ 1PN The Legend Danang I.0712B View Cầu Rồng Và Sông Hàn"
+title: Bán Căn Hộ 1PN The Legend Danang I.0712B View Cầu Rồng Và Sông Hàn
 customSlug: the-legend-danang-1pn-i-0712b
 cmsGeneratedSlug: the-legend-danang-1pn-i-0712b
-description: "Căn I.0712B tầng 7 tòa Infinity The Legend Danang, 1PN 57,4m² thông thủy, 64,2m² tim tường, ban công Tây Nam view cầu Rồng và sông Hàn. Giá thanh toán sớm 7,28 tỷ."
-seoTitle: "Bán Căn Hộ 1PN The Legend Danang I.0712B View Cầu Rồng"
-focusKeyword: "bán căn hộ 1PN The Legend Đà Nẵng"
+description: Căn I.0712B tầng 7 tòa Infinity The Legend Danang, 1PN 57,4m² thông
+  thủy, 64,2m² tim tường, ban công Tây Nam view cầu Rồng và sông Hàn. Giá thanh
+  toán sớm 7,28 tỷ.
+seoTitle: Bán Căn Hộ 1PN The Legend Danang I.0712B View Cầu Rồng
+focusKeyword: bán căn hộ 1PN The Legend Đà Nẵng
 secondaryKeywords:
-  - "căn hộ The Legend Danang view cầu Rồng"
-  - "căn hộ The Legend Danang view sông Hàn"
-  - "căn hộ I.0712B tòa Infinity"
-  - "căn hộ ban công Tây Nam The Legend Danang"
+  - căn hộ The Legend Danang view cầu Rồng
+  - căn hộ The Legend Danang view sông Hàn
+  - căn hộ I.0712B tòa Infinity
+  - căn hộ ban công Tây Nam The Legend Danang
 faq:
   - question: Căn hộ I.0712B The Legend Danang có diện tích bao nhiêu?
     answer: Căn hộ có diện tích thông thủy 57,4m² và diện tích tim tường 64,2m²,
@@ -19,7 +21,8 @@ faq:
       Các khoản thuế, phí, điều kiện ưu đãi và lịch thanh toán chi tiết cần đối
       chiếu bảng giá chính thức của căn.
   - question: Căn I.0712B nằm ở đâu trên mặt bằng tòa Infinity?
-    answer: "Căn nằm ở tầng 7, trục I.12B tòa Infinity, ban công Tây Nam hướng nhìn cầu Rồng và sông Hàn."
+    answer: Căn nằm ở tầng 7, trục I.12B tòa Infinity, ban công Tây Nam hướng nhìn
+      cầu Rồng và sông Hàn.
   - question: Căn hộ The Legend Danang dự kiến bàn giao khi nào?
     answer: Theo hồ sơ dự án trên website, thời điểm bàn giao dự kiến là tháng
       3/2028; mốc cụ thể áp dụng theo hợp đồng và thông báo của chủ đầu tư.
@@ -27,8 +30,9 @@ faq:
     answer: Không. Đây là hình minh họa cách tổ chức không gian dựa trên mặt bằng
       căn hộ, không phải hình ảnh căn đã hoàn thiện hay cam kết nội thất bàn
       giao.
-  - question: "Tiêu chuẩn bàn giao căn I.0712B là gì?"
-    answer: "Hoàn thiện liền tường theo danh mục vật liệu cao cấp; chi tiết thiết bị và vật liệu theo danh mục bàn giao của chủ đầu tư."
+  - question: Tiêu chuẩn bàn giao căn I.0712B là gì?
+    answer: Hoàn thiện liền tường theo danh mục vật liệu cao cấp; chi tiết thiết bị
+      và vật liệu theo danh mục bàn giao của chủ đầu tư.
 suitableAudience: >-
   - **Khách mua để ở:** Người độc thân hoặc vợ chồng trẻ muốn căn 1PN có phòng
   ngủ riêng tại khu vực đầu cầu Rồng.
@@ -36,7 +40,8 @@ suitableAudience: >-
   - **Khách có nguồn vốn sẵn:** Muốn cân nhắc phương án thanh toán sớm và so sánh tổng chi phí với các tiến độ khác.
 
   - **Nhà đầu tư dài hạn:** Quan tâm căn hộ cao cấp trung tâm Đà Nẵng để tích sản hoặc khai thác cho thuê sau bàn giao, không giả định trước lợi suất.
-seoDescription: "Bán căn hộ 1PN I.0712B The Legend Danang, tầng 7, 57,4m², ban công Tây Nam view cầu Rồng và sông Hàn. Giá thanh toán sớm 7,28 tỷ."
+seoDescription: Bán căn hộ 1PN I.0712B The Legend Danang, tầng 7, 57,4m², ban
+  công Tây Nam view cầu Rồng và sông Hàn. Giá thanh toán sớm 7,28 tỷ.
 project: the-legend-danang
 pinOnProject: false
 transaction: ban
@@ -58,16 +63,17 @@ googleMapsEmbed: <iframe
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
 legal: Sở hữu lâu dài
-balconyDirection: "Tây Nam"
-interior: "Hoàn thiện liền tường theo danh mục vật liệu cao cấp"
+balconyDirection: Tây Nam
+interior: Hoàn thiện liền tường theo danh mục vật liệu cao cấp
 galleryItems:
   - image: /uploads/phoi-canh-3d-can-ho-i-0712b-the-legend-danang.webp
     imageAlt: Phối cảnh 3D minh họa mặt bằng căn hộ 1PN I.0712B The Legend Danang 57,4m²
   - image: /uploads/mat-bang-tang-5-12-can-i-0712b-the-legend-danang.webp
     imageAlt: Mặt bằng minh họa tầng 5 đến 12 The Legend Danang đánh dấu vị trí căn
       I.12B tòa Infinity
-  - image: /uploads/vi-tri-can-ho-i-0712b-toa-infinity-the-legend-danang.webp
-    imageAlt: "Phối cảnh tòa Infinity đánh dấu căn I.0712B tầng 7 The Legend Danang, ban công Tây Nam hướng cầu Rồng và sông Hàn"
+  - image: /uploads/chi-can-i.0712b-tren-toa-i.webp
+    imageAlt: Phối cảnh tòa Infinity đánh dấu căn I.0712B tầng 7 The Legend Danang,
+      ban công Tây Nam hướng cầu Rồng và sông Hàn
   - image: /uploads/mat-bang-tien-ich-tang-3-the-legend-danang.webp
     imageAlt: Tổng mặt bằng tiện ích tầng 3 The Legend Danang với hồ bơi và không
       gian thư giãn
@@ -76,16 +82,16 @@ galleryItems:
 ogImage: /uploads/phoi-canh-3d-can-ho-i-0712b-the-legend-danang.webp
 ogImageAlt: Phối cảnh 3D minh họa mặt bằng căn hộ 1PN I.0712B The Legend Danang 57,4m²
 image: /uploads/phoi-canh-3d-can-ho-i-0712b-the-legend-danang.webp
-imageAlt: "Phối cảnh 3D minh họa mặt bằng căn hộ 1PN I.0712B The Legend Danang 57,4m²"
+imageAlt: Phối cảnh 3D minh họa mặt bằng căn hộ 1PN I.0712B The Legend Danang 57,4m²
 date: 2026-12-13T18:16:00
 updatedAt: 2026-12-13T18:16:00
-status: "draft"
+status: draft
 showOnHome: true
 featured: false
 highlightTags:
-  - "View Cầu Rồng"
-  - "View Sông Hàn"
-  - "1PN 57,4m²"
+  - View Cầu Rồng
+  - View Sông Hàn
+  - 1PN 57,4m²
 ---
 
 Tôi giới thiệu căn hộ **I.0712B tòa Infinity, The Legend Danang**, thuộc dòng 1 phòng ngủ với diện tích thông thủy 57,4m², tim tường 64,2m², nằm tại tầng 7, **ban công Tây Nam view cầu Rồng và sông Hàn**. Giá theo phương án thanh toán sớm hiện được cung cấp là **7,28 tỷ đồng**.
