@@ -96,7 +96,7 @@ highlightTags:
   - 1PN 57,4m²
 ---
 
-Tôi giới thiệu căn hộ **I.0712B tòa Infinity, The Legend Danang**, thuộc dòng 1 phòng ngủ với diện tích thông thủy 57,4m², tim tường 64,2m², nằm tại tầng 7, **ban công Tây Nam view cầu Rồng và sông Hàn**. Giá theo phương án thanh toán sớm hiện được cung cấp là **7,28 tỷ đồng**.
+Giới thiệu căn hộ **I.0712B tòa Infinity, The Legend Danang**, thuộc dòng 1 phòng ngủ với diện tích thông thủy 57,4m², tim tường 64,2m², nằm tại tầng 7, **ban công Tây Nam view cầu Rồng và sông Hàn**. Giá theo phương án thanh toán sớm hiện được cung cấp là **7,28 tỷ đồng**.
 
 ## Ban Công Tây Nam View Cầu Rồng Và Sông Hàn
 
