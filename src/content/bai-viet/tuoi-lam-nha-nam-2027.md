@@ -3,37 +3,53 @@ articleAuthor: editorial
 title: "Tuổi Làm Nhà Năm 2027: 13 Tuổi Đẹp Xây Nhà Năm Đinh Mùi"
 customSlug: tuoi-lam-nha-nam-2027
 cmsGeneratedSlug: tuoi-lam-nha-nam-2027
-description: "Năm 2027 tuổi nào làm nhà được? Tham khảo 13 tuổi không phạm Tam Tai, Kim Lâu, Hoang Ốc xấu và cách tự tra cứu tuổi động thổ."
+description: Năm 2027, tuổi nào làm nhà được? Tham khảo 13 tuổi không phạm Tam
+  Tai, Kim Lâu, Hoang Ốc xấu và cách tự tra cứu tuổi động thổ.
 seoTitle: "Tuổi Làm Nhà Năm 2027: 13 Tuổi Đẹp Xây Nhà Đinh Mùi"
-focusKeyword: "tuổi làm nhà năm 2027"
+focusKeyword: tuổi làm nhà năm 2027
 secondaryKeywords:
-  - "năm 2027 tuổi nào làm nhà được"
-  - "tuổi đẹp xây nhà 2027"
-  - "xem tuổi xây nhà năm 2027"
-  - "mượn tuổi làm nhà 2027"
-  - "tuổi động thổ năm Đinh Mùi"
+  - năm 2027 tuổi nào làm nhà được
+  - tuổi đẹp xây nhà 2027
+  - xem tuổi xây nhà năm 2027
+  - mượn tuổi làm nhà 2027
+  - tuổi động thổ năm Đinh Mùi
 faq:
-  - question: "Năm 2027 tuổi nào làm nhà được?"
-    answer: "Trong nhóm sinh năm 1950–2010, có 13 tuổi phù hợp theo ba tiêu chí dân gian: 1952, 1958, 1960, 1961, 1969, 1970, 1976, 1985, 1988, 1994, 1997, 2006 và 2008."
-  - question: "Tuổi 1994 và 1997 xây nhà năm 2027 có tốt không?"
-    answer: "Giáp Tuất 1994 có 34 tuổi mụ, thuộc Nhất Cát; Đinh Sửu 1997 có 31 tuổi mụ, thuộc Tứ Tấn Tài. Cả hai không phạm Kim Lâu và Tam Tai theo cách tính của công cụ."
-  - question: "Năm 2027 những tuổi nào phạm Tam Tai?"
-    answer: "Nhóm Hợi, Mão, Mùi gặp năm cuối của chu kỳ Tam Tai 2025–2027 theo quan niệm dân gian."
-  - question: "Tuổi không đẹp có thể mượn tuổi xây nhà năm 2027 không?"
-    answer: "Theo phong tục, gia chủ có thể nhờ người trưởng thành có tuổi phù hợp thực hiện nghi thức động thổ tượng trưng. Việc này không làm thay đổi quyền sở hữu hay nghĩa vụ pháp lý."
-  - question: "Xem tuổi làm nhà năm 2027 tính tuổi âm hay tuổi dương?"
-    answer: "Cách tính truyền thống sử dụng tuổi mụ bằng năm âm lịch khởi công trừ năm sinh âm lịch cộng 1. Người sinh gần Tết cần xác định đúng năm sinh âm lịch."
-seoDescription: "Xem 13 tuổi đẹp làm nhà năm 2027 Đinh Mùi không phạm Tam Tai, Kim Lâu, Hoang Ốc xấu. Tra cứu tuổi mụ và tham khảo cách mượn tuổi động thổ."
+  - question: Năm 2027 tuổi nào làm nhà được?
+    answer: "Trong nhóm sinh năm 1950–2010, có 13 tuổi phù hợp theo ba tiêu chí dân
+      gian: 1952, 1958, 1960, 1961, 1969, 1970, 1976, 1985, 1988, 1994, 1997,
+      2006 và 2008."
+  - question: Tuổi 1994 và 1997 xây nhà năm 2027 có tốt không?
+    answer: Giáp Tuất 1994 có 34 tuổi mụ, thuộc Nhất Cát; Đinh Sửu 1997 có 31 tuổi
+      mụ, thuộc Tứ Tấn Tài. Cả hai không phạm Kim Lâu và Tam Tai theo cách tính
+      của công cụ.
+  - question: Năm 2027 những tuổi nào phạm Tam Tai?
+    answer: Nhóm Hợi, Mão, Mùi gặp năm cuối của chu kỳ Tam Tai 2025–2027 theo quan
+      niệm dân gian.
+  - question: Tuổi không đẹp có thể mượn tuổi xây nhà năm 2027 không?
+    answer: Theo phong tục, gia chủ có thể nhờ người trưởng thành có tuổi phù hợp
+      thực hiện nghi thức động thổ tượng trưng. Việc này không làm thay đổi
+      quyền sở hữu hay nghĩa vụ pháp lý.
+  - question: Xem tuổi làm nhà năm 2027 tính tuổi âm hay tuổi dương?
+    answer: Cách tính truyền thống sử dụng tuổi mụ bằng năm âm lịch khởi công trừ
+      năm sinh âm lịch cộng 1. Người sinh gần Tết cần xác định đúng năm sinh âm
+      lịch.
+seoDescription: Xem 13 tuổi đẹp làm nhà năm 2027 Đinh Mùi không phạm Tam Tai,
+  Kim Lâu, Hoang Ốc xấu. Tra cứu tuổi mụ và tham khảo cách mượn tuổi động thổ.
 newsUrlCategory: phong-thuy
 category: phong-thuy
 relatedLocationCategories:
   - nha-dat-tho-cu
+image: /uploads/phong-thuy-trong-xay-nha.webp
+imageAlt: Phong thủy trong xây nhà năm 2027 những năm tuổi cần biết
 date: 2026-12-13T15:54:00
 updatedAt: 2026-12-13T15:54:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
+sidebarCategories:
+  - nha-dat-tho-cu
+sidebarPinOrder: 1
 contentMode: markdown
 ---
 
