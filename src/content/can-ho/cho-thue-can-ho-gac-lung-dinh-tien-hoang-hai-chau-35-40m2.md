@@ -1,8 +1,11 @@
 ---
-title: Cho Thuê Căn Hộ Gác Lửng Đường Đinh Tiên Hoàng, Hải Châu – 35–40m², Full Nội Thất
+title: Cho Thuê Căn Hộ Gác Lửng Đường Đinh Tiên Hoàng, Hải Châu – 35–40m², Full
+  Nội Thất
 customSlug: cho-thue-can-ho-gac-lung-dinh-tien-hoang-hai-chau-35-40m2
 cmsGeneratedSlug: cho-thue-can-ho-gac-lung-dinh-tien-hoang-hai-chau-35-40m2
-description: Căn hộ mới đường Đinh Tiên Hoàng gần Ông Ích Khiêm, diện tích 35–40m² mỗi căn, gác lửng đổ mê cao 1,8m, đầy đủ nội thất, giá thuê 4,8 triệu/tháng.
+description: Căn hộ mới đường Đinh Tiên Hoàng gần Ông Ích Khiêm, diện tích
+  35–40m² mỗi căn, gác lửng đổ mê cao 1,8m, đầy đủ nội thất, giá thuê 4,8
+  triệu/tháng.
 seoTitle: Cho Thuê Căn Hộ Gác Lửng Đinh Tiên Hoàng, Hải Châu
 focusKeyword: cho thuê căn hộ Đinh Tiên Hoàng Đà Nẵng
 secondaryKeywords:
@@ -13,34 +16,50 @@ secondaryKeywords:
   - cho thuê căn hộ phường Thanh Bình cũ
   - cho thuê studio Hải Châu
   - cho thuê căn hộ full nội thất trung tâm Đà Nẵng
-seoDescription: Cho thuê căn hộ mới Đinh Tiên Hoàng, Hải Châu, gần Ông Ích Khiêm, diện tích 35–40m², gác lửng đổ mê cao 1,8m, full nội thất. Giá 4,8 triệu/tháng.
 faq:
   - question: Căn hộ Đinh Tiên Hoàng giá thuê bao nhiêu?
-    answer: Giá chào thuê là 4,8 triệu đồng/tháng. Tiền cọc, điện nước và các khoản dịch vụ chưa được cung cấp.
+    answer: Giá chào thuê là 4,8 triệu đồng/tháng. Tiền cọc, điện nước và các khoản
+      dịch vụ chưa được cung cấp.
   - question: Căn hộ có diện tích bao nhiêu và gác lửng cao bao nhiêu?
-    answer: Diện tích mỗi căn khoảng 35–40m², có gác lửng đổ mê cao 1,8m. Chưa có thông tin tách riêng diện tích tầng dưới và gác lửng.
+    answer: Diện tích mỗi căn khoảng 35–40m², có gác lửng đổ mê cao 1,8m. Chưa có
+      thông tin tách riêng diện tích tầng dưới và gác lửng.
   - question: Căn hộ có đầy đủ nội thất không?
-    answer: Căn hộ được giới thiệu bàn giao đầy đủ nội thất gồm máy giặt, máy hút mùi, tivi, tủ lạnh, giường nệm, tủ quần áo và tủ bếp.
+    answer: Căn hộ được giới thiệu bàn giao đầy đủ nội thất gồm máy giặt, máy hút
+      mùi, tivi, tủ lạnh, giường nệm, tủ quần áo và tủ bếp.
   - question: Phường Thanh Bình cũ nay thuộc phường nào?
-    answer: Theo Nghị quyết 1659/NQ-UBTVQH15 năm 2025, phường Thanh Bình cũ được sắp xếp vào phường Hải Châu, thành phố Đà Nẵng.
+    answer: Theo Nghị quyết 1659/NQ-UBTVQH15 năm 2025, phường Thanh Bình cũ được sắp
+      xếp vào phường Hải Châu, thành phố Đà Nẵng.
   - question: Căn hộ gác lửng có phù hợp cho hai người ở không?
-    answer: Thiết kế có khu vực ngủ trên gác và không gian sinh hoạt bên dưới phù hợp người ở một mình hoặc cặp đôi, tùy nhu cầu và thỏa thuận số người ở với chủ nhà.
-suitableAudience: |-
-  - **Nhân viên văn phòng:** Cần thuê căn hộ tiện nghi tại trung tâm Hải Châu với ngân sách dưới 5 triệu đồng/tháng.
+    answer: Thiết kế có khu vực ngủ trên gác và không gian sinh hoạt bên dưới phù
+      hợp người ở một mình hoặc cặp đôi, tùy nhu cầu và thỏa thuận số người ở
+      với chủ nhà.
+suitableAudience: >-
+  - **Nhân viên văn phòng:** Cần thuê căn hộ tiện nghi tại trung tâm Hải Châu
+  với ngân sách dưới 5 triệu đồng/tháng.
+
   - **Người ở một mình hoặc cặp đôi:** Ưu tiên không gian sinh hoạt và khu vực ngủ được phân chia bằng gác lửng.
+
   - **Khách thuê dài hạn:** Muốn có sẵn nội thất và thuận tiện di chuyển quanh Đinh Tiên Hoàng, Ông Ích Khiêm.
+seoDescription: Cho thuê căn hộ mới Đinh Tiên Hoàng, Hải Châu, gần Ông Ích
+  Khiêm, diện tích 35–40m², gác lửng đổ mê cao 1,8m, full nội thất. Giá 4,8
+  triệu/tháng.
 transaction: cho-thue
 listingStatus: available
 price: 4,8 triệu/tháng
 priceValue: "4.8"
-area: "35–40"
+area: 35–40
 areaValue: "35"
 apartmentType: STU
+bedrooms: 1
 bathrooms: 1
 district: Hải Châu
 ward: Hải Châu
 oldWard: Thanh Bình
 address: Đinh Tiên Hoàng
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d958.4482902372044!2d108.21162706959348!3d16.076219687697808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421847df125f11%3A0xb51189b60ea6907!2zxJBpbmggVGnDqm4gSG_DoG5nICYgw5RuZyDDjWNoIEtoacOqbSwgSOG6o2kgQ2jDonUsIMSQw6AgTuG6tW5nIDU1MDAwMCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1797247010045!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 interior: Đầy đủ nội thất
 galleryItems:
   - image: /uploads/can-ho-dinh-tien-hoang-hai-chau-01-khong-gian-gac-lung.webp
@@ -51,12 +70,12 @@ galleryItems:
     imageAlt: Tủ bếp và cầu thang lên gác lửng căn hộ cho thuê Đinh Tiên Hoàng Hải Châu
   - image: /uploads/can-ho-dinh-tien-hoang-hai-chau-04-phong-ve-sinh.webp
     imageAlt: Phòng vệ sinh có vòi sen và máy nước nóng căn hộ Đinh Tiên Hoàng Đà Nẵng
-image: /uploads/can-ho-dinh-tien-hoang-hai-chau-03-bep-cau-thang-gac-lung.webp
-imageAlt: Tủ bếp và cầu thang lên gác lửng căn hộ cho thuê Đinh Tiên Hoàng Hải Châu
 ogImage: /uploads/can-ho-dinh-tien-hoang-hai-chau-02-giuong-tu-go-tren-gac.webp
 ogImageAlt: Giường gỗ và tủ quần áo trên gác lửng căn hộ Đinh Tiên Hoàng Đà Nẵng
+image: /uploads/can-ho-dinh-tien-hoang-hai-chau-03-bep-cau-thang-gac-lung.webp
+imageAlt: Tủ bếp và cầu thang lên gác lửng căn hộ cho thuê Đinh Tiên Hoàng Hải Châu
 date: 2026-12-14T18:00:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
