@@ -2,7 +2,9 @@
 title: Bán Đất Kiệt Ô Tô 4m Ông Ích Khiêm, Hải Châu – 76,7m², Gần Sân Chi Lăng
 customSlug: ban-dat-kiet-o-to-4m-ong-ich-khiem-hai-chau-76-7m2-gan-chi-lang
 cmsGeneratedSlug: ban-dat-kiet-o-to-4m-ong-ich-khiem-hai-chau-76-7m2-gan-chi-lang
-description: Đất 76,7m² ngang 4,15m tại kiệt ô tô 4m Ông Ích Khiêm, gần kiệt 231 Lê Duẩn và sân vận động Chi Lăng. Vị trí trung tâm Hải Châu, phù hợp xây nhà ở hoặc căn hộ cho thuê.
+description: Đất 76,7m² ngang 4,15m tại kiệt ô tô 4m Ông Ích Khiêm, gần kiệt 231
+  Lê Duẩn và sân vận động Chi Lăng. Vị trí trung tâm Hải Châu, phù hợp xây nhà ở
+  hoặc căn hộ cho thuê.
 seoTitle: Bán Đất Kiệt Ô Tô Ông Ích Khiêm Đà Nẵng – 76,7m²
 focusKeyword: bán đất kiệt Ông Ích Khiêm Đà Nẵng
 secondaryKeywords:
@@ -13,43 +15,58 @@ secondaryKeywords:
   - bán đất gần sân vận động Chi Lăng
   - bán đất gần đường Lê Duẩn Đà Nẵng
   - đất xây căn hộ cho thuê Hải Châu
-seoDescription: Bán đất kiệt ô tô 4m Ông Ích Khiêm, Hải Châu, Đà Nẵng, 76,7m² ngang 4,15m, gần kiệt 231 Lê Duẩn và sân Chi Lăng. Sổ chính chủ, giá 4,9 tỷ.
 faq:
   - question: Lô đất kiệt Ông Ích Khiêm có giá bao nhiêu?
-    answer: Giá chào bán 4,9 tỷ đồng cho diện tích 76,7m², tương đương khoảng 63,89 triệu đồng/m².
+    answer: Giá chào bán 4,9 tỷ đồng cho diện tích 76,7m², tương đương khoảng 63,89
+      triệu đồng/m².
   - question: Kiệt Ông Ích Khiêm tại vị trí lô đất rộng bao nhiêu?
     answer: Kiệt rộng khoảng 4m, ô tô lưu thông, cách đường chính khoảng 100m.
   - question: Lô đất gần sân vận động Chi Lăng thuộc phường nào?
-    answer: Lô đất nằm tại phường Hải Châu I, quận Hải Châu cũ, nay thuộc phường Hải Châu, thành phố Đà Nẵng.
+    answer: Lô đất nằm tại phường Hải Châu I, quận Hải Châu cũ, nay thuộc phường Hải
+      Châu, thành phố Đà Nẵng.
   - question: Lô đất có phù hợp xây căn hộ cho thuê không?
-    answer: Vị trí trung tâm, kiệt ô tô và khu vực có nhiều căn hộ, phòng trọ là những yếu tố thuận lợi để nghiên cứu đầu tư. Quy mô xây dựng và số phòng cần căn cứ vào quy hoạch, quy định xây dựng và phương án thiết kế được phép.
+    answer: Vị trí trung tâm, kiệt ô tô và khu vực có nhiều căn hộ, phòng trọ là
+      những yếu tố thuận lợi để nghiên cứu đầu tư. Quy mô xây dựng và số phòng
+      cần căn cứ vào quy hoạch, quy định xây dựng và phương án thiết kế được
+      phép.
   - question: Lô đất Ông Ích Khiêm có diện tích và chiều ngang bao nhiêu?
     answer: Diện tích đất 76,7m², ngang khoảng 4,15m.
-suitableAudience: |-
-  - **Gia đình muốn xây nhà tại trung tâm:** Ưu tiên sở hữu đất riêng, kiệt ô tô và thuận tiện di chuyển.
+suitableAudience: >-
+  - **Gia đình muốn xây nhà tại trung tâm:** Ưu tiên sở hữu đất riêng, kiệt ô tô
+  và thuận tiện di chuyển.
+
   - **Nhà đầu tư căn hộ cho thuê:** Tìm quỹ đất khu vực có hoạt động cho thuê hiện hữu để nghiên cứu phương án xây dựng.
+
   - **Khách mua tích sản:** Ngân sách khoảng 4,9 tỷ đồng, ưu tiên đất khu dân cư trung tâm Hải Châu.
+seoDescription: Bán đất kiệt ô tô 4m Ông Ích Khiêm, Hải Châu, Đà Nẵng, 76,7m²
+  ngang 4,15m, gần kiệt 231 Lê Duẩn và sân Chi Lăng. Sổ chính chủ, giá 4,9 tỷ.
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Hải Châu
-ward: Hải Châu
-oldWard: Hải Châu I
 address: Ông Ích Khiêm
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.9213540495466!2d108.21331742963929!3d16.069570420518115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421849fe1577a3%3A0xdf0a9bcb73f0a2ed!2zw5RuZyDDjWNoIEtoacOqbSwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797241652868!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 4,9 Tỷ
 priceValue: "4900"
-area: "76,7"
-areaValue: "76,7"
+area: 76,7
+areaValue: 76,7
+ward: Hải Châu
+oldWard: Hải Châu I
 frontage: 4,15m
 roadWidth: 4
 legal: Sổ hồng lâu dài
 galleryItems:
   - image: /uploads/loi-kiet-o-to-4m-dat-ong-ich-khiem-hai-chau.webp
-    imageAlt: Lối kiệt ô tô 4m khu đất Ông Ích Khiêm gần Lê Duẩn và sân vận động Chi Lăng, Hải Châu, Đà Nẵng
+    imageAlt: Lối kiệt ô tô 4m khu đất Ông Ích Khiêm gần Lê Duẩn và sân vận động Chi
+      Lăng, Hải Châu, Đà Nẵng
 image: /uploads/loi-kiet-o-to-4m-dat-ong-ich-khiem-hai-chau.webp
-imageAlt: Lối kiệt ô tô 4m khu đất Ông Ích Khiêm gần Lê Duẩn và sân vận động Chi Lăng, Hải Châu, Đà Nẵng
+imageAlt: Lối kiệt ô tô 4m khu đất Ông Ích Khiêm gần Lê Duẩn và sân vận động Chi
+  Lăng, Hải Châu, Đà Nẵng
 date: 2026-12-14T16:34:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
