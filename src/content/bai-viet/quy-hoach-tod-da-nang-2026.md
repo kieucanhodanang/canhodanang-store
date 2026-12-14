@@ -1,48 +1,74 @@
 ---
-title: "Quy Hoạch TOD Đà Nẵng 2026: Phát Triển Đô Thị Quanh Ga Metro Trong Bán Kính 1.000m"
-customSlug: "quy-hoach-tod-da-nang-2026"
-cmsGeneratedSlug: "quy-hoach-tod-da-nang-2026"
+articleAuthor: editorial
+title: "Quy Hoạch TOD Đà Nẵng 2026: Phát Triển Đô Thị Quanh Ga Metro Trong Bán
+  Kính 1.000m"
+customSlug: quy-hoach-tod-da-nang-2026
+cmsGeneratedSlug: quy-hoach-tod-da-nang-2026
+description: Đà Nẵng thông qua cơ chế quy hoạch TOD ngày 10/12/2026, định hướng
+  ba vùng quanh ga đường sắt và khai thác không gian đô thị gắn với giao thông
+  công cộng.
+seoTitle: "Quy Hoạch TOD Đà Nẵng 2026: Bán Kính 1.000m Quanh Ga Metro"
+focusKeyword: quy hoạch TOD Đà Nẵng
+secondaryKeywords:
+  - TOD Đà Nẵng 2026
+  - quy hoạch Metro Đà Nẵng
+  - quy hoạch nhà ga Metro Đà Nẵng
+  - bất động sản gần ga Metro
+  - TOD là gì
+  - hệ số sử dụng đất khu vực TOD
+  - phát triển đô thị theo định hướng giao thông công cộng
+faq:
+  - question: TOD là gì trong quy hoạch đô thị?
+    answer: TOD (Transit-Oriented Development) là mô hình tổ chức đô thị lấy khả
+      năng tiếp cận giao thông công cộng làm nền tảng, kết hợp nhà ở, việc làm,
+      dịch vụ và tiện ích trong phạm vi thuận tiện đi lại.
+  - question: Phạm vi nghiên cứu TOD Đà Nẵng rộng bao nhiêu?
+    answer: Khoảng 1.000m từ điểm quy ước xây dựng nhà ga, xác định theo ranh giới ô
+      đất. Có thể mở rộng nếu phù hợp điều kiện quy hoạch, với diện tích không
+      quá 320ha.
+  - question: Quy hoạch TOD Đà Nẵng chia thành mấy vùng?
+    answer: "Ba vùng: lõi khoảng 200–500m bao gồm nhà ga; vùng chính khoảng
+      500–800m; vùng mở rộng khoảng 800–1.000m. Đây là các phạm vi định hướng,
+      không phải ranh giới đã phê duyệt của từng ga."
+  - question: Hệ số sử dụng đất trong khu vực TOD có thể tăng bao nhiêu?
+    answer: Theo thông tin công bố ngày 10/12/2026, hệ số sử dụng đất tối đa được
+      phép điều chỉnh lên không quá 1,5 lần mức hiện hành. Việc áp dụng cho từng
+      lô đất phụ thuộc hồ sơ quy hoạch được phê duyệt.
+  - question: Nhà đất gần ga Metro có chắc chắn tăng giá không?
+    answer: Không. Khả năng kết nối tốt có thể hỗ trợ giá trị sử dụng, nhưng giá còn
+      phụ thuộc nguồn cung, tiến độ đầu tư, nhu cầu thuê, pháp lý và giá mua ban
+      đầu.
+  - question: Có thể xác định lô đất thuộc vùng TOD từ hình minh họa không?
+    answer: Không. Hình trong bài do AI tạo để giải thích khái niệm. Cần căn cứ hồ
+      sơ quy hoạch và ranh giới được cơ quan có thẩm quyền phê duyệt.
+  - question: Đà Nẵng đã chốt vị trí từng ga Metro theo nghị quyết TOD chưa?
+    answer: Quy định về tổ chức lập quy hoạch TOD không đồng nghĩa với phê duyệt vị
+      trí từng ga. Cần theo dõi hồ sơ của từng tuyến đường sắt và khu vực quy
+      hoạch cụ thể.
+seoDescription: "Quy hoạch TOD Đà Nẵng 2026: tìm hiểu ba vùng quanh nhà ga trong
+  bán kính khoảng 1.000m, cơ chế hệ số sử dụng đất và tác động đến nhà đất, căn
+  hộ."
 newsUrlCategory: ha-tang-quy-hoach
 category: ha-tang-quy-hoach
-articleAuthor: editorial
-description: "Đà Nẵng thông qua cơ chế quy hoạch TOD ngày 10/12/2026, định hướng ba vùng quanh ga đường sắt và khai thác không gian đô thị gắn với giao thông công cộng."
-seoTitle: "Quy Hoạch TOD Đà Nẵng 2026: Bán Kính 1.000m Quanh Ga Metro"
-focusKeyword: "quy hoạch TOD Đà Nẵng"
-secondaryKeywords:
-  - "TOD Đà Nẵng 2026"
-  - "quy hoạch Metro Đà Nẵng"
-  - "quy hoạch nhà ga Metro Đà Nẵng"
-  - "bất động sản gần ga Metro"
-  - "TOD là gì"
-  - "hệ số sử dụng đất khu vực TOD"
-  - "phát triển đô thị theo định hướng giao thông công cộng"
-seoDescription: "Quy hoạch TOD Đà Nẵng 2026: tìm hiểu ba vùng quanh nhà ga trong bán kính khoảng 1.000m, cơ chế hệ số sử dụng đất và tác động đến nhà đất, căn hộ."
-relatedLocationCategories:
-  - can-ho
-  - nha-dat-tho-cu
+relatedProjects:
+  - newtown-diamond-da-nang
+  - sun-saphia-residence-da-nang
+relatedStreets:
+  - Trường Sa
 relatedDistricts:
   - Hải Châu
   - Ngũ Hành Sơn
-faq:
-  - question: "TOD là gì trong quy hoạch đô thị?"
-    answer: "TOD (Transit-Oriented Development) là mô hình tổ chức đô thị lấy khả năng tiếp cận giao thông công cộng làm nền tảng, kết hợp nhà ở, việc làm, dịch vụ và tiện ích trong phạm vi thuận tiện đi lại."
-  - question: "Phạm vi nghiên cứu TOD Đà Nẵng rộng bao nhiêu?"
-    answer: "Khoảng 1.000m từ điểm quy ước xây dựng nhà ga, xác định theo ranh giới ô đất. Có thể mở rộng nếu phù hợp điều kiện quy hoạch, với diện tích không quá 320ha."
-  - question: "Quy hoạch TOD Đà Nẵng chia thành mấy vùng?"
-    answer: "Ba vùng: lõi khoảng 200–500m bao gồm nhà ga; vùng chính khoảng 500–800m; vùng mở rộng khoảng 800–1.000m. Đây là các phạm vi định hướng, không phải ranh giới đã phê duyệt của từng ga."
-  - question: "Hệ số sử dụng đất trong khu vực TOD có thể tăng bao nhiêu?"
-    answer: "Theo thông tin công bố ngày 10/12/2026, hệ số sử dụng đất tối đa được phép điều chỉnh lên không quá 1,5 lần mức hiện hành. Việc áp dụng cho từng lô đất phụ thuộc hồ sơ quy hoạch được phê duyệt."
-  - question: "Nhà đất gần ga Metro có chắc chắn tăng giá không?"
-    answer: "Không. Khả năng kết nối tốt có thể hỗ trợ giá trị sử dụng, nhưng giá còn phụ thuộc nguồn cung, tiến độ đầu tư, nhu cầu thuê, pháp lý và giá mua ban đầu."
-  - question: "Có thể xác định lô đất thuộc vùng TOD từ hình minh họa không?"
-    answer: "Không. Hình trong bài do AI tạo để giải thích khái niệm. Cần căn cứ hồ sơ quy hoạch và ranh giới được cơ quan có thẩm quyền phê duyệt."
-  - question: "Đà Nẵng đã chốt vị trí từng ga Metro theo nghị quyết TOD chưa?"
-    answer: "Quy định về tổ chức lập quy hoạch TOD không đồng nghĩa với phê duyệt vị trí từng ga. Cần theo dõi hồ sơ của từng tuyến đường sắt và khu vực quy hoạch cụ thể."
-date: "2026-12-14"
-status: draft
+relatedLocationCategories:
+  - can-ho
+  - nha-dat-tho-cu
+imageAlt: Minh họa AI mô hình quy hoạch TOD Đà Nẵng với ba vùng chức năng quanh ga Metro.
+date: 2026-12-14
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
+sidebarCategories:
+  - du-an
 ---
 Thay vì chỉ xây dựng các nhà ga đường sắt để phục vụ nhu cầu di chuyển, Đà Nẵng đang hướng tới một cách tổ chức đô thị trong đó nhà ở, việc làm, dịch vụ và không gian công cộng được kết nối với hệ thống vận tải hành khách. Đó là mô hình TOD, một định hướng đáng chú ý đối với thị trường bất động sản trong những năm tới.
 
