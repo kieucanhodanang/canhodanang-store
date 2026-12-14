@@ -25,7 +25,11 @@ faq:
   - question: "Capital Square 2 và Capital Square 3 khác nhau như thế nào?"
     answer: "Capital Square 2 (Capital State) rộng khoảng 31.960 m², có 7 tòa căn hộ, một tòa dịch vụ và 1.681 căn. Capital Square 3 (Square District) rộng khoảng 29.427 m², có 7 tòa căn hộ và 1.710 căn. Hai phân khu khác pháp nhân đầu tư, mặt bằng và tiến độ từng tòa."
   - question: "Capital Square có các loại căn hộ và diện tích bao nhiêu?"
-    answer: "Các giỏ hàng giới thiệu căn 1PN khoảng 45 m², 2PN khoảng 63–77 m², 3PN khoảng 91–104 m²; ngoài ra có căn 2PN+, Dual Key, Duplex và Penthouse ở các tòa phù hợp. Diện tích là tham khảo theo giỏ hàng, không phải giới hạn của toàn dự án; đối chiếu mặt bằng và hợp đồng của mã căn."
+    answer: "Diện tích tham khảo theo các mặt bằng và giỏ hàng ghi nhận: 1PN khoảng 45 m², 2PN khoảng 63–77 m², 2PN+ khoảng 77–78,5 m² thông thủy, 3PN khoảng 91–104 m². Ngoài ra có các dòng Dual Key, Duplex và Penthouse với diện tích tùy mẫu căn và tòa."
+  - question: "Căn hộ Dual Key Capital Square có diện tích bao nhiêu?"
+    answer: "Căn 2PN Dual Key khoảng 58–89,6 m², phổ biến ở Capital Square 3; 3PN Dual Key khoảng 83,6–112,2 m², có mẫu ghi nhận 97,7 m² và 101,35 m². Nhóm 4PN hoặc 4PN Dual Key khoảng 133,3–179,9 m². Diện tích và cấu hình cụ thể tùy mã căn."
+  - question: "Duplex và Penthouse Capital Square rộng bao nhiêu?"
+    answer: "Duplex thông tầng có diện tích ghi nhận khoảng 133,3 m² đến gần 260 m². Penthouse thường được ghi nhận ở nhóm Duplex Penthouse, khoảng 138–215,2 m² tùy mẫu căn và tòa. Hai nhóm có thể giao nhau, không phải hai loại hoàn toàn tách biệt."
   - question: "Hudson Place có những loại căn nào?"
     answer: "Hudson Place giới thiệu căn 2PN, 3PN và Dual Key, phù hợp gia đình hoặc người cần không gian sinh hoạt linh hoạt."
   - question: "Capital Square có sở hữu lâu dài không?"
@@ -76,7 +80,7 @@ contentLayers:
           | Mật độ xây dựng | 34% theo dữ liệu giới thiệu hiện có; cần đối chiếu hồ sơ quy hoạch |
           | Quy mô | 14 tòa căn hộ, 24–29 tầng, 3.391 căn |
           | Phân khu | Capital State (Mega Assets), Square District (SIH) |
-          | Loại hình | 1PN, 2PN, 2PN+, 3PN và căn đặc biệt theo từng tòa |
+          | Loại hình | 1PN, 2PN, 2PN+, 3PN, 4PN, Dual Key, Duplex, Penthouse theo từng tòa |
           | Bàn giao | Tháng 3/2027 dự kiến theo thông tin giới thiệu; tùy từng tòa |
           | Tiến độ | Đang thi công phần thân theo ảnh tháng 12/2026 |
   - enabled: true
@@ -187,9 +191,14 @@ contentLayers:
           | 1PN | Khoảng 45 m² | Cá nhân, cặp đôi |
           | 2PN | Khoảng 63–77 m² | Gia đình nhỏ |
           | 3PN | Khoảng 91–104 m² | Gia đình nhiều thành viên |
-          | 2PN+, Dual Key, Duplex, Penthouse | Theo mã căn và mặt bằng từng tòa | Không gian đa năng hoặc diện tích lớn |
+          | 2PN+ | 77–78,5 m² (thông thủy) | Gia đình cần thêm không gian đa năng |
+          | 2PN Dual Key | 58–89,6 m² | Phổ biến tại Capital Square 3; ở kết hợp khai thác cho thuê |
+          | 3PN Dual Key | 83,6–112,2 m² | Gia đình đa thế hệ hoặc vừa ở vừa cho thuê; có mẫu 97,7 và 101,35 m² |
+          | 4PN / 4PN Dual Key | 133,3–179,9 m² | Nhóm căn lớn, số lượng ít hơn |
+          | Duplex | 133,3 m² đến gần 260 m² | Căn hộ thông tầng |
+          | Penthouse | 138–215,2 m² | Thường gặp ở nhóm Duplex Penthouse, tùy mẫu căn và tòa |
           
-          Nguồn diện tích tham khảo: [thông tin giỏ hàng giới thiệu Capital Square](https://www.capitaldanang.com.vn/). Diện tích chính xác và cách tính diện tích cần lấy từ mặt bằng/hợp đồng từng căn.
+          Diện tích 1PN, 2PN và 3PN tham khảo từ [thông tin giỏ hàng giới thiệu Capital Square](https://www.capitaldanang.com.vn/); các khoảng diện tích 2PN+, Dual Key, Duplex và Penthouse cập nhật theo dữ liệu mặt bằng và giỏ hàng ghi nhận ngày 14/12/2026. Chỉ khoảng 2PN+ được xác định là diện tích thông thủy trong dữ liệu bổ sung; các nhóm khác cần đối chiếu cách tính và diện tích chính xác trên mặt bằng/hợp đồng từng căn. Duplex và Penthouse có thể giao nhau ở nhóm Duplex Penthouse.
           
           - **Gia đình có trẻ nhỏ:** ưu tiên lối tiếp cận khu vui chơi, trường học và dịch vụ.
           - **Người lớn tuổi:** quan tâm thang máy, lối đi, khu nghỉ ngơi và dịch vụ y tế.
