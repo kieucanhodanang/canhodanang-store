@@ -1,21 +1,50 @@
 ---
-title: "Giá Thuê Nhà Nguyên Căn Và Chung Cư Tại Hải Châu, Thanh Khê Tháng 12/2026"
-customSlug: "gia-thue-nha-nguyen-can-va-chung-cu-hai-chau-thanh-khe-thang-12-2026"
-cmsGeneratedSlug: "gia-thue-nha-nguyen-can-va-chung-cu-hai-chau-thanh-khe-thang-12-2026"
+articleAuthor: editorial
+title: Giá Thuê Nhà Nguyên Căn Và Chung Cư Tại Hải Châu, Thanh Khê Tháng 12/2026
+customSlug: gia-thue-nha-nguyen-can-va-chung-cu-hai-chau-thanh-khe-thang-12-2026
+cmsGeneratedSlug: gia-thue-nha-nguyen-can-va-chung-cu-hai-chau-thanh-khe-thang-12-2026
+description: Khảo sát 16 tin cho thuê tại Hải Châu và Thanh Khê cập nhật ngày
+  14/12/2026, so sánh nhà nguyên căn, căn hộ mini và chung cư theo ngân sách,
+  diện tích và công năng.
+seoTitle: Giá Thuê Nhà Và Chung Cư Hải Châu, Thanh Khê Tháng 12/2026
+focusKeyword: giá thuê nhà Đà Nẵng
+secondaryKeywords:
+  - giá thuê nhà nguyên căn Hải Châu
+  - cho thuê nhà nguyên căn Thanh Khê
+  - giá thuê chung cư Hải Châu
+  - cho thuê chung cư Thanh Khê
+  - cho thuê căn hộ Hải Châu dưới 10 triệu
+  - giá thuê chung cư Hoàng Anh Gia Lai Đà Nẵng
+faq:
+  - question: Thuê nhà nguyên căn Hải Châu tháng 12/2026 giá bao nhiêu?
+    answer: Trong 4 tin nhà nguyên căn được chọn, mức chào thuê từ 9 đến 30 triệu
+      đồng/tháng. Ba căn trong kiệt có giá 9–13 triệu; căn mặt tiền 4 phòng ngủ
+      Hoàng Tích Trí có giá 30 triệu.
+  - question: Thuê nhà nguyên căn Thanh Khê khoảng 12 triệu có lựa chọn nào?
+    answer: Nguồn hàng tham khảo có nhà 2 phòng ngủ kiệt Dũng Sỹ Thanh Khê và nhà 3
+      phòng ngủ kiệt Trần Cao Vân, đều chào 12 triệu đồng/tháng.
+  - question: Có căn hộ cho thuê Hải Châu dưới 5 triệu không?
+    answer: Tin căn hộ gác lửng Đinh Tiên Hoàng ngày 14/12/2026 ghi giá chào 4,8
+      triệu/tháng, diện tích khoảng 35–40m² và đầy đủ nội thất.
+  - question: Giá thuê chung cư Hoàng Anh Gia Lai Hàm Nghi bao nhiêu?
+    answer: Ba căn được khảo sát có mức chào lần lượt 11 triệu cho 2PN 94m², 16
+      triệu cho 3PN 120m² và 20 triệu cho 3PN 110m². Căn 120m² còn ghi mức 18
+      triệu cho khách nước ngoài.
+  - question: Giá thuê trong bài đã gồm phí quản lý và điện nước chưa?
+    answer: Bảng ghi giá chào thuê theo tháng, không mặc định bao gồm phí quản lý,
+      điện nước, gửi xe, tiền cọc hoặc chi phí dịch vụ. Cần đối chiếu điều kiện
+      của từng căn.
+  - question: Nên thuê nhà nguyên căn hay chung cư ở Hải Châu và Thanh Khê?
+    answer: Nhà nguyên căn phù hợp khi cần không gian riêng, nhiều phòng ngủ và chỗ
+      để xe; chung cư phù hợp khi ưu tiên tiện ích tòa nhà, thang máy và bố trí
+      căn hộ trên một mặt sàn. Nên so sánh cả chi phí và vị trí đi làm.
+seoDescription: Cập nhật giá thuê nhà Đà Nẵng tháng 12/2026 qua 16 tin tại Hải
+  Châu, Thanh Khê. So sánh nhà nguyên căn, căn hộ mini, chung cư 2–3 phòng ngủ
+  theo ngân sách.
 newsUrlCategory: thi-truong
 category: thi-truong
-articleAuthor: editorial
-description: "Khảo sát 16 tin cho thuê tại Hải Châu và Thanh Khê cập nhật ngày 14/12/2026, so sánh nhà nguyên căn, căn hộ mini và chung cư theo ngân sách, diện tích và công năng."
-seoTitle: "Giá Thuê Nhà Và Chung Cư Hải Châu, Thanh Khê Tháng 12/2026"
-focusKeyword: "giá thuê nhà Đà Nẵng"
-secondaryKeywords:
-  - "giá thuê nhà nguyên căn Hải Châu"
-  - "cho thuê nhà nguyên căn Thanh Khê"
-  - "giá thuê chung cư Hải Châu"
-  - "cho thuê chung cư Thanh Khê"
-  - "cho thuê căn hộ Hải Châu dưới 10 triệu"
-  - "giá thuê chung cư Hoàng Anh Gia Lai Đà Nẵng"
-seoDescription: "Cập nhật giá thuê nhà Đà Nẵng tháng 12/2026 qua 16 tin tại Hải Châu, Thanh Khê. So sánh nhà nguyên căn, căn hộ mini, chung cư 2–3 phòng ngủ theo ngân sách."
+relatedProjects:
+  - m-riverside-da-nang
 relatedStreets:
   - Đinh Tiên Hoàng
   - Quang Trung
@@ -39,24 +68,15 @@ relatedDistricts:
   - Thanh Khê
 relatedLocationCategories:
   - cho-thue
-faq:
-  - question: "Thuê nhà nguyên căn Hải Châu tháng 12/2026 giá bao nhiêu?"
-    answer: "Trong 4 tin nhà nguyên căn được chọn, mức chào thuê từ 9 đến 30 triệu đồng/tháng. Ba căn trong kiệt có giá 9–13 triệu; căn mặt tiền 4 phòng ngủ Hoàng Tích Trí có giá 30 triệu."
-  - question: "Thuê nhà nguyên căn Thanh Khê khoảng 12 triệu có lựa chọn nào?"
-    answer: "Nguồn hàng tham khảo có nhà 2 phòng ngủ kiệt Dũng Sỹ Thanh Khê và nhà 3 phòng ngủ kiệt Trần Cao Vân, đều chào 12 triệu đồng/tháng."
-  - question: "Có căn hộ cho thuê Hải Châu dưới 5 triệu không?"
-    answer: "Tin căn hộ gác lửng Đinh Tiên Hoàng ngày 14/12/2026 ghi giá chào 4,8 triệu/tháng, diện tích khoảng 35–40m² và đầy đủ nội thất."
-  - question: "Giá thuê chung cư Hoàng Anh Gia Lai Hàm Nghi bao nhiêu?"
-    answer: "Ba căn được khảo sát có mức chào lần lượt 11 triệu cho 2PN 94m², 16 triệu cho 3PN 120m² và 20 triệu cho 3PN 110m². Căn 120m² còn ghi mức 18 triệu cho khách nước ngoài."
-  - question: "Giá thuê trong bài đã gồm phí quản lý và điện nước chưa?"
-    answer: "Bảng ghi giá chào thuê theo tháng, không mặc định bao gồm phí quản lý, điện nước, gửi xe, tiền cọc hoặc chi phí dịch vụ. Cần đối chiếu điều kiện của từng căn."
-  - question: "Nên thuê nhà nguyên căn hay chung cư ở Hải Châu và Thanh Khê?"
-    answer: "Nhà nguyên căn phù hợp khi cần không gian riêng, nhiều phòng ngủ và chỗ để xe; chung cư phù hợp khi ưu tiên tiện ích tòa nhà, thang máy và bố trí căn hộ trên một mặt sàn. Nên so sánh cả chi phí và vị trí đi làm."
-date: "2026-12-14T18:47:00"
-status: draft
+image: /uploads/can-ho-cho-thue-hai-chau-da-nang.png
+imageAlt: Căn hộ cho thuê ở Hải Châu với nội thất đầy đủ
+date: 2026-12-14T18:47:00
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
+sidebarCategories:
+  - cho-thue
 ---
 Với ngân sách 10–15 triệu đồng mỗi tháng, khách thuê tại khu vực trung tâm Đà Nẵng có thể cân nhắc cả nhà nguyên căn trong kiệt và căn hộ nhiều phòng ngủ. Nếu chỉ cần không gian sống cho một hoặc hai người, căn hộ mini có mức chi phí thấp hơn đáng kể; ngược lại, chung cư có diện tích lớn hoặc căn hộ cao cấp ven sông có mức giá chào cao hơn.
 
