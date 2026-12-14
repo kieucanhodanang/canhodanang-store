@@ -2,7 +2,9 @@
 title: Bán Villa 4 Tầng Kiệt 5m Lê Hữu Trác, Sơn Trà – 84m², Hồ Bơi, 4 Phòng Master
 customSlug: ban-villa-4-tang-kiet-5m-le-huu-trac-son-tra-84m2-ho-boi
 cmsGeneratedSlug: ban-villa-4-tang-kiet-5m-le-huu-trac-son-tra-84m2-ho-boi
-description: Villa mới xây kiệt 5m Lê Hữu Trác gần biển Mỹ Khê, đất 84m² ngang 4,35m, 4 tầng, 4 phòng ngủ master, hồ bơi riêng, 2 phòng xông hơi và đầy đủ nội thất cao cấp.
+description: Villa mới xây kiệt 5m Lê Hữu Trác gần biển Mỹ Khê, đất 84m² ngang
+  4,35m, 4 tầng, 4 phòng ngủ master, hồ bơi riêng, 2 phòng xông hơi và đầy đủ
+  nội thất cao cấp.
 seoTitle: Bán Villa Lê Hữu Trác Đà Nẵng – Hồ Bơi, 4 Phòng Master
 focusKeyword: bán villa Lê Hữu Trác Đà Nẵng
 secondaryKeywords:
@@ -13,34 +15,56 @@ secondaryKeywords:
   - villa 4 phòng ngủ master Đà Nẵng
   - bán nhà dòng tiền Sơn Trà
   - villa nghỉ dưỡng Đà Nẵng
-seoDescription: Bán villa 4 tầng kiệt 5m Lê Hữu Trác, Sơn Trà, gần biển Mỹ Khê. Đất 84m², 4 phòng master, hồ bơi, 2 phòng xông hơi, full nội thất. Giá 12,8 tỷ.
 faq:
   - question: Villa Lê Hữu Trác có bao nhiêu phòng ngủ master?
-    answer: Villa có 4 phòng ngủ master khép kín, tổng cộng 5 phòng vệ sinh, đầy đủ nội thất cao cấp.
+    answer: Villa có 4 phòng ngủ master khép kín, tổng cộng 5 phòng vệ sinh, đầy đủ
+      nội thất cao cấp.
   - question: Phòng ngủ master là gì?
-    answer: Phòng ngủ master là không gian ngủ được bố trí tiện nghi riêng, thường có phòng vệ sinh khép kín và khu vực sinh hoạt cá nhân. Cả 4 phòng ngủ của villa này đều được thiết kế khép kín.
+    answer: Phòng ngủ master là không gian ngủ được bố trí tiện nghi riêng, thường
+      có phòng vệ sinh khép kín và khu vực sinh hoạt cá nhân. Cả 4 phòng ngủ của
+      villa này đều được thiết kế khép kín.
   - question: Kiệt 5m Lê Hữu Trác có ô tô tránh nhau được không?
-    answer: Lối kiệt tại vị trí villa rộng khoảng 5m, hai ô tô có thể tránh nhau theo thông tin sản phẩm.
+    answer: Lối kiệt tại vị trí villa rộng khoảng 5m, hai ô tô có thể tránh nhau
+      theo thông tin sản phẩm.
   - question: Villa gần biển Mỹ Khê có hồ bơi và xông hơi không?
-    answer: Villa có hồ bơi riêng, 2 phòng xông hơi và không gian thư giãn, phù hợp nhu cầu ở hoặc khai thác lưu trú.
+    answer: Villa có hồ bơi riêng, 2 phòng xông hơi và không gian thư giãn, phù hợp
+      nhu cầu ở hoặc khai thác lưu trú.
   - question: Khoán thuê villa Lê Hữu Trác 52 triệu/tháng có tỷ suất bao nhiêu?
-    answer: Nếu thực hiện được phương án khoán thuê 52 triệu đồng/tháng đủ 12 tháng, doanh thu là 624 triệu đồng/năm, tương đương khoảng 4,88% giá chào bán 12,8 tỷ đồng, chưa trừ chi phí của chủ sở hữu. Chưa có thông tin xác nhận hợp đồng khoán thuê đã ký.
+    answer: Nếu thực hiện được phương án khoán thuê 52 triệu đồng/tháng đủ 12 tháng,
+      doanh thu là 624 triệu đồng/năm, tương đương khoảng 4,88% giá chào bán
+      12,8 tỷ đồng, chưa trừ chi phí của chủ sở hữu. Chưa có thông tin xác nhận
+      hợp đồng khoán thuê đã ký.
   - question: Doanh thu tự khai thác villa gần biển Mỹ Khê là bao nhiêu?
-    answer: Mức dự kiến là 100–101 triệu đồng/tháng, phụ thuộc công suất phòng, giá thuê và mùa du lịch. Đây là dự kiến doanh thu, không phải lợi nhuận ròng hay doanh thu thực tế đã được xác nhận.
-suitableAudience: |-
-  - **Gia đình muốn an cư gần biển:** Ưu tiên villa mới xây, 4 phòng ngủ khép kín và không gian thư giãn riêng.
+    answer: Mức dự kiến là 100–101 triệu đồng/tháng, phụ thuộc công suất phòng, giá
+      thuê và mùa du lịch. Đây là dự kiến doanh thu, không phải lợi nhuận ròng
+      hay doanh thu thực tế đã được xác nhận.
+suitableAudience: >-
+  - **Gia đình muốn an cư gần biển:** Ưu tiên villa mới xây, 4 phòng ngủ khép
+  kín và không gian thư giãn riêng.
+
   - **Nhà đầu tư villa nghỉ dưỡng:** Muốn khai thác bất động sản có hồ bơi, xông hơi và đầy đủ nội thất cao cấp.
+
   - **Nhà đầu tư ưu tiên phương án khoán thuê:** Có thể cân nhắc mức thuê đề xuất 52 triệu đồng/tháng và thỏa thuận điều kiện hợp đồng.
+
   - **Đơn vị vận hành lưu trú:** Có kinh nghiệm quản lý khách, tối ưu công suất và chi phí vận hành.
+seoDescription: Bán villa 4 tầng kiệt 5m Lê Hữu Trác, Sơn Trà, gần biển Mỹ Khê.
+  Đất 84m², 4 phòng master, hồ bơi, 2 phòng xông hơi, full nội thất. Giá 12,8
+  tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
 district: Sơn Trà
 address: Lê Hữu Trác
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d958.530930612473!2d108.24269106959345!3d16.059068287809843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142177ed6ec6529%3A0x2ac65750eede9939!2zMjI3IEzDqiBI4buvdSBUcsOhYywgQW4gSOG6o2ksIMSQw6AgTuG6tW5nIDU1MDAwMCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1797239646977!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 12,8 Tỷ
 priceValue: "12800"
 area: "84"
 areaValue: "84"
+ward: An Hải
+oldWard: Phước Mỹ
 frontage: 4,35m
 roadWidth: 5
 interior: Đầy đủ nội thất cao cấp
@@ -65,14 +89,14 @@ galleryItems:
     imageAlt: Phòng vệ sinh có vòi sen và gương đèn LED villa Lê Hữu Trác Sơn Trà
   - image: /uploads/villa-le-huu-trac-son-tra-08-phong-ngu-master-cua-kinh.webp
     imageAlt: Phòng ngủ master nội thất gỗ và cửa kính đón sáng villa Lê Hữu Trác Đà Nẵng
-image: /uploads/villa-le-huu-trac-son-tra-01-ho-boi-rieng.webp
-imageAlt: Hồ bơi riêng có thác nước và ghế gỗ thư giãn tại villa Lê Hữu Trác Sơn Trà
 ogImage: /uploads/villa-le-huu-trac-son-tra-02-phong-khach-cau-thang.webp
 ogImageAlt: Phòng khách sofa da và cầu thang hiện đại villa Lê Hữu Trác Đà Nẵng
+image: /uploads/villa-le-huu-trac-son-tra-01-ho-boi-rieng.webp
+imageAlt: Hồ bơi riêng có thác nước và ghế gỗ thư giãn tại villa Lê Hữu Trác Sơn Trà
 date: 2026-12-14T15:04:00
-status: draft
+status: published
 showOnHome: true
-featured: false
+featured: true
 highlightTags:
   - Hồ Bơi Riêng
   - 4 Phòng Master
