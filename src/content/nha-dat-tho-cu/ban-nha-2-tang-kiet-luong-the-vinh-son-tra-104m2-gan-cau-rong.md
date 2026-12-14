@@ -2,7 +2,9 @@
 title: Bán Nhà 2 Tầng Kiệt Lương Thế Vinh, Sơn Trà – 104m², Gần Cầu Rồng
 customSlug: ban-nha-2-tang-kiet-luong-the-vinh-son-tra-104m2-gan-cau-rong
 cmsGeneratedSlug: ban-nha-2-tang-kiet-luong-the-vinh-son-tra-104m2-gan-cau-rong
-description: Nhà 2 tầng kiệt gần 4m Lương Thế Vinh, đất vuông vức 104m² ngang 5m, ô tô VF3 vào tận nhà, cách biển Mỹ Khê khoảng 800m. Chủ giảm 350 triệu để trả nợ ngân hàng, giá mới 6,15 tỷ.
+description: Nhà 2 tầng kiệt gần 4m Lương Thế Vinh, đất vuông vức 104m² ngang
+  5m, ô tô VF3 vào tận nhà, cách biển Mỹ Khê khoảng 800m. Chủ giảm 350 triệu để
+  trả nợ ngân hàng, giá mới 6,15 tỷ.
 seoTitle: Bán Nhà Kiệt Lương Thế Vinh Đà Nẵng – 104m² Gần Cầu Rồng
 focusKeyword: bán nhà kiệt Lương Thế Vinh Đà Nẵng
 secondaryKeywords:
@@ -13,39 +15,52 @@ secondaryKeywords:
   - bán nhà đất Sơn Trà trên 100m2
   - bán nhà ngộp bank Đà Nẵng
   - bán nhà cải tạo Sơn Trà
-seoDescription: Bán nhà 2 tầng kiệt Lương Thế Vinh, Sơn Trà, 104m² ngang 5m, 2PN 2WC, kiệt gần 4m, cách biển Mỹ Khê 800m. Chủ giảm 350 triệu, giá 6,15 tỷ.
 faq:
   - question: Nhà kiệt Lương Thế Vinh hiện có giá bao nhiêu?
-    answer: Giá ngày 14/12/2026 là 6,15 tỷ đồng, giảm 350 triệu đồng so với giá 6,5 tỷ ngày 28/11/2026.
+    answer: Giá ngày 14/12/2026 là 6,15 tỷ đồng, giảm 350 triệu đồng so với giá 6,5
+      tỷ ngày 28/11/2026.
   - question: Nhà có bao nhiêu phòng ngủ và có thể cải tạo thêm không?
-    answer: Hiện nhà có 2 phòng ngủ và 2 phòng vệ sinh. Có thể nghiên cứu cải tạo thành 3 phòng ngủ tùy phương án thiết kế và hiện trạng công trình.
+    answer: Hiện nhà có 2 phòng ngủ và 2 phòng vệ sinh. Có thể nghiên cứu cải tạo
+      thành 3 phòng ngủ tùy phương án thiết kế và hiện trạng công trình.
   - question: Kiệt Lương Thế Vinh tại vị trí nhà có ô tô vào được không?
     answer: Lối kiệt rộng gần 4m, xe VF3 có thể vào tận nhà theo thông tin sản phẩm.
   - question: Nhà cách biển Mỹ Khê bao xa?
-    answer: Khoảng 800m theo thông tin vị trí của sản phẩm, thuận tiện kết nối khu vực ven biển và cầu Rồng.
+    answer: Khoảng 800m theo thông tin vị trí của sản phẩm, thuận tiện kết nối khu
+      vực ven biển và cầu Rồng.
   - question: Vì sao chủ nhà giảm giá 350 triệu?
-    answer: Chủ cần bán nhanh để có tiền trả nợ ngân hàng. Giá chào đã điều chỉnh từ 6,5 tỷ xuống 6,15 tỷ.
-suitableAudience: |-
-  - **Gia đình muốn an cư gần biển:** Ưu tiên đất rộng trên 100m² và có thể bố trí lại công năng theo nhu cầu.
+    answer: Chủ cần bán nhanh để có tiền trả nợ ngân hàng. Giá chào đã điều chỉnh từ
+      6,5 tỷ xuống 6,15 tỷ.
+suitableAudience: >-
+  - **Gia đình muốn an cư gần biển:** Ưu tiên đất rộng trên 100m² và có thể bố
+  trí lại công năng theo nhu cầu.
+
   - **Nhà đầu tư cải tạo:** Tìm nhà hiện hữu, đất vuông vức ngang 5m để nâng cấp và khai thác.
+
   - **Khách mua tích sản:** Quan tâm nhà đất trung tâm Sơn Trà gần cầu Rồng, kết nối biển Mỹ Khê.
+
   - **Khách mua có sẵn ngân sách:** Có thể trao đổi nhanh với chủ đang có nhu cầu bán để trả nợ ngân hàng.
 priceHistory:
   - date: 2026-11-28
     price: 6,5 Tỷ
     value: "6500"
     note: Giá chào ban đầu
+seoDescription: Bán nhà 2 tầng kiệt Lương Thế Vinh, Sơn Trà, 104m² ngang 5m, 2PN
+  2WC, kiệt gần 4m, cách biển Mỹ Khê 800m. Chủ giảm 350 triệu, giá 6,15 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
 priceConfirmedAt: 2026-12-14
+listingConfirmedAt: 2026-12-14
 district: Sơn Trà
 address: Lương Thế Vinh
 price: 6,15 Tỷ
 priceValue: "6150"
 area: "104"
 areaValue: "104"
+ward: An Hải
+oldWard: An Hải Tây
 frontage: 5m
+roadWidth: 4
 interior: Nhà trống, nội thất cơ bản
 legal: Sổ hồng lâu dài
 floors: 2
@@ -62,12 +77,12 @@ galleryItems:
     imageAlt: Không gian tầng trên rộng và lan can cầu thang nhà Lương Thế Vinh Đà Nẵng
   - image: /uploads/nha-luong-the-vinh-104m2-05-hanh-lang-tang-tren.webp
     imageAlt: Hành lang tầng trên nhà 104m² kiệt Lương Thế Vinh Sơn Trà
-image: /uploads/nha-luong-the-vinh-104m2-01-phong-khach-cau-thang.webp
-imageAlt: Phòng khách trống và cầu thang nhà 2 tầng kiệt Lương Thế Vinh Sơn Trà
 ogImage: /uploads/nha-luong-the-vinh-104m2-03-loi-kiet-o-to.webp
 ogImageAlt: Lối kiệt ô tô gần 4m khu nhà Lương Thế Vinh Sơn Trà
+image: /uploads/nha-luong-the-vinh-104m2-01-phong-khach-cau-thang.webp
+imageAlt: Phòng khách trống và cầu thang nhà 2 tầng kiệt Lương Thế Vinh Sơn Trà
 date: 2026-12-14T17:15:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
