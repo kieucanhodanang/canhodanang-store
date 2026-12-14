@@ -250,5 +250,13 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
       .hub-search-form.is-expanded{flex:0 0 clamp(130px,43vw,170px);width:auto;padding-right:8px}
       .hub-search-form input{font-size:16px}
     }
-  </style>
+  
+/* Keep category introductions independent of the optional action link. */
+@media(max-width:767px){
+  .hub-header,.hub-section-heading,.hub-topic-heading{min-width:0}
+  .hub-header p,.hub-section-heading p,.hub-topic-heading p{width:100%;max-width:100%;overflow-wrap:break-word;text-wrap:wrap}
+  .hub-topic-heading{flex-wrap:wrap}
+  .hub-topic-heading>div{flex:1 0 100%;min-width:0;max-width:100%}
+}
+</style>
 </Base>

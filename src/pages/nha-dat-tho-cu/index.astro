@@ -1,4 +1,5 @@
 ---
+import CategoryArticleLinks from '../../components/CategoryArticleLinks.astro';
 import { articleUrl } from '../../utils/newsPaths.mjs';
 import categoryPins from '../../data/category-pins.json';
 import { selectCategoryPins } from '../../utils/categoryPins';
@@ -117,7 +118,7 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Nhà đất th�
           <li><h3><a href="/nha-dat-tho-cu/thanh-khe/">Nhà đất Thanh Khê</a></h3><p>tìm nhà kiệt, nhà phố tại khu dân cư và trục Nguyễn Tất Thành.</p></li>
           <li><h3><a href="/nha-dat-tho-cu/ngu-hanh-son/">Nhà đất Ngũ Hành Sơn</a></h3><p>tìm nhà đất gần biển, khu dân cư và đô thị phía nam.</p></li>
         </ul>
-        {marketNews.length > 0 && <p>Tham khảo thị trường: {marketNews.map((item,index) => <>{index > 0 && ' · '}<a href={articleUrl(item)}>{item.data.title}</a></>)}</p>}
+        <CategoryArticleLinks title="Bài viết tham khảo thị trường" items={marketNews.map(item => ({href: articleUrl(item), title:item.data.title}))} />
         <h2>Giá Nhà Đất Đà Nẵng Theo Ngân Sách</h2>
         <p>Người mua có thể lọc các mức dưới 3 tỷ, 3–5 tỷ, 5–7 tỷ, 7–10 tỷ hoặc trên 10 tỷ. Hãy so sánh những căn có vị trí, diện tích, độ rộng đường hoặc kiệt và hiện trạng tương đương. Giá trên website là giá chào bán, không phải giá giao dịch đã được xác nhận.</p>
         <h2>Kinh Nghiệm Mua Nhà Phố, Nhà Kiệt Và Đất Thổ Cư</h2>
