@@ -18,53 +18,35 @@ secondaryKeywords:
   - Căn hộ cao cấp phường An Hải
   - Chung cư cao cấp Sơn Trà
 faq:
-  - question: Capital Square Đà Nẵng nằm ở đâu?
-    answer: Dự án nằm bên bờ Đông sông Hàn, giữa các tuyến Trần Hưng Đạo, Nguyễn
-      Công Trứ và Ngô Quyền, phường An Hải. Từ đây dễ dàng kết nối cầu Sông Hàn,
-      cầu Rồng, Vincom Plaza và biển Mỹ Khê.
-  - question: Chủ đầu tư Capital Square là ai?
-    answer: Capital Square được phát triển bởi BRG Group, tập đoàn thành lập năm
-      1993, hoạt động trong lĩnh vực bất động sản, khách sạn, golf và dịch vụ.
-      Các dự án tiêu biểu tại Đà Nẵng gồm Newtown Diamond và BRG Danang Golf
-      Resort.
-  - question: Capital Square có bao nhiêu căn hộ?
-    answer: Dự án rộng khoảng 6,14 ha, gồm 14 tòa cao 24–29 tầng với 3.391 căn hộ,
-      chia thành Capital State và Square District.
-  - question: Giá căn hộ Capital Square bao nhiêu?
-    answer: Giá chào tham khảo cuối năm 2026 khoảng 4,3–13,9 tỷ đồng trong một số
-      giỏ hàng. Khảo sát tháng 10/2026 ghi nhận căn 1PN khoảng 3,3–4,5 tỷ, 2PN
-      khoảng 4,7–7,8 tỷ và 3PN khoảng 9,5–12,6 tỷ; giá thay đổi theo tòa, tầng
-      và ưu đãi.
-  - question: Hudson Place có những loại căn nào?
-    answer: Hudson Place có các dòng căn 2PN, 3PN và Dual Key, phù hợp gia đình hoặc
-      khách hàng cần không gian sinh hoạt linh hoạt.
-  - question: Capital Square có sở hữu lâu dài không?
-    answer: Căn hộ chung cư thương mại Capital Square được giới thiệu với hình thức
-      sở hữu lâu dài đối với người mua Việt Nam đủ điều kiện.
-  - question: Khi nào Capital Square bàn giao?
-    answer: Mốc bàn giao dự kiến được giới thiệu là tháng 3/2027, tùy tiến độ từng
-      tòa và phân kỳ.
-  - question: Capital Square có tiện ích gì nổi bật?
-    answer: Dự án được giới thiệu với hơn 88 tiện ích, trung tâm thương mại Grand
-      Central Mall, cảnh quan nội khu và hai tầng hầm liên thông.
-  - question: Capital Square có chính sách hỗ trợ vay vốn ngân hàng như thế nào?
-    answer: Capital Square có các chương trình hỗ trợ vay vốn thông qua SeABank với
-      tỷ lệ vay lên đến 70% giá trị căn hộ, thời hạn vay có thể lên đến 35 năm
-      và chính sách hỗ trợ lãi suất tùy từng giỏ hàng. Theo thông tin tư vấn bán
-      hàng, ngân hàng có thể xem xét nguồn thu nhập cho thuê căn hộ trong tương
-      lai khi thẩm định khả năng trả nợ của khách hàng.
+  - question: "Capital Square Đà Nẵng nằm ở đâu?"
+    answer: "Dự án nằm tại phường An Hải, khu vực Sơn Trà cũ, giữa các tuyến Trần Hưng Đạo, Nguyễn Công Trứ và Ngô Quyền, bên bờ Đông sông Hàn, gần cầu Sông Hàn và Vincom Plaza."
+  - question: "Chủ đầu tư Capital Square là ai?"
+    answer: "Capital Square thuộc hệ sinh thái BRG Group. Pháp nhân đầu tư phân khu Capital Square 2 là Công ty TNHH Mega Assets; phân khu Capital Square 3 là SIH (tên pháp nhân cụ thể theo hồ sơ giao dịch từng thời điểm)."
+  - question: "Capital Square 2 và Capital Square 3 khác nhau như thế nào?"
+    answer: "Capital Square 2 (Capital State) rộng khoảng 31.960 m², có 7 tòa căn hộ, một tòa dịch vụ và 1.681 căn. Capital Square 3 (Square District) rộng khoảng 29.427 m², có 7 tòa căn hộ và 1.710 căn. Hai phân khu khác pháp nhân đầu tư, mặt bằng và tiến độ từng tòa."
+  - question: "Capital Square có các loại căn hộ và diện tích bao nhiêu?"
+    answer: "Các giỏ hàng giới thiệu căn 1PN khoảng 45 m², 2PN khoảng 63–77 m², 3PN khoảng 91–104 m²; ngoài ra có căn 2PN+, Dual Key, Duplex và Penthouse ở các tòa phù hợp. Diện tích là tham khảo theo giỏ hàng, không phải giới hạn của toàn dự án; đối chiếu mặt bằng và hợp đồng của mã căn."
+  - question: "Hudson Place có những loại căn nào?"
+    answer: "Hudson Place giới thiệu căn 2PN, 3PN và Dual Key, phù hợp gia đình hoặc người cần không gian sinh hoạt linh hoạt."
+  - question: "Capital Square có sở hữu lâu dài không?"
+    answer: "Căn hộ nhà ở thương mại được giới thiệu sở hữu lâu dài đối với người Việt Nam đủ điều kiện. Cá nhân nước ngoài đủ điều kiện thường được sở hữu tối đa 50 năm và có thể được gia hạn theo luật. Shophouse và diện tích thương mại cần đối chiếu mục đích sử dụng đất và hợp đồng riêng."
+  - question: "Capital Square đã đủ điều kiện mở bán chưa?"
+    answer: "Theo các đợt công bố của Sở Xây dựng được báo chí dẫn lại, 2.767 căn thuộc 11 tòa đã được xác nhận đủ điều kiện bán tính đến các đợt công bố được tổng hợp. Điều này không đồng nghĩa mọi căn của toàn dự án đã đủ điều kiện; cần đối chiếu văn bản của đúng tòa."
+  - question: "Khi nào Capital Square bàn giao?"
+    answer: "Tháng 3/2027 là mốc dự kiến theo thông tin giới thiệu hiện có, không phải cam kết chung cho cả 14 tòa. Thời điểm nhận nhà cụ thể căn cứ hợp đồng và tiến độ của từng tòa."
+  - question: "Giá căn hộ Capital Square bao nhiêu?"
+    answer: "Giá chào tham khảo cuối năm 2026 khoảng 4,3–13,9 tỷ đồng trong một số giỏ hàng đã ghi nhận. Giá thực tế phụ thuộc mã căn, diện tích, tầng, hướng nhìn và ưu đãi. Liên hệ để nhận bảng giá và chính sách đúng thời điểm."
+  - question: "Capital Square có tiện ích gì nổi bật?"
+    answer: "Dự án giới thiệu hơn 88 tiện ích, Grand Central Mall, hồ bơi, không gian thể thao, vui chơi và hai tầng hầm liên thông. Danh mục và thời điểm vận hành phụ thuộc kế hoạch của từng phân khu."
+  - question: "Capital Square có chính sách hỗ trợ vay vốn ngân hàng như thế nào?"
+    answer: "Chương trình được giới thiệu qua SeABank có tỷ lệ vay tới 70%, thời hạn tới 35 năm và hỗ trợ lãi suất tùy giỏ hàng. Điều kiện thực tế phụ thuộc văn bản chính sách và kết quả thẩm định của ngân hàng."
 seoTitle: Capital Square Đà Nẵng – Giá Bán, Mặt Bằng, Tiến Độ
 seoDescription: Capital Square Đà Nẵng bên bờ Đông sông Hàn, gồm 14 tòa căn hộ
   cao cấp. Cập nhật giá bán, mặt bằng, pháp lý, tiến độ và sản phẩm đang giao
   dịch.
 slug: capital-square
-description: Capital Square Đà Nẵng là tổ hợp căn hộ cao cấp và thương mại dịch
-  vụ tọa lạc tại khu vực ven sông Hàn, trên các trục đường Trần Hưng Đạo, Nguyễn
-  Công Trứ và Ngô Quyền. Dự án sở hữu vị trí kết nối thuận tiện đến trung tâm
-  thành phố, khu vực ven biển và hệ thống tiện ích đô thị. Cập nhật thông tin vị
-  trí, mặt bằng, loại hình căn hộ, tiến độ và sản phẩm đang phân phối tại
-  canhodanang.store.
-developer: BRG Group
+description: Capital Square Đà Nẵng là tổ hợp căn hộ cao cấp và thương mại dịch vụ bên bờ Đông sông Hàn, gồm hai phân khu Capital State và Square District. Dự án thuộc hệ sinh thái BRG, với các pháp nhân đầu tư riêng theo từng phân khu. Trang cập nhật mặt bằng, tiến độ, giá và các căn hộ đang giao dịch.
+developer: BRG Group (thương hiệu phát triển); Mega Assets và SIH (pháp nhân đầu tư)
 location: Trần Hưng Đạo – Nguyễn Công Trứ – Ngô Quyền, phường An Hải, Đà Nẵng
 ownership: Sở hữu lâu dài
 district: Sơn Trà
@@ -74,12 +56,29 @@ ward: An Hải
 totalArea: 6,14 ha
 towerCount: "14"
 unitCount: 3391 căn hộ
-handoverDate: Tháng 3 2027
+handoverDate: Tháng 3/2027 (dự kiến theo thông tin giới thiệu; tùy tòa)
 buildingDensity: 34%
 introSlogan:
   firstLine: Căn hộ hạng sang
   highlight: bên bờ sông Hàn
 contentLayers:
+  - type: rich-text
+    enabled: true
+    navTarget: none
+    adminLabel: Thông tin nhanh
+    richTextRegions:
+      - heading: Thông tin nhanh Capital Square Đà Nẵng
+        text: |-
+          | Hạng mục | Thông tin |
+          | --- | --- |
+          | Vị trí | Trần Hưng Đạo – Nguyễn Công Trứ – Ngô Quyền, phường An Hải |
+          | Diện tích khu đất | Khoảng 6,14 ha |
+          | Mật độ xây dựng | 34% theo dữ liệu giới thiệu hiện có; cần đối chiếu hồ sơ quy hoạch |
+          | Quy mô | 14 tòa căn hộ, 24–29 tầng, 3.391 căn |
+          | Phân khu | Capital State (Mega Assets), Square District (SIH) |
+          | Loại hình | 1PN, 2PN, 2PN+, 3PN và căn đặc biệt theo từng tòa |
+          | Bàn giao | Tháng 3/2027 dự kiến theo thông tin giới thiệu; tùy từng tòa |
+          | Tiến độ | Đang thi công phần thân theo ảnh tháng 12/2026 |
   - enabled: true
     navTarget: gallery
     adminLabel: góc nhìn
@@ -102,50 +101,41 @@ contentLayers:
         imageAlt: Không gian nội thất căn hộ cao cấp tại Capital Square Đà Nẵng
       - image: /uploads/loi-trung-tam-thanh-pho-capital-square.webp
         captionTitle: Kết nối lõi trung tâm, tận hưởng nhịp sống Đà Nẵng
-        caption: Từ Capital Square, cư dân thuận tiện tiếp cận các tuyến đường Trần Hưng
-          Đạo, Nguyễn Công Trứ và Ngô Quyền, đồng thời kết nối đến trung tâm Hải
-          Châu qua hệ thống cầu bắc qua sông Hàn. Lợi thế vị trí giúp việc di
-          chuyển đến các khu thương mại, dịch vụ, giải trí và bãi biển trở nên
-          linh hoạt.
+        caption: Kết nối hai bờ thành phố giúp cư dân linh hoạt lựa chọn nơi làm việc, học tập và sử dụng dịch vụ đô thị.
         imageAlt: Vị trí Capital Square kết nối trung tâm thành phố Đà Nẵng
       - image: /uploads/mo-hinh-city-in-city-trong-capital-square.webp
         captionTitle: City in City – Hệ sinh thái tiện ích trong lòng đô thị
-        imageAlt: Phối cảnh mô hình city in city trong capital square
+        imageAlt: Phối cảnh mô hình City in City tại Capital Square Đà Nẵng
         caption: Định hướng phát triển City in City kết hợp không gian ở với thương mại,
           giải trí, cảnh quan và tiện ích cộng đồng. Cư dân có thể tiếp cận
           nhiều nhu cầu sinh hoạt ngay trong quần thể dự án, từ thư giãn, rèn
           luyện sức khỏe đến mua sắm và gặp gỡ, góp phần hình thành môi trường
           sống thuận tiện, đa trải nghiệm.
     tabs: []
-    text: Hội tụ lợi thế vị trí bên bờ sông Hàn, không gian căn hộ hạng sang, khả
-      năng kết nối trung tâm và mô hình City in City, Capital Square hướng đến
-      một chuẩn sống mới tại Đà Nẵng. Bốn giá trị khác biệt không chỉ định hình
-      trải nghiệm cư trú mà còn là cơ sở để khách hàng đánh giá giá trị sử dụng
-      và sở hữu bất động sản trong dài hạn.
+    text: Bốn góc nhìn về không gian sống, nội thất, kết nối đô thị và tiện ích tích hợp của Capital Square.
   - enabled: true
     navTarget: location
     adminLabel: Vị trí
     type: map-amenities
     heading: Vị trí Capital Square Đà Nẵng – Tâm điểm kết nối bên bờ sông Hàn
-    text: Tọa lạc tại khu vực giao điểm các tuyến đường Trần Hưng Đạo, Nguyễn Công
-      Trứ và Ngô Quyền, phường An Hải, dự án sở hữu vị trí kết nối giữa trung
-      tâm Hải Châu và khu vực ven biển Sơn Trà. Từ đây, cư dân có thể tiếp cận
-      thuận tiện cầu Sông Hàn, cầu Rồng, biển Mỹ Khê cùng hệ thống thương mại,
-      dịch vụ và tiện ích đô thị hiện hữu
+    text: |-
+      Trục Trần Hưng Đạo kết nối cầu Sông Hàn và cầu Rồng để sang trung tâm Hải Châu; Nguyễn Công Trứ và Ngô Quyền phân phối giao thông về phía Đông thành phố. Tham khảo [nhà đất đường Nguyễn Công Trứ](/nha-dat-tho-cu/duong/nguyen-cong-tru/) và [căn hộ phường An Hải](/can-ho/phuong/an-hai/) để so sánh nguồn cung trong khu vực.
+
+      Khoảng cách và thời gian bên dưới là thông tin tham khảo theo dữ liệu giới thiệu, thay đổi theo điểm xuất phát và tuyến di chuyển.
     mapEmbed: <iframe
       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.943211236969!2d108.22904957576046!3d16.068436439458452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752bfbfff66083%3A0xb8cb8a1e16de6f11!2zQ2FwaXRhbCBTcXVhcmUgxJDDoCBO4bq1bmc!5e0!3m2!1sen!2s!4v1794566309537!5m2!1sen!2s"
       width="600" height="450" style="border:0;" allowfullscreen=""
       loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     amenities:
       - name: Sông Hàn
-        note: Cảnh quan thời đại ven sông.
+        note: Không gian dạo bộ ven sông.
         distance: 50m
       - name: Đại học Đà Nẵng
         distance: 1,5km
         travelTime: 5 phút
-        note: Các trường Quốc tế APU, Sky-Line
+        note: Tiếp cận các cơ sở giáo dục trong khu vực.
       - name: Bệnh viện Đà Nẵng
-        note: Ngoài ra có bệnh viện Hoàn Mỹ
+        note: Tiếp cận dịch vụ y tế trung tâm.
         distance: 1,5km
         travelTime: 5 phút
       - name: Biển Mỹ Khê
@@ -166,207 +156,62 @@ contentLayers:
     type: rich-text
     richTextRegions:
       - heading: Quy hoạch đô thị đa chức năng bên sông Hàn
-        text: >-
-          Capital Square Đà Nẵng được định hướng trở thành tổ hợp căn hộ cao cấp
-          và thương mại dịch vụ quy mô lớn bên bờ sông Hàn. Không đơn thuần cung
-          cấp không gian nhà ở, dự án hướng đến hình thành một cộng đồng cư dân
-          hiện đại, nơi các hoạt động sinh hoạt, thương mại, giải trí và chăm
-          sóc sức khỏe được tích hợp trong cùng một quần thể.
-
-
-          Với quy mô khoảng 6,14 ha, gồm 14 tòa căn hộ và 3.391 sản phẩm, Capital Square là một trong những dự án có quy mô đáng chú ý tại khu vực trung tâm Đà Nẵng. Giá trị khác biệt của dự án được xây dựng từ sự kết hợp giữa quy hoạch đô thị, hệ sinh thái hơn 88 tiện ích, trung tâm thương mại Grand Central Mall và định hướng phát triển dòng căn hộ sở hữu lâu dài.
-
-
-
-
-          Capital Square được phát triển theo mô hình **City in City – Thành phố trong lòng thành phố**, trong đó không gian căn hộ, thương mại và tiện ích được tổ chức thành một hệ sinh thái có tính kết nối.
-
-
-          Thay vì chỉ tập trung phát triển các tòa nhà độc lập, mô hình này hướng đến việc hình thành môi trường sống đồng bộ với hệ thống giao thông nội khu, cảnh quan, không gian sinh hoạt cộng đồng và các khu chức năng phục vụ nhu cầu thường ngày.
-
-
-          Toàn dự án được quy hoạch thành hai phân khu chính: Capital Square 2 – Capital State và Capital Square 3 – Square District.
-
-
-          ### Capital Square 2 – Capital State
-
-
-          Capital Square 2 có quy mô khoảng 31.960 m², gồm 7 tòa căn hộ và một tòa thương mại dịch vụ, cung cấp khoảng 1.681 căn hộ.
-
-
-          Phân khu được phát triển bởi Công ty TNHH Mega Assets, với định hướng hình thành không gian sống cao cấp kết hợp các hoạt động thương mại và dịch vụ đô thị.
-
-
-          Điểm đáng chú ý của Capital State là sự kết hợp giữa chức năng nhà ở và hệ thống tiện ích trong một tổng thể quy hoạch thống nhất. Cách tổ chức này góp phần tạo điều kiện để cư dân tiếp cận các hoạt động sinh hoạt, mua sắm và giải trí ngay trong khu vực sinh sống.
-
-
-          ### Capital Square 3 – Square District
-
-
-          Capital Square 3 có diện tích khoảng 29.427 m², được quy hoạch với 7 tòa căn hộ, cung cấp khoảng 1.710 sản phẩm.
-
-
-          Phân khu do Công ty TNHH Bất động sản SIH làm chủ đầu tư, phát triển theo định hướng hình thành cộng đồng cư dân hiện đại với các chức năng nhà ở, thương mại và tiện ích đô thị.
-
-
-          Sự kết hợp giữa Capital State và Square District tạo nên quần thể căn hộ có quy mô đáng kể, đồng thời đặt ra yêu cầu cao về tổ chức giao thông, chất lượng vận hành và quản lý các không gian sử dụng chung.
-
-
-          Đối với người mua nhà, giá trị của một khu đô thị không chỉ được thể hiện qua quy mô xây dựng mà còn nằm ở khả năng duy trì môi trường sống ổn định, tiện nghi và thuận tiện trong dài hạn.
+        text: |-
+          Mô hình **City in City** kết hợp nhà ở, dịch vụ thương mại, cảnh quan và tiện ích cộng đồng trong một quần thể. Grand Central Mall là hạng mục thương mại được giới thiệu trong quy hoạch.
+          
+          | Tiêu chí | Capital State (Capital Square 2) | Square District (Capital Square 3) |
+          | --- | --- | --- |
+          | Diện tích đất | 31.960 m² | 29.427 m² |
+          | Quy mô | 7 tòa căn hộ và 1 tòa dịch vụ | 7 tòa căn hộ |
+          | Số căn | 1.681 | 1.710 |
+          | Pháp nhân đầu tư | Công ty TNHH Mega Assets | SIH |
+          
+          BRG Group là thương hiệu/hệ sinh thái phát triển dự án; Mega Assets và SIH là các pháp nhân đầu tư theo từng phân khu. Tên pháp nhân ký hợp đồng cần đối chiếu hồ sơ của đúng tòa.
       - heading: Hạ tầng hai tầng hầm liên thông
-        text: >-
+        text: |-
+          Dự án giới thiệu hai tầng hầm liên thông với tổng diện tích khoảng 119.048 m². Với quy mô hàng nghìn căn, khả năng khai thác hạ tầng phụ thuộc vào phương án vận hành thực tế.
           
-
-          Hạ tầng đỗ xe là một trong những yếu tố ảnh hưởng trực tiếp đến trải nghiệm sinh hoạt tại các tổ hợp căn hộ cao tầng.
-
-
-          Capital Square được giới thiệu với **hai tầng hầm liên thông có tổng diện tích khoảng 119.048 m²**, phục vụ nhu cầu tổ chức giao thông và đỗ phương tiện trong quần thể.
-
-
-          Quy mô này cho thấy sự chú trọng đối với hạ tầng kỹ thuật, đặc biệt khi dự án phát triển đồng thời nhiều tòa căn hộ và khu vực thương mại dịch vụ.
-
-
-          ### Tổ chức không gian đỗ xe và giao thông nội bộ
-
-
-          Đối với cư dân sinh sống tại chung cư, khu vực đỗ xe không chỉ là nơi bảo quản phương tiện mà còn là một phần quan trọng của hành trình di chuyển mỗi ngày.
-
-
-          Hệ thống tầng hầm liên thông tạo điều kiện tổ chức các khu vực đỗ xe và kết nối đến những tòa nhà trong dự án.
-
-
-          Tuy nhiên, trải nghiệm sử dụng thực tế còn phụ thuộc vào số lượng chỗ đỗ được phân bổ, chiều rộng đường lưu thông, khả năng tiếp cận thang máy và phương án quản lý phương tiện.
-
-
-          Đây là những tiêu chí người mua căn hộ nên tìm hiểu kỹ, nhất là những gia đình sở hữu ô tô hoặc có nhu cầu sử dụng nhiều phương tiện cá nhân.
-
-
-          ### An ninh, phòng cháy chữa cháy và quản lý vận hành
-
-
-          Với tổ hợp có quy mô hàng nghìn căn hộ, công tác quản lý hạ tầng đóng vai trò quan trọng đối với chất lượng sống.
-
-
-          Các yếu tố như hệ thống kiểm soát ra vào, giám sát an ninh, thông gió tầng hầm, thoát nước và phòng cháy chữa cháy cần được vận hành đồng bộ.
-
-
-          Đối với người mua để ở lâu dài, chất lượng quản lý những hạng mục này có ý nghĩa không kém hệ thống tiện ích hay thiết kế bên trong căn hộ.
+          | Tiêu chí | Nội dung cần đối chiếu |
+          | --- | --- |
+          | Đỗ xe | Số chỗ phân bổ, phí gửi xe và lối xuống hầm |
+          | Giao thông | Đường lưu thông, điểm kết nối thang máy |
+          | An ninh | Kiểm soát ra vào, giám sát khu vực chung |
+          | PCCC | Hồ sơ nghiệm thu, thông gió và thoát nạn |
+          | Vận hành | Phí quản lý, bảo trì và quy định sử dụng |
       - heading: Chất lượng sống và công năng căn hộ
-        text: >-
+        text: |-
+          Các loại hình được giới thiệu gồm căn 1PN, 2PN, 2PN+, 3PN và một số dòng Dual Key, Duplex, Penthouse. Diện tích dưới đây là ví dụ từ giỏ hàng được giới thiệu, không đại diện cho toàn bộ mặt bằng dự án.
           
-
-          Đối với người mua nhà, một căn hộ có thiết kế phù hợp mới chỉ là một phần của trải nghiệm sống.
-
-
-          Chất lượng cư trú còn phụ thuộc vào khả năng tiếp cận tiện ích, tổ chức giao thông, mức độ riêng tư, môi trường cộng đồng và chất lượng quản lý tòa nhà.
-
-
-          ### Sự thuận tiện trong sinh hoạt hằng ngày
-
-
-          Với định hướng tích hợp nhiều chức năng, Capital Square hướng đến giảm sự phân tán của các hoạt động thường nhật.
-
-
-          Cư dân có thêm lựa chọn trong việc tập luyện, thư giãn, mua sắm và sử dụng dịch vụ ngay trong quần thể.
-
-
-          Sự thuận tiện này đặc biệt có ý nghĩa đối với những gia đình có con nhỏ, người thường xuyên làm việc tại nhà hoặc khách hàng đề cao việc tối ưu thời gian.
-
-
-          ### Môi trường sống dành cho nhiều thế hệ
-
-
-          Capital Square phát triển các dòng căn hộ phục vụ nhu cầu sử dụng đa dạng, từ cá nhân, cặp đôi đến gia đình nhiều thành viên.
-
-
-          Khi kết hợp với hệ thống tiện ích nội khu, dự án hướng đến xây dựng môi trường sinh hoạt phù hợp với nhiều nhóm tuổi.
-
-
-          Đây là yếu tố quan trọng đối với khách hàng mua để ở lâu dài, bởi nhu cầu sử dụng nhà ở thường thay đổi theo từng giai đoạn của cuộc sống.
-
-
-          ### Chất lượng quản lý quyết định trải nghiệm lâu dài
-
-
-          Với quần thể gồm 14 tòa căn hộ, công tác vận hành có vai trò đặc biệt quan trọng.
-
-
-          Hệ thống thang máy, an ninh, vệ sinh, cảnh quan, bãi đỗ xe và bảo trì cần được quản lý hiệu quả để duy trì chất lượng công trình.
-
-
-          Người mua nên tìm hiểu rõ các khoản phí quản lý, quy định sử dụng tiện ích, phương án vận hành và quyền lợi đối với phần sở hữu chung.
-
-
-          Một dự án có hệ thống tiện ích phong phú chỉ phát huy đầy đủ giá trị khi các tiện ích được duy trì ổn định và sử dụng thuận tiện.
-
-
-          ### Các dòng căn hộ Capital Square và nhu cầu sử dụng thực tế
-
-
-          Capital Square phát triển nhiều loại hình căn hộ, từ sản phẩm phục vụ nhu cầu ở cơ bản đến những dòng căn hộ có diện tích lớn và thiết kế đặc biệt.
-
-
-          Sự đa dạng này giúp khách hàng có thêm lựa chọn phù hợp với ngân sách, quy mô gia đình và mục tiêu sở hữu.
-
-
-          #### Căn hộ 1PN và 1PN+ – Linh hoạt cho người trẻ
-
-
-          Nhóm căn hộ một phòng ngủ phù hợp với người độc thân, cặp đôi hoặc khách hàng tìm kiếm không gian sống tại khu vực trung tâm.
-
-
-          Đối với sản phẩm 1PN+, phần diện tích mở rộng có thể đáp ứng thêm nhu cầu làm việc hoặc sinh hoạt đa năng tùy theo thiết kế cụ thể.
-
-
-          Nhóm sản phẩm này cũng đáng nghiên cứu đối với khách hàng quan tâm đến thị trường cho thuê dài hạn.
-
-
-          #### Căn hộ 2PN và 2PN+ – Lựa chọn cho gia đình trẻ
-
-
-          Căn hộ hai phòng ngủ là nhóm sản phẩm phù hợp với nhu cầu sử dụng phổ biến của các gia đình nhỏ.
-
-
-          Không gian hai phòng ngủ cho phép phân chia khu vực sinh hoạt của bố mẹ và con cái, đồng thời mang lại sự linh hoạt khi nhu cầu gia đình thay đổi.
-
-
-          Đối với các căn 2PN+, phần công năng bổ sung có thể đáp ứng nhu cầu làm việc tại nhà hoặc sử dụng làm không gian đa năng.
-
-
-          #### Căn hộ 3PN và các sản phẩm cao cấp
-
-
-          Các căn hộ ba phòng ngủ hướng đến gia đình đông thành viên hoặc khách hàng có nhu cầu sử dụng diện tích lớn.
-
-
-          Bên cạnh đó, những sản phẩm đặc biệt như Duplex và Penthouse mang đến lựa chọn cho nhóm khách hàng ưu tiên không gian sống khác biệt, sự riêng tư và trải nghiệm sử dụng cao cấp.
-
-
-          Với các dòng sản phẩm này, khách hàng nên đánh giá kỹ chi phí sở hữu, hoàn thiện nội thất và vận hành bên cạnh giá mua ban đầu.
+          | Loại căn | Diện tích tham khảo | Nhu cầu phù hợp |
+          | --- | --- | --- |
+          | 1PN | Khoảng 45 m² | Cá nhân, cặp đôi |
+          | 2PN | Khoảng 63–77 m² | Gia đình nhỏ |
+          | 3PN | Khoảng 91–104 m² | Gia đình nhiều thành viên |
+          | 2PN+, Dual Key, Duplex, Penthouse | Theo mã căn và mặt bằng từng tòa | Không gian đa năng hoặc diện tích lớn |
+          
+          Nguồn diện tích tham khảo: [thông tin giỏ hàng giới thiệu Capital Square](https://www.capitaldanang.com.vn/). Diện tích chính xác và cách tính diện tích cần lấy từ mặt bằng/hợp đồng từng căn.
+          
+          - **Gia đình có trẻ nhỏ:** ưu tiên lối tiếp cận khu vui chơi, trường học và dịch vụ.
+          - **Người lớn tuổi:** quan tâm thang máy, lối đi, khu nghỉ ngơi và dịch vụ y tế.
+          - **Người làm việc tại nhà:** chọn công năng đa năng, ánh sáng và sự riêng tư.
+          - **Người mua để ở lâu dài:** so sánh phí quản lý, bảo trì và quyền sử dụng tiện ích.
+          
+          Các tiện ích hiện được giới thiệu theo quy hoạch; trải nghiệm sử dụng phụ thuộc thời điểm hoàn thành và tổ chức vận hành.
       - heading: Pháp lý và quyền sở hữu căn hộ
-        text: >-
-          Capital Square được giới thiệu với dòng căn hộ nhà ở có hình thức sở
-          hữu lâu dài dành cho người Việt Nam đáp ứng điều kiện pháp luật.
-
-
-          Dự án gồm hai phân khu do các pháp nhân khác nhau làm chủ đầu tư:
-
-
-          * **Capital Square 2 – Capital State:** Công ty TNHH Mega Assets.
-
-          * **Capital Square 3 – Square District:** Công ty TNHH Bất động sản SIH.
-
-
-          Đối với khách hàng, việc phân biệt thương hiệu phát triển dự án và pháp nhân ký hợp đồng mua bán là yêu cầu quan trọng.
-
-
-          Trước khi giao dịch, người mua cần đối chiếu hồ sơ pháp lý của tòa nhà và căn hộ cụ thể, điều kiện bán nhà ở hình thành trong tương lai, hợp đồng mua bán, nghĩa vụ tài chính và tình trạng thế chấp nếu có.
-
-
-          Quyền sở hữu của người nước ngoài được xác định theo điều kiện, thời hạn và giới hạn số lượng nhà ở mà pháp luật cho phép.
-
-
-          Những nội dung này cần được làm rõ bằng hồ sơ và hợp đồng, không chỉ thông qua tài liệu quảng bá sản phẩm.
+        text: |-
+          Căn hộ nhà ở thương mại được giới thiệu với quyền sở hữu lâu dài dành cho người Việt Nam đủ điều kiện. Cá nhân nước ngoài đủ điều kiện thường có thời hạn sở hữu tối đa 50 năm và có thể được gia hạn theo quy định. Đối với shophouse hoặc diện tích thương mại, thời hạn và quyền sở hữu phải xác định theo hồ sơ riêng.
+          
+          ### Tình trạng đủ điều kiện bán
+          
+          Các đợt công bố của Sở Xây dựng Đà Nẵng được báo chí dẫn lại:
+          
+          - Năm 2025: 530 căn tòa 2.4 và 2.6 (Capital Square 2), 586 căn tòa MAT5 và MAT6 (Capital Square 3).
+          - Tháng 2/2026: 737 căn tòa 2.1, 2.5, 2.7 và 500 căn tòa MAT8, MAT9.
+          - Tháng 5/2026: 414 căn tòa 2.2 và 2.3.
+          
+          Tổng cộng 2.767 căn trong các đợt trên, không đồng nghĩa toàn bộ 3.391 căn đã đủ điều kiện bán. Đối chiếu văn bản của đúng tòa, mã căn, hợp đồng và tình trạng thế chấp trước giao dịch.
+          
+          Nguồn: [VnExpress – công bố năm 2025](https://vnexpress.net/da-nang-cong-bo-10-du-an-du-dieu-kien-ban-nha-o-hinh-thanh-trong-tuong-lai-4950244.html), [Tuổi Trẻ – tháng 2/2026](https://tuoitre.vn/1-237-can-ho-tai-14-toa-nha-cao-tang-ben-song-han-du-dieu-kien-duoc-ban-20260214144050977.htm), [Tuổi Trẻ – tháng 5/2026](https://tuoitre.vn/da-nang-du-an-capital-square-2-duoc-mo-ban-hang-ngan-can-ho-so-do-the-chap-xu-ly-sao-20260514151105868.htm).
     text: ""
   - enabled: true
     navTarget: floorplan
@@ -412,11 +257,8 @@ contentLayers:
     adminLabel: Tiến độ
     type: text-gallery
     heading: Tiến độ Capital Square Đà Nẵng – Cập nhật thi công mới nhất 2026
-    text: Tiến độ thi công được theo dõi thông qua quá trình hoàn thiện kết cấu, hạ
-      tầng kỹ thuật và các hạng mục xây dựng tại từng phân khu. Những hình ảnh
-      công trường được cập nhật theo từng thời điểm giúp khách hàng đánh giá quá
-      trình triển khai dự án và chủ động kế hoạch tài chính trước thời gian bàn
-      giao dự kiến.
+    text: |-
+      Ảnh công trường tháng 12/2026 đang lưu trên trang cho thấy các khối cao tầng tiếp tục thi công phần thân, với nhiều hạng mục triển khai song song. Mốc bàn giao giới thiệu là tháng 3/2027; thời điểm thực tế phụ thuộc từng tòa và hợp đồng mua bán. Chưa có xác nhận bàn giao toàn bộ dự án.
     images:
       - image: /uploads/cap-nhat-tien-do-capital-square-thang-8-2026.webp
         captionTitle: Tiến độ thi công Capital Square tháng 08/2026
@@ -460,91 +302,23 @@ contentLayers:
     navTarget: none
     richTextRegions:
       - heading: Giá bán và những yếu tố quyết định giá trị căn hộ
-        text: >-
-          Giá bán căn hộ Capital Square phụ thuộc vào phân khu, tòa tháp, tầng
-          cao, loại hình sản phẩm, diện tích, hướng nhìn và chính sách bán hàng
-          tại từng thời điểm.
-
-
-          Ngay trong cùng một dự án, hai căn hộ có diện tích tương đương vẫn có thể chênh lệch đáng kể về giá trị do khác biệt về vị trí, tầng cao, đặc điểm căn góc hoặc tầm nhìn.
-
-
-          ### Đơn giá trên mét vuông và tổng chi phí sở hữu
-
-
-          Khi so sánh căn hộ, khách hàng nên xem xét đồng thời giá bán tổng và đơn giá trên diện tích thông thủy.
-
-
-          Bên cạnh giá mua, tổng chi phí sở hữu còn có thể bao gồm các khoản thuế phí, chi phí hoàn thiện nội thất, phí quản lý và chi phí sử dụng các dịch vụ liên quan.
-
-
-          Đối với khách hàng sử dụng vốn vay, việc tính toán khả năng trả nợ sau giai đoạn ưu đãi lãi suất đặc biệt quan trọng.
-
-
-          ### Giá trị sử dụng và khả năng khai thác cho thuê
-
-
-          Một căn hộ có vị trí phù hợp, công năng dễ sử dụng và chi phí vận hành hợp lý thường có lợi thế hơn khi đáp ứng nhu cầu ở thực hoặc cho thuê dài hạn.
-
-
-          Với Capital Square, hệ thống tiện ích và dịch vụ thương mại là những yếu tố có thể góp phần tăng sức hấp dẫn đối với người thuê.
-
-
-          Tuy nhiên, hiệu quả khai thác cần được tính toán bằng dòng tiền thực tế, bao gồm doanh thu thuê, tỷ lệ trống phòng, chi phí nội thất, phí quản lý và các nghĩa vụ tài chính.
-
-
-          ### Giá trị tài sản trong dài hạn
-
-
-          Đối với khách hàng có mục tiêu tích lũy tài sản, chất lượng công trình, tính pháp lý, năng lực vận hành và nhu cầu nhà ở thực tế là những yếu tố cần được ưu tiên.
-
-
-          Khả năng tăng giá của căn hộ không chỉ phụ thuộc vào quy hoạch hay danh tiếng của dự án mà còn chịu ảnh hưởng từ diễn biến thị trường, nguồn cung cạnh tranh và mức giá mua ban đầu.
+        text: |-
+          Các giỏ hàng được ghi nhận cuối năm 2026 có mức chào khoảng 4,3–13,9 tỷ đồng. Đây là khoảng giá tham khảo, không phải bảng giá chính thức toàn dự án. Giá từng căn phụ thuộc diện tích, tầng, hướng, tòa và chương trình bán hàng.
+          
+          Khi so sánh, ưu tiên tổng giá và đơn giá thông thủy, tiêu chuẩn bàn giao, tiến độ thanh toán và chi phí sở hữu. Tham khảo [so sánh căn hộ 2PN, 3PN và Dual Key tại Capital Square](/tin-tuc/so-sanh-can-ho-capital-square-2pn-3pn-dual-key/) để xem ví dụ mã căn.
       - heading: Có nên mua căn hộ Capital Square?
-        text: >-
-          Capital Square là dự án đáng nghiên cứu đối với những khách hàng muốn
-          sở hữu căn hộ trong một tổ hợp đô thị có quy mô lớn, hệ sinh thái tiện
-          ích đa dạng và định hướng phát triển thương mại dịch vụ đồng bộ.
-
-
-          Đối với gia đình mua để ở, những lợi thế cần xem xét là công năng căn hộ, môi trường sinh hoạt, khả năng sử dụng tiện ích và chất lượng quản lý trong dài hạn.
-
-
-          Đối với khách hàng mua để cho thuê, cần ưu tiên sản phẩm có tổng vốn đầu tư phù hợp, công năng dễ khai thác và khả năng tiếp cận nhóm khách thuê mục tiêu.
-
-
-          Với khách hàng tích lũy tài sản, hồ sơ pháp lý, giá mua, chi phí sở hữu và khả năng chuyển nhượng là những tiêu chí cần được đánh giá kỹ trước khi quyết định.
-
-
-          Giá trị của Capital Square không chỉ nằm ở quy mô 14 tòa căn hộ hay danh mục hơn 88 tiện ích, mà còn phụ thuộc vào khả năng hoàn thiện, vận hành và duy trì chất lượng của toàn bộ quần thể trong tương lai.
+        text: |-
+          - **Mua để ở:** cân nhắc công năng, tiện ích và thời gian nhận nhà.
+          - **Mua cho thuê:** tính doanh thu dự kiến sau chi phí nội thất, quản lý, thời gian trống và trả nợ.
+          - **Tích lũy dài hạn:** so sánh pháp lý từng tòa, giá mua, nguồn cung cạnh tranh và khả năng chuyển nhượng.
+          
+          Có thể đối chiếu thêm [căn hộ Đà Nẵng đang bán](/can-ho/) và [căn hộ khu vực Sơn Trà](/can-ho/son-tra/) trước khi chọn.
       - heading: Tư vấn lựa chọn căn hộ phù hợp
-        text: >-
-          Căn Hộ Đà Nẵng hỗ trợ khách hàng tìm hiểu và so sánh các căn hộ
-          Capital Square theo phân khu, tòa tháp, diện tích, số phòng ngủ, hướng
-          ban công, tầm nhìn và tổng giá trị sản phẩm.
-
-
-          Khách hàng có thể tham khảo danh sách căn hộ đang bán và cho thuê trên website, lựa chọn mã căn phù hợp với nhu cầu an cư hoặc đầu tư, đồng thời nhận tư vấn về chính sách thanh toán và hồ sơ sản phẩm.
+        text: |-
+          Đối chiếu mã căn theo phân khu, diện tích, hướng ban công, giá và thời gian nhận nhà. Danh sách căn đang giao dịch trên trang là một phần giỏ hàng; liên hệ để nhận thông tin cập nhật.
       - heading: Kế hoạch tài chính – Chủ động dòng tiền và chi phí sở hữu
         text: >-
-          Mua căn hộ tại Capital Square Đà Nẵng không chỉ là quyết định lựa chọn
-          một không gian sống bên sông Hàn mà còn là bài toán phân bổ nguồn vốn
-          trong trung và dài hạn. Với những khách hàng mua để ở, đầu tư hoặc
-          tích lũy tài sản, việc xây dựng kế hoạch tài chính phù hợp sẽ giúp chủ
-          động trước các đợt thanh toán và hạn chế áp lực trong quá trình sở
-          hữu.
-
-
-          **Xác định ngân sách phù hợp với khả năng tài chính**
-
-
-          Trước khi lựa chọn căn hộ, người mua cần xác định tổng ngân sách có thể sử dụng, bao gồm vốn tự có, nguồn tài chính dự phòng và khả năng tiếp cận vốn vay ngân hàng.
-
-
-          Thay vì chỉ tập trung vào giá bán ban đầu, khách hàng nên tính toán toàn bộ chi phí liên quan như các khoản thanh toán theo hợp đồng, thuế và lệ phí áp dụng, chi phí hoàn thiện nội thất, phí quản lý và những khoản phát sinh sau khi nhận bàn giao.
-
-
-          Một phương án tài chính được chuẩn bị kỹ lưỡng sẽ giúp người mua lựa chọn loại căn hộ, diện tích và mức giá phù hợp mà vẫn duy trì sự ổn định cho các nhu cầu sinh hoạt khác.
+          Xác định vốn tự có, khoản dự phòng, các đợt thanh toán và chi phí sau nhận nhà. Công cụ tính khoản vay bên dưới giúp so sánh phương án dòng tiền và khả năng trả nợ sau ưu đãi.
 
 
           ### Chính Sách Vay Vốn SeABank – Linh Hoạt Nguồn Vốn Và Thu Nhập Cho Thuê
@@ -579,32 +353,10 @@ contentLayers:
           Hạn mức vay, thời gian hỗ trợ lãi suất, tỷ lệ thu nhập cho thuê được công nhận và điều kiện giải ngân phụ thuộc vào chính sách bán hàng, hồ sơ tín dụng và kết quả thẩm định của SeABank. Khách hàng cần xác nhận phương án tài chính cụ thể trước khi ký kết hợp đồng.
 
 
-          **Cân nhắc giá trị sử dụng và khả năng khai thác tài sản**
-
-
-          Đối với khách hàng mua để ở, giá trị căn hộ cần được đánh giá thông qua công năng thiết kế, môi trường sống, khả năng kết nối giao thông, tiện ích nội khu và chất lượng quản lý vận hành.
-
-
-          Với khách hàng đầu tư, những yếu tố như vị trí tòa tháp, diện tích, số phòng ngủ, hướng nhìn, mức độ hoàn thiện và nhu cầu thuê thực tế có thể ảnh hưởng đến khả năng khai thác cũng như tính thanh khoản của sản phẩm.
-
-
-          Hiệu quả đầu tư không nên chỉ dựa trên kỳ vọng tăng giá trong tương lai. Người mua cần so sánh tổng chi phí sở hữu với doanh thu cho thuê dự kiến, chi phí vận hành, thời gian trống khách và khả năng chuyển nhượng khi cần thiết.
-
-
-          **Lựa chọn căn hộ dựa trên mục tiêu sở hữu dài hạn**
-
-
-          Một căn hộ phù hợp không nhất thiết là sản phẩm có tổng giá thấp nhất, mà là sản phẩm đáp ứng được sự cân bằng giữa khả năng tài chính, nhu cầu sử dụng và giá trị tài sản.
-
-
-          Tại Capital Square, việc so sánh các phương án căn hộ theo từng tòa, tầng cao, diện tích, hướng ban công và tổng giá trị thanh toán sẽ giúp khách hàng đưa ra lựa chọn có cơ sở hơn.
-
-
-          Khi kế hoạch tài chính được xây dựng đồng bộ với mục tiêu sở hữu, người mua có thể chủ động hơn trong quá trình giao dịch và khai thác giá trị căn hộ trong dài hạn.
     adminLabel: Văn bản chuyên sâu 2
 ogImage: /uploads/capital-square-da-nang-banner.webp
 image: /uploads/capital-square-da-nang-banner.webp
-imageAlt: căn hộ hạng sang capital square sông Hàn
+imageAlt: Căn hộ hạng sang Capital Square sông Hàn
 logo: /uploads/logo-capital-square-1-1-.png
 showLogoInFooter: true
 logoOrder: 1
@@ -628,10 +380,10 @@ googleMapsEmbed: <iframe
   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.943211236969!2d108.22904957576046!3d16.068436439458452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752bfbfff66083%3A0xb8cb8a1e16de6f11!2zQ2FwaXRhbCBTcXVhcmUgxJDDoCBO4bq1bmc!5e0!3m2!1sen!2s!4v1794299552928!5m2!1sen!2s"
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
-logoAlt: logo dự án Capital Square
+logoAlt: Logo dự án Capital Square
 distributionStatus: dang-phan-phoi
 date: 2026-11-05T11:12:00
-updatedAt: 2026-12-08T14:17:00
+updatedAt: 2026-12-14T16:28:00
 status: published
 featured: true
 progressItems: []
