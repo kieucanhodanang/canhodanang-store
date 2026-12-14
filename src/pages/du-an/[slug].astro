@@ -23,15 +23,42 @@ export async function getStaticPaths() {
 const escapeHtml = (value: string) => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const layerMarkdown = (value: unknown) => {
   const source=String(value||'').replace(/\r\n?/g,'\n');
-  const inline=(v:string)=>escapeHtml(v)
+  const formatInline=(v:string)=>escapeHtml(v)
     .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g,'<em>$1</em>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(_m,label,url)=>'<a href="'+url.replace(/&amp;/g,'&')+'" target="_blank" rel="noopener noreferrer">'+label+'</a>');
+    .replace(/\*(.+?)\*/g,'<em>$1</em>');
+  const inline=(v:string)=>{
+    const pattern=/\[([^\]]+)\]\(([^()\s]+)\)/g;
+    let output='', offset=0;
+    for(const match of v.matchAll(pattern)){
+      const index=match.index ?? 0;
+      output+=formatInline(v.slice(offset,index));
+      const href=match[2];
+      const internal=(href.startsWith('/')&&!href.startsWith('//')&&!href.includes('\\'))||/^#[a-zA-Z0-9_-]+$/.test(href);
+      let external=false;
+      if(!internal){try{external=['http:','https:'].includes(new URL(href).protocol)}catch{}}
+      output+=internal||external?'<a href="'+escapeHtml(href)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+formatInline(match[1])+'</a>':formatInline(match[0]);
+      offset=index+match[0].length;
+    }
+    return output+formatInline(v.slice(offset));
+  };
   const lines=source.split('\n');const result:string[]=[];let list='';
   const closeList=()=>{if(list){result.push('</'+list+'>');list='';}};
-  for(const raw of lines){
-    const line=raw.trim();
+  const cells=(v:string)=>v.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
+  const tableLine=(v:string)=>v.trim().startsWith('|')&&v.trim().endsWith('|');
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].trim();
     if(!line){closeList();continue;}
+    if(tableLine(line)&&i+1<lines.length&&tableLine(lines[i+1])){
+      const head=cells(line),separator=cells(lines[i+1]);
+      if(head.length>1&&separator.length===head.length&&separator.every(c=>/^:?-{3,}:?$/.test(c))){
+        closeList();i+=2;
+        const rows:string[][]=[];
+        while(i<lines.length&&tableLine(lines[i])&&cells(lines[i]).length===head.length){rows.push(cells(lines[i]));i++;}
+        i--;
+        result.push('<div class="cms-table-scroll" role="region" aria-label="Bảng thông tin dự án" tabindex="0"><table><thead><tr>'+head.map(c=>'<th scope="col">'+inline(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
+        continue;
+      }
+    }
     const heading=line.match(/^(#{1,6})\s+(.+)$/);
     if(heading){closeList();const level=Math.max(3,Math.min(6,heading[1].length));result.push('<h'+level+'>'+inline(heading[2])+'</h'+level+'>');continue;}
     const bullet=line.match(/^[-*+]\s+(.+)$/),numbered=line.match(/^\d+[.)]\s+(.+)$/);
@@ -168,9 +195,11 @@ const schemaNodes = [
   {
     '@type': 'Place', '@id': pageUrl + '#project',
     name: d?.title, description: d?.description || seoDescription, url: pageUrl,
+    ...(project.id === 'the-legend-danang' ? { alternateName: 'The Legend City Danang', containsPlace: { '@id': pageUrl + '#apartments' } } : {}),
     ...(projectImages.length ? { image: projectImages } : {}),
     ...(d?.location ? { address: { '@type': 'PostalAddress', streetAddress: d.location, addressLocality: d.ward || undefined, addressRegion: 'Đà Nẵng', addressCountry: 'VN' } } : {})
   },
+  ...(project.id === 'the-legend-danang' ? [{ '@type': 'ApartmentComplex', '@id': pageUrl + '#apartments', name: 'Legacy và Infinity – The Legend Danang', numberOfAccommodationUnits: 800, containedInPlace: { '@id': pageUrl + '#project' }, url: pageUrl + '#can-ho-dang-ban' }] : []),
   { '@type': 'BreadcrumbList', '@id': pageUrl + '#breadcrumb', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: siteUrl + '/' },
     { '@type': 'ListItem', position: 2, name: 'Dự án', item: siteUrl + '/du-an/' },
@@ -292,7 +321,7 @@ const unitPrice = (item: typeof listings[number]) => {
     </>}
     {haiVanZones.length > 0 && !contentLayers.some(layer=>layer.type === 'hai-van-zones') && <section class="hai-van-zones section" id="phan-khu-hai-van-bay"><div class="section-heading"><div><span class="kicker">KHÁM PHÁ DỰ ÁN</span><h2>4 phân khu Vinhomes Hải Vân Bay</h2></div></div><div class="hai-van-zone-grid">{haiVanZones.map(zone=><article class="hai-van-zone-card"><div class="hai-van-zone-image">{zone.image ? <img src={zone.image} alt={`Phân khu ${zone.name} Vinhomes Hải Vân Bay`} loading="lazy"/> : <div class="hai-van-zone-placeholder">Đang cập nhật hình ảnh</div>}<span class="hai-van-zone-count">{zone.saleCount} sản phẩm đang bán</span></div><h3>{zone.title}</h3><p>{zone.description}</p>{zone.saleCount > 0 && <button class="hai-van-zone-link" type="button" data-zone-filter={zone.key} aria-label={`Xem ${zone.saleCount} sản phẩm đang bán tại phân khu ${zone.name}`}>Xem {zone.saleCount} sản phẩm <span aria-hidden="true">→</span></button>}</article>)}</div></section>}
 
-    {listingGroups.length ? listingGroups.map(group=><section class="homes section product-group" id={group.key==='ban'?'can-ho-dang-ban':'can-ho-cho-thue'}><div class="section-heading"><div><span class="kicker">{group.key==='ban'?'SẢN PHẨM ĐANG BÁN':'SẢN PHẨM CHO THUÊ'}</span><h2>{group.items.some(item=>item.kind==='nha-dat') ? (group.key==='ban'?'Bất động sản đang bán':'Bất động sản cho thuê') : group.title} tại {d?.title}</h2></div></div>{project.id === 'vinhomes-hai-van-bay' && group.key === 'ban' && <button class="zone-clear-filter" type="button" data-zone-clear hidden>Xem tất cả sản phẩm</button>}<div class="home-grid" data-listing-grid>{group.items.map((item,i)=><a class="home-card" href={item.href} data-listing-card data-subdivision={project.id === 'vinhomes-hai-van-bay' ? (item.data.subdivision || '') : undefined} hidden={i>=4}><div class="home-image">{item.data.image && <img src={projectCardSrc(item.data.image)} srcset={projectCardSet(item.data.image)} sizes="(max-width:767px) 42vw, (max-width:1400px) 25vw, 350px" alt={item.data.title} loading="lazy" decoding="async"/>}<span class="feature-label">{item.kind === 'nha-dat' ? propertyTypeLabels[String(item.data.projectPropertyType || '')] || 'Sản phẩm Hải Vân Bay' : ('highlightLabel' in item.data ? String(item.data.highlightLabel || '') : '') || (group.key==='ban' ? 'Đang bán' : 'Cho thuê')}</span><ListingHighlightLabels featured={item.data.pinOnProject === true} tags={item.data.highlightTags} hasVideo={item.data.hasVideo} /></div><div class="home-info"><h3>{item.data.title}</h3>{project.id === 'vinhomes-hai-van-bay' && item.data.subdivision && <p class="property-subdivision">Phân khu {subdivisionLabels[item.data.subdivision]}</p>}<p class="seo-excerpt">{item.data.description}</p><div class="price-meta"><strong>{displayPrice(item.data.price)}</strong><ListingMeta {...item.data} kind={item.kind === 'can-ho' ? 'can-ho' : 'nha-dat-tho-cu'} area={item.data.area || item.data.areaValue} /></div>{group.key === 'ban' && unitPrice(item) && <p class="unit-price">{unitPrice(item)}</p>}<ListingPostedDate date={item.data.date}/></div></a>)}</div>{group.items.length>4 && <button class="listing-more" type="button" data-listing-more>Xem thêm 4 sản phẩm</button>}<div class="project-inventory-note"><p>Các sản phẩm trên chỉ là một số sản phẩm điển hình, không đại diện cho toàn bộ giỏ hàng của dự án. Liên hệ để nhận giỏ hàng đầy đủ, bảng giá và chính sách cập nhật.</p><button type="button" class="project-inventory-cta" data-project-lead-open>Liên hệ ngay</button></div></section>) : null}
+    {listingGroups.length ? listingGroups.map(group=><section class="homes section product-group" id={group.key==='ban'?'can-ho-dang-ban':'can-ho-cho-thue'}><div class="section-heading"><div><span class="kicker">{group.key==='ban'?'SẢN PHẨM ĐANG BÁN':'SẢN PHẨM CHO THUÊ'}</span><h2>{group.items.some(item=>item.kind==='nha-dat') ? (group.key==='ban'?'Bất động sản đang bán':'Bất động sản cho thuê') : group.title} tại {d?.title}</h2></div></div>{project.id === 'vinhomes-hai-van-bay' && group.key === 'ban' && <button class="zone-clear-filter" type="button" data-zone-clear hidden>Xem tất cả sản phẩm</button>}<div class="home-grid" data-listing-grid>{group.items.map((item,i)=><a class="home-card" href={item.href} data-listing-card data-subdivision={project.id === 'vinhomes-hai-van-bay' ? (item.data.subdivision || '') : undefined} hidden={i>=4}><div class="home-image">{item.data.image && <img src={projectCardSrc(item.data.image)} srcset={projectCardSet(item.data.image)} sizes="(max-width:767px) 42vw, (max-width:1400px) 25vw, 350px" alt={item.data.imageAlt || item.data.title} loading="lazy" decoding="async"/>}<span class="feature-label">{item.kind === 'nha-dat' ? propertyTypeLabels[String(item.data.projectPropertyType || '')] || 'Sản phẩm Hải Vân Bay' : ('highlightLabel' in item.data ? String(item.data.highlightLabel || '') : '') || (group.key==='ban' ? 'Đang bán' : 'Cho thuê')}</span><ListingHighlightLabels featured={item.data.pinOnProject === true} tags={item.data.highlightTags} hasVideo={item.data.hasVideo} /></div><div class="home-info"><h3>{item.data.title}</h3>{project.id === 'vinhomes-hai-van-bay' && item.data.subdivision && <p class="property-subdivision">Phân khu {subdivisionLabels[item.data.subdivision]}</p>}<p class="seo-excerpt">{item.data.description}</p><div class="price-meta"><strong>{displayPrice(item.data.price)}</strong><ListingMeta {...item.data} kind={item.kind === 'can-ho' ? 'can-ho' : 'nha-dat-tho-cu'} area={item.data.area || item.data.areaValue} /></div>{group.key === 'ban' && unitPrice(item) && <p class="unit-price">{unitPrice(item)}</p>}<ListingPostedDate date={item.data.date}/></div></a>)}</div>{group.items.length>4 && <button class="listing-more" type="button" data-listing-more>Xem thêm 4 sản phẩm</button>}<div class="project-inventory-note"><p>Các sản phẩm trên chỉ là một số sản phẩm điển hình, không đại diện cho toàn bộ giỏ hàng của dự án. Liên hệ để nhận giỏ hàng đầy đủ, bảng giá và chính sách cập nhật.</p><button type="button" class="project-inventory-cta" data-project-lead-open>Liên hệ ngay</button></div></section>) : null}
     <section class="section project-loan-section" aria-label="Công cụ tính khoản vay"><LoanCalculator config={d.loanCalculator?.enabled === true ? d.loanCalculator : undefined} blankInputs /></section>
         {relatedNews.length > 0 && <section class="news-section section" id="tin-tuc-du-an"><div class="section-heading"><div><span class="kicker">TIN TỨC DỰ ÁN</span><h2>Tin tức về {d?.title}</h2></div></div><div class="news-carousel" data-news-carousel><div class="news-track" data-news-track>{relatedNews.map(item=><a class="news-card" href={articleUrl(item)}>{item.data.image ? <img src={projectCardSrc(item.data.image)} srcset={projectCardSet(item.data.image)} sizes="(max-width:767px) 90vw, (max-width:1100px) 45vw, 400px" alt={item.data.imageAlt || item.data.title} loading="lazy" decoding="async"/> : <div class="news-image-placeholder" aria-hidden="true">TIN TỨC</div>}<div class="news-card-body"><span class="news-date">{dateLabel(item.data.date)}</span><h3>{item.data.title}</h3><span class="news-read">Đọc bài viết <span aria-hidden="true">↗</span></span></div></a>)}</div>{relatedNews.length>3 && <div class="news-controls"><button type="button" data-news-prev aria-label="Xem tin tức trước">←</button><span class="news-counter" data-news-counter>01 / {String(relatedNews.length).padStart(2,'0')}</span><button type="button" data-news-next aria-label="Xem tin tức tiếp theo">→</button></div>}</div></section>}
     <ContentExtras faq={d.faq} videoUrl={d.contentVideoUrl} />
@@ -812,5 +841,15 @@ const unitPrice = (item: typeof listings[number]) => {
     .project-lead-dialog::backdrop{background:#101923a6}
     @media(max-width:640px){.experience .cms-layout-rich-text .cms-rich-region>h2{font-size:20px}}
     @media(prefers-reduced-motion:reduce){.project-lead-open::after{animation:none}}
+
+    /* CMS Markdown tables stay semantic and scroll within their own section on narrow screens. */
+    .cms-rich-region,.cms-layer-copy,.builder-tab-panel{min-width:0}
+    :global(.cms-table-scroll){width:100%;max-width:100%;min-width:0;overflow-x:auto;margin:12px 0 18px;overscroll-behavior-x:contain}
+    :global(.cms-table-scroll table){width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.5}
+    :global(.cms-table-scroll th),:global(.cms-table-scroll td){padding:9px 10px;border:1px solid #dce5ee;vertical-align:top;overflow-wrap:anywhere}
+    :global(.cms-table-scroll th){background:#eef3f7;color:#173a58;font-weight:700}
+    :global(.cms-table-scroll tr:nth-child(even) td){background:#f8fafc}
+    :global(.cms-table-scroll a){color:#21577a;text-decoration:underline;text-underline-offset:2px}
+    @media(max-width:767px){:global(.cms-table-scroll table){min-width:320px;font-size:13px}:global(.cms-table-scroll th),:global(.cms-table-scroll td){padding:7px 6px}}
 </style>
 </Base>

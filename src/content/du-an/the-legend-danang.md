@@ -8,47 +8,30 @@ secondaryKeywords:
   - Căn hộ cao cấp cầu Rồng
   - Dự án ROX Signature Đà Nẵng
 faq:
-  - question: The Legend Danang nằm ở đâu?
-    answer: Dự án tọa lạc tại lô A20 Võ Văn Kiệt, phường An Hải, tiếp giáp Võ Văn
-      Kiệt, Ngô Quyền, Mai Hắc Đế và Lý Nam Đế, ngay đầu cầu Rồng.
-  - question: Giá căn hộ The Legend Danang bao nhiêu?
-    answer: Giá tham khảo trong các giỏ hàng khoảng 5,41–19 tỷ đồng. Giỏ hàng công
-      bố tháng 11/2026 ghi căn 1PN khoảng 7,65–9,59 tỷ, 1PN+ góc 9,39–10,97 tỷ,
-      2PN 8,96–14,60 tỷ và 3PN góc 16,83–18,98 tỷ. Một số căn nhỏ có giá thấp
-      hơn sau ưu đãi.
-  - question: The Legend Danang là dự án của VIPICO hay ROX Signature?
-    answer: Công ty TNHH MTV VIPICO là chủ đầu tư pháp lý; ROX Signature là đơn vị
-      tư vấn phát triển, thuộc hệ sinh thái ROX Group có khoảng 30 năm phát
-      triển.
-  - question: The Legend Danang đã đủ điều kiện mở bán chưa?
-    answer: Theo văn bản 1818/SXD-QLN ngày 30/01/2026 của Sở Xây dựng Đà Nẵng, 800
-      căn hộ chung cư thuộc dự án đủ điều kiện bán nhà ở hình thành trong tương
-      lai.
-  - question: Có nên đầu tư căn hộ The Legend Danang không?
-    answer: Dự án có lợi thế bốn mặt tiền, vị trí đầu cầu Rồng và kết nối biển Mỹ
-      Khê, phù hợp nhóm khách mua căn hộ cao cấp để ở hoặc khai thác cho thuê
-      dài hạn. Hiệu quả đầu tư phụ thuộc giá mua và chi phí vốn.
-  - question: Nên mua The Legend Danang hay Capital Square?
-    answer: The Legend Danang nổi bật với vị trí đầu cầu Rồng và quy mô 800 căn;
-      Capital Square có lợi thế quần thể đô thị 14 tòa ven sông Hàn cùng hệ tiện
-      ích quy mô lớn.
-  - question: Căn hộ The Legend Danang có được ngắm pháo hoa sông Hàn không?
-    answer: Một số căn tầng cao hướng sông Hàn có thể quan sát pháo hoa nếu hướng
-      nhìn không bị che khuất và phù hợp vị trí tổ chức.
-  - question: The Legend Danang khi nào bàn giao?
-    answer: Mốc bàn giao dự kiến là ngày 31/03/2028.
-  - question: Căn hộ The Legend Danang có dễ cho người nước ngoài thuê không?
-    answer: Vị trí gần trung tâm, cầu Rồng và biển Mỹ Khê có lợi thế tiếp cận chuyên
-      gia và khách nước ngoài thuê dài hạn; mức thuê và tỷ lệ lấp đầy chưa có dữ
-      liệu vận hành thực tế.
+  - question: "The Legend Danang và The Legend City Danang có phải cùng một dự án?"
+    answer: "Có. The Legend Danang là tên gọi giới thiệu trên thị trường; The Legend City Danang là tên xuất hiện trong hồ sơ dự án tại khu A20 Võ Văn Kiệt, phường An Hải, Đà Nẵng. Chủ đầu tư pháp lý là Công ty TNHH MTV VIPICO."
+  - question: "The Legend Danang nằm ở đâu?"
+    answer: "Khu A20 đường Võ Văn Kiệt, phường An Hải, Đà Nẵng, phía Đông đầu cầu Rồng, tiếp giáp Võ Văn Kiệt, Ngô Quyền, Mai Hắc Đế và Lý Nam Đế."
+  - question: "The Legend Danang sở hữu lâu dài hay 50 năm?"
+    answer: "Khối 800 căn hộ thương mại được giới thiệu sở hữu lâu dài cho người mua trong nước đủ điều kiện. Khối khách sạn và căn hộ dịch vụ Hyde Living có thời hạn 50 năm theo thông tin dự án. Điều kiện cấp giấy chứng nhận và thời hạn cụ thể theo hồ sơ, hợp đồng và đối tượng mua."
+  - question: "The Legend Danang đã đủ điều kiện mở bán chưa?"
+    answer: "Văn bản 1818/SXD-QLN ngày 30/01/2026 của Sở Xây dựng Đà Nẵng xác nhận 800 căn chung cư đủ điều kiện bán nhà ở hình thành trong tương lai; không đồng nghĩa từng căn đã có sổ hồng."
+  - question: "The Legend Danang có những loại căn hộ nào?"
+    answer: "1PN 38,1–58m²; 1PN+ 56–61,3m²; 2PN 71,4–81,1m²; 3PN 106,4–109,7m² và Penthouse 246,5–397,3m² theo mặt bằng công bố."
+  - question: "Giá bán căn hộ The Legend Danang hiện nay bao nhiêu?"
+    answer: "Giỏ 4 căn đăng trên canhodanang.store ngày 13/12/2026 có giá từ 7,28 đến 17,94 tỷ đồng. Đây là giá chào của mã căn cụ thể, không phải toàn bộ bảng giá chủ đầu tư."
+  - question: "The Legend Danang dự kiến bàn giao khi nào?"
+    answer: "Dự kiến tháng 3/2028 (quý I/2028); thời điểm bàn giao chính thức theo hợp đồng và thông báo chủ đầu tư."
+  - question: "Mua căn hộ The Legend Danang có hỗ trợ vay và phí quản lý không?"
+    answer: "Thông tin phân phối cập nhật 08/12/2026 nêu vay tối đa 70%, hỗ trợ lãi suất 0% trong 18 tháng và ưu đãi phí quản lý 24 tháng. Áp dụng theo điều kiện chương trình, mã căn, phê duyệt ngân hàng; chưa có mức phí quản lý sau ưu đãi được xác nhận."
 seoTitle: The Legend Danang | Giá Bán, Mặt Bằng, Tiến Độ 2026
 seoDescription: The Legend Danang gồm 800 căn hộ cao cấp tại đầu cầu Rồng, Đà
   Nẵng. Khám phá vị trí 4 mặt tiền, hơn 45 tiện ích, mặt bằng, giá bán và tiến
   độ 2026.
 slug: the-legend-danang
 description: >-
-  The Legend Danang là tổ hợp căn hộ cao cấp, khách sạn và trung tâm thương mại
-  tọa lạc tại khu đất A20 đường Võ Văn Kiệt, phường An Hải, thành phố Đà Nẵng.
+  The Legend Danang (tên trong hồ sơ dự án: The Legend City Danang) là tổ hợp căn
+  hộ cao cấp, khách sạn và trung tâm thương mại tọa lạc tại khu đất A20 đường Võ Văn Kiệt, phường An Hải, thành phố Đà Nẵng.
   Sở hữu vị trí bốn mặt tiền ngay khu vực đầu cầu Rồng, dự án nằm tại điểm giao
   thoa giữa trung tâm đô thị ven sông Hàn và không gian du lịch biển Mỹ Khê.
 
@@ -78,13 +61,11 @@ contentLayers:
       nghỉ dưỡng mang đến một lựa chọn khác biệt trên thị trường căn hộ ven sông
       Hàn.
     images:
-      - caption: Khu đất A20 tiếp giáp bốn tuyến đường Võ Văn Kiệt, Ngô Quyền, Mai Hắc
-          Đế và Lý Nam Đế. Vị trí ngay đầu cầu Rồng giúp cư dân kết nối thuận
+      - caption: The Legend Danang tọa lạc tại khu A20 đường Võ Văn Kiệt, ngay đầu cầu Rồng. Khu đất tiếp giáp bốn tuyến đường Võ Văn Kiệt, Ngô Quyền, Mai Hắc Đế và Lý Nam Đế. Vị trí ngay đầu cầu Rồng giúp cư dân kết nối thuận
           tiện với hai bờ sông Hàn, trung tâm thương mại và các tuyến phố du
           lịch ven biển.
         captionTitle: Bốn Mặt Tiền – Tâm Điểm Giao Thoa Sông Và Biển
-        imageAlt: Vị trí bốn mặt tiền dự án The Legend Danang tại đầu cầu Rồng đường Võ
-          Văn Kiệt.
+        imageAlt: Phối cảnh bốn mặt tiền The Legend Danang tại khu A20 Võ Văn Kiệt, phường An Hải.
         image: /uploads/legend-da-nang-so-huu-4-mat-tien.webp
       - captionTitle: Kiến Trúc Song Long – Dấu Ấn Trên Đường Chân Trời
         caption: Hình tượng hai khối tháp vươn lên bên cầu Rồng tạo nên nét nhận diện
@@ -208,6 +189,23 @@ contentLayers:
     navTarget: none
     adminLabel: Chuyên Sâu
     richTextRegions:
+      - heading: Thông Số Tổng Quan The Legend Danang
+        text: |-
+          | Hạng mục | Thông tin |
+          | --- | --- |
+          | Tên trong hồ sơ | The Legend City Danang |
+          | Vị trí | Khu A20 Võ Văn Kiệt, phường An Hải, Đà Nẵng |
+          | Chủ đầu tư pháp lý | Công ty TNHH MTV VIPICO |
+          | Tư vấn phát triển | ROX Signature |
+          | Diện tích đất theo hồ sơ | 11.487m²; đất chung cư 7.658m² |
+          | Quy mô | Khối căn hộ 29 tầng nổi (Legacy và Infinity); khối khách sạn và căn hộ dịch vụ 25 tầng; 3 tầng hầm |
+          | Căn hộ thương mại | 800 căn |
+          | Khối lưu trú | 222 phòng Hyde Hotel và 222 căn Hyde Living |
+          | Bàn giao dự kiến | Tháng 3/2028 (quý I/2028) |
+
+          Nguồn quy mô, diện tích và tên pháp lý: [văn bản 1818/SXD-QLN ngày 30/01/2026](https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/2026/nhom3/DTDL/Thang1/1818.pdf) và [thông tin dự án ROX Group](https://rox.vn/en/du-an/the-legend-danang/). Tài liệu ROX Group hiện ghi diện tích tổng quan 11.200m²; bảng trên sử dụng diện tích sử dụng đất trong văn bản Sở Xây dựng.
+
+          Xem thêm [căn hộ Đà Nẵng đang bán](/can-ho/) và [căn hộ trên đường Võ Văn Kiệt](/can-ho/?duong=V%C3%B5%20V%C4%83n%20Ki%E1%BB%87t).
       - heading: Quỹ Đất Bốn Mặt Tiền Và Giá Trị Bất Động Sản Trung Tâm
         text: >-
           Trong quá trình phát triển đô thị Đà Nẵng, khu vực hai bên bờ sông Hàn
@@ -236,20 +234,17 @@ contentLayers:
 
           Đối với khách hàng, việc phân biệt rõ chủ đầu tư, đơn vị phát triển, nhà thầu và đơn vị tư vấn vận hành là cơ sở quan trọng khi tìm hiểu hồ sơ và hợp đồng mua bán.
       - heading: Pháp Lý Và Sự Khác Biệt Giữa Hai Dòng Sản Phẩm
-        text: >-
-          Ngày 30/01/2026, Sở Xây dựng Đà Nẵng ban hành văn bản số 1818/SXD-QLN
-          liên quan đến điều kiện bán nhà ở hình thành trong tương lai tại The
-          Legend City Danang, xác nhận 800 căn hộ chung cư đủ điều kiện được
-          bán.
+        text: |-
+          The Legend Danang là tên gọi giới thiệu trên thị trường. The Legend City Danang là tên trong hồ sơ tổ hợp tại A20 Võ Văn Kiệt, cùng chủ đầu tư VIPICO. Văn bản 1818/SXD-QLN ngày 30/01/2026 của Sở Xây dựng Đà Nẵng xác nhận 800 căn chung cư đủ điều kiện bán nhà ở hình thành trong tương lai.
 
+          | Tiêu chí | Legacy và Infinity | Hyde Living và Hyde Hotel |
+          | --- | --- | --- |
+          | Sản phẩm | 800 căn chung cư | 222 căn dịch vụ và 222 phòng khách sạn |
+          | Thời hạn | Lâu dài với người mua trong nước đủ điều kiện | 50 năm theo thông tin dự án |
+          | Công năng | Nhà ở, cho thuê nhà ở phù hợp quy định | Lưu trú và khai thác dịch vụ theo công năng được phê duyệt |
+          | Phù hợp | Gia đình, người mua ở thực hoặc tích sản | Khách quan tâm đầu tư khai thác lưu trú |
 
-          Khối căn hộ thương mại được phát triển với định hướng sở hữu lâu dài dành cho người mua trong nước. Trong khi đó, dòng căn hộ dịch vụ Hyde Living thuộc khối khách sạn có thời hạn sở hữu 50 năm.
-
-
-          Sự khác biệt này ảnh hưởng trực tiếp đến mục đích sử dụng, quyền sở hữu và phương án đầu tư của khách hàng.
-
-
-          Trước khi giao dịch, người mua cần kiểm tra hồ sơ pháp lý của mã căn cụ thể, tình trạng giải chấp, các điều khoản hợp đồng, nghĩa vụ tài chính và điều kiện cấp giấy chứng nhận.
+          Điều kiện cấp giấy chứng nhận, thời điểm bắt đầu thời hạn sở hữu và quyền khai thác phụ thuộc hồ sơ từng sản phẩm và hợp đồng. Văn bản đủ điều kiện mở bán không đồng nghĩa căn hộ đã được cấp sổ hồng. Người mua cần đối chiếu tình trạng giải chấp, điều kiện ký hợp đồng và nghĩa vụ tài chính theo hồ sơ cụ thể.
       - heading: Tầm Nhìn Sông Hàn Và Giá Trị Căn Hộ Hướng Cầu Rồng
         text: >-
           Cảnh quan là một trong những yếu tố tạo nên sự khác biệt về giá trị
@@ -267,7 +262,7 @@ contentLayers:
     enabled: true
     navTarget: none
     adminLabel: Tiến Độ
-    heading: Tiến độ xây dựng Legend Danang mới nhất
+    heading: Tiến Độ Xây Dựng The Legend Danang
     text: Tính đến tháng 11/2026, công trình đã hoàn thành thi công tầng 12 và đang
       chuẩn bị triển khai sàn tầng 13. Sau khi hoàn tất các hạng mục kết cấu bên
       dưới, dự án tiếp tục bước vào giai đoạn phát triển phần thân, từng bước
@@ -335,20 +330,33 @@ contentLayers:
     navTarget: none
     adminLabel: Chuyên sâu 2
     richTextRegions:
-      - heading: Giá Bán Căn Hộ Và Cách Lựa Chọn Theo Ngân Sách
-        text: >-
-          Thị trường căn hộ tại The Legend Danang được phân chia thành nhiều
-          nhóm sản phẩm, từ căn hộ một phòng ngủ đến những căn Penthouse diện
-          tích lớn.
+      - heading: Giá Bán Căn Hộ Và Chính Sách Thanh Toán
+        text: |-
+          Giỏ căn hộ đang giới thiệu trên canhodanang.store ngày 13/12/2026 có giá chào từ 7,28 đến 17,94 tỷ đồng. Dưới đây là mức giá theo mã căn đã công bố, không phải khoảng giá toàn bộ dự án.
 
+          | Loại căn | Mã căn | Diện tích | Giá chào |
+          | --- | --- | --- | --- |
+          | 1PN | [I.0712B](/can-ho/the-legend-danang-1pn-i-0712b/) | 57,4m² | 7,28 tỷ |
+          | 1PN+ | [I.0509](/can-ho/the-legend-danang-1pn-plus-i-0509-view-cau-rong/) | 60,9m² | 9,02 tỷ |
+          | 2PN | [L.12A11](/can-ho/the-legend-danang-2pn-l-12a11-view-bien-my-khe/) | 71,4m² | 8,85 tỷ |
+          | 3PN góc | [I.1008](/can-ho/the-legend-danang-3pn-i-1008-view-cau-rong/) | 108,5m² | 17,94 tỷ |
+          | Penthouse | Chưa có căn công bố giá | 246,5–397,3m² | Liên hệ |
 
-          Giá trị mỗi căn phụ thuộc vào diện tích thông thủy, tầng cao, hướng nhìn, vị trí trong mặt bằng và chính sách bán hàng tại thời điểm giao dịch.
+          Hai căn 1PN và 1PN+ trên được báo giá theo phương án thanh toán sớm. Các căn còn lại là giá chào; cần đối chiếu VAT, kinh phí bảo trì và ưu đãi trên phiếu tính giá. Xem [giỏ căn hộ đang bán tại dự án](#can-ho-dang-ban).
 
+          ### Chính sách thanh toán và vay ngân hàng tham khảo
 
-          Nhóm căn hộ một phòng ngủ phù hợp với khách hàng muốn tối ưu tổng ngân sách. Căn hộ hai phòng ngủ cân bằng giữa khả năng sử dụng và nhu cầu của các gia đình nhỏ. Dòng căn hộ ba phòng ngủ và Penthouse hướng đến khách hàng ưu tiên không gian sống rộng rãi.
+          | Phương án | Ưu đãi công bố |
+          | --- | --- |
+          | Thông thường | 2% |
+          | Thanh toán sớm 50% | 5,5% |
+          | Thanh toán sớm 70% | 6,5% |
+          | Thanh toán sớm 95% | 9,5% |
+          | Vay ngân hàng | Tối đa 70%; hỗ trợ lãi suất 0% trong 18 tháng |
 
+          Theo thông tin phân phối ngày 08/12/2026 dẫn chính sách từ 01/10/2026, còn có ưu đãi phí quản lý 24 tháng và gói hoàn thiện theo loại căn. Chưa xác nhận văn bản thay thế hoặc mức phí quản lý sau ưu đãi. Mốc phần trăm nêu trên là tên phương án công bố, không phải yêu cầu nộp ngay toàn bộ số tiền; lịch thu thực tế phải phù hợp hợp đồng và giới hạn pháp luật về nhà ở hình thành trong tương lai. Không tự trừ thêm chiết khấu trên giá đã ưu đãi.
 
-          Khi so sánh giá, cần tính trên cùng cơ sở diện tích thông thủy và làm rõ các khoản VAT, kinh phí bảo trì, chiết khấu và chi phí tài chính.
+          Đọc chi tiết [chính sách bán hàng The Legend Danang tháng 12/2026](/tin-tuc/du-an/chinh-sach-ban-hang-the-legend-danang/).
       - heading: Tiềm Năng Khai Thác Cho Thuê Tại Khu Vực Cầu Rồng
         text: >-
           Vị trí giữa khu trung tâm và biển Mỹ Khê tạo điều kiện tiếp cận nhiều
@@ -392,8 +400,9 @@ contentLayers:
 
           Khách hàng có thể tham khảo thêm các dự án căn hộ tại Sơn Trà như [Capital Square](/du-an/capital-square/) và [FourS Tower](/du-an/fours-tower-da-nang/) để có góc nhìn đa chiều trước khi đưa ra quyết định.
 ogImage: /uploads/du-an-the-legend-city-danang.webp
+ogImageAlt: Phối cảnh tổ hợp The Legend City Danang bên cầu Rồng, đường Võ Văn Kiệt, Đà Nẵng
 image: /uploads/du-an-the-legend-city-danang.webp
-imageAlt: The Legend Danang gồm 800 căn hộ cao cấp tại đầu cầu Rồng, Đà Nẵng
+imageAlt: Phối cảnh tổng thể The Legend Danang bên sông Hàn và cầu Rồng, Đà Nẵng
 logo: /uploads/logo-legend-danang.png
 logoAlt: Logo dự án Legend Danang
 distributionStatus: dang-phan-phoi
