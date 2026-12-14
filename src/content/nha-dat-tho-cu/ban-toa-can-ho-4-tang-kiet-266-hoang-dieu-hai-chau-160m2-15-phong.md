@@ -88,8 +88,9 @@ galleryItems:
       Hải Châu
   - image: /uploads/06-tu-bep-can-ho-kiet-266-hoang-dieu.webp
     imageAlt: Tủ bếp vân gỗ mặt đá đen và bếp điện căn hộ kiệt 266 Hoàng Diệu Đà Nẵng
+ogImage: /uploads/03-gieng-troi-hanh-lang-toa-can-ho-hoang-dieu.webp
 ogImageAlt: Giếng trời và hành lang tòa căn hộ 15 phòng kiệt 266 Hoàng Diệu Đà Nẵng
-image: /uploads/01-khong-gian-can-ho-khep-kin-kiet-266-hoang-dieu.webp
+image: https://canhodanang.store/uploads/02-can-ho-studio-full-noi-that-kiet-266-hoang-dieu.webp
 imageAlt: Căn hộ studio đầy đủ nội thất trong tòa nhà 4 tầng kiệt 266 Hoàng Diệu Hải Châu
 date: 2026-12-14T13:56:00
 status: published
