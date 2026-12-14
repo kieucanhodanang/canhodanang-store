@@ -1,8 +1,11 @@
 ---
-title: Cho Thuê Villa 3 Tầng Đường Dương Đức Hiền, Liên Chiểu – Gara Ô Tô, 3 Phòng Master, Sát Biển
+title: Cho Thuê Villa 3 Tầng Đường Dương Đức Hiền, Liên Chiểu – Gara Ô Tô, 3
+  Phòng Master, Sát Biển
 customSlug: cho-thue-villa-3-tang-duong-duc-hien-hoa-khanh-lien-chieu-68m2-sat-bien
 cmsGeneratedSlug: cho-thue-villa-3-tang-duong-duc-hien-hoa-khanh-lien-chieu-68m2-sat-bien
-description: Villa 3 tầng đường Dương Đức Hiền, phường Hòa Khánh, đất 68m², cách biển Nguyễn Tất Thành 50m, 3 phòng ngủ master, 4 WC, gara ô tô và đầy đủ nội thất cao cấp. Giá thuê 22 triệu/tháng.
+description: Villa 3 tầng đường Dương Đức Hiền, phường Hòa Khánh, đất 68m², cách
+  biển Nguyễn Tất Thành 50m, 3 phòng ngủ master, 4 WC, gara ô tô và đầy đủ nội
+  thất cao cấp. Giá thuê 22 triệu/tháng.
 seoTitle: Cho Thuê Villa Dương Đức Hiền Đà Nẵng – 3PN Master, Sát Biển
 focusKeyword: cho thuê villa Dương Đức Hiền Đà Nẵng
 secondaryKeywords:
@@ -13,7 +16,6 @@ secondaryKeywords:
   - cho thuê nhà Hòa Minh cũ
   - cho thuê villa có gara ô tô Đà Nẵng
   - cho thuê villa 3 phòng ngủ master Đà Nẵng
-seoDescription: Cho thuê villa 3 tầng Dương Đức Hiền, Hòa Khánh, Đà Nẵng, đất 68m², cách biển Nguyễn Tất Thành 50m, 3PN master, 4WC, gara ô tô, full nội thất. Giá 22 triệu/tháng.
 faq:
   - question: Villa Dương Đức Hiền có giá thuê bao nhiêu?
     answer: Giá chào thuê là 22 triệu đồng/tháng, căn nhà có đầy đủ nội thất cao cấp.
@@ -22,27 +24,42 @@ faq:
   - question: Villa có bao nhiêu phòng ngủ và phòng vệ sinh?
     answer: Villa có 3 tầng, 3 phòng ngủ master khép kín và tổng cộng 4 phòng vệ sinh.
   - question: Phòng ngủ master khép kín là gì?
-    answer: Phòng ngủ master khép kín có phòng vệ sinh riêng và không gian sinh hoạt cá nhân. Cả 3 phòng ngủ của villa đều được bố trí khép kín.
+    answer: Phòng ngủ master khép kín có phòng vệ sinh riêng và không gian sinh hoạt
+      cá nhân. Cả 3 phòng ngủ của villa đều được bố trí khép kín.
   - question: Villa Dương Đức Hiền có gara ô tô không?
     answer: Có gara ô tô riêng trong nhà, khu vực nền lát gạch và có bồn cây trang trí.
   - question: Villa thuộc phường nào của Đà Nẵng?
-    answer: Villa nằm trên đường Dương Đức Hiền, phường Hòa Khánh hiện tại, thuộc phường Hòa Minh, quận Liên Chiểu cũ.
-suitableAudience: |-
-  - **Gia đình cần 3 phòng ngủ riêng tư:** Mỗi phòng ngủ có WC khép kín, thuận tiện cho sinh hoạt của nhiều thành viên.
+    answer: Villa nằm trên đường Dương Đức Hiền, phường Hòa Khánh hiện tại, thuộc
+      phường Hòa Minh, quận Liên Chiểu cũ.
+suitableAudience: >-
+  - **Gia đình cần 3 phòng ngủ riêng tư:** Mỗi phòng ngủ có WC khép kín, thuận
+  tiện cho sinh hoạt của nhiều thành viên.
+
   - **Chuyên gia và khách thuê dài hạn:** Ưu tiên nhà đầy đủ nội thất cao cấp, có gara ô tô và vị trí thuận tiện di chuyển.
+
   - **Người yêu thích không gian sống ven biển:** Muốn đi bộ ra biển Nguyễn Tất Thành, tận hưởng không gian riêng của villa nguyên căn.
+
   - **Gia đình có ô tô:** Cần chỗ để xe riêng trong nhà và công năng sinh hoạt đầy đủ.
+seoDescription: Cho thuê villa 3 tầng Dương Đức Hiền, Hòa Khánh, Đà Nẵng, đất
+  68m², cách biển Nguyễn Tất Thành 50m, 3PN master, 4WC, gara ô tô, full nội
+  thất. Giá 22 triệu/tháng.
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
 district: Liên Chiểu
-ward: Hòa Khánh
-oldWard: Hòa Minh
 address: Dương Đức Hiền
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6447.415362653791!2d108.15622181131467!3d16.083325375069492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314218c48295217f%3A0x27ad44437ed3db60!2zRMawxqFuZyDEkOG7qWMgSGnhu4FuLCBIw7JhIEtow6FuaCwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797248648818!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 22 triệu/tháng
 priceValue: "22"
 area: "68"
 areaValue: "68"
+ward: Hòa Khánh
+oldWard: Hòa Minh
+frontage: "5"
+roadWidth: 5.5
 interior: Đầy đủ nội thất cao cấp
 floors: 3
 bedrooms: 3
@@ -51,23 +68,29 @@ galleryItems:
   - image: /uploads/villa-cho-thue-duong-duc-hien-68m2-01-phong-khach-tu-trang-tri.webp
     imageAlt: Phòng khách sofa và tủ trang trí có đèn LED villa Dương Đức Hiền Đà Nẵng
   - image: /uploads/villa-cho-thue-duong-duc-hien-68m2-02-gara-o-to.webp
-    imageAlt: Gara ô tô lát gạch có bồn cây xanh villa cho thuê đường Dương Đức Hiền Hòa Khánh
+    imageAlt: Gara ô tô lát gạch có bồn cây xanh villa cho thuê đường Dương Đức Hiền
+      Hòa Khánh
   - image: /uploads/villa-cho-thue-duong-duc-hien-68m2-03-phong-ngu-master-cua-so.webp
-    imageAlt: Phòng ngủ master có cửa sổ lớn và tủ quần áo villa Dương Đức Hiền Liên Chiểu
+    imageAlt: Phòng ngủ master có cửa sổ lớn và tủ quần áo villa Dương Đức Hiền Liên
+      Chiểu
   - image: /uploads/villa-cho-thue-duong-duc-hien-68m2-04-phong-ngu-master-tu-do.webp
-    imageAlt: Không gian phòng ngủ master có hệ tủ và kệ trang trí villa Dương Đức Hiền Đà Nẵng
+    imageAlt: Không gian phòng ngủ master có hệ tủ và kệ trang trí villa Dương Đức
+      Hiền Đà Nẵng
   - image: /uploads/villa-cho-thue-duong-duc-hien-68m2-05-phong-ve-sinh.webp
-    imageAlt: Phòng vệ sinh có vách kính và vòi sen villa cho thuê Dương Đức Hiền Hòa Khánh
+    imageAlt: Phòng vệ sinh có vách kính và vòi sen villa cho thuê Dương Đức Hiền
+      Hòa Khánh
   - image: /uploads/villa-cho-thue-duong-duc-hien-68m2-06-phong-ngu-master-ban-cong.webp
-    imageAlt: Phòng ngủ master có cửa kính mở ra ban công villa Dương Đức Hiền gần biển Nguyễn Tất Thành
+    imageAlt: Phòng ngủ master có cửa kính mở ra ban công villa Dương Đức Hiền gần
+      biển Nguyễn Tất Thành
   - image: /uploads/villa-cho-thue-duong-duc-hien-68m2-07-phong-khach-bep.webp
     imageAlt: Toàn cảnh phòng khách, bếp và bàn ăn villa 3 tầng Dương Đức Hiền Đà Nẵng
+ogImage: /uploads/villa-cho-thue-duong-duc-hien-68m2-02-gara-o-to.webp
+ogImageAlt: Gara ô tô lát gạch có bồn cây xanh villa cho thuê đường Dương Đức
+  Hiền Hòa Khánh
 image: /uploads/villa-cho-thue-duong-duc-hien-68m2-07-phong-khach-bep.webp
 imageAlt: Toàn cảnh phòng khách, bếp và bàn ăn villa 3 tầng Dương Đức Hiền Đà Nẵng
-ogImage: /uploads/villa-cho-thue-duong-duc-hien-68m2-02-gara-o-to.webp
-ogImageAlt: Gara ô tô lát gạch có bồn cây xanh villa cho thuê đường Dương Đức Hiền Hòa Khánh
 date: 2026-12-14T18:33:00
-status: draft
+status: published
 showOnHome: true
 featured: true
 highlightTags:
