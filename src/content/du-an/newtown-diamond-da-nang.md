@@ -20,32 +20,30 @@ secondaryKeywords:
   - Căn hộ ven biển sở hữu lâu dài
   - Căn hộ BRG Đà Nẵng
 faq:
-  - question: Newtown Diamond nằm ở đâu?
-    answer: Dự án nằm tại giao điểm Trường Sa – Nam Kỳ Khởi Nghĩa, phường Ngũ Hành
-      Sơn, gần bãi biển Non Nước, sân golf BRG và tuyến kết nối Hội An.
-  - question: Newtown Diamond do đơn vị nào phát triển?
-    answer: Newtown Diamond thuộc hệ sinh thái BRG Group, tập đoàn thành lập năm
-      1993 với hoạt động bất động sản, khách sạn và golf; tại Đà Nẵng còn có
-      Capital Square và BRG Danang Golf Resort.
-  - question: Newtown Diamond có bao nhiêu tòa và căn hộ?
-    answer: Dự án có diện tích khoảng 1,47 ha, gồm 3 tòa với 1.733 căn hộ.
-  - question: Giá căn hộ Newtown Diamond bao nhiêu?
-    answer: Bốn mẫu tin rao khảo sát ngày 06/12/2026 có giá chào 2,9 tỷ (1PN 44,88
-      m²), 4,6–5,9 tỷ (hai mẫu 2PN) và 7,9 tỷ (3PN 92,45 m²). Đây là các mẫu
-      tham khảo, không đại diện toàn dự án hoặc bảng giá chính thức.
-  - question: Newtown Diamond bàn giao khi nào?
-    answer: Các nguồn công bố mốc bàn giao khác nhau, từ cuối năm 2026 đến đầu năm
-      2027. Hiện chưa xác nhận một thời điểm bàn giao chung cho toàn dự án.
-  - question: Newtown Diamond có sở hữu lâu dài không?
-    answer: Căn hộ chung cư thương mại được giới thiệu với hình thức sở hữu lâu dài
-      đối với người mua Việt Nam đủ điều kiện.
-  - question: Nên chọn căn Newtown Diamond theo tiêu chí nào?
-    answer: Căn 1PN phù hợp người độc thân hoặc cặp đôi, căn 2–3PN đáp ứng nhu cầu
-      gia đình; căn hướng biển và sân golf có lợi thế cảnh quan riêng.
-  - question: Newtown Diamond có lợi thế đầu tư gì?
-    answer: Vị trí trên trục du lịch ven biển Đà Nẵng – Hội An giúp dự án tiếp cận
-      nhu cầu ở và thuê tại khu vực Non Nước. Hiệu quả đầu tư phụ thuộc giá mua,
-      chi phí và nhu cầu thuê.
+  - question: "Newtown Diamond Đà Nẵng nằm ở đâu?"
+    answer: "Dự án nằm tại giao lộ Trường Sa – Nam Kỳ Khởi Nghĩa, phường Ngũ Hành Sơn (khu vực Hòa Hải cũ), trên trục ven biển Đà Nẵng – Hội An, gần biển Non Nước, sân golf Legend Danang Golf Resort và Sheraton Grand Danang."
+  - question: "Chủ đầu tư Newtown Diamond là ai?"
+    answer: "Công ty TNHH Phát triển New Town là pháp nhân chủ đầu tư; dự án thuộc hệ sinh thái BRG Group, cùng hệ sinh thái với Capital Square Đà Nẵng."
+  - question: "Newtown Diamond có bao nhiêu tòa và căn hộ?"
+    answer: "Dự án rộng khoảng 1,47 ha, được giới thiệu gồm 3 tòa tháp cao 36 tầng nổi và 3 tầng hầm, tổng cộng 1.733 căn hộ."
+  - question: "The Ruby, The Sapphire và The Diamond khác nhau thế nào?"
+    answer: "Theo cơ cấu giỏ căn hiện có, The Ruby có 829 căn, lớn nhất và đã cất nóc ngày 18/04/2026; The Sapphire có 510 căn, kết nối The Ruby bằng cầu kính; The Diamond có 394 căn, có các vị trí hướng biển. Tầm nhìn cụ thể phụ thuộc tầng, hướng và mã căn; lịch bàn giao từng tòa chưa được xác nhận."
+  - question: "Căn hộ Newtown Diamond 1PN, 2PN và 3PN rộng bao nhiêu?"
+    answer: "Diện tích tham khảo của căn 1PN khoảng 34–48 m², 2PN khoảng 67–93 m², 3PN khoảng 91–128 m². Diện tích thực tế và cách tính diện tích theo mặt bằng, hợp đồng từng căn."
+  - question: "Giá căn hộ Newtown Diamond tháng 12/2026 bao nhiêu?"
+    answer: "Khảo sát ngày 06/12/2026 gồm bốn mẫu chào bán: 1PN 44,88 m² giá 2,9 tỷ; hai mẫu 2PN giá 4,6–5,9 tỷ; 3PN 92,45 m² giá 7,9 tỷ. Đây là giá chào tham khảo của các mẫu, không phải bảng giá chính thức hoặc khoảng giá toàn dự án."
+  - question: "Tiến độ Newtown Diamond tháng 12/2026 như thế nào?"
+    answer: "Bản cập nhật video flycam ngày 02/12/2026 ghi nhận hoạt động thi công cầu kính, lắp đặt kính facade và hoàn thiện nền, khối đế. The Ruby đã cất nóc ngày 18/04/2026. Chưa có xác nhận hoàn thành nghiệm thu toàn dự án."
+  - question: "Newtown Diamond khi nào bàn giao?"
+    answer: "Mốc từng được giới thiệu là quý IV/2026 – quý I/2027. Tính đến đợt rà soát ngày 14/12/2026, chưa xác nhận được lịch bàn giao chính thức từng tòa; thời điểm nhận nhà theo hợp đồng và thông báo của chủ đầu tư."
+  - question: "Newtown Diamond có sở hữu lâu dài không?"
+    answer: "Căn hộ nhà ở thương mại được giới thiệu sở hữu lâu dài dành cho người mua Việt Nam đủ điều kiện; người nước ngoài thực hiện theo điều kiện và thời hạn của pháp luật về nhà ở. Không mặc định sở hữu lâu dài cho mọi loại diện tích thương mại."
+  - question: "Newtown Diamond đã đủ điều kiện mở bán chưa?"
+    answer: "Năm 2024, Sở Xây dựng Đà Nẵng công bố 1.733 căn hộ thuộc khu căn hộ cao tầng New Town đủ điều kiện đưa vào kinh doanh, đồng thời lưu ý về tình trạng thế chấp tại thời điểm công bố. Hồ sơ giải chấp hoặc thỏa thuận phù hợp và điều kiện giao dịch của từng căn cần được đối chiếu; thông tin năm 2024 không xác nhận tình trạng thế chấp hiện nay."
+  - question: "Newtown Diamond có chính sách vay vốn như thế nào?"
+    answer: "Theo tài liệu SeABank Đà Nẵng ngày 03/12/2026, tòa Diamond có hỗ trợ lãi suất 0% trong 24 tháng; Ruby và Sapphire có các gói 18, 21 hoặc 24 tháng tùy mã căn. Hạn mức, điều kiện giải ngân, lãi suất sau ưu đãi và thời gian áp dụng theo hồ sơ và chương trình cụ thể."
+  - question: "Newtown Diamond có lợi thế đầu tư gì?"
+    answer: "Vị trí trên trục ven biển Đà Nẵng – Hội An, gần sân golf và hệ thống nghỉ dưỡng, có thể phù hợp nhu cầu ở và thuê. Hiệu quả đầu tư phụ thuộc giá mua, thời điểm nhận nhà, chi phí vận hành, nhu cầu thuê và quy định khai thác."
 seoTitle: Newtown Diamond Đà Nẵng – Giá Bán, Mặt Bằng, Tiến Độ
 seoDescription: Newtown Diamond Đà Nẵng gồm 3 tòa tháp, 1.733 căn hộ ven biển
   Trường Sa. Cập nhật giá bán, mặt bằng, pháp lý, tiến độ và chính sách vay vốn.
@@ -56,17 +54,17 @@ description: >-
   chủ đầu tư, thuộc hệ sinh thái bất động sản BRG Group.
 
   Được quy hoạch trên diện tích khoảng 1,47 ha với 3 tòa tháp cao 36 tầng nổi, 3 tầng hầm và 1.733 căn hộ, dự án nổi bật bởi vị trí ven biển, liền kề sân gôn 36 hố Legend Danang Golf Resort và khu nghỉ dưỡng Sheraton Grand. Các dòng căn hộ từ 1 đến 3 phòng ngủ được thiết kế hướng đến nhu cầu an cư, nghỉ dưỡng và khai thác cho thuê, kết hợp tầm nhìn rộng mở về biển Đà Nẵng, sông Cổ Cò và sân gôn.
-developer: BRG Group
-location: Trường Sa – Nam Kỳ Khởi Nghĩa
+developer: Công ty TNHH Phát triển New Town (hệ sinh thái BRG Group)
+location: Trường Sa – Nam Kỳ Khởi Nghĩa, phường Ngũ Hành Sơn, Đà Nẵng
 ownership: Sở hữu lâu dài
 district: Ngũ Hành Sơn
 oldDistrict: Ngũ Hành Sơn
 oldWard: Hòa Hải
 ward: Ngũ Hành Sơn
 totalArea: 1,47 ha
-towerCount: 3 tòa
-unitCount: 1733 căn hộ
-handoverDate: Cuối 2026 – đầu 2027 (chờ lịch chính thức từng tòa)
+towerCount: '3'
+unitCount: 1.733 căn hộ
+handoverDate: Dự kiến quý IV/2026 – quý I/2027; chưa xác nhận lịch từng tòa (14/12/2026)
 introSlogan:
   firstLine: Tinh Hoa Nghỉ Dưỡng Bên Biển
   highlight: Giao Hòa Biển Xanh Và Sân Golf
@@ -121,11 +119,10 @@ contentLayers:
     heading: Vị Trí Newtown Diamond – Tâm Điểm Trục Biển Đà Nẵng – Hội An
     subheading: Giao Lộ Trường Sa – Nam Kỳ Khởi Nghĩa, Phường Ngũ Hành Sơn
     adminLabel: Vị trí dự án
-    text: Tọa lạc tại giao lộ Trường Sa – Nam Kỳ Khởi Nghĩa, phường Ngũ Hành Sơn, dự
-      án nằm trên tuyến giao thông kết nối hai trung tâm du lịch Đà Nẵng và Hội
-      An. Vị trí gần biển Non Nước, Legend Danang Golf Resort, Sheraton Grand và
-      khu đô thị FPT City tạo điều kiện tiếp cận hệ thống dịch vụ, giáo dục, thể
-      thao và nghỉ dưỡng đã hình thành tại khu vực.
+    text: |-
+      Trục đường Trường Sa kết nối Đà Nẵng – Hội An; Nam Kỳ Khởi Nghĩa mở hướng di chuyển về FPT City và các khu vực phía Tây. Các tiện ích lân cận được trình bày theo khoảng cách tham khảo, tùy tuyến đường và điểm xuất phát.
+
+      Khách hàng có thể so sánh thêm [căn hộ đường Trường Sa](/can-ho/duong/truong-sa/), [căn hộ phường Ngũ Hành Sơn](/can-ho/phuong/ngu-hanh-son/) và [căn hộ Đà Nẵng đang bán](/can-ho/).
     navTarget: location
     amenities:
       - name: Bãi tắm Non Nước
@@ -158,11 +155,19 @@ contentLayers:
     navTarget: floorplan
     adminLabel: Mặt bằng
     heading: Mặt Bằng Newtown Diamond – The Ruby, The Sapphire Và The Diamond
-    text: Ba tòa tháp The Ruby, The Sapphire và The Diamond được tổ chức trong tổng
-      thể quy hoạch khoảng 1,47 ha, cung cấp 1.733 căn hộ với thiết kế từ một
-      đến ba phòng ngủ. Hệ thống mặt bằng giúp khách hàng xác định vị trí mã
-      căn, diện tích sử dụng, hướng ban công, tầm nhìn và khả năng tiếp cận các
-      không gian tiện ích trước khi lựa chọn sản phẩm.
+    text: |-
+      Ba tòa tháp The Ruby, The Sapphire và The Diamond có tổng cộng 1.733 căn hộ trên khu đất khoảng 1,47 ha. Dưới đây là cơ cấu căn hộ đang được giới thiệu và các điểm nổi bật để so sánh trước khi xem mặt bằng chi tiết.
+
+      | Tòa tháp | Số căn | Mốc tiến độ ghi nhận | Điểm nhấn |
+      | --- | --- | --- | --- |
+      | The Ruby | 829 | Cất nóc 18/04/2026 | Quy mô lớn nhất, cầu kính nối The Sapphire |
+      | The Sapphire | 510 | Cầu kính nối The Ruby đang thi công theo cập nhật 02/12/2026 | Kết nối tiện ích trên cao |
+      | The Diamond | 394 | Chưa xác nhận mốc cất nóc riêng | Có các vị trí căn hướng biển |
+      | Tổng | 1.733 | Chưa xác nhận lịch bàn giao từng tòa | 3 tòa tháp |
+
+      Số căn từng tòa theo cơ cấu giỏ căn hiện có; số liệu có thể được cập nhật theo hồ sơ chính thức. Tầm nhìn thực tế phụ thuộc mã căn, tầng và hướng ban công.
+
+      Tham khảo thêm [mặt bằng Newtown Diamond và cách chọn căn đẹp](/tin-tuc/mat-bang-newtown-diamond-da-nang-layout-can-ho-thiet-ke-va-cach-chon-can-dep/).
     tabs:
       - tabLabel: Tổng thể
         title: Quy Hoạch Tổng Thể Ba Tòa Tháp Căn Hộ
@@ -202,7 +207,7 @@ contentLayers:
 
           Khi xem sơ đồ mặt bằng, khách hàng có thể đánh giá vị trí căn hộ so với lõi thang máy, hành lang, các mặt thoáng và hướng cảnh quan. Những căn có cùng diện tích nhưng khác vị trí vẫn có thể tạo ra trải nghiệm sử dụng và giá trị giao dịch khác nhau.
       - tabLabel: The Diamond
-        title: Mặt Bằng Tòa The Diamond – Lựa Chọn Căn Hộ Hướng Biển
+        title: Mặt Bằng Tòa The Diamond – 394 Căn Hộ
         image: /uploads/mat-bang-tang-dien-hinh-diamond-cua-newtown-diamond.webp
         text: >-
           The Diamond là tòa tháp còn lại trong tổ hợp ba khối căn hộ, với
@@ -212,11 +217,10 @@ contentLayers:
 
 
           Mỗi mặt bằng căn hộ có đặc điểm riêng về diện tích, bố trí phòng chức năng, vị trí cửa kính và hướng ban công. Người mua có thể đối chiếu sơ đồ tầng để lựa chọn căn hộ phù hợp với nhu cầu sử dụng, khả năng tài chính và mục tiêu khai thác lâu dài.
-        imageAlt: Mặt bằng tòa The Diamond và vị trí căn hộ hướng biển Đà Nẵng
+        imageAlt: Mặt bằng tầng điển hình tòa The Diamond Newtown Diamond Đà Nẵng và vị trí căn hướng biển
       - tabLabel: Thiết kế căn hộ
         title: Layout Căn Hộ 1PN, 2PN Và 3PN
-        imageAlt: Layout thiết kế căn hộ 1 phòng ngủ 2 phòng ngủ 3 phòng ngủ Newtown
-          Diamond
+        imageAlt: Layout căn hộ 1PN, 2PN và 3PN Newtown Diamond Đà Nẵng
         text: >-
           Các dòng căn hộ được thiết kế với diện tích đa dạng, đáp ứng nhu cầu
           sử dụng của nhiều nhóm khách hàng:
@@ -304,33 +308,14 @@ contentLayers:
 
           Việc lựa chọn căn hộ cần dựa trên mặt bằng thực tế, diện tích sử dụng, hướng ban công và sự hợp lý trong tổ chức phòng khách, phòng ngủ, bếp và khu vực vệ sinh.
       - heading: Pháp Lý Newtown Diamond Và Quyền Sở Hữu Căn Hộ
-        text: >-
-          Một trong những yếu tố quan trọng khi đánh giá bất động sản ven biển
-          là sự khác biệt giữa căn hộ nhà ở chung cư và sản phẩm lưu trú du
-          lịch. Việc xác định đúng loại hình pháp lý, quyền sở hữu, điều kiện
-          giao dịch và hồ sơ bàn giao giúp khách hàng xây dựng kế hoạch sử dụng
-          tài sản phù hợp với mục tiêu an cư hoặc đầu tư dài hạn.
+        text: |-
+          Newtown Diamond thuộc khu căn hộ cao tầng của Khu đô thị thương mại và dịch vụ thể thao cao cấp New Town. Chủ đầu tư là Công ty TNHH Phát triển New Town, thuộc hệ sinh thái BRG Group.
 
+          - **Quyền sở hữu:** căn hộ nhà ở thương mại được giới thiệu sở hữu lâu dài dành cho người mua Việt Nam đủ điều kiện. Người mua nước ngoài thực hiện theo quy định về điều kiện, thời hạn và giới hạn sở hữu nhà ở. Diện tích thương mại cần đối chiếu hồ sơ riêng.
+          - **Điều kiện mở bán:** năm 2024, 1.733 căn hộ được Sở Xây dựng Đà Nẵng công bố đủ điều kiện đưa vào kinh doanh; thông tin công bố đồng thời lưu ý tình trạng thế chấp tại thời điểm đó.
+          - **Hồ sơ giao dịch:** xác định tình trạng giải chấp hoặc thỏa thuận phù hợp theo quy định, hợp đồng, nghĩa vụ tài chính, quyền sở hữu và điều kiện bàn giao của căn cụ thể. Không suy diễn tình trạng thế chấp hiện nay từ thông tin năm 2024.
 
-          ### Điều kiện giao dịch căn hộ hình thành trong tương lai
-
-
-          Năm 2024, dự án được công bố đủ điều kiện bán nhà ở hình thành trong tương lai đối với 1.733 căn hộ chung cư.
-
-
-          Đây là cột mốc pháp lý quan trọng trong quá trình triển khai và kinh doanh dự án. Bên cạnh điều kiện mở bán, khách hàng cần đối chiếu hồ sơ liên quan đến quyền sử dụng đất, hợp đồng mua bán và các nghĩa vụ tài chính gắn với căn hộ cụ thể.
-
-
-          ### Quyền sở hữu và hồ sơ khi nhận bàn giao
-
-
-          Đối với căn hộ chung cư, những nội dung quan trọng trong quá trình giao dịch gồm diện tích sở hữu riêng, phần diện tích sử dụng chung, thời điểm bàn giao, phí quản lý và điều kiện cấp giấy chứng nhận.
-
-
-          Người mua cũng cần phân biệt diện tích thông thủy với diện tích tim tường, đồng thời kiểm tra danh mục vật liệu và thiết bị bàn giao theo phụ lục hợp đồng.
-
-
-          Việc xem xét đầy đủ các điều khoản giúp khách hàng xác định chính xác giá trị sử dụng, quyền lợi và trách nhiệm trong quá trình sở hữu căn hộ.
+          Nguồn: [Báo Thanh tra – công bố điều kiện mở bán năm 2024](https://thanhtra.com.vn/kinh-te/bat-dong-san/da-nang-canh-bao-3-du-an-nha-o-du-dieu-kien-mo-ban-nhung-chua-giai-chap-230105.html). Xem hướng dẫn [pháp lý Newtown Diamond trước khi giao dịch](/tin-tuc/phap-ly-newtown-diamond-da-nang-kiem-tra-truoc-khi-mua/).
       - heading: Triển Vọng Bất Động Sản Ven Biển Nam Đà Nẵng
         text: >-
           Khu vực phía Nam Đà Nẵng đang hình thành không gian phát triển kết hợp
@@ -361,84 +346,57 @@ contentLayers:
 
           Đối với bất động sản, giá trị dài hạn cần được đánh giá dựa trên tiến độ hoàn thiện hạ tầng thực tế, chất lượng môi trường sống và nhu cầu sử dụng tại từng thời điểm.
       - heading: Giá Bán, Lựa Chọn Căn Hộ Và Hiệu Quả Đầu Tư
-        text: >-
-          Mỗi dòng căn hộ có đặc điểm riêng về tổng mức đầu tư, công năng, tầm
-          nhìn và khả năng khai thác. Người mua cần so sánh giá bán theo diện
-          tích thông thủy, chính sách thanh toán, chi phí hoàn thiện nội thất và
-          phương án vay vốn để lựa chọn sản phẩm phù hợp. Đối với mục tiêu cho
-          thuê, hiệu quả tài chính cần được tính toán trên cơ sở doanh thu và
-          chi phí thực tế thay vì chỉ dựa vào mức lợi nhuận kỳ vọng.
+        text: |-
+          ### Giá chào bán tham khảo tháng 12/2026
 
+          | Loại căn | Diện tích mẫu | Giá chào tham khảo |
+          | --- | --- | --- |
+          | 1PN | 44,88 m² | 2,9 tỷ đồng |
+          | 2PN | 73–73,27 m² | 4,6–5,9 tỷ đồng |
+          | 3PN | 92,45 m² | 7,9 tỷ đồng |
 
-          ### Lựa chọn loại căn hộ theo mục đích sử dụng
+          Đây là bốn mẫu chào bán tổng hợp ngày 06/12/2026, không phải bảng giá chính thức, giá giao dịch thành công hoặc phạm vi giá toàn dự án. Xem [khảo sát giá bán và giá chuyển nhượng Newtown Diamond tháng 12/2026](/tin-tuc/gia-ban-chuyen-nhuong-newtown-diamond-da-nang-thang-12-2026/) để phân biệt giá toàn bộ căn hộ, tiền chuyển nhượng và nghĩa vụ thanh toán còn lại.
 
+          ### Chính sách vay vốn SeABank tháng 12/2026
 
-          Căn hộ một phòng ngủ phù hợp với người độc thân, cặp đôi hoặc khách hàng tìm kiếm sản phẩm diện tích vừa phải để sử dụng và khai thác cho thuê.
+          Theo tài liệu SeABank Đà Nẵng ngày 03/12/2026, mức hỗ trợ lãi suất được giới thiệu theo từng tòa và mã căn:
 
+          | Tòa | Hỗ trợ lãi suất | Thời gian |
+          | --- | --- | --- |
+          | The Diamond | 0% | 24 tháng |
+          | The Ruby | 0% | 18, 21 hoặc 24 tháng |
+          | The Sapphire | 0% | 18, 21 hoặc 24 tháng |
 
-          Căn hộ hai phòng ngủ mang đến sự cân bằng giữa diện tích, công năng và nhu cầu sinh hoạt gia đình. Trong khi đó, căn hộ ba phòng ngủ phù hợp với những khách hàng cần không gian rộng, có nhiều thành viên hoặc ưu tiên sự riêng tư.
+          Chương trình vay được giới thiệu với thời hạn tối đa 35 năm; chương trình công bố tháng 10/2026 có tỷ lệ vay tới 70% giá trị sản phẩm và hỗ trợ 0% tối đa 24 tháng. Ngân hàng có thể xem xét nguồn thu nhập cho thuê dự kiến khi thẩm định khả năng trả nợ, không phải cam kết duyệt vay. Hạn mức, thời hạn, mã căn, lãi suất sau ưu đãi và điều kiện giải ngân theo chính sách tại thời điểm giao dịch.
 
+          Tham khảo [chính sách vay vốn Capital Square và Newtown Diamond tháng 12/2026](/tin-tuc/chinh-sach-vay-von-capital-square-newtown-diamond/) và [thông tin ưu đãi từ website dự án](https://newtowndiamond.vn/public/post/newtown-da-nang-da-dang-san-pham-dap-ung-nhu-cau-so-huu-va-khai-thac).
 
-          Bên cạnh loại căn hộ, hướng nhìn biển, sông hoặc sân gôn cũng là yếu tố đáng cân nhắc bởi có thể ảnh hưởng đến giá bán, trải nghiệm sử dụng và sức hấp dẫn đối với khách thuê.
+          ### Lựa chọn căn hộ theo nhu cầu và dòng tiền
 
+          - **Ở thực:** cân nhắc công năng, ánh sáng, hướng nhìn và thời điểm nhận nhà.
+          - **Cho thuê:** dự trù chi phí nội thất, quản lý, vốn vay và thời gian trống.
+          - **Tích lũy dài hạn:** đối chiếu pháp lý, tổng chi phí sở hữu và nguồn cung cạnh tranh.
 
-          ### Giá bán và khả năng khai thác trong dài hạn
-
-
-          Giá trị mỗi căn hộ phụ thuộc vào tòa tháp, tầng cao, diện tích, hướng nhìn, tiêu chuẩn bàn giao và chính sách bán hàng tại thời điểm giao dịch.
-
-
-          Đối với người mua để đầu tư, cần xem xét tổng chi phí sở hữu, vốn tự có, lãi vay, chi phí hoàn thiện nội thất, phí quản lý và nhu cầu thuê thực tế tại khu vực.
-
-
-          Một căn hộ có vị trí đẹp và tầm nhìn tốt có thể tạo lợi thế cạnh tranh khi khai thác, nhưng hiệu quả tài chính vẫn phụ thuộc vào giá mua, công suất thuê, chất lượng vận hành và diễn biến thị trường.
-
-
-          Việc lựa chọn đúng căn hộ theo nhu cầu sử dụng và khả năng tài chính là nền tảng quan trọng để khai thác giá trị bất động sản lâu dài.
-
-
-          ### Chính sách vay vốn SeABank – Xét duyệt thu nhập từ căn hộ cho thuê
-
-
-          Một trong những giải pháp tài chính đáng chú ý khi mua căn hộ Newtown Diamond là khả năng sử dụng nguồn thu nhập dự kiến từ việc cho thuê chính căn hộ đang mua để bổ sung vào hồ sơ thẩm định vay vốn tại SeABank.
-
-
-          Theo thông tin tư vấn bán hàng, ngân hàng có thể xem xét nguồn thu nhập cho thuê trong tương lai bên cạnh thu nhập từ lương, kinh doanh và các nguồn thu nhập hợp lệ khác của khách hàng.
-
-
-          Phương án này mang đến thêm những cơ hội cho người mua:
-
-
-          * Bổ sung nguồn thu nhập khi chứng minh khả năng trả nợ.
-
-          * Tăng tính linh hoạt trong việc xây dựng phương án tài chính.
-
-          * Chủ động kế hoạch đầu tư căn hộ kết hợp khai thác dòng tiền sau bàn giao.
-
-          * Cân đối nguồn vốn tự có và vốn vay ngân hàng.
-
-
-          Đây là giải pháp đáng cân nhắc đối với nhà đầu tư có nguồn vốn tự có nhưng cần bổ sung khả năng chứng minh thu nhập để vay mua căn hộ.
-
-
-          Hạn mức vay, tỷ lệ thu nhập cho thuê được công nhận, lãi suất và điều kiện giải ngân phụ thuộc vào kết quả thẩm định của SeABank đối với từng khách hàng. Người mua cần xác nhận trực tiếp với ngân hàng trước khi quyết định giao dịch.
+          Có thể tham khảo thêm [Capital Square Đà Nẵng](/du-an/capital-square/) cùng hệ sinh thái BRG để so sánh căn hộ ven sông và ven biển.
     adminLabel: Chi tiết
   - type: text-gallery
     enabled: true
     navTarget: none
     adminLabel: Tiến Độ
-    heading: Tiến Độ Xây Dựng Năm 2026 – The Ruby Đã Hoàn Thành Cất Nóc
-    text: >-
-      Ngày 18/04/2026, tòa The Ruby thuộc tổ hợp Newtown Diamond chính thức cất
-      nóc trong sự kiện mang chủ đề “Rise and Shine”. Đây là cột mốc quan trọng
-      đánh dấu việc hoàn thành phần kết cấu chính của tòa tháp và chuyển sang
-      giai đoạn thi công hoàn thiện.
+    heading: Tiến Độ Newtown Diamond Tháng 12/2026 – Thi Công Cầu Kính Và Facade
+    text: |-
+      **Cập nhật ngày 14/12/2026:** Theo video flycam được đăng ngày 02/12/2026, công trường đang thi công cầu kính giữa The Ruby và The Sapphire, lắp đặt kính facade và hoàn thiện khối đế, nền xung quanh.
 
+      | Hạng mục | Tiến độ ghi nhận |
+      | --- | --- |
+      | The Ruby | Cất nóc ngày 18/04/2026, chuyển sang hoàn thiện |
+      | Cầu kính Ruby – Sapphire | Kết cấu đã hiện rõ, đang thi công |
+      | Facade và khối đế | Tiếp tục lắp đặt, hoàn thiện |
+      | Bàn giao | Chưa xác nhận lịch chính thức từng tòa |
 
-      Tập đoàn Xây dựng Hòa Bình đảm nhận các hạng mục thi công kết cấu phần thô và hệ thống cơ điện thuộc phạm vi gói thầu được giao. Sau lễ cất nóc, công trường tiếp tục triển khai các công việc hoàn thiện công trình, hướng đến việc đưa tòa tháp vào sử dụng.
+      Mốc bàn giao từng được giới thiệu là quý IV/2026 – quý I/2027; chưa có căn cứ để xác nhận đã bàn giao hoặc đưa ra ngày bàn giao mới. Lịch thực tế theo hợp đồng và thông báo chủ đầu tư.
 
-
-      Toàn dự án có ba tòa tháp The Ruby, The Sapphire và The Diamond. Tiến độ hoàn thiện, nghiệm thu và bàn giao của từng tòa được cập nhật theo các mốc thi công thực tế và kế hoạch của chủ đầu tư.
+      Xem [video flycam cập nhật tiến độ Newtown Diamond tháng 12/2026](/tin-tuc/tien-do-newtown-diamond-da-nang-thang-12-2026-can-canh-thi-cong-cau-kinh/) và [thông tin lễ cất nóc The Ruby ngày 18/04/2026](https://newtowndiamond.vn/post/newtown-diamond-le-cat-noc-toa-the-ruby-rise-and-shine). Các ảnh dưới đây minh họa các cột mốc đã ghi nhận, không phải toàn bộ ảnh chụp tháng 12/2026.
     images:
       - imageAlt: Toàn Cảnh Công Trường Ba Tòa Tháp Newtown Diamond
         captionTitle: Toàn Cảnh Công Trường Ba Tòa Tháp
@@ -457,15 +415,14 @@ contentLayers:
         imageAlt: Diện Mạo Tòa The Ruby Newtown Diamond Sau Cất Nóc
 ogImage: /uploads/phoi-canh-newtown-diamond.webp
 image: /uploads/phoi-canh-newtown-diamond.webp
-imageAlt: Phối cảnh mặt bằng Newtown Diamond Đà Nẵng với vị trí Trường Sa Nam Kỳ
-  Khởi Nghĩa
+imageAlt: Phối cảnh tổng thể ba tòa tháp Newtown Diamond tại giao lộ Trường Sa – Nam Kỳ Khởi Nghĩa, Đà Nẵng
 logo: /uploads/logo-newtown-diamond.png
-logoAlt: Logo dự án Newtown Diamond của chủ đầu tư BRG
+logoAlt: Logo dự án Newtown Diamond Đà Nẵng
 distributionStatus: dang-phan-phoi
 showLogoInFooter: true
 showInMenu: true
 date: 2026-11-20T09:11:00
-updatedAt: 2026-12-08T14:50:00
+updatedAt: 2026-12-14T19:10:00
 status: published
 showOnHome: true
 featured: true
