@@ -1,4 +1,10 @@
 ---
+title: Cho Thuê Nhà 3 Tầng Kiệt 266 Hoàng Diệu, Hòa Cường – Kiệt Ô Tô 4m, Full
+  Nội Thất
+description: Nhà nguyên căn 3 tầng kiệt 266 Hoàng Diệu, diện tích 50m², ngang
+  7,5m, gồm 2 phòng ngủ, 3 WC, 2 phòng sinh hoạt chung, kiệt ô tô, đầy đủ nội
+  thất.
+seoTitle: Cho Thuê Nhà Kiệt 266 Hoàng Diệu, Hòa Cường, 3 Tầng, Ô Tô 4m
 focusKeyword: cho thuê nhà kiệt 266 Hoàng Diệu Đà Nẵng
 secondaryKeywords:
   - Cho thuê nhà nguyên căn Hoàng Diệu
@@ -28,27 +34,35 @@ faq:
       thượng, phù hợp với gia đình cần không gian sinh hoạt rộng rãi và làm việc
       tại nhà.
     question: Thuê nhà kiệt 266 Hoàng Diệu có phù hợp với gia đình không?
+priceHistory:
+  - date: 2026-12-01
+    price: 13 triệu/tháng
+    value: "13"
+    note: Giá cho thuê ban đầu
+  - date: 2026-12-15
+    price: 12,5 triệu/tháng
+    value: 12,5
+    note: Giảm 500k/tháng
 seoDescription: Cho thuê nhà 3 tầng kiệt 266 Hoàng Diệu, Hòa Cường, 50m², ngang
   7,5m, kiệt ô tô 4m, 2PN, 3WC, full nội thất, gần cầu Rồng. Giá 13 triệu/tháng.
-title: Cho Thuê Nhà 3 Tầng Kiệt 266 Hoàng Diệu, Hòa Cường – Kiệt Ô Tô 4m, Full
-  Nội Thất
-description: Nhà nguyên căn 3 tầng kiệt 266 Hoàng Diệu, diện tích 50m², ngang
-  7,5m, gồm 2 phòng ngủ, 3 WC, 2 phòng sinh hoạt chung, kiệt ô tô, đầy đủ nội
-  thất.
-seoTitle: Cho Thuê Nhà Kiệt 266 Hoàng Diệu, Hòa Cường, 3 Tầng, Ô Tô 4m
 pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
-priceConfirmedAt: 2026-11-30
-listingConfirmedAt: ""
-district: "Hải Châu"
+priceConfirmedAt: 2026-12-15
+listingConfirmedAt: 2026-12-15
+district: Hải Châu
 address: Hoàng Diệu
-price: 13 triệu/tháng
-priceValue: "13"
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.1320381489204!2d108.21425609751921!3d16.05863659233716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219ca1e76b7fb%3A0x7279056b9831d4a2!2zS2nhu4d0IDI2NiBIb8OgbmcgRGnhu4d1LCBI4bqjaSBDaMOidSwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797332550262!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+price: 12,5 triệu/tháng
+priceValue: 12,5
 area: "50"
 areaValue: "50"
-ward: "Hòa Cường"
+ward: Hòa Cường
+oldWard: Hòa Cường
 frontage: 7,5
 roadWidth: 4
 interior: Đầy đủ nội thất
@@ -66,6 +80,8 @@ galleryItems:
       Hòa Cường
   - image: /uploads/duong-kiet-266-hoang-dieu-rong-4m.jpg
     imageAlt: Đường kiệt 266 Hoàng Diệu rộng 4m thuận tiện ô tô lưu thông
+  - image: /uploads/phong-ngu-nha-cho-thue-266-hoang-dieu.jpg
+    imageAlt: "phòng ngủ đầy đủ nội thất giường tủ đệm nhà cho thuê kiệt 266 Hoàng Diệu "
 ogImage: /uploads/phong-khach-nha-cho-thue-kiet-266-hoang-dieu-hoa-cuong.jpg
 image: /uploads/phong-khach-nha-cho-thue-kiet-266-hoang-dieu-hoa-cuong.jpg
 imageAlt: Phòng khách nhà cho thuê kiệt 266 Hoàng Diệu Hòa Cường với sofa, tivi
@@ -77,7 +93,6 @@ featured: false
 highlightTags:
   - Trung Tâm TP
   - Kiệt Ô Tô Thông
-oldWard: "Hòa Cường"
 ---
 Cho thuê nhà nguyên căn 3 tầng tại kiệt 266 đường Hoàng Diệu, phường Hòa Cường, khu vực Hải Châu cũ, Đà Nẵng. Căn nhà có lợi thế chiều ngang rộng 7,5m, kiệt ô tô 4m và đầy đủ nội thất, phù hợp với nhu cầu thuê nhà dài hạn tại trung tâm thành phố.
 
