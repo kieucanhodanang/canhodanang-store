@@ -2,7 +2,9 @@
 title: Bán Nhà 2 Tầng Kiệt Ô Tô Lương Thế Vinh, Sơn Trà – 70m², 3 Phòng Ngủ
 customSlug: ban-nha-2-tang-kiet-o-to-luong-the-vinh-70m2-3-phong-ngu
 cmsGeneratedSlug: ban-nha-2-tang-kiet-o-to-luong-the-vinh-70m2-3-phong-ngu
-description: Nhà 2 tầng diện tích đất 70m², ngang 3,3m nở hậu 4,3m, kiệt ô tô gần mặt tiền Lương Thế Vinh, 3 phòng ngủ có vệ sinh trong, đầy đủ nội thất, gần cầu Rồng. Giá 5,5 tỷ.
+description: Nhà 2 tầng diện tích đất 70m², ngang 3,3m nở hậu 4,3m, kiệt ô tô
+  gần mặt tiền Lương Thế Vinh, 3 phòng ngủ có vệ sinh trong, đầy đủ nội thất,
+  gần cầu Rồng. Giá 5,5 tỷ.
 seoTitle: Bán Nhà Kiệt Ô Tô Lương Thế Vinh, Sơn Trà – 70m², 3PN
 focusKeyword: bán nhà kiệt ô tô Lương Thế Vinh
 secondaryKeywords:
@@ -11,37 +13,49 @@ secondaryKeywords:
   - bán nhà 3 phòng ngủ Sơn Trà
   - bán nhà nở hậu Lương Thế Vinh
   - bán nhà gần cầu Rồng
-seoDescription: Bán nhà 2 tầng kiệt ô tô Lương Thế Vinh, Sơn Trà, 70m² nở hậu 4,3m, 3 phòng ngủ có vệ sinh trong, đầy đủ nội thất, gần cầu Rồng. Giá 5,5 tỷ.
 faq:
   - question: Nhà kiệt ô tô Lương Thế Vinh 70m² có giá bao nhiêu?
-    answer: Giá chào bán là 5,5 tỷ đồng, tương đương khoảng 78,57 triệu đồng/m² đất, bao gồm công trình hiện hữu.
+    answer: Giá chào bán là 5,5 tỷ đồng, tương đương khoảng 78,57 triệu đồng/m² đất,
+      bao gồm công trình hiện hữu.
   - question: Nhà có nở hậu không?
-    answer: Có. Chiều ngang trước khoảng 3,3m, phía sau khoảng 4,3m và chiều dài khoảng 19m.
+    answer: Có. Chiều ngang trước khoảng 3,3m, phía sau khoảng 4,3m và chiều dài
+      khoảng 19m.
   - question: Nhà có bao nhiêu phòng ngủ?
     answer: Nhà có 2 tầng, 3 phòng ngủ rộng, có vệ sinh trong phòng và ban công.
   - question: Ô tô có vào được kiệt Lương Thế Vinh tại vị trí này không?
-    answer: Nhà nằm trong kiệt ô tô, gần mặt tiền đường Lương Thế Vinh. Chưa có số đo cụ thể chiều rộng lối kiệt.
+    answer: Nhà nằm trong kiệt ô tô, gần mặt tiền đường Lương Thế Vinh. Chưa có số
+      đo cụ thể chiều rộng lối kiệt.
   - question: Nhà có phù hợp để cho thuê nguyên căn không?
-    answer: Với 3 phòng ngủ, nội thất đầy đủ và vị trí gần cầu Rồng, căn nhà có thể khai thác cho thuê nguyên căn sau khi bố trí lại theo nhu cầu khách thuê. Chưa có dữ liệu doanh thu thuê thực tế.
-suitableAudience: |-
-  - **Gia đình cần 3 phòng ngủ:** Muốn có nhà riêng hai tầng gần trung tâm, thuận tiện sinh hoạt.
+    answer: Với 3 phòng ngủ, nội thất đầy đủ và vị trí gần cầu Rồng, căn nhà có thể
+      khai thác cho thuê nguyên căn sau khi bố trí lại theo nhu cầu khách thuê.
+      Chưa có dữ liệu doanh thu thuê thực tế.
+suitableAudience: >-
+  - **Gia đình cần 3 phòng ngủ:** Muốn có nhà riêng hai tầng gần trung tâm,
+  thuận tiện sinh hoạt.
+
   - **Khách mua nhà tầm 5–6 tỷ:** Ưu tiên kiệt ô tô, diện tích đất khoảng 70m² và nhà có sẵn nội thất.
+
   - **Nhà đầu tư cho thuê nguyên căn:** Quan tâm khu vực phía Đông cầu Rồng, công năng 3 phòng ngủ và khả năng khai thác sau khi làm mới nội thất.
+seoDescription: Bán nhà 2 tầng kiệt ô tô Lương Thế Vinh, Sơn Trà, 70m² nở hậu
+  4,3m, 3 phòng ngủ có vệ sinh trong, đầy đủ nội thất, gần cầu Rồng. Giá 5,5 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
 district: Sơn Trà
-ward: An Hải
-address: Lương Thế Vinh, quận Sơn Trà
+address: Lương Thế Vinh
 price: 5,5 Tỷ
 priceValue: "5500"
 area: "70"
 areaValue: "70"
+ward: An Hải
+oldWard: An Hải Tây
 frontage: 3,3m (nở hậu 4,3m)
+roadWidth: 4.5
 interior: Đầy đủ nội thất
 legal: Sổ hồng lâu dài
 floors: 2
 bedrooms: 3
+bathrooms: 2
 galleryItems:
   - image: /uploads/nha-luong-the-vinh-70m2-01-phong-khach-va-bep.webp
     imageAlt: Không gian phòng khách và bếp nhà 2 tầng 70m² kiệt Lương Thế Vinh Sơn Trà
@@ -53,12 +67,12 @@ galleryItems:
     imageAlt: Phòng ngủ có giường và tủ quần áo nhà Lương Thế Vinh
   - image: /uploads/nha-luong-the-vinh-70m2-05-tu-bep-va-ban-an.webp
     imageAlt: Hệ tủ bếp và khu vực bàn ăn nhà kiệt ô tô Lương Thế Vinh Sơn Trà
-image: /uploads/nha-luong-the-vinh-70m2-01-phong-khach-va-bep.webp
-imageAlt: Không gian phòng khách và bếp nhà 2 tầng 70m² kiệt Lương Thế Vinh Sơn Trà
 ogImage: /uploads/nha-luong-the-vinh-70m2-05-tu-bep-va-ban-an.webp
 ogImageAlt: Hệ tủ bếp và khu vực bàn ăn nhà kiệt ô tô Lương Thế Vinh Sơn Trà
+image: /uploads/nha-luong-the-vinh-70m2-01-phong-khach-va-bep.webp
+imageAlt: Không gian phòng khách và bếp nhà 2 tầng 70m² kiệt Lương Thế Vinh Sơn Trà
 date: 2026-12-15T09:11:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
