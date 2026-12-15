@@ -3,7 +3,9 @@ articleAuthor: editorial
 title: "Nhà Đất Đà Nẵng Dưới 3 Tỷ: Mua Được Nhà Ở Đâu Tháng 12/2026?"
 customSlug: nha-dat-da-nang-duoi-3-ty
 cmsGeneratedSlug: nha-dat-da-nang-duoi-3-ty
-description: "Với ngân sách dưới 3 tỷ đồng, người mua nhà đất Đà Nẵng có thể tham khảo nhà kiệt tại Hải Châu, Thanh Khê và đất thổ cư diện tích vừa phải. Cùng so sánh 6 sản phẩm thực tế và cách lựa chọn phù hợp với nhu cầu an cư."
+description: Với ngân sách dưới 3 tỷ đồng, người mua nhà đất Đà Nẵng có thể tham
+  khảo nhà kiệt tại Hải Châu, Thanh Khê và đất thổ cư diện tích vừa phải. Cùng
+  so sánh 6 sản phẩm thực tế và cách lựa chọn phù hợp với nhu cầu an cư.
 seoTitle: "Nhà Đất Đà Nẵng Dưới 3 Tỷ: 6 Lựa Chọn Thực Tế"
 focusKeyword: nhà đất Đà Nẵng dưới 3 tỷ
 secondaryKeywords:
@@ -16,9 +18,35 @@ secondaryKeywords:
   - nhà đường Trưng Nữ Vương
   - nhà kiệt Hoàng Diệu
   - bán đất Trần Cao Vân
-seoDescription: "Tìm nhà đất Đà Nẵng dưới 3 tỷ tháng 12/2026: so sánh 6 nhà, đất thực tế tại Hải Châu, Thanh Khê, từ 2,1 tỷ đồng, cùng kinh nghiệm chọn mua."
-category: tho-cu
+faq:
+  - question: Có 2 tỷ đến dưới 3 tỷ mua được nhà ở Đà Nẵng không?
+    answer: Có thể tham khảo nhà kiệt diện tích nhỏ tại quận Hải Châu cũ và Thanh
+      Khê cũ. Nguồn hàng đang niêm yết ngày 15/12/2026 có ví dụ từ 2,1 tỷ đồng,
+      với diện tích đất từ 28m².
+  - question: Mua nhà Đà Nẵng dưới 2,5 tỷ ở đâu?
+    answer: Các ví dụ trong danh sách hiện tại gồm nhà kiệt 50 Trưng Nữ Vương giá
+      2,1 tỷ, kiệt 448 Trưng Nữ Vương giá 2,13 tỷ và nhà mê lửng kiệt 266 Hoàng
+      Diệu giá 2,35 tỷ.
+  - question: Có đất thổ cư Đà Nẵng dưới 3 tỷ không?
+    answer: Một ví dụ đang niêm yết là đất kiệt Trần Cao Vân, quận Thanh Khê cũ,
+      diện tích 55m², giá chào 2,8 tỷ. Cần tính thêm ngân sách xây dựng nếu mua
+      để ở.
+  - question: Nên mua nhà nhỏ trung tâm hay đất để xây nhà?
+    answer: Nhà có sẵn phù hợp với người muốn chuyển vào ở sớm. Đất phù hợp với
+      người có thêm ngân sách xây dựng và muốn chủ động thiết kế. Cần so sánh
+      tổng chi phí để đưa tài sản vào sử dụng.
+  - question: Nhà dưới 3 tỷ ở Đà Nẵng có sổ riêng không?
+    answer: Không thể suy ra pháp lý chỉ từ giá bán. Các sản phẩm trong nguồn hàng
+      của canhodanang.store đã được kiểm tra sổ chính chủ; người mua nên đối
+      chiếu thông tin cụ thể trên hồ sơ của căn mình lựa chọn khi giao dịch.
+  - question: Có nên dùng hết 3 tỷ để mua nhà?
+    answer: Nếu 3 tỷ là tổng ngân sách, nên dành một phần cho thuế phí theo thỏa
+      thuận, sửa chữa, nội thất và dự phòng. Khoản vay nếu có cần phù hợp với
+      thu nhập ổn định của gia đình.
+seoDescription: "Tìm nhà đất Đà Nẵng dưới 3 tỷ tháng 12/2026: so sánh 6 nhà, đất
+  thực tế tại Hải Châu, Thanh Khê, từ 2,1 tỷ đồng, cùng kinh nghiệm chọn mua."
 newsUrlCategory: tho-cu
+category: tho-cu
 relatedStreets:
   - Trưng Nữ Vương
   - Hoàng Diệu
@@ -31,29 +59,16 @@ relatedDistricts:
   - Thanh Khê
 relatedLocationCategories:
   - nha-dat-tho-cu
-sidebarCategories:
-  - nha-dat-tho-cu
 image: /uploads/phong-khach-nha-k448-trung-nu-vuong.jpg
-imageAlt: "Phòng khách nhà kiệt 448 Trưng Nữ Vương Hải Châu Đà Nẵng giá dưới 3 tỷ"
+imageAlt: Phòng khách nhà kiệt 448 Trưng Nữ Vương Hải Châu Đà Nẵng giá dưới 3 tỷ
 date: 2026-12-15T19:18:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
+sidebarCategories:
+  - nha-dat-tho-cu
 contentMode: markdown
-faq:
-  - question: "Có 2 tỷ đến dưới 3 tỷ mua được nhà ở Đà Nẵng không?"
-    answer: "Có thể tham khảo nhà kiệt diện tích nhỏ tại quận Hải Châu cũ và Thanh Khê cũ. Nguồn hàng đang niêm yết ngày 15/12/2026 có ví dụ từ 2,1 tỷ đồng, với diện tích đất từ 28m²."
-  - question: "Mua nhà Đà Nẵng dưới 2,5 tỷ ở đâu?"
-    answer: "Các ví dụ trong danh sách hiện tại gồm nhà kiệt 50 Trưng Nữ Vương giá 2,1 tỷ, kiệt 448 Trưng Nữ Vương giá 2,13 tỷ và nhà mê lửng kiệt 266 Hoàng Diệu giá 2,35 tỷ."
-  - question: "Có đất thổ cư Đà Nẵng dưới 3 tỷ không?"
-    answer: "Một ví dụ đang niêm yết là đất kiệt Trần Cao Vân, quận Thanh Khê cũ, diện tích 55m², giá chào 2,8 tỷ. Cần tính thêm ngân sách xây dựng nếu mua để ở."
-  - question: "Nên mua nhà nhỏ trung tâm hay đất để xây nhà?"
-    answer: "Nhà có sẵn phù hợp với người muốn chuyển vào ở sớm. Đất phù hợp với người có thêm ngân sách xây dựng và muốn chủ động thiết kế. Cần so sánh tổng chi phí để đưa tài sản vào sử dụng."
-  - question: "Nhà dưới 3 tỷ ở Đà Nẵng có sổ riêng không?"
-    answer: "Không thể suy ra pháp lý chỉ từ giá bán. Các sản phẩm trong nguồn hàng của canhodanang.store đã được kiểm tra sổ chính chủ; người mua nên đối chiếu thông tin cụ thể trên hồ sơ của căn mình lựa chọn khi giao dịch."
-  - question: "Có nên dùng hết 3 tỷ để mua nhà?"
-    answer: "Nếu 3 tỷ là tổng ngân sách, nên dành một phần cho thuế phí theo thỏa thuận, sửa chữa, nội thất và dự phòng. Khoản vay nếu có cần phù hợp với thu nhập ổn định của gia đình."
 ---
 
 Tìm **nhà đất Đà Nẵng dưới 3 tỷ** không nhất thiết phải rời xa trung tâm thành phố. Với ngân sách từ 2 đến dưới 3 tỷ đồng, người mua vẫn có thể tham khảo nhà kiệt tại các tuyến đường Trưng Nữ Vương, Hoàng Diệu thuộc quận Hải Châu cũ, hoặc nhà và đất thổ cư tại Trần Cao Vân thuộc quận Thanh Khê cũ.
