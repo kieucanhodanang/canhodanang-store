@@ -34,7 +34,7 @@ propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Sơn Trà
-address: Dương Đình Nghệ, quận Sơn Trà
+address: Dương Đình Nghệ
 ward: An Hải
 price: 23,9 Tỷ
 priceValue: "23900"
