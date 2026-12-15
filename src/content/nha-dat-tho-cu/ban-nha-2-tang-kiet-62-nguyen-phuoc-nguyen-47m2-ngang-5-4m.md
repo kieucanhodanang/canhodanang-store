@@ -2,7 +2,9 @@
 title: Bán Nhà 2 Tầng Kiệt 62 Nguyễn Phước Nguyên, Thanh Khê – 47m², Ngang 5,4m
 customSlug: ban-nha-2-tang-kiet-62-nguyen-phuoc-nguyen-47m2-ngang-5-4m
 cmsGeneratedSlug: ban-nha-2-tang-kiet-62-nguyen-phuoc-nguyen-47m2-ngang-5-4m
-description: Nhà 2 tầng chủ xây để ở tại kiệt 62 Nguyễn Phước Nguyên, diện tích 47m² ngang 5,4m, 2PN 2WC, sân để xe rộng, hướng Nam–Đông Nam, gần đường Trường Chinh. Giá 3,5 tỷ.
+description: Nhà 2 tầng chủ xây để ở tại kiệt 62 Nguyễn Phước Nguyên, diện tích
+  47m² ngang 5,4m, 2PN 2WC, sân để xe rộng, hướng Nam–Đông Nam, gần đường Trường
+  Chinh. Giá 3,5 tỷ.
 seoTitle: Bán Nhà Kiệt 62 Nguyễn Phước Nguyên, Thanh Khê – 47m²
 focusKeyword: bán nhà kiệt 62 Nguyễn Phước Nguyên
 secondaryKeywords:
@@ -11,32 +13,47 @@ secondaryKeywords:
   - bán nhà kiệt Nguyễn Phước Nguyên Thanh Khê
   - bán nhà Thanh Khê tầm 3,5 tỷ
   - bán nhà gần đường Trường Chinh Đà Nẵng
-seoDescription: Bán nhà 2 tầng kiệt 62 Nguyễn Phước Nguyên, Thanh Khê, 47m² ngang 5,4m, 2PN 2WC, sân rộng, hướng Nam–Đông Nam, gần mặt đường. Giá 3,5 tỷ.
 faq:
   - question: Nhà kiệt 62 Nguyễn Phước Nguyên có giá bao nhiêu?
-    answer: Giá chào bán 3,5 tỷ đồng, tương đương khoảng 74,47 triệu đồng/m² đất, đã bao gồm nhà 2 tầng hiện hữu.
+    answer: Giá chào bán 3,5 tỷ đồng, tương đương khoảng 74,47 triệu đồng/m² đất, đã
+      bao gồm nhà 2 tầng hiện hữu.
   - question: Nhà có hướng gì?
     answer: Nhà có hướng Nam–Đông Nam theo thông tin sản phẩm.
   - question: Nhà có bao nhiêu phòng ngủ và phòng vệ sinh?
-    answer: Nhà có 2 phòng ngủ, 2 phòng vệ sinh, phòng khách, bếp, phòng thờ và sân để xe rộng.
+    answer: Nhà có 2 phòng ngủ, 2 phòng vệ sinh, phòng khách, bếp, phòng thờ và sân
+      để xe rộng.
   - question: Nhà có gần mặt đường Nguyễn Phước Nguyên không?
-    answer: Nhà nằm trong kiệt 62, gần mặt đường Nguyễn Phước Nguyên và đường Trường Chinh. Chưa có số đo khoảng cách và chiều rộng kiệt cụ thể.
+    answer: Nhà nằm trong kiệt 62, gần mặt đường Nguyễn Phước Nguyên và đường Trường
+      Chinh. Chưa có số đo khoảng cách và chiều rộng kiệt cụ thể.
   - question: Nhà 47m² ngang 5,4m phù hợp gia đình nào?
-    answer: Nhà phù hợp gia đình nhỏ hoặc gia đình hai thế hệ cần hai phòng ngủ riêng, không gian sinh hoạt chung và sân để xe.
-suitableAudience: |-
-  - **Gia đình trẻ mua nhà để ở:** Cần nhà hai tầng, hai phòng ngủ trong ngân sách khoảng 3,5 tỷ.
+    answer: Nhà phù hợp gia đình nhỏ hoặc gia đình hai thế hệ cần hai phòng ngủ
+      riêng, không gian sinh hoạt chung và sân để xe.
+suitableAudience: >-
+  - **Gia đình trẻ mua nhà để ở:** Cần nhà hai tầng, hai phòng ngủ trong ngân
+  sách khoảng 3,5 tỷ.
+
   - **Gia đình hai thế hệ:** Ưu tiên công năng vừa đủ, phòng thờ riêng và sân để xe.
+
   - **Khách làm việc tại khu vực Thanh Khê:** Muốn sinh sống gần các trục Nguyễn Phước Nguyên và Trường Chinh.
+seoDescription: Bán nhà 2 tầng kiệt 62 Nguyễn Phước Nguyên, Thanh Khê, 47m²
+  ngang 5,4m, 2PN 2WC, sân rộng, hướng Nam–Đông Nam, gần mặt đường. Giá 3,5 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
 district: Thanh Khê
-address: Kiệt 62 Nguyễn Phước Nguyên, quận Thanh Khê
+address: K62 Nguyễn Phước Nguyên
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1612.0454211822673!2d108.17994919790146!3d16.059688803134375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421904e58de10b%3A0x5932a1cc429dfc51!2zNjIgTmd1eeG7hW4gUGjGsOG7m2MgTmd1ecOqbiwgQW4gS2jDqiwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797302340885!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 3,5 Tỷ
 priceValue: "3500"
 area: "47"
 areaValue: "47"
+ward: An Khê
+oldWard: An Khê
 frontage: 5,4m
+roadWidth: 3.5
 interior: Nội thất cơ bản
 legal: Sổ hồng lâu dài
 floors: 2
@@ -45,7 +62,8 @@ bathrooms: 2
 direction: Nam–Đông Nam
 galleryItems:
   - image: /uploads/nha-kiet-62-nguyen-phuoc-nguyen-47m2-01-phong-khach.webp
-    imageAlt: Phòng khách có bộ bàn ghế gỗ nhà 2 tầng kiệt 62 Nguyễn Phước Nguyên Thanh Khê
+    imageAlt: Phòng khách có bộ bàn ghế gỗ nhà 2 tầng kiệt 62 Nguyễn Phước Nguyên
+      Thanh Khê
   - image: /uploads/nha-kiet-62-nguyen-phuoc-nguyen-47m2-02-cau-thang-va-ke-tivi.webp
     imageAlt: Cầu thang lan can kính và kệ tivi nhà kiệt 62 Nguyễn Phước Nguyên Đà Nẵng
   - image: /uploads/nha-kiet-62-nguyen-phuoc-nguyen-47m2-03-khu-bep.webp
@@ -54,12 +72,12 @@ galleryItems:
     imageAlt: Phòng ngủ có giường và tủ gỗ nhà 47m² kiệt Nguyễn Phước Nguyên
   - image: /uploads/nha-kiet-62-nguyen-phuoc-nguyen-47m2-05-phong-ve-sinh.webp
     imageAlt: Phòng vệ sinh có cửa sổ thông thoáng tại nhà kiệt 62 Nguyễn Phước Nguyên
-image: /uploads/nha-kiet-62-nguyen-phuoc-nguyen-47m2-01-phong-khach.webp
-imageAlt: Phòng khách có bộ bàn ghế gỗ nhà 2 tầng kiệt 62 Nguyễn Phước Nguyên Thanh Khê
 ogImage: /uploads/nha-kiet-62-nguyen-phuoc-nguyen-47m2-02-cau-thang-va-ke-tivi.webp
 ogImageAlt: Cầu thang lan can kính và kệ tivi nhà kiệt 62 Nguyễn Phước Nguyên Đà Nẵng
+image: /uploads/nha-kiet-62-nguyen-phuoc-nguyen-47m2-01-phong-khach.webp
+imageAlt: Phòng khách có bộ bàn ghế gỗ nhà 2 tầng kiệt 62 Nguyễn Phước Nguyên Thanh Khê
 date: 2026-12-15T09:28:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
