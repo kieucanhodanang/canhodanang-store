@@ -3,7 +3,6 @@ import PropertyCard from './PropertyCard.astro';
 import DetailLocationSidebar from './DetailLocationSidebar.astro';
 import NewsHubCard from './NewsHubCard.astro';
 import { newsSidebarPlan, sellingProjects, sidebarNews } from '../utils/newsSidebar.mjs';
-import ListingPostedDate from "./ListingPostedDate.astro";
 import { getNewsCollection } from '../utils/newsCollection';
 import { locationGroups, groupUrl } from '../utils/locationGroups';
 import { newsLocationGroups } from '../utils/locationNews';
@@ -255,7 +254,10 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
         </div>)}
       </section>}
 
-      {relatedLand.length > 0 && <section class="related-articles" aria-label="Sản phẩm nhà đất thuộc dự án"><h2>Sản phẩm nhà đất thuộc dự án</h2><ul>{relatedLand.map(item => <li><a href={listingUrl('nha-dat-tho-cu',item.id,item.data.transaction)}>{item.data.title}</a> <ListingPostedDate date={item.data.date}/></li>)}</ul></section>}
+      {relatedLand.length > 0 && <section class="related-articles" aria-label="Sản phẩm nhà đất thuộc dự án">
+        <h2>Sản phẩm nhà đất thuộc dự án</h2>
+        <div class="news-apartment-grid">{relatedLand.map(item => <article class="property-card-shell"><PropertyCard data={item.data} kind="nha-dat-tho-cu" href={listingUrl('nha-dat-tho-cu',item.id,item.data.transaction)} variant="compact"/></article>)}</div>
+      </section>}
       {linkedProjects.length > 0 && <section class="news-related-projects" aria-label="Các dự án liên quan">
         <h2>Dự án liên quan</h2>
         <div class="news-related-project-grid">{linkedProjects.map(project => <a class="news-related-project-card" href={'/du-an/' + project.id + '/'}>
