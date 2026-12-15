@@ -52,8 +52,8 @@ priceHistory:
     price: 4,65 Tỷ
     value: "4650"
     note: "Giảm 320 triệu "
-seoDescription: Bán nhà 2 tầng kiệt Lương Thế Vinh, Sơn Trà, Đà Nẵng. Diện tích
-  42m², ngang 5,25m, nở hậu 7m, gần cầu Rồng, pháp lý sổ chính chủ.
+seoDescription: Bán nhà 2 tầng kiệt 37 Lương Thế Vinh, Sơn Trà, Đà Nẵng. Diện
+  tích 42m², ngang 5,25m, nở hậu 7m, gần cầu Rồng, pháp lý sổ chính chủ.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
@@ -66,8 +66,8 @@ googleMapsEmbed: <iframe
   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1612.013923803407!2d108.23429667220957!3d16.06357717175624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142182acf1dec65%3A0xce5f4028aa972188!2zMzcgTMawxqFuZyBUaOG6vyBWaW5oLCBBbiBI4bqjaSwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797334445806!5m2!1svi!2s"
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
-price: 4,98 Tỷ
-priceValue: 4980
+price: 4,65 Tỷ
+priceValue: "4650"
 area: "42"
 areaValue: 42
 ward: An Hải
