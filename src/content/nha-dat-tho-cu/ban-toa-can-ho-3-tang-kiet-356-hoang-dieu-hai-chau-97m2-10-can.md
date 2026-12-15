@@ -2,7 +2,9 @@
 title: Bán Tòa Căn Hộ 3 Tầng Kiệt 356 Hoàng Diệu, Hải Châu – 10 Căn Hộ Full Khách
 customSlug: ban-toa-can-ho-3-tang-kiet-356-hoang-dieu-hai-chau-97m2-10-can
 cmsGeneratedSlug: ban-toa-can-ho-3-tang-kiet-356-hoang-dieu-hai-chau-97m2-10-can
-description: Tòa căn hộ 3 tầng kiệt 356 Hoàng Diệu, đất 97m² ngang 6,8m, 10 căn hộ đầy đủ nội thất luôn kín khách, doanh thu 45 triệu/tháng, tặng hệ thống điện mặt trời. Giá 7,95 tỷ.
+description: Tòa căn hộ 3 tầng kiệt 356 Hoàng Diệu, đất 97m² ngang 6,8m, 10 căn
+  hộ đầy đủ nội thất luôn kín khách, doanh thu 45 triệu/tháng, tặng hệ thống
+  điện mặt trời. Giá 7,95 tỷ.
 seoTitle: Bán Tòa Căn Hộ Kiệt 356 Hoàng Diệu – 10 Căn, Dòng Tiền 45 Triệu
 focusKeyword: bán tòa căn hộ kiệt 356 Hoàng Diệu
 secondaryKeywords:
@@ -12,59 +14,81 @@ secondaryKeywords:
   - bán tòa căn hộ dịch vụ Đà Nẵng
   - mua nhà đang cho thuê Hải Châu
   - bán tòa căn hộ dòng tiền 45 triệu mỗi tháng
-seoDescription: Bán tòa căn hộ 3 tầng kiệt 356 Hoàng Diệu, Hải Châu, đất 97m² ngang 6,8m, 10 căn kín khách, thu 45 triệu/tháng, có điện mặt trời. Giá 7,95 tỷ.
 faq:
   - question: Tòa căn hộ kiệt 356 Hoàng Diệu có giá bao nhiêu?
-    answer: Giá chào bán 7,95 tỷ đồng, bao gồm đất 97m², công trình 3 tầng với 10 căn hộ dịch vụ và hệ thống năng lượng mặt trời đi kèm.
+    answer: Giá chào bán 7,95 tỷ đồng, bao gồm đất 97m², công trình 3 tầng với 10
+      căn hộ dịch vụ và hệ thống năng lượng mặt trời đi kèm.
   - question: Tòa căn hộ 10 phòng có dòng tiền bao nhiêu mỗi tháng?
-    answer: Tòa nhà đang khai thác kín 10 căn, doanh thu khoảng 45 triệu đồng/tháng, tương đương 540 triệu đồng/năm nếu duy trì mức doanh thu này đủ 12 tháng.
+    answer: Tòa nhà đang khai thác kín 10 căn, doanh thu khoảng 45 triệu đồng/tháng,
+      tương đương 540 triệu đồng/năm nếu duy trì mức doanh thu này đủ 12 tháng.
   - question: Lợi suất cho thuê của tòa căn hộ Hoàng Diệu là bao nhiêu?
-    answer: Với giá chào 7,95 tỷ và doanh thu quy đổi 540 triệu đồng/năm, tỷ suất doanh thu gộp khoảng 6,79%/năm, chưa trừ chi phí vận hành, thuế, bảo trì và lãi vay.
+    answer: Với giá chào 7,95 tỷ và doanh thu quy đổi 540 triệu đồng/năm, tỷ suất
+      doanh thu gộp khoảng 6,79%/năm, chưa trừ chi phí vận hành, thuế, bảo trì
+      và lãi vay.
   - question: Kiệt 356 Hoàng Diệu thông ra đường nào và thuộc phường nào?
-    answer: Kiệt thông Nguyễn Hoàng, thuộc phường Bình Thuận cũ, quận Hải Châu cũ, nay là phường Hòa Cường, thành phố Đà Nẵng.
+    answer: Kiệt thông Nguyễn Hoàng, thuộc phường Bình Thuận cũ, quận Hải Châu cũ,
+      nay là phường Hòa Cường, thành phố Đà Nẵng.
   - question: Các căn hộ có sẵn những thiết bị nội thất gì?
-    answer: Các căn được trang bị điều hòa, tủ lạnh, bếp, tủ, bàn ghế ăn và khóa cửa vân tay. Tòa nhà có khu vực để xe máy và hệ thống điện mặt trời trên mái.
+    answer: Các căn được trang bị điều hòa, tủ lạnh, bếp, tủ, bàn ghế ăn và khóa cửa
+      vân tay. Tòa nhà có khu vực để xe máy và hệ thống điện mặt trời trên mái.
   - question: Tòa căn hộ có hoàn công và PCCC không?
-    answer: Sổ hồng chính chủ đã được kiểm tra. Theo thông tin chào bán, công trình có hoàn công và hồ sơ PCCC đầy đủ; hồ sơ công trình và PCCC sẽ được đối chiếu khi giao dịch.
-suitableAudience: |-
-  - **Nhà đầu tư cần dòng tiền sẵn:** Ưu tiên tòa căn hộ đang vận hành kín khách với doanh thu khoảng 45 triệu/tháng.
+    answer: Sổ hồng chính chủ đã được kiểm tra. Theo thông tin chào bán, công trình
+      có hoàn công và hồ sơ PCCC đầy đủ; hồ sơ công trình và PCCC sẽ được đối
+      chiếu khi giao dịch.
+suitableAudience: >-
+  - **Nhà đầu tư cần dòng tiền sẵn:** Ưu tiên tòa căn hộ đang vận hành kín khách
+  với doanh thu khoảng 45 triệu/tháng.
+
   - **Khách mua tích sản trung tâm:** Muốn sở hữu đất 97m², ngang 6,8m tại khu vực Hải Châu.
+
   - **Đơn vị quản lý căn hộ dịch vụ:** Có khả năng tiếp nhận khách thuê, hợp đồng, tiền cọc và quản lý vận hành 10 căn.
+
   - **Nhà đầu tư ngân sách khoảng 8 tỷ:** Muốn mua cả tòa đang khai thác thay vì đầu tư xây dựng và tìm khách thuê từ đầu.
+seoDescription: Bán tòa căn hộ 3 tầng kiệt 356 Hoàng Diệu, Hải Châu, đất 97m²
+  ngang 6,8m, 10 căn kín khách, thu 45 triệu/tháng, có điện mặt trời. Giá 7,95
+  tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
 district: Hải Châu
 address: Kiệt 356 Hoàng Diệu, quận Hải Châu
-ward: Hòa Cường
-oldWard: Bình Thuận
 price: 7,95 Tỷ
 priceValue: "7950"
 area: "97"
 areaValue: "97"
+ward: Hòa Cường
+oldWard: Bình Thuận
 frontage: 6,8m
+roadWidth: 3.5
 interior: Đầy đủ nội thất
 legal: Sổ hồng lâu dài
 floors: 3
+bedrooms: 10
+bathrooms: 10
 galleryItems:
   - image: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-01-can-ho-co-ban-cong.webp
-    imageAlt: Căn hộ dịch vụ có cửa kính, ban công và ghế thư giãn tại kiệt 356 Hoàng Diệu Hải Châu
+    imageAlt: Căn hộ dịch vụ có cửa kính, ban công và ghế thư giãn tại kiệt 356
+      Hoàng Diệu Hải Châu
   - image: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-02-khong-gian-ngu-va-ban-an.webp
-    imageAlt: Không gian giường ngủ và bàn ăn ngăn bằng vách thấp trong căn hộ kiệt 356 Hoàng Diệu
+    imageAlt: Không gian giường ngủ và bàn ăn ngăn bằng vách thấp trong căn hộ kiệt
+      356 Hoàng Diệu
   - image: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-03-ban-an-va-cua-ban-cong.webp
     imageAlt: Bàn ăn, vách gỗ trang trí và cửa ban công căn hộ dịch vụ Hoàng Diệu Đà Nẵng
   - image: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-04-giuong-ngu-va-noi-that.webp
     imageAlt: Giường ngủ, sàn vân gỗ và bàn ghế trong căn hộ cho thuê kiệt 356 Hoàng Diệu
   - image: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-05-khu-de-xe-va-cau-thang.webp
-    imageAlt: Khu để xe máy tầng trệt và cầu thang tòa căn hộ 3 tầng kiệt 356 Hoàng Diệu Hải Châu
+    imageAlt: Khu để xe máy tầng trệt và cầu thang tòa căn hộ 3 tầng kiệt 356 Hoàng
+      Diệu Hải Châu
   - image: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-06-he-thong-dien-mat-troi.webp
-    imageAlt: Hệ thống tấm pin năng lượng mặt trời trên mái tòa căn hộ kiệt 356 Hoàng Diệu Đà Nẵng
-image: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-01-can-ho-co-ban-cong.webp
-imageAlt: Căn hộ dịch vụ có cửa kính, ban công và ghế thư giãn tại kiệt 356 Hoàng Diệu Hải Châu
+    imageAlt: Hệ thống tấm pin năng lượng mặt trời trên mái tòa căn hộ kiệt 356
+      Hoàng Diệu Đà Nẵng
 ogImage: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-04-giuong-ngu-va-noi-that.webp
 ogImageAlt: Giường ngủ, sàn vân gỗ và bàn ghế trong căn hộ cho thuê kiệt 356 Hoàng Diệu
+image: /uploads/toa-can-ho-kiet-356-hoang-dieu-97m2-01-can-ho-co-ban-cong.webp
+imageAlt: Căn hộ dịch vụ có cửa kính, ban công và ghế thư giãn tại kiệt 356
+  Hoàng Diệu Hải Châu
 date: 2026-12-15T16:40:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
