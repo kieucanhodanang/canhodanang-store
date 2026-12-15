@@ -139,7 +139,9 @@ const specs = [
   ...(isRentalHouse ? [{ label: 'Phòng ngủ', value: typeof property.bedrooms === 'number' ? `${property.bedrooms} phòng` : 'Đang cập nhật', price: false }] : []),
   kind === 'can-ho'
     ? { label: 'Phòng ngủ', value: typeof property.bedrooms === 'number' ? `${property.bedrooms} PN` : 'Đang cập nhật' }
-    : { label: 'Số tầng', value: typeof property.floors === 'number' ? formatFloorCount(property.floors) : 'Đang cập nhật' },
+    : isSale
+      ? { label: 'Ngang', value: formatMetres(property.frontage) ?? 'Đang cập nhật' }
+      : { label: 'Số tầng', value: typeof property.floors === 'number' ? formatFloorCount(property.floors) : 'Đang cập nhật' },
 ];
 // Chỉ hiển thị thông số thực sự có dữ liệu trong CMS.
 const isHaiVanBay = property.project === 'vinhomes-hai-van-bay';
