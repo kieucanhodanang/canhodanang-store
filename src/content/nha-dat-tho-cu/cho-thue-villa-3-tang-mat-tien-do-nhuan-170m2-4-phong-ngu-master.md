@@ -2,7 +2,9 @@
 title: Cho Thuê Villa 3 Tầng Mặt Tiền Đỗ Nhuận, Liên Chiểu – 170m², 4 Phòng Ngủ Master
 customSlug: cho-thue-villa-3-tang-mat-tien-do-nhuan-170m2-4-phong-ngu-master
 cmsGeneratedSlug: cho-thue-villa-3-tang-mat-tien-do-nhuan-170m2-4-phong-ngu-master
-description: Villa mặt tiền Đỗ Nhuận, đất 170m² ngang 8m, tổng diện tích sử dụng 450m², 3 tầng, 4 phòng ngủ master, 5 WC, sân đỗ ô tô và đầy đủ nội thất sang trọng. Giá thuê 28 triệu/tháng.
+description: Villa mặt tiền Đỗ Nhuận, đất 170m² ngang 8m, tổng diện tích sử dụng
+  450m², 3 tầng, 4 phòng ngủ master, 5 WC, sân đỗ ô tô và đầy đủ nội thất sang
+  trọng. Giá thuê 28 triệu/tháng.
 seoTitle: Cho Thuê Villa Đỗ Nhuận Đà Nẵng – 4PN Master, 450m² Sử Dụng
 focusKeyword: cho thuê villa Đỗ Nhuận Đà Nẵng
 secondaryKeywords:
@@ -12,10 +14,10 @@ secondaryKeywords:
   - cho thuê nhà Hòa Minh cũ
   - cho thuê villa có sân đỗ ô tô Đà Nẵng
   - cho thuê villa đầy đủ nội thất Đà Nẵng
-seoDescription: Cho thuê villa 3 tầng mặt tiền Đỗ Nhuận, Hòa Khánh, đất 170m² ngang 8m, sử dụng 450m², 4PN master, 5WC, sân ô tô, full nội thất. Giá 28 triệu/tháng.
 faq:
   - question: Villa mặt tiền Đỗ Nhuận có giá thuê bao nhiêu?
-    answer: Giá chào thuê nguyên căn là 28 triệu đồng/tháng, có đầy đủ nội thất sang trọng.
+    answer: Giá chào thuê nguyên căn là 28 triệu đồng/tháng, có đầy đủ nội thất sang
+      trọng.
   - question: Villa Đỗ Nhuận có diện tích bao nhiêu?
     answer: Diện tích đất 170m², ngang 8m, tổng diện tích sử dụng 450m² trên 3 tầng.
   - question: Villa có bao nhiêu phòng ngủ master và WC?
@@ -23,37 +25,53 @@ faq:
   - question: Villa có chỗ đỗ ô tô không?
     answer: Có sân đỗ ô tô trong khuôn viên, cổng riêng và khu vực sân có mái che.
   - question: Đường Đỗ Nhuận thuộc phường nào của Đà Nẵng?
-    answer: Vị trí villa thuộc phường Hòa Minh, quận Liên Chiểu cũ, nay là phường Hòa Khánh, thành phố Đà Nẵng.
+    answer: Vị trí villa thuộc phường Hòa Minh, quận Liên Chiểu cũ, nay là phường
+      Hòa Khánh, thành phố Đà Nẵng.
   - question: Từ villa có thuận tiện đi sân bay và biển Nguyễn Tất Thành không?
-    answer: Vị trí trong khu dân cư quy hoạch bàn cờ, thuận tiện kết nối Ngã Ba Huế, sân bay Đà Nẵng, biển Nguyễn Tất Thành và trung tâm thành phố.
-suitableAudience: |-
-  - **Gia đình nhiều thành viên:** Cần 4 phòng ngủ master riêng tư, 5 WC và không gian sinh hoạt rộng trên tổng diện tích sử dụng 450m².
+    answer: Vị trí trong khu dân cư quy hoạch bàn cờ, thuận tiện kết nối Ngã Ba Huế,
+      sân bay Đà Nẵng, biển Nguyễn Tất Thành và trung tâm thành phố.
+suitableAudience: >-
+  - **Gia đình nhiều thành viên:** Cần 4 phòng ngủ master riêng tư, 5 WC và
+  không gian sinh hoạt rộng trên tổng diện tích sử dụng 450m².
+
   - **Chuyên gia và khách thuê dài hạn:** Ưu tiên villa nguyên căn có đầy đủ nội thất sang trọng, không gian nghỉ ngơi và kết nối thuận tiện.
+
   - **Gia đình có ô tô:** Cần sân đỗ xe riêng trong khuôn viên và vị trí mặt tiền đường.
+
   - **Khách yêu thích không gian sống rộng rãi:** Quan tâm mặt ngang 8m, ban công, sân có cây xanh và các khu vực thư giãn riêng.
+seoDescription: Cho thuê villa 3 tầng mặt tiền Đỗ Nhuận, Hòa Khánh, đất 170m²
+  ngang 8m, sử dụng 450m², 4PN master, 5WC, sân ô tô, full nội thất. Giá 28
+  triệu/tháng.
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
 district: Liên Chiểu
-ward: Hòa Khánh
-oldWard: Hòa Minh
 address: Đỗ Nhuận
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5422.255722898189!2d108.16722648058062!3d16.059583848032375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421918fd0f808d%3A0x6e1cb9149677c32d!2zxJDhu5cgTmh14bqtbiwgSMOyYSBLaMOhbmgsIMSQw6AgTuG6tW5nIDU1MDAwMCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1797336178221!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 28 triệu/tháng
 priceValue: 28
 area: "170"
 areaValue: 170
+ward: Hòa Khánh
+oldWard: Hòa Minh
 frontage: "8"
+roadWidth: 7.5
 interior: Đầy đủ nội thất sang trọng
 floors: 3
 bedrooms: 4
 bathrooms: 5
 galleryItems:
   - image: /uploads/villa-cho-thue-do-nhuan-170m2-01-mat-tien.webp
-    imageAlt: Mặt tiền villa 3 tầng đường Đỗ Nhuận Hòa Khánh với ban công kính và cổng riêng
+    imageAlt: Mặt tiền villa 3 tầng đường Đỗ Nhuận Hòa Khánh với ban công kính và
+      cổng riêng
   - image: /uploads/villa-cho-thue-do-nhuan-170m2-02-san-truoc.webp
     imageAlt: Sân trước lát gạch và lối vào villa cho thuê Đỗ Nhuận Liên Chiểu
   - image: /uploads/villa-cho-thue-do-nhuan-170m2-03-phong-khach.webp
-    imageAlt: Phòng khách sofa sang trọng và vách trang trí villa mặt tiền Đỗ Nhuận Đà Nẵng
+    imageAlt: Phòng khách sofa sang trọng và vách trang trí villa mặt tiền Đỗ Nhuận
+      Đà Nẵng
   - image: /uploads/villa-cho-thue-do-nhuan-170m2-04-phong-ngu-master.webp
     imageAlt: Phòng ngủ master có tủ áo và điều hòa villa 3 tầng Đỗ Nhuận
   - image: /uploads/villa-cho-thue-do-nhuan-170m2-05-san-co-mai-che.webp
@@ -64,18 +82,18 @@ galleryItems:
     imageAlt: Sân thượng có cây xanh và ghế thư giãn villa Đỗ Nhuận Liên Chiểu
   - image: /uploads/villa-cho-thue-do-nhuan-170m2-08-phong-ngu-cua-so-lon.webp
     imageAlt: Phòng ngủ nội thất gỗ và cửa sổ lớn nhìn ra cây xanh villa Đỗ Nhuận
-image: /uploads/villa-cho-thue-do-nhuan-170m2-01-mat-tien.webp
-imageAlt: Mặt tiền villa 3 tầng đường Đỗ Nhuận Hòa Khánh với ban công kính và cổng riêng
 ogImage: /uploads/villa-cho-thue-do-nhuan-170m2-03-phong-khach.webp
 ogImageAlt: Phòng khách sofa sang trọng và vách trang trí villa mặt tiền Đỗ Nhuận Đà Nẵng
+image: /uploads/villa-cho-thue-do-nhuan-170m2-01-mat-tien.webp
+imageAlt: Mặt tiền villa 3 tầng đường Đỗ Nhuận Hòa Khánh với ban công kính và cổng riêng
 date: 2026-12-15T18:48:00
-status: draft
+status: published
 showOnHome: true
-featured: false
+featured: true
 highlightTags:
   - 4 PN Master
   - Sân Đỗ Ô Tô
-  - Full Nội Thất
+  - Nội Thất Sang Trọng
 ---
 Villa 3 tầng tại **mặt tiền đường Đỗ Nhuận, phường Hòa Khánh, Đà Nẵng** sở hữu diện tích đất 170m², ngang 8m và tổng diện tích sử dụng 450m². Nhà có 4 phòng ngủ master, 5 WC, sân đỗ ô tô và đầy đủ nội thất sang trọng. Với giá thuê **28 triệu đồng/tháng**, đây là lựa chọn đáng cân nhắc dành cho gia đình cần không gian sống rộng rãi, riêng tư và thuận tiện kết nối nhiều khu vực của thành phố.
 
