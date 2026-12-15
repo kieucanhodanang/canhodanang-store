@@ -51,7 +51,7 @@ propertyType: nha-rieng
 transaction: ban
 listingStatus: available
 district: Hải Châu
-address: Kiệt 356 Hoàng Diệu, quận Hải Châu
+address: Hoàng Diệu
 price: 7,95 Tỷ
 priceValue: "7950"
 area: "97"
