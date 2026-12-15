@@ -3,7 +3,9 @@ articleAuthor: editorial
 title: Tiến Độ Vinhomes Hải Vân Bay Tháng 12/2026 – Bạch Vân, Đảo Ngọc Và Vịnh Mây
 customSlug: tien-do-vinhomes-hai-van-bay-thang-12-2026
 cmsGeneratedSlug: tien-do-vinhomes-hai-van-bay-thang-12-2026
-description: Cập nhật hình ảnh công trường Vinhomes Hải Vân Bay tháng 12/2026, tiến độ Bạch Vân, Đảo Ngọc, Vịnh Mây, hạ tầng ven biển và kế hoạch bàn giao đầu năm 2027.
+description: Cập nhật hình ảnh công trường Vinhomes Hải Vân Bay tháng 12/2026,
+  tiến độ Bạch Vân, Đảo Ngọc, Vịnh Mây, hạ tầng ven biển và kế hoạch bàn giao
+  đầu năm 2027.
 seoTitle: Tiến Độ Vinhomes Hải Vân Bay Tháng 12/2026 Mới Nhất
 focusKeyword: tiến độ Vinhomes Hải Vân Bay tháng 12/2026
 secondaryKeywords:
@@ -14,33 +16,54 @@ secondaryKeywords:
   - tiến độ phân khu Vịnh Mây
   - Vinhomes Hải Vân Bay bàn giao khi nào
   - Emerald Boulevard Hải Vân Bay
-seoDescription: Tiến độ Vinhomes Hải Vân Bay tháng 12/2026 qua ảnh thực tế Bạch Vân, Đảo Ngọc, Vịnh Mây; hạ tầng ven biển và kế hoạch bàn giao từ tháng 1/2027.
-category: du-an
+faq:
+  - question: Tiến độ Vinhomes Hải Vân Bay tháng 12/2026 như thế nào?
+    answer: Theo bộ ảnh và thông tin cập nhật tháng 12/2026, Bạch Vân đang triển
+      khai nhiều dãy nhà thấp tầng, Vịnh Mây thi công nhà mẫu và nhà gần Đại lộ
+      Hải Vân, còn Đảo Ngọc tiếp tục phát triển nền móng và hạ tầng ven biển.
+  - question: Phân khu Bạch Vân Vinhomes Hải Vân Bay khi nào bàn giao?
+    answer: Các sản phẩm đầu tiên tại Bạch Vân dự kiến hướng tới bàn giao từ tháng
+      1/2027. Lịch cụ thể phụ thuộc tiến độ, hồ sơ và thỏa thuận của từng căn;
+      không phải lịch bàn giao toàn bộ dự án.
+  - question: Tiến độ phân khu Vịnh Mây tháng 12/2026 ra sao?
+    answer: Theo thông tin cập nhật, khu nhà mẫu đã cất nóc; các dãy nhà gần Đại lộ
+      Hải Vân từng bước hoàn thiện phần thô. Ảnh cho thấy một số dãy nhà đã hình
+      thành mặt đứng, cửa kính và ban công.
+  - question: Phân khu Đảo Ngọc đang thi công những hạng mục nào?
+    answer: Hình ảnh cho thấy công tác san nền, đường nội khu và thi công nền móng
+      tại một số khu đất. Theo thông tin cập nhật, hạ tầng ven biển và phố đi bộ
+      Emerald Boulevard dài 1,3 km đang được triển khai.
+  - question: Cầu Ánh Sao và cầu Suối Lương đã hoàn thành chưa?
+    answer: Theo thông tin cập nhật dự án, hai cầu đã hoàn thành; hệ thống hồ cảnh
+      quan nội khu đang dần hình thành. Điều này không đồng nghĩa toàn bộ hạ
+      tầng đã được nghiệm thu hoặc đưa vào vận hành.
+  - question: Có cập nhật tiến độ phân khu Tinh Vân trong tháng 12/2026 không?
+    answer: Bộ ảnh lần này tập trung vào Bạch Vân, Đảo Ngọc và Vịnh Mây, chưa có
+      hình ảnh riêng hoặc dữ liệu mới đủ để đánh giá tiến độ Tinh Vân.
+seoDescription: Tiến độ Vinhomes Hải Vân Bay tháng 12/2026 qua ảnh thực tế Bạch
+  Vân, Đảo Ngọc, Vịnh Mây; hạ tầng ven biển và kế hoạch bàn giao từ tháng
+  1/2027.
 newsUrlCategory: du-an
+category: du-an
 project: vinhomes-hai-van-bay
-image: /uploads/tien-do-vinhomes-hai-van-bay-12-2026-dao-ngoc-ha-tang-ven-vinh.webp
-imageAlt: Toàn cảnh tiến độ Vinhomes Hải Vân Bay tháng 12/2026 tại phân khu Đảo Ngọc bên vịnh biển Đà Nẵng
+relatedWards:
+  - Hải Vân
+relatedDistricts:
+  - Liên Chiểu
 ogImage: /uploads/tien-do-vinhomes-hai-van-bay-12-2026-bach-van-nha-thap-tang.webp
-ogImageAlt: Tiến độ thi công các dãy nhà thấp tầng phân khu Bạch Vân Vinhomes Hải Vân Bay tháng 12/2026
+ogImageAlt: Tiến độ thi công các dãy nhà thấp tầng phân khu Bạch Vân Vinhomes
+  Hải Vân Bay tháng 12/2026
+image: /uploads/tien-do-vinhomes-hai-van-bay-12-2026-dao-ngoc-ha-tang-ven-vinh.webp
+imageAlt: Toàn cảnh tiến độ Vinhomes Hải Vân Bay tháng 12/2026 tại phân khu Đảo
+  Ngọc bên vịnh biển Đà Nẵng
 date: 2026-12-15T19:00:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
+sidebarCategories:
+  - du-an
 contentMode: markdown
-faq:
-  - question: Tiến độ Vinhomes Hải Vân Bay tháng 12/2026 như thế nào?
-    answer: Theo bộ ảnh và thông tin cập nhật tháng 12/2026, Bạch Vân đang triển khai nhiều dãy nhà thấp tầng, Vịnh Mây thi công nhà mẫu và nhà gần Đại lộ Hải Vân, còn Đảo Ngọc tiếp tục phát triển nền móng và hạ tầng ven biển.
-  - question: Phân khu Bạch Vân Vinhomes Hải Vân Bay khi nào bàn giao?
-    answer: Các sản phẩm đầu tiên tại Bạch Vân dự kiến hướng tới bàn giao từ tháng 1/2027. Lịch cụ thể phụ thuộc tiến độ, hồ sơ và thỏa thuận của từng căn; không phải lịch bàn giao toàn bộ dự án.
-  - question: Tiến độ phân khu Vịnh Mây tháng 12/2026 ra sao?
-    answer: Theo thông tin cập nhật, khu nhà mẫu đã cất nóc; các dãy nhà gần Đại lộ Hải Vân từng bước hoàn thiện phần thô. Ảnh cho thấy một số dãy nhà đã hình thành mặt đứng, cửa kính và ban công.
-  - question: Phân khu Đảo Ngọc đang thi công những hạng mục nào?
-    answer: Hình ảnh cho thấy công tác san nền, đường nội khu và thi công nền móng tại một số khu đất. Theo thông tin cập nhật, hạ tầng ven biển và phố đi bộ Emerald Boulevard dài 1,3 km đang được triển khai.
-  - question: Cầu Ánh Sao và cầu Suối Lương đã hoàn thành chưa?
-    answer: Theo thông tin cập nhật dự án, hai cầu đã hoàn thành; hệ thống hồ cảnh quan nội khu đang dần hình thành. Điều này không đồng nghĩa toàn bộ hạ tầng đã được nghiệm thu hoặc đưa vào vận hành.
-  - question: Có cập nhật tiến độ phân khu Tinh Vân trong tháng 12/2026 không?
-    answer: Bộ ảnh lần này tập trung vào Bạch Vân, Đảo Ngọc và Vịnh Mây, chưa có hình ảnh riêng hoặc dữ liệu mới đủ để đánh giá tiến độ Tinh Vân.
 ---
 Những ngày cuối năm 2026, **tiến độ Vinhomes Hải Vân Bay tháng 12/2026** tiếp tục ghi nhận những thay đổi rõ nét qua hình ảnh công trường tại Làng Vân, phường Hải Vân, Đà Nẵng. Các dãy nhà thấp tầng đang hình thành tại Bạch Vân và Vịnh Mây, trong khi Đảo Ngọc tập trung triển khai nền móng, đường nội khu và hạ tầng ven vịnh. Mốc đáng chú ý trong thời gian tới là kế hoạch bàn giao những sản phẩm đầu tiên tại Bạch Vân từ tháng 1/2027.
 
