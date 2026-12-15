@@ -1,10 +1,13 @@
 ---
 articleAuthor: editorial
-title: "ROX Signature Được Vinh Danh Tại Dot Property Southeast Asia Awards 2026: Dấu Ấn The Legend Danang"
+title: "ROX Signature Được Vinh Danh Tại Dot Property Southeast Asia Awards
+  2026: Dấu Ấn The Legend Danang"
 customSlug: rox-signature-the-legend-danang-giai-thuong-dot-property-southeast-asia-2026
 cmsGeneratedSlug: rox-signature-the-legend-danang-giai-thuong-dot-property-southeast-asia-2026
-description: "ROX Signature được vinh danh Nhà phát triển bất động sản hạng sang kiến tạo phong cách sống tốt nhất Đông Nam Á 2026. Cùng nhìn lại triết lý phát triển thương hiệu qua The Legend Danang bên cầu Rồng."
-seoTitle: "ROX Signature Thắng Giải Dot Property Đông Nam Á 2026"
+description: ROX Signature được vinh danh Nhà phát triển bất động sản hạng sang
+  kiến tạo phong cách sống tốt nhất Đông Nam Á 2026. Cùng nhìn lại triết lý phát
+  triển thương hiệu qua The Legend Danang bên cầu Rồng.
+seoTitle: ROX Signature Thắng Giải Dot Property Đông Nam Á 2026
 focusKeyword: ROX Signature
 secondaryKeywords:
   - The Legend Danang
@@ -15,33 +18,46 @@ secondaryKeywords:
   - bất động sản hạng sang Đà Nẵng
   - dự án The Legend Danang
   - căn hộ cao cấp cầu Rồng
-seoDescription: "ROX Signature nhận giải Best Luxury Lifestyle Developer Đông Nam Á 2026. Khám phá bốn giá trị cốt lõi của thương hiệu tại dự án The Legend Danang."
-category: du-an
+faq:
+  - question: ROX Signature được vinh danh giải thưởng gì năm 2026?
+    answer: ROX Signature được công bố chiến thắng hạng mục Best Luxury Lifestyle
+      Developer tại Southeast Asia Real Estate Awards 2026 do Dot Property và
+      Lamudi tổ chức tại Bangkok.
+  - question: ROX Signature thuộc tập đoàn nào?
+    answer: ROX Signature là thương hiệu phát triển bất động sản hạng sang thuộc hệ
+      sinh thái ROX Group, định hướng ba dòng sản phẩm Elite, Prime và Prestige.
+  - question: ROX Signature có vai trò gì tại The Legend Danang?
+    answer: ROX Signature là đơn vị tư vấn phát triển dự án; chủ đầu tư pháp lý của
+      The Legend Danang là Công ty TNHH MTV VIPICO.
+  - question: The Legend Danang đã đạt giải thưởng nào?
+    answer: Dự án được vinh danh hạng mục Best Luxury High Rise Iconic Design tại
+      Dot Property Vietnam Awards 2025. Giải Best Luxury Lifestyle Developer
+      Đông Nam Á năm 2026 được trao cho thương hiệu ROX Signature, không phải
+      giải riêng của dự án.
+  - question: The Legend Danang nằm ở đâu?
+    answer: Dự án nằm tại khu đất A20 đường Võ Văn Kiệt, phường An Hải, Đà Nẵng,
+      ngay phía Đông cầu Rồng, tiếp giáp Võ Văn Kiệt, Ngô Quyền, Mai Hắc Đế và
+      Lý Nam Đế.
+  - question: Bốn giá trị cốt lõi của ROX Signature là gì?
+    answer: "Thương hiệu theo đuổi bốn giá trị: Độc bản, Tinh tế, Trải nghiệm xứng
+      tầm và Khan hiếm, được thể hiện trong định hướng phát triển The Legend
+      Danang."
+seoDescription: ROX Signature nhận giải Best Luxury Lifestyle Developer Đông Nam
+  Á 2026. Khám phá bốn giá trị cốt lõi của thương hiệu tại dự án The Legend
+  Danang.
 newsUrlCategory: du-an
+category: du-an
 project: the-legend-danang
-image: /uploads/du-an-the-legend-city-danang.webp
-imageAlt: "Phối cảnh dự án The Legend Danang do ROX Signature tư vấn phát triển tại đầu cầu Rồng"
+image: /uploads/rox-signature-dot-property-southeast-asia-awards-2026.webp
+imageAlt: ROX Signature nhận giải Best Luxury Lifestyle Developer Southeast Asia 2026.
 date: 2026-12-15T19:30:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
 sidebarCategories:
   - du-an
 contentMode: markdown
-faq:
-  - question: "ROX Signature được vinh danh giải thưởng gì năm 2026?"
-    answer: "ROX Signature được công bố chiến thắng hạng mục Best Luxury Lifestyle Developer tại Southeast Asia Real Estate Awards 2026 do Dot Property và Lamudi tổ chức tại Bangkok."
-  - question: "ROX Signature thuộc tập đoàn nào?"
-    answer: "ROX Signature là thương hiệu phát triển bất động sản hạng sang thuộc hệ sinh thái ROX Group, định hướng ba dòng sản phẩm Elite, Prime và Prestige."
-  - question: "ROX Signature có vai trò gì tại The Legend Danang?"
-    answer: "ROX Signature là đơn vị tư vấn phát triển dự án; chủ đầu tư pháp lý của The Legend Danang là Công ty TNHH MTV VIPICO."
-  - question: "The Legend Danang đã đạt giải thưởng nào?"
-    answer: "Dự án được vinh danh hạng mục Best Luxury High Rise Iconic Design tại Dot Property Vietnam Awards 2025. Giải Best Luxury Lifestyle Developer Đông Nam Á năm 2026 được trao cho thương hiệu ROX Signature, không phải giải riêng của dự án."
-  - question: "The Legend Danang nằm ở đâu?"
-    answer: "Dự án nằm tại khu đất A20 đường Võ Văn Kiệt, phường An Hải, Đà Nẵng, ngay phía Đông cầu Rồng, tiếp giáp Võ Văn Kiệt, Ngô Quyền, Mai Hắc Đế và Lý Nam Đế."
-  - question: "Bốn giá trị cốt lõi của ROX Signature là gì?"
-    answer: "Thương hiệu theo đuổi bốn giá trị: Độc bản, Tinh tế, Trải nghiệm xứng tầm và Khan hiếm, được thể hiện trong định hướng phát triển The Legend Danang."
 ---
 
 ROX Signature, thương hiệu phát triển bất động sản hạng sang thuộc hệ sinh thái ROX Group, vừa ghi dấu ấn tại giải thưởng bất động sản khu vực Đông Nam Á năm 2026. Thành tích này thu hút sự quan tâm của thị trường Đà Nẵng bởi thương hiệu đang tham gia tư vấn phát triển The Legend Danang, tổ hợp căn hộ cao cấp, khách sạn và thương mại tại vị trí ngay đầu cầu Rồng.
