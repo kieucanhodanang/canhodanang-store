@@ -1,9 +1,11 @@
 ---
-title: Bán Đất Tặng Nhà Cấp 4 Mặt Tiền Dương Đình Nghệ, Sơn Trà – 90m², Cách Biển 100m
+title: Đất Vàng Dương Đình Nghệ Cách Mỹ Khê 100m - Phố Tây Hàn Quốc 90m2
 customSlug: ban-dat-mat-tien-duong-dinh-nghe-son-tra-90m2-dong-tien-25-trieu
 cmsGeneratedSlug: ban-dat-mat-tien-duong-dinh-nghe-son-tra-90m2-dong-tien-25-trieu
-description: Đất mặt tiền Dương Đình Nghệ 90m² ngang 4,5m, gần ngã tư Hồ Nghinh, cách biển Mỹ Khê và Công viên Biển Đông khoảng 100m, có nhà cấp 4 đang cho thuê 25 triệu/tháng. Giá 23,9 tỷ.
-seoTitle: Bán Đất Mặt Tiền Dương Đình Nghệ Sơn Trà – 90m², Có Dòng Tiền
+description: Đất mặt tiền Dương Đình Nghệ 90m² ngang 4,5m, gần ngã tư Hồ Nghinh,
+  cách biển Mỹ Khê và Công viên Biển Đông khoảng 100m, có nhà cấp 4 đang cho
+  thuê 25 triệu/tháng. Giá 23,9 tỷ.
+seoTitle: Bán Đất Vàng Mặt Tiền Dương Đình Nghệ Sơn Trà – 90m², Có Dòng Tiền
 focusKeyword: bán đất mặt tiền Dương Đình Nghệ
 secondaryKeywords:
   - bán đất Dương Đình Nghệ Đà Nẵng
@@ -12,52 +14,73 @@ secondaryKeywords:
   - bán đất gần biển Mỹ Khê
   - bán đất kinh doanh gần Hồ Nghinh
   - bán nhà đất có dòng tiền Đà Nẵng
-seoDescription: Bán đất mặt tiền Dương Đình Nghệ, Sơn Trà, 90m² ngang 4,5m, cách biển Mỹ Khê 100m, tặng nhà cấp 4 đang cho thuê 25 triệu/tháng. Giá 23,9 tỷ.
 faq:
   - question: Đất mặt tiền Dương Đình Nghệ 90m² có giá bao nhiêu?
-    answer: Giá chào bán 23,9 tỷ đồng, tương đương khoảng 265,56 triệu đồng/m² đất, bao gồm nhà cấp 4 hiện hữu.
+    answer: Giá chào bán 23,9 tỷ đồng, tương đương khoảng 265,56 triệu đồng/m² đất,
+      bao gồm nhà cấp 4 hiện hữu.
   - question: Nhà đất Dương Đình Nghệ hiện đang cho thuê bao nhiêu?
-    answer: Nhà cấp 4 đang cho thuê 25 triệu đồng/tháng, tương đương 300 triệu đồng/năm nếu duy trì đủ 12 tháng.
+    answer: Nhà cấp 4 đang cho thuê 25 triệu đồng/tháng, tương đương 300 triệu
+      đồng/năm nếu duy trì đủ 12 tháng.
   - question: Nhà cấp 4 có công năng gì?
     answer: Nhà có 2 phòng ngủ, 2 phòng vệ sinh và mặt bằng kinh doanh.
   - question: Đất Dương Đình Nghệ cách biển Mỹ Khê bao xa?
-    answer: Khoảng 100m theo thông tin vị trí, gần Công viên Biển Đông và ngã tư Hồ Nghinh với Dương Đình Nghệ.
+    answer: Khoảng 100m theo thông tin vị trí, gần Công viên Biển Đông và ngã tư Hồ
+      Nghinh với Dương Đình Nghệ.
   - question: Đường Dương Đình Nghệ tại vị trí này rộng bao nhiêu?
     answer: Lòng đường 7,5m, vỉa hè 4m theo thông tin sản phẩm.
   - question: Lô đất có phù hợp xây dựng cơ sở lưu trú hoặc kinh doanh không?
-    answer: Vị trí phố Tây gần biển phù hợp nghiên cứu phát triển mặt bằng thương mại hoặc cơ sở lưu trú. Quy mô xây dựng và mô hình kinh doanh phụ thuộc chỉ tiêu quy hoạch, hồ sơ thiết kế và điều kiện cấp phép áp dụng.
-suitableAudience: |-
-  - **Nhà đầu tư tích sản ven biển:** Ưu tiên đất mặt tiền trong khu phố Tây, gần biển Mỹ Khê và Công viên Biển Đông.
+    answer: Vị trí phố Tây gần biển phù hợp nghiên cứu phát triển mặt bằng thương
+      mại hoặc cơ sở lưu trú. Quy mô xây dựng và mô hình kinh doanh phụ thuộc
+      chỉ tiêu quy hoạch, hồ sơ thiết kế và điều kiện cấp phép áp dụng.
+suitableAudience: >-
+  - **Nhà đầu tư tích sản ven biển:** Ưu tiên đất mặt tiền trong khu phố Tây,
+  gần biển Mỹ Khê và Công viên Biển Đông.
+
   - **Nhà đầu tư cần doanh thu hiện hữu:** Muốn tiếp tục khai thác hợp đồng thuê nhà cấp 4 trong thời gian nắm giữ đất.
+
   - **Khách phát triển mặt bằng thương mại:** Quan tâm khu vực có nhiều khách Hàn Quốc và khách phương Tây, phù hợp nghiên cứu kinh doanh dịch vụ, ăn uống hoặc lưu trú.
+seoDescription: Bán đất mặt tiền Dương Đình Nghệ, Sơn Trà, 90m² ngang 4,5m, cách
+  biển Mỹ Khê 100m, tặng nhà cấp 4 đang cho thuê 25 triệu/tháng. Giá 23,9 tỷ.
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Sơn Trà
 address: Dương Đình Nghệ
-ward: An Hải
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1916.9677369357596!2d108.24184213873886!3d16.0688378735693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421786a483ef4b%3A0x9d2523a77d0380eb!2zRC4gxJDDrG5oIE5naOG7hyAmIEjhu5MgTmdoaW5oLCBBbiBI4bqjaSwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797330327090!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 23,9 Tỷ
 priceValue: "23900"
 area: "90"
 areaValue: "90"
+ward: An Hải
+oldWard: Phước Mỹ
 frontage: 4,5m
 roadWidth: 7.5
+interior: Nội thất cơ bản
 legal: Sổ hồng lâu dài
+bedrooms: 2
+bathrooms: 2
 galleryItems:
   - image: /uploads/dat-mat-tien-duong-dinh-nghe-90m2-01-tuyen-pho-kinh-doanh.webp
-    imageAlt: Tuyến phố kinh doanh Dương Đình Nghệ gần Hồ Nghinh và các tòa cao tầng ven biển Sơn Trà
+    imageAlt: Tuyến phố kinh doanh Dương Đình Nghệ gần Hồ Nghinh và các tòa cao tầng
+      ven biển Sơn Trà
   - image: /uploads/dat-mat-tien-duong-dinh-nghe-90m2-02-khu-vuc-nga-tu.webp
-    imageAlt: Khu vực giao lộ và mặt bằng thương mại trên đường Dương Đình Nghệ gần biển Mỹ Khê Đà Nẵng
-image: /uploads/dat-mat-tien-duong-dinh-nghe-90m2-01-tuyen-pho-kinh-doanh.webp
-imageAlt: Tuyến phố kinh doanh Dương Đình Nghệ gần Hồ Nghinh và các tòa cao tầng ven biển Sơn Trà
+    imageAlt: Khu vực giao lộ và mặt bằng thương mại trên đường Dương Đình Nghệ gần
+      biển Mỹ Khê Đà Nẵng
 ogImage: /uploads/dat-mat-tien-duong-dinh-nghe-90m2-02-khu-vuc-nga-tu.webp
-ogImageAlt: Khu vực giao lộ và mặt bằng thương mại trên đường Dương Đình Nghệ gần biển Mỹ Khê Đà Nẵng
+ogImageAlt: Khu vực giao lộ và mặt bằng thương mại trên đường Dương Đình Nghệ
+  gần biển Mỹ Khê Đà Nẵng
+image: /uploads/dat-mat-tien-duong-dinh-nghe-90m2-01-tuyen-pho-kinh-doanh.webp
+imageAlt: Tuyến phố kinh doanh Dương Đình Nghệ gần Hồ Nghinh và các tòa cao tầng
+  ven biển Sơn Trà
 date: 2026-12-15T17:08:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
-  - Cách Biển 100m
+  - Cách Mỹ Khê 100m
   - Dòng Tiền 25tr/th
   - Trung Tâm Phố Tây
 ---
