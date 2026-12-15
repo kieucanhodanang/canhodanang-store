@@ -61,7 +61,7 @@ marketPrices:
     sourceUrl: https://www.facebook.com/groups/nhadatdanangchinhchusochuan
     kind: apartment
     source: Facebook Batdongsan
-    group: Căn hộ Căn hộ 3PN
+    group: 3PN
 seoDescription: Cho thuê căn hộ Hoàng Anh Gia Lai 72 Hàm Nghi, Thanh Khê, Đà
   Nẵng, diện tích 110m², 2WC, full nội thất, view thành phố, giá thuê 20
   triệu/tháng.
