@@ -2,7 +2,9 @@
 title: Bán Đất Mặt Tiền Trần Sâm, Sơn Trà – 180m², Ngang 10m, Cách Biển 30m
 customSlug: ban-dat-mat-tien-tran-sam-son-tra-180m2-ngang-10m-sat-bien
 cmsGeneratedSlug: ban-dat-mat-tien-tran-sam-son-tra-180m2-ngang-10m-sat-bien
-description: Đất mặt tiền Trần Sâm 180m², ngang 10m dài 18m, đường 7,5m, vỉa hè 4m, cách biển 30m, gần cầu Thuận Phước và Golden Bay. Phù hợp nghiên cứu xây tòa căn hộ dịch vụ hoặc villa. Giá 11,3 tỷ.
+description: Đất mặt tiền Trần Sâm 180m², ngang 10m dài 18m, đường 7,5m, vỉa hè
+  4m, cách biển 30m, gần cầu Thuận Phước và Golden Bay. Phù hợp nghiên cứu xây
+  tòa căn hộ dịch vụ hoặc villa. Giá 11,3 tỷ.
 seoTitle: Bán Đất Mặt Tiền Trần Sâm Sơn Trà – 180m², Ngang 10m
 focusKeyword: bán đất mặt tiền Trần Sâm
 secondaryKeywords:
@@ -12,35 +14,47 @@ secondaryKeywords:
   - bán đất sát biển Sơn Trà
   - bán đất xây căn hộ dịch vụ Đà Nẵng
   - bán đất ngang 10m Sơn Trà
-seoDescription: Bán đất mặt tiền Trần Sâm, Sơn Trà, 180m² ngang 10m, đường 7,5m, vỉa hè 4m, cách biển 30m, gần cầu Thuận Phước và Golden Bay. Giá 11,3 tỷ.
 faq:
   - question: Đất mặt tiền Trần Sâm 180m² có giá bao nhiêu?
     answer: Giá chào bán 11,3 tỷ đồng, tương đương khoảng 62,78 triệu đồng/m².
   - question: Đường Trần Sâm tại vị trí lô đất rộng bao nhiêu?
     answer: Lòng đường rộng 7,5m, vỉa hè rộng 4m theo thông tin sản phẩm.
   - question: Lô đất Trần Sâm cách biển và cầu Thuận Phước bao xa?
-    answer: Theo thông tin vị trí, lô đất cách biển khoảng 30m, cách cầu Thuận Phước vài trăm mét và cách Golden Bay khoảng 300m.
+    answer: Theo thông tin vị trí, lô đất cách biển khoảng 30m, cách cầu Thuận Phước
+      vài trăm mét và cách Golden Bay khoảng 300m.
   - question: Đất ngang 10m có phù hợp xây tòa căn hộ dịch vụ không?
-    answer: Diện tích 180m², ngang 10m và sâu 18m tạo dư địa bố trí sảnh, lối giao thông, các căn hộ và khu kỹ thuật. Quy mô xây dựng thực tế phụ thuộc quy hoạch, chỉ tiêu xây dựng và phương án được phép triển khai.
+    answer: Diện tích 180m², ngang 10m và sâu 18m tạo dư địa bố trí sảnh, lối giao
+      thông, các căn hộ và khu kỹ thuật. Quy mô xây dựng thực tế phụ thuộc quy
+      hoạch, chỉ tiêu xây dựng và phương án được phép triển khai.
   - question: Đường Trần Sâm thuộc phường nào?
-    answer: Lô đất thuộc phường Nại Hiên Đông cũ, quận Sơn Trà cũ, nay là phường Sơn Trà, thành phố Đà Nẵng.
+    answer: Lô đất thuộc phường Nại Hiên Đông cũ, quận Sơn Trà cũ, nay là phường Sơn
+      Trà, thành phố Đà Nẵng.
   - question: Lô đất có pháp lý như thế nào?
     answer: Sổ hồng chính chủ, đã kiểm tra sổ chính chủ.
-suitableAudience: |-
-  - **Nhà đầu tư phát triển căn hộ dịch vụ:** Ưu tiên quỹ đất rộng, mặt ngang 10m, gần khu lưu trú du lịch và các tuyến kết nối.
+suitableAudience: >-
+  - **Nhà đầu tư phát triển căn hộ dịch vụ:** Ưu tiên quỹ đất rộng, mặt ngang
+  10m, gần khu lưu trú du lịch và các tuyến kết nối.
+
   - **Khách mua xây villa:** Muốn có không gian bố trí sân, phòng sinh hoạt, cảnh quan và thiết kế riêng gần biển.
+
   - **Nhà đầu tư tích sản:** Quan tâm đất mặt tiền tại khu vực Nại Hiên Đông cũ, gần cầu Thuận Phước và Golden Bay.
+seoDescription: Bán đất mặt tiền Trần Sâm, Sơn Trà, 180m² ngang 10m, đường 7,5m,
+  vỉa hè 4m, cách biển 30m, gần cầu Thuận Phước và Golden Bay. Giá 11,3 tỷ.
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Sơn Trà
-address: Trần Sâm, quận Sơn Trà
-ward: Sơn Trà
-oldWard: Nại Hiên Đông
+address: Trần Sâm
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.3203062739713!2d108.22692037576059!3d16.10072313859221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421804503d4fef%3A0x2befc87598239ee1!2zVHLhuqduIFPDom0sIFPGoW4gVHLDoCwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797329562244!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 11,3 Tỷ
 priceValue: "11300"
 area: "180"
 areaValue: "180"
+ward: Sơn Trà
+oldWard: Nại Hiên Đông
 frontage: 10m
 roadWidth: 7.5
 legal: Sổ hồng lâu dài
@@ -48,19 +62,20 @@ galleryItems:
   - image: /uploads/dat-mat-tien-tran-sam-180m2-01-khu-dan-cu-va-via-he.webp
     imageAlt: Nhà phố lân cận và vỉa hè lát gạch trên đường Trần Sâm Sơn Trà Đà Nẵng
   - image: /uploads/dat-mat-tien-tran-sam-180m2-02-long-duong-va-canh-quan.webp
-    imageAlt: Lòng đường Trần Sâm rộng thoáng với cây xanh và khu đất ven đường tại Sơn Trà
-image: /uploads/dat-mat-tien-tran-sam-180m2-02-long-duong-va-canh-quan.webp
-imageAlt: Lòng đường Trần Sâm rộng thoáng với cây xanh và khu đất ven đường tại Sơn Trà
+    imageAlt: Lòng đường Trần Sâm rộng thoáng với cây xanh và khu đất ven đường tại
+      Sơn Trà
 ogImage: /uploads/dat-mat-tien-tran-sam-180m2-01-khu-dan-cu-va-via-he.webp
 ogImageAlt: Nhà phố lân cận và vỉa hè lát gạch trên đường Trần Sâm Sơn Trà Đà Nẵng
+image: /uploads/dat-mat-tien-tran-sam-180m2-02-long-duong-va-canh-quan.webp
+imageAlt: Lòng đường Trần Sâm rộng thoáng với cây xanh và khu đất ven đường tại Sơn Trà
 date: 2026-12-15T17:00:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
   - Cách Biển 30m
   - Ngang 10m
-  - Xây Tòa Căn Hộ
+  - Diện Tích Lớn
 ---
 Lô **đất mặt tiền đường Trần Sâm, Sơn Trà, Đà Nẵng** sở hữu diện tích 180m² với chiều ngang 10m, chiều dài 18m, đường rộng 7,5m và vỉa hè 4m. Vị trí cách biển khoảng 30m, chỉ vài trăm mét đến cầu Thuận Phước và khoảng 300m đến Golden Bay. Đây là quỹ đất đáng quan tâm đối với nhà đầu tư muốn phát triển tòa căn hộ dịch vụ hoặc villa gần biển. Giá chào bán **11,3 tỷ đồng**, tương đương khoảng **62,78 triệu đồng/m²**.
 
