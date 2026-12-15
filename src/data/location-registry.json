@@ -285,6 +285,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "phuong",
+    "slug": "hoa-khanh",
+    "name": "Hòa Khánh",
+    "districts": [
+      "Liên Chiểu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
     "slug": "ngu-hanh-son",
     "name": "Ngũ Hành Sơn",
     "districts": [
