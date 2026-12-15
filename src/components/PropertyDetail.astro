@@ -177,7 +177,7 @@ const details = [
   ] : [{ icon: 'home', label: 'Loại hình', value: propertyTypeLabel }]),
   { icon: 'location', label: 'Địa chỉ', value: property.address },
   { icon: 'location', label: 'Phường / xã', value: property.ward },
-  { icon: 'location', label: 'Khu vực', value: property.district },
+  { icon: 'location', label: 'Quận cũ', value: property.district },
 ].filter((item) => item.value !== null && item.value !== undefined && String(item.value).trim() !== '');
 // Loại bỏ địa danh lặp giữa địa chỉ, phường và khu vực.
 const normalizePlace = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/^(?:phường|xã|quận|huyện)\s+/i, '').toLowerCase().trim();
@@ -220,13 +220,13 @@ const groups = await locationGroups();
 const locationLink = (label: string, value: unknown) => {
   const group = label === 'Địa chỉ' ? matchingGroup(groups,kind,property,'duong') : label === 'Phường / xã' ? matchingGroup(groups,kind,property,'phuong') : undefined;
   if(group)return groupUrl(group);
-  const field = label === 'Địa chỉ' ? 'duong' : label === 'Phường / xã' ? 'phuong-hien-tai' : label === 'Khu vực' ? 'khu-vuc' : null;
+  const field = label === 'Địa chỉ' ? 'duong' : label === 'Phường / xã' ? 'phuong-hien-tai' : label === 'Quận cũ' ? 'khu-vuc' : null;
   return field && typeof value === 'string' && value.trim() ? locationFilterUrl(kind,property.transaction,field,value.trim()) : null;
 };
 const locationLinks = [
   {label:'Địa chỉ',value:property.address},
   {label:'Phường / xã',value:property.ward},
-  {label:'Khu vực',value:property.district},
+  {label:'Quận cũ',value:property.district},
 ].filter(item=>item.value?.trim()).map(item=>({...item,href:locationLink(item.label,item.value)}));
 const shownLocationParts = new Set(addressParts.map(normalizePlace));
 const titleLocationLinks = locationLinks.filter(item=>{
