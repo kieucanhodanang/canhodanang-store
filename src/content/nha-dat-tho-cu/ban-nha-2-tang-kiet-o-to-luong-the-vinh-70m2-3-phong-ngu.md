@@ -42,7 +42,21 @@ interior: Đầy đủ nội thất
 legal: Sổ hồng lâu dài
 floors: 2
 bedrooms: 3
+galleryItems:
+  - image: /uploads/nha-luong-the-vinh-70m2-01-phong-khach-va-bep.webp
+    imageAlt: Không gian phòng khách và bếp nhà 2 tầng 70m² kiệt Lương Thế Vinh Sơn Trà
+  - image: /uploads/nha-luong-the-vinh-70m2-02-phong-rong-co-dieu-hoa.webp
+    imageAlt: Không gian phòng rộng có điều hòa tại nhà kiệt Lương Thế Vinh
+  - image: /uploads/nha-luong-the-vinh-70m2-03-phong-ve-sinh.webp
+    imageAlt: Phòng vệ sinh nhà 2 tầng Lương Thế Vinh Đà Nẵng
+  - image: /uploads/nha-luong-the-vinh-70m2-04-phong-ngu.webp
+    imageAlt: Phòng ngủ có giường và tủ quần áo nhà Lương Thế Vinh
+  - image: /uploads/nha-luong-the-vinh-70m2-05-tu-bep-va-ban-an.webp
+    imageAlt: Hệ tủ bếp và khu vực bàn ăn nhà kiệt ô tô Lương Thế Vinh Sơn Trà
+image: /uploads/nha-luong-the-vinh-70m2-01-phong-khach-va-bep.webp
 imageAlt: Không gian phòng khách và bếp nhà 2 tầng 70m² kiệt Lương Thế Vinh Sơn Trà
+ogImage: /uploads/nha-luong-the-vinh-70m2-05-tu-bep-va-ban-an.webp
+ogImageAlt: Hệ tủ bếp và khu vực bàn ăn nhà kiệt ô tô Lương Thế Vinh Sơn Trà
 date: 2026-12-15T09:11:00
 status: draft
 showOnHome: true
