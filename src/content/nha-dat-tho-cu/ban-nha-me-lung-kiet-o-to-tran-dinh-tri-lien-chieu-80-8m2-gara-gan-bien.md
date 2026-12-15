@@ -2,7 +2,9 @@
 title: Bán Nhà Mê Lửng Kiệt Ô Tô Trần Đình Tri, Liên Chiểu – 80,8m², Gara Ô Tô
 customSlug: ban-nha-me-lung-kiet-o-to-tran-dinh-tri-lien-chieu-80-8m2-gara-gan-bien
 cmsGeneratedSlug: ban-nha-me-lung-kiet-o-to-tran-dinh-tri-lien-chieu-80-8m2-gara-gan-bien
-description: Nhà mê lửng mới đẹp kiệt nhựa Trần Đình Tri, ô tô vào tận nhà, gara riêng, đất 80,8m², 2PN 2WC, cách biển Nguyễn Tất Thành 400m. Chủ giảm 300 triệu, còn 4,3 tỷ.
+description: Nhà mê lửng mới đẹp kiệt nhựa Trần Đình Tri, ô tô vào tận nhà, gara
+  riêng, đất 80,8m², 2PN 2WC, cách biển Nguyễn Tất Thành 400m. Chủ giảm 300
+  triệu, còn 4,3 tỷ.
 seoTitle: Bán Nhà Kiệt Ô Tô Trần Đình Tri – 80,8m², Gara, Gần Biển
 focusKeyword: bán nhà kiệt ô tô Trần Đình Tri
 secondaryKeywords:
@@ -12,63 +14,96 @@ secondaryKeywords:
   - bán nhà Hòa Minh Đà Nẵng
   - bán nhà phường Hòa Khánh
   - bán nhà gần biển Nguyễn Tất Thành
-seoDescription: Bán nhà mê lửng kiệt ô tô Trần Đình Tri, Liên Chiểu, 80,8m², 2PN 2WC, gara ô tô riêng, cách biển Nguyễn Tất Thành 400m. Chủ giảm 300 triệu còn 4,3 tỷ.
 faq:
   - question: Ô tô có vào tận nhà Trần Đình Tri được không?
-    answer: Có. Nhà nằm trong kiệt nhựa ô tô vào tận nhà, có gara riêng với mái che và cổng. Chưa có số đo cụ thể chiều rộng kiệt hoặc kích thước gara.
+    answer: Có. Nhà nằm trong kiệt nhựa ô tô vào tận nhà, có gara riêng với mái che
+      và cổng. Chưa có số đo cụ thể chiều rộng kiệt hoặc kích thước gara.
   - question: Nhà kiệt Trần Đình Tri cách biển bao xa?
     answer: Nhà cách biển Nguyễn Tất Thành khoảng 400m, theo thông tin sản phẩm.
   - question: Nhà có bao nhiêu phòng ngủ và phòng vệ sinh?
-    answer: Nhà mê lửng có 2 phòng ngủ, 2 phòng vệ sinh, mỗi tầng có một phòng ngủ và một phòng vệ sinh; có gara, phòng khách, bếp, khu sinh hoạt chung và giặt phơi.
+    answer: Nhà mê lửng có 2 phòng ngủ, 2 phòng vệ sinh, mỗi tầng có một phòng ngủ
+      và một phòng vệ sinh; có gara, phòng khách, bếp, khu sinh hoạt chung và
+      giặt phơi.
   - question: Giá nhà Trần Đình Tri sau khi giảm là bao nhiêu?
-    answer: Chủ giảm 300 triệu đồng từ mức 4,6 tỷ xuống còn 4,3 tỷ đồng. Đơn giá quy đổi hiện tại khoảng 53,22 triệu đồng/m² đất, bao gồm công trình hiện hữu.
+    answer: Chủ giảm 300 triệu đồng từ mức 4,6 tỷ xuống còn 4,3 tỷ đồng. Đơn giá quy
+      đổi hiện tại khoảng 53,22 triệu đồng/m² đất, bao gồm công trình hiện hữu.
   - question: Nhà mê lửng là nhà bao nhiêu tầng?
-    answer: Căn nhà có một tầng trệt và một tầng lửng, thường gọi là nhà mê lửng hoặc nhà 1,5 tầng.
+    answer: Căn nhà có một tầng trệt và một tầng lửng, thường gọi là nhà mê lửng
+      hoặc nhà 1,5 tầng.
   - question: Pháp lý căn nhà như thế nào?
-    answer: Sổ hồng chính chủ, đã kiểm tra sổ chính chủ; diện tích đất 80,8m², 100% đất thổ cư theo thông tin sản phẩm.
-suitableAudience: |-
-  - **Gia đình có ô tô:** Ưu tiên kiệt ô tô vào tận nhà và gara riêng có mái che.
+    answer: Sổ hồng chính chủ, đã kiểm tra sổ chính chủ; diện tích đất 80,8m², 100%
+      đất thổ cư theo thông tin sản phẩm.
+suitableAudience: >-
+  - **Gia đình có ô tô:** Ưu tiên kiệt ô tô vào tận nhà và gara riêng có mái
+  che.
+
   - **Gia đình hai thế hệ:** Cần phòng ngủ và WC ở tầng trệt, thuận tiện cho người lớn tuổi.
+
   - **Khách tìm nhà ở gần biển:** Muốn sinh sống gần biển Nguyễn Tất Thành, chợ và trường học.
+
   - **Khách mua nhà đón Tết 2027:** Tìm nhà mới đẹp, nội thất hiện hữu, ngân sách khoảng 4,3 tỷ.
+priceHistory:
+  - date: 2026-12-01
+    price: 4,6 Tỷ
+    value: "4600"
+    note: Giá chào ngày 1/12/2026
+  - date: 2026-12-15
+    price: 4,3 Tỷ
+    value: "4300"
+    note: Chủ giảm 300 triệu
+seoDescription: Bán nhà mê lửng kiệt ô tô Trần Đình Tri, Liên Chiểu, 80,8m², 2PN
+  2WC, gara ô tô riêng, cách biển Nguyễn Tất Thành 400m. Chủ giảm 300 triệu còn
+  4,3 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
+priceConfirmedAt: 2026-12-15
+listingConfirmedAt: 2026-12-15
 district: Liên Chiểu
 address: Trần Đình Tri
-ward: Hòa Khánh
-oldWard: Hòa Minh
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d958.4127246210351!2d108.15723876961232!3d16.083595587649455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314218c4ffa3fec7%3A0xd4dec41790b0c8c3!2zTmd1eeG7hW4gVGjDunkgJiBUcuG6p24gxJDDrG5oIFRyaSwgSMOyYSBLaMOhbmgsIMSQw6AgTuG6tW5nIDU1MDAwMCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1797332775854!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 4,3 Tỷ
 priceValue: "4300"
-area: "80,8"
+area: 80,8
 areaValue: "80.8"
+ward: Hòa Khánh
+oldWard: Hòa Minh
 frontage: 4,3m
-interior: Nội thất sẵn, có sofa, giường, tủ bếp và điều hòa
+roadWidth: 5
+interior: Đầy đủ nội thất
 legal: Sổ hồng lâu dài
 floors: 1.5
 bedrooms: 2
 bathrooms: 2
 galleryItems:
   - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-01-phong-khach-thong-tang.webp
-    imageAlt: Phòng khách thông tầng với sofa và cầu thang kính nhà mê lửng kiệt Trần Đình Tri Liên Chiểu
+    imageAlt: Phòng khách thông tầng với sofa và cầu thang kính nhà mê lửng kiệt
+      Trần Đình Tri Liên Chiểu
+  - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-04-gara-o-to.webp
+    imageAlt: Gara ô tô có mái che và cổng riêng nhà kiệt Trần Đình Tri gần biển
+      Nguyễn Tất Thành
+  - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-06-sinh-hoat-chung-gac-lung.webp
+    imageAlt: Không gian sinh hoạt chung trên gác lửng có kệ gỗ và lan can kính nhà
+      Trần Đình Tri
   - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-02-phong-ngu.webp
     imageAlt: Phòng ngủ có giường gỗ và điều hòa nhà kiệt Trần Đình Tri Đà Nẵng
-  - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-03-phong-ve-sinh.webp
-    imageAlt: Phòng vệ sinh rộng có lavabo và vòi sen nhà mê lửng Trần Đình Tri
-  - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-04-gara-o-to.webp
-    imageAlt: Gara ô tô có mái che và cổng riêng nhà kiệt Trần Đình Tri gần biển Nguyễn Tất Thành
   - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-05-tu-bep.webp
     imageAlt: Hệ tủ bếp vân gỗ và quầy bếp mặt đá nhà Trần Đình Tri Liên Chiểu
-  - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-06-sinh-hoat-chung-gac-lung.webp
-    imageAlt: Không gian sinh hoạt chung trên gác lửng có kệ gỗ và lan can kính nhà Trần Đình Tri
-image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-01-phong-khach-thong-tang.webp
-imageAlt: Phòng khách thông tầng với sofa và cầu thang kính nhà mê lửng kiệt Trần Đình Tri Liên Chiểu
+  - image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-03-phong-ve-sinh.webp
+    imageAlt: Phòng vệ sinh rộng có lavabo và vòi sen nhà mê lửng Trần Đình Tri
 ogImage: /uploads/nha-kiet-tran-dinh-tri-80-8m2-04-gara-o-to.webp
-ogImageAlt: Gara ô tô có mái che và cổng riêng nhà kiệt Trần Đình Tri gần biển Nguyễn Tất Thành
+ogImageAlt: Gara ô tô có mái che và cổng riêng nhà kiệt Trần Đình Tri gần biển
+  Nguyễn Tất Thành
+image: /uploads/nha-kiet-tran-dinh-tri-80-8m2-01-phong-khach-thong-tang.webp
+imageAlt: Phòng khách thông tầng với sofa và cầu thang kính nhà mê lửng kiệt
+  Trần Đình Tri Liên Chiểu
 date: 2026-12-15T17:53:00
-status: draft
+status: published
 showOnHome: true
-featured: false
+featured: true
 highlightTags:
   - Ô Tô Vào Nhà
   - Gara Ô Tô
