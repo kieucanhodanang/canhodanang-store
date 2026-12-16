@@ -45,7 +45,12 @@
     .cnd-optional-tags button{background:#e0eaf2;color:#153d61;padding:5px 9px}
     .cnd-video-note{margin-top:10px!important;color:#176347;font-weight:600}
     #cnd-search-open{bottom:122px;border:none;cursor:pointer;background:#174969}
-    #cnd-search-open[hidden]{display:none}
+    #cnd-search-open[hidden]{display:none!important}
+    #cnd-search-open kbd{font:inherit;font-size:12px;border:1px solid #ffffff80;padding:1px 5px;border-radius:4px}
+    #cnd-search-open:hover{background:#0c3552}
+    #cnd-nav-search{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;white-space:nowrap;padding:6px 10px;border-radius:5px}
+    #cnd-nav-search:hover{background:#879cb62b}
+    @media(max-width:900px){#cnd-nav-search,#cnd-search-open kbd{display:none}}
     #cnd-title-search{width:min(720px,92vw);padding:0;border:0;border-radius:14px;color:#153d61;font:15px/1.5 system-ui,sans-serif;box-shadow:0 20px 80px #102c4655}
     #cnd-title-search::backdrop{background:#10283f80}
     #cnd-title-search header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px}
@@ -68,7 +73,7 @@
 <body>
   <a class="pin-management-link" href="/admin/quan-ly-ghim.html" title="Quản lý ghim trang chủ và danh mục">📌 Quản lý sản phẩm nổi bật</a>
   <a class="pin-management-link seo-management-link" href="/admin/quan-ly-seo.html">Quản lý SEO</a>
-  <button id="cnd-search-open" class="pin-management-link" type="button" hidden>Tìm theo tiêu đề</button>
+  <button id="cnd-search-open" class="pin-management-link" type="button" hidden aria-haspopup="dialog" aria-controls="cnd-title-search" aria-keyshortcuts="Control+k Meta+k" title="Tìm theo tiêu đề (Ctrl + K)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Tìm kiếm <kbd>Ctrl K</kbd></button>
   <dialog id="cnd-title-search" aria-labelledby="cnd-search-heading">
     <header><strong id="cnd-search-heading">Tìm theo tiêu đề</strong><button type="button" id="cnd-search-close">Đóng</button></header>
     <div class="controls">
@@ -87,7 +92,7 @@
   </dialog>
   <script src="/admin/title-search.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.1/dist/js-yaml.min.js"></script>
-  <script src="/admin/title-search-dialog.js"></script>
+  <script src="/admin/title-search-dialog.js?v=20261216-nav"></script>
   <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="/admin/session-notice.js"></script>
   <script src="https://unpkg.com/decap-cms@3/dist/decap-cms.js"></script>

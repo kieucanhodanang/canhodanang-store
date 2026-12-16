@@ -92,11 +92,41 @@
       render();
     }catch{summary.textContent='Không tải được danh sách. Đóng và mở lại tìm kiếm để thử lại.';}
   }
-  function route(){
-    open.hidden=!/^#\/(?:collections|workflow|media)(?:\/|$)/.test(location.hash);
-    if(dialog.open)dialog.close();
+  // Decap can mount its home screen at #/ without a hash change after login.
+  const navButton=document.createElement('button');
+  navButton.id='cnd-nav-search';
+  navButton.type='button';
+  navButton.textContent='Tìm kiếm';
+  navButton.title='Tìm theo tiêu đề (Ctrl + K)';
+  navButton.setAttribute('aria-haspopup','dialog');
+  navButton.setAttribute('aria-controls',dialog.id);
+  navButton.addEventListener('click',show);
+  const navItem=document.createElement('li');
+  function syncSearch(){
+    const link=document.querySelector('a[href$="#/workflow"],a[href$="#/workflow/"]');
+    const dashboard=link||document.querySelector('a[href*="#/collections/"],a[href$="#/media"]');
+    const visible=!!dashboard||/^#\/(?:collections|workflow|media)(?:\/|$)/.test(location.hash);
+    if(open.hidden===visible)open.hidden=!visible;
+    if(!visible&&dialog.open)dialog.close();
+    const item=link?.closest('li');
+    if(item){
+      if(navButton.parentElement!==navItem)navItem.append(navButton);
+      if(item.nextElementSibling!==navItem)item.insertAdjacentElement('afterend',navItem);
+    }else{
+      if(navItem.isConnected)navItem.remove();
+      if(link&&link.nextElementSibling!==navButton)link.insertAdjacentElement('afterend',navButton);
+      if(!link&&navButton.isConnected)navButton.remove();
+    }
   }
-  window.addEventListener('hashchange',route);route();
+  let queued=false;
+  function schedule(){
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(()=>{queued=false;syncSearch();});
+  }
+  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});
+  window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();syncSearch();});
+  syncSearch();
   window.addEventListener('cnd-draft-saved',()=>{until=0;});
   open.addEventListener('click',show);
   byId('cnd-search-close').addEventListener('click',()=>dialog.close());

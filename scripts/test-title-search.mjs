@@ -21,3 +21,31 @@ assert.equal(label(null),'Chưa có ngày tạo');
 for(const file of ['title-search-dialog.js','title-search.js'])new vm.Script(readFileSync('public/admin/'+file,'utf8'));
 for(const file of ['quan-ly-ghim.html','quan-ly-seo.html'])new vm.Script(readFileSync('public/admin/'+file,'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1]);
 console.log('Exact CMS titles, dates and sorting verified.');
+
+ // Simulate login at #/ without navigation, then workflow, editor and logout.
+{
+  const events={},nodes=new Map(),location={hash:'#/'};
+  let observe,link=null;
+  const make=()=>({hidden:false,addEventListener(event,handler){this[event]=handler;},setAttribute(){},remove(){this.isConnected=false;}});
+  const document={
+    body:{},createElement:make,querySelector(){return link;},
+    getElementById(id){if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);},
+    addEventListener(event,fn){events[event]=fn;}
+  };
+  const win={CndTitleSearch:window.CndTitleSearch,addEventListener(event,fn){events[event]=fn;}};
+  vm.runInNewContext(readFileSync('public/admin/title-search-dialog.js','utf8'),{
+    window:win,document,location,requestAnimationFrame:fn=>fn(),
+    MutationObserver:class{constructor(fn){observe=fn;}observe(){}}
+  });
+  const button=nodes.get('cnd-search-open');
+  assert.equal(button.hidden,true);
+  link={closest:()=>null,insertAdjacentElement(_,el){this.nextElementSibling=el;el.isConnected=true;}};
+  observe();
+  assert.equal(button.hidden,false);
+  assert.equal(link.nextElementSibling.textContent,'Tìm kiếm');
+  assert.equal(link.nextElementSibling.click,button.click);
+  link=null;location.hash='#/collections/can-ho/entries/test';events.hashchange();
+  assert.equal(button.hidden,false);
+  location.hash='#/';events.hashchange();
+  assert.equal(button.hidden,true);
+}
