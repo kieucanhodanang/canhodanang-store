@@ -2,37 +2,52 @@
 title: Bán Đất Mặt Tiền Mỹ Khê 7, Ngang 8,1m, 196m² Giữa Phố Tây Gần Biển
 customSlug: ban-dat-mat-tien-my-khe-7-196m2-ngang-8-1m-pho-tay-gan-bien
 cmsGeneratedSlug: ban-dat-mat-tien-my-khe-7-196m2-ngang-8-1m-pho-tay-gan-bien
-description: Từ lô đất có thể đi bộ ra biển Mỹ Khê. Đường rộng 5,5 m, vỉa hè 3 m, nối thẳng Nguyễn Công Trứ và Võ Văn Kiệt. Mặt tiền rộng thuận tiện bố trí lối đi riêng cho khách lưu trú.
+description: Từ lô đất có thể đi bộ ra biển Mỹ Khê. Đường rộng 5,5 m, vỉa hè 3
+  m, nối thẳng Nguyễn Công Trứ và Võ Văn Kiệt. Mặt tiền rộng thuận tiện bố trí
+  lối đi riêng cho khách lưu trú.
 seoTitle: Bán Đất Mặt Tiền Mỹ Khê 7 Đà Nẵng 196m², Ngang 8,1m
 focusKeyword: bán đất mặt tiền Mỹ Khê 7
 secondaryKeywords:
   - bán đất phố Tây gần biển Mỹ Khê
   - đất ngang 8m Sơn Trà
   - đất gần Trung tâm Tài chính Quốc tế Đà Nẵng
-seoDescription: Bán đất mặt tiền Mỹ Khê 7, An Hải, Đà Nẵng. Diện tích 196 m², ngang 8,1 m, đường 5,5 m, lề 3 m. Đi bộ ra biển, gần trục Võ Văn Kiệt. Giá 26,5 tỷ đồng.
+faq:
+  - question: Từ đường Mỹ Khê 7 có thể đi bộ ra biển không?
+    answer: Có. Lô đất nằm trong phố Tây gần biển Mỹ Khê, trên tuyến đường kết nối
+      thẳng với Nguyễn Công Trứ và Võ Văn Kiệt.
+  - question: Đường trước đất và vỉa hè rộng bao nhiêu?
+    answer: Lòng đường rộng 5,5 m, vỉa hè rộng 3 m. Riêng mặt tiền lô đất rộng 8,1 m.
+  - question: Giá bán đất Mỹ Khê 7 tính theo mét vuông là bao nhiêu?
+    answer: Giá chào 26,5 tỷ đồng cho 196 m², tương đương khoảng 135,2 triệu đồng/m².
+suitableAudience: >-
+  - **Nhà đầu tư căn hộ dịch vụ** muốn bố trí lối lên khu lưu trú tách khỏi mặt
+  bằng kinh doanh tầng trệt.
+
+  - **Chủ nhà hàng hoặc quán cà phê** cần mặt tiền rộng, có thể dành phần phía trước cho khách và bố trí bếp, kho ở phía sau.
+
+  - **Gia đình muốn xây nhà gần biển** cần đủ chiều ngang để bố trí sân, chỗ đỗ xe và lối vào nhà riêng biệt.
+priceHistory:
+  - date: 2026-12-16
+    price: 26,5 Tỷ
+    value: "26500"
+    note: Giá chào ghi nhận lần đầu.
+seoDescription: Bán đất mặt tiền Mỹ Khê 7, An Hải, Đà Nẵng. Diện tích 196 m²,
+  ngang 8,1 m, đường 5,5 m, lề 3 m. Đi bộ ra biển, gần trục Võ Văn Kiệt. Giá
+  26,5 tỷ đồng.
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Sơn Trà
-ward: An Hải
-oldWard: Phước Mỹ
 address: Mỹ Khê 7
 price: 26,5 Tỷ
 priceValue: "26500"
-priceHistory:
-  - date: "2026-12-16"
-    price: 26,5 Tỷ
-    value: "26500"
-    note: Giá chào ghi nhận lần đầu.
 area: "196"
 areaValue: 196
-frontage: "8,1"
+ward: An Hải
+oldWard: Phước Mỹ
+frontage: 8,1
 roadWidth: 5.5
 legal: Sổ hồng lâu dài
-image: /uploads/dat-mat-tien-my-khe-7-196m2-hien-trang.webp
-imageAlt: Hiện trạng lô đất 196 m² nhìn từ mặt tiền đường Mỹ Khê 7 về cuối đất
-ogImage: /uploads/dat-mat-tien-my-khe-7-196m2-via-he.webp
-ogImageAlt: Vỉa hè lát gạch, ghế đá và hàng cây trên đường Mỹ Khê 7, Đà Nẵng
 galleryItems:
   - image: /uploads/dat-mat-tien-my-khe-7-196m2-hien-trang.webp
     imageAlt: Hiện trạng lô đất 196 m² nhìn từ mặt tiền đường Mỹ Khê 7 về cuối đất
@@ -40,25 +55,18 @@ galleryItems:
     imageAlt: Vỉa hè lát gạch, ghế đá và hàng cây trên đường Mỹ Khê 7, Đà Nẵng
   - image: /uploads/dat-mat-tien-my-khe-7-196m2-duong-pho.webp
     imageAlt: Lòng đường và vỉa hè có bóng cây trên tuyến Mỹ Khê 7 gần biển
+ogImage: /uploads/dat-mat-tien-my-khe-7-196m2-via-he.webp
+ogImageAlt: Vỉa hè lát gạch, ghế đá và hàng cây trên đường Mỹ Khê 7, Đà Nẵng
+image: /uploads/dat-mat-tien-my-khe-7-196m2-hien-trang.webp
+imageAlt: Hiện trạng lô đất 196 m² nhìn từ mặt tiền đường Mỹ Khê 7 về cuối đất
 date: 2026-12-16T13:01:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
   - Ngang 8,1m
   - Phố Tây
-  - Đi Bộ Ra Biển
-suitableAudience: |-
-  - **Nhà đầu tư căn hộ dịch vụ** muốn bố trí lối lên khu lưu trú tách khỏi mặt bằng kinh doanh tầng trệt.
-  - **Chủ nhà hàng hoặc quán cà phê** cần mặt tiền rộng, có thể dành phần phía trước cho khách và bố trí bếp, kho ở phía sau.
-  - **Gia đình muốn xây nhà gần biển** cần đủ chiều ngang để bố trí sân, chỗ đỗ xe và lối vào nhà riêng biệt.
-faq:
-  - question: Từ đường Mỹ Khê 7 có thể đi bộ ra biển không?
-    answer: Có. Lô đất nằm trong phố Tây gần biển Mỹ Khê, trên tuyến đường kết nối thẳng với Nguyễn Công Trứ và Võ Văn Kiệt.
-  - question: Đường trước đất và vỉa hè rộng bao nhiêu?
-    answer: Lòng đường rộng 5,5 m, vỉa hè rộng 3 m. Riêng mặt tiền lô đất rộng 8,1 m.
-  - question: Giá bán đất Mỹ Khê 7 tính theo mét vuông là bao nhiêu?
-    answer: Giá chào 26,5 tỷ đồng cho 196 m², tương đương khoảng 135,2 triệu đồng/m².
+  - Biển Mỹ Khê
 ---
 
 Lô đất **196 m² mặt tiền Mỹ Khê 7** có chiều ngang **8,1 m**, nằm giữa phố Tây, từ đây có thể đi bộ ra biển Mỹ Khê. Với người muốn kết hợp kinh doanh và lưu trú, điểm đáng giá nhất là có thể dành một phần mặt tiền làm lối đi riêng mà vẫn còn khoảng rộng để đón khách phía trước.
