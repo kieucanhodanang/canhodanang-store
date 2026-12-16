@@ -22,17 +22,25 @@ faq:
     answer: Không. Thời gian hỗ trợ là 21 tháng tính từ mốc bắt đầu quy định trong
       thỏa thuận. Không tính mốc chặn nghĩa là không có ngày kết thúc chung làm
       ngắn thời gian này.
+  - question: Hỗ trợ lãi suất 0% không tính mốc chặn nghĩa là gì?
+    answer: >-
+      khách hàng được hưởng đủ tháng hỗ trợ lãi suất 0% kể từ thời điểm bắt đầu
+      hỗ trợ theo thỏa thuận, không bị rút ngắn bởi một ngày kết thúc chung của
+      dự án.
+
+      Ví dụ, nếu tính từ ngày giải ngân đầu tiên:
+
+      - Khách giải ngân tháng 12/2026 được hỗ trợ đến tháng 9/2028.
+
+      - Khách giải ngân tháng 3/2027 được hỗ trợ đến tháng 12/2028.
+
+      Cả hai đều hưởng đủ 21 tháng. Hết thời gian này, lãi suất áp dụng theo hợp đồng vay.
 suitableAudience: >-
   - **Gia đình có con đang đi học** muốn có hai phòng ngủ và một góc học tập
   ngoài phòng ngủ.
 
   - **Người thường xuyên làm việc tại nhà** cần chỗ đặt bàn làm việc riêng, vẫn giữ phòng ngủ thứ hai cho con hoặc khách.
-priceHistory:
-  - date: 2026-12-16
-    price: 6,407 Tỷ
-    value: "6406.770042"
-    note: Tổng 6.406.770.042 đồng gồm VAT và kinh phí bảo trì, áp dụng thanh toán
-      sớm 95%, không tham gia hỗ trợ lãi suất.
+priceHistory: []
 seoDescription: Bán căn góc Capital Square C1-1101, tầng 11 Times Place, 78,45
   m², 2PN+, 2 WC, view Vincom và bán đảo Sơn Trà. Giá 6,407 tỷ khi thanh toán
   sớm 95%.
@@ -113,7 +121,7 @@ Tổng giá **6.406.770.042 đồng** gồm 6.292.190.390 đồng giá bán đã
 | Theo thông báo cấp giấy chứng nhận, đóng 5% giá bán chưa VAT | 286.449.131 |
 | **Tổng cộng** | **6.406.770.042** |
 
-Tính cả tiền cọc, người mua cần chuẩn bị **5.977.580.871 đồng** đến lúc ký hợp đồng mua bán. Bảng trên dành cho phương án thanh toán sớm 95%, không kèm hỗ trợ lãi suất.
+Tính cả tiền cọc, người mua cần chuẩn bị **5.977.580.871 đồng** đến lúc ký hợp đồng mua bán. Bảng trên dành cho phương án thanh toán sớm 95%.
 
 ## Hỗ trợ lãi suất 0% trong 21 tháng không tính mốc chặn nghĩa là gì?
 
