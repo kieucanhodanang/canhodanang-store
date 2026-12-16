@@ -4,5 +4,7 @@
   "customRentals": false,
   "rentals": [],
   "customApartments": false,
-  "apartments": []
+  "apartments": [],
+  "customNews": false,
+  "news": []
 }

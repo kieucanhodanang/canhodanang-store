@@ -1355,7 +1355,7 @@ collections:
     widget: boolean
     required: false
     default: false
-    hint: Độc lập với ghim trang chủ. Tối đa 6 tin hiển thị tại cột bên phải.
+    hint: Ưu tiên trong chế độ tự động ở cột phải trang Tin tức (tối đa 10 bài).
   - label: Thứ tự ghim tin nổi bật tại trang Tin tức
     name: newsHubOrder
     widget: number
@@ -1612,11 +1612,11 @@ collections:
   label: Ghim nổi bật danh mục
   files:
   - name: danh-muc
-    label: Căn hộ, Nhà đất và Cho thuê (tối đa 6 tin mỗi nhóm)
+    label: Sản phẩm (6 mỗi nhóm) và Tin tức (10 bài cột phải)
     file: src/data/category-pins.json
     format: json
     fields:
-    - { label: Dùng danh sách ghim riêng cho Căn hộ, name: customApartments, widget: boolean, default: false, required: false, hint: 'Bật để chọn tối đa 6 căn hộ nổi bật riêng; tắt sẽ lấy ghim trang chủ.' }
+    - { label: Dùng danh sách ghim riêng cho Căn hộ, name: customApartments, widget: boolean, default: false, required: false, hint: 'Chọn tối đa 6 căn hộ công khai còn giao dịch đã tích nhãn đỏ Nổi Bật. Tắt để dùng ghim trang chủ.' }
     - label: Căn hộ đang bán nổi bật (tối đa 6)
       name: apartments
       widget: list
@@ -1624,8 +1624,8 @@ collections:
       required: false
       summary: '{{fields.apartment}}'
       fields:
-      - { label: Căn hộ, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], filters: [{field: transaction, values: [ban]}, {field: listingStatus, values: [available]}] }
-    - { label: Dùng danh sách ghim riêng cho Nhà đất, name: customLand, widget: boolean, default: false, hint: 'Bật để dùng danh sách bên dưới, kể cả khi để trống. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước. Có thể dùng Quản lý sản phẩm nổi bật để tìm nhanh theo ảnh, giá, diện tích.' }
+      - { label: Căn hộ, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], filters: [{field: transaction, values: [ban]}, {field: listingStatus, values: [available]}, {field: status, values: [published]}, {field: featured, values: [true, 'true']}] }
+    - { label: Dùng danh sách ghim riêng cho Nhà đất, name: customLand, widget: boolean, default: false, hint: 'Chỉ chọn nhà đất công khai còn giao dịch có nhãn đỏ Nổi Bật. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước. Có thể dùng Quản lý sản phẩm nổi bật để tìm nhanh theo ảnh, giá, diện tích.' }
     - label: Nhà đất đang bán nổi bật (tối đa 6)
       name: land
       widget: list
@@ -1633,17 +1633,33 @@ collections:
       required: false
       summary: '{{fields.house}}'
       fields:
-      - { label: Nhà đất, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], filters: [{field: transaction, values: [ban]}, {field: listingStatus, values: [available]}] }
+      - { label: Nhà đất, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], filters: [{field: transaction, values: [ban]}, {field: listingStatus, values: [available]}, {field: status, values: [published]}, {field: featured, values: [true, 'true']}] }
     - { label: Dùng danh sách ghim riêng cho Cho thuê, name: customRentals, widget: boolean, default: false, hint: 'Bật để dùng danh sách bên dưới. Tắt sẽ lấy tối đa 6 ghim trang chủ như trước. Có thể dùng Quản lý sản phẩm nổi bật để tìm nhanh.' }
     - label: Cho thuê nổi bật (tổng tối đa 6 nhà và căn hộ)
       name: rentals
       widget: list
       max: 6
       required: false
-      hint: 'Mỗi dòng chỉ chọn một nhà hoặc một căn hộ. Kéo thả để đổi thứ tự. Chỉ tin đang cho thuê và còn giao dịch được hiển thị.'
+      hint: 'Mỗi dòng chỉ chọn một nhà hoặc một căn hộ. Kéo thả để đổi thứ tự. Chỉ chọn tin cho thuê công khai còn giao dịch có nhãn đỏ Nổi Bật.'
       fields:
-      - { label: Nhà cho thuê, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false, filters: [{field: transaction, values: [cho-thue, cho-thue-ngay]}, {field: listingStatus, values: [available]}] }
-      - { label: Căn hộ cho thuê, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false, filters: [{field: transaction, values: [cho-thue, cho-thue-ngay]}, {field: listingStatus, values: [available]}] }
+      - { label: Nhà cho thuê, name: house, widget: relation, collection: nha-dat-tho-cu, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false, filters: [{field: transaction, values: [cho-thue, cho-thue-ngay]}, {field: listingStatus, values: [available]}, {field: status, values: [published]}, {field: featured, values: [true, 'true']}] }
+      - { label: Căn hộ cho thuê, name: apartment, widget: relation, collection: can-ho, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false, filters: [{field: transaction, values: [cho-thue, cho-thue-ngay]}, {field: listingStatus, values: [available]}, {field: status, values: [published]}, {field: featured, values: [true, 'true']}] }
+    - label: Dùng danh sách riêng cho cột phải trang Tin tức
+      name: customNews
+      widget: boolean
+      required: false
+      default: false
+      hint: 'Bật để chỉ hiển thị các bài chọn bên dưới theo thứ tự kéo thả. Tắt để ưu tiên bài ghim riêng tại trang Tin tức rồi bổ sung bài có nhãn đỏ.'
+    - label: Tin tức nổi bật cột phải (tối đa 10 bài)
+      name: news
+      widget: list
+      required: false
+      max: 10
+      hint: 'Chỉ chọn bài công khai đã tích Ghim sản phẩm ưu tiên – Nhãn đỏ. Mỗi bài chỉ hiển thị một lần.'
+      summary: '{{fields.article}}'
+      fields:
+      - { label: Bài viết, name: article, widget: relation, collection: bai-viet, search_fields: [title], value_field: '{{slug}}', display_fields: [title], filters: [{field: status, values: [published]}, {field: featured, values: [true, 'true']}] }
+
 - name: cai-dat-trang-chu
   label: Cài đặt trang chủ
   files:

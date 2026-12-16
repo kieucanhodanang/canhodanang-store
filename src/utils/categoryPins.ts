@@ -8,7 +8,7 @@ export function selectCategoryPins<T extends Listing>(items:T[],custom:boolean,r
     if(!row||Boolean(row.house)===Boolean(row.apartment))continue;
     const id=row.house||row.apartment;
     const type=row.house?'nha-dat-tho-cu':'can-ho';
-    const match=items.find(item=>item.id===id&&kind(item)===type);
+    const match=items.find(item=>item.data.featured===true&&item.id===id&&kind(item)===type);
     if(match&&!seen.has(match)){seen.add(match);result.push(match);}
   }
   return result;
