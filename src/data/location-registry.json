@@ -215,6 +215,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "my-khe-7",
+    "name": "Mỹ Khê 7",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "ngo-quyen",
     "name": "Ngô Quyền",
     "districts": [
