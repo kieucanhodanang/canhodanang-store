@@ -13,11 +13,17 @@ const wardName=(d:any)=>String(d.ward||'').trim().replace(/^(phường|xã)\s+/i
 export const groupUrl=(g:LocationGroup)=>'/'+g.category+'/'+g.dimension+'/'+g.slug+'/';
 let cache:Promise<LocationGroup[]>|undefined;
 export function locationGroups(){return cache??=buildGroups();}
-async function buildGroups():Promise<LocationGroup[]>{
+let inventory:Promise<Row[]>|undefined;
+export function activeInventory(){return inventory??=loadInventory();}
+async function loadInventory():Promise<Row[]>{
  const rows:Row[]=[];
  for(const kind of ['can-ho','nha-dat-tho-cu'] as const){
   for(const entry of await getCollection(kind)){if(entry.data.status==='published'&&entry.data.listingStatus==='available')rows.push({id:entry.id,kind,data:entry.data});}
  }
+ return rows;
+}
+async function buildGroups():Promise<LocationGroup[]>{
+ const rows=await activeInventory();
  const map=new Map<string,LocationGroup>();
  const retained=new Set<string>();
  for(const record of registry as Omit<LocationGroup,'items'>[]){const key=[record.category,record.dimension,record.slug].join('/');retained.add(key);map.set(key,{...record,districts:[...record.districts],items:[]});}

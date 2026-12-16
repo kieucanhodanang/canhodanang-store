@@ -146,7 +146,7 @@ const linkedProject = !region && data.project
   ? (await getCollection('du-an')).find(item => item.id === data.project && item.data.status === 'published')
   : undefined;
 const projectName = linkedProject?.data.title || (data.project || '');
-const relatedApartments = !region && entry ? relatedListings(entry, await getCollection('can-ho')) : [];
+const relatedApartments = !region && entry ? relatedListings(entry, await getCollection('can-ho'), 3) : [];
 const relatedNews = data.project ? (await getNewsCollection()).filter(item => item.data.status === 'published' && (item.data.project === data.project || (item.data.relatedProjects ?? []).includes(data.project))).sort((a,b)=>Number(b.data.date??0)-Number(a.data.date??0)).slice(0,3) : [];
 
 const saleApartmentsForSidebar = !region ? (await getCollection('can-ho')).filter(item =>
@@ -293,7 +293,7 @@ const schemaNodes = regionCollection ? regionCollection.nodes : [apartmentSchema
           </PropertyDetail>
 
       {linkedProject && <aside class="linked-project"><h2>Dự án liên quan</h2><a href={`/du-an/${linkedProject.id}/`}>{linkedProject.data.title} →</a><p>{linkedProject.data.location}</p></aside>}
-      <RelatedProperties kind="can-ho" items={relatedApartments} ward={data.ward} transaction={data.transaction} news={relatedNews} />
+      <RelatedProperties current={data} kind="can-ho" items={relatedApartments} ward={data.ward} transaction={data.transaction} news={relatedNews} />
       <DetailBackLinks category={isRent?"cho-thue":"can-ho"} district={data.district} backHref={isRent?"/cho-thue/":"/can-ho/"} backLabel={isRent?"Xem tất cả bất động sản cho thuê":"Xem các căn hộ khác"} />
         </div>
         <aside class="property-sidebar" aria-label="Tư vấn và danh mục căn hộ">

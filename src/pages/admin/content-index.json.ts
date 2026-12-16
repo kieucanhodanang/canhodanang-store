@@ -10,7 +10,7 @@ export const prerender = true;
 // tokens, private credentials, or full content blocks in this static index.
 const groups = ['du-an', 'can-ho', 'nha-dat-tho-cu', 'bai-viet'];
 const keys = ['title','transaction','status','listingStatus','showOnHome','featured','featuredOrder',
-  'date','price','priceValue','area','areaValue','address','location','district','ward','oldWard','project','image','highlightTags','focusKeyword','secondaryKeywords',
+  'createdAt','date','price','priceValue','area','areaValue','address','location','district','ward','oldWard','project','image','highlightTags','focusKeyword','secondaryKeywords',
   'seoTitle','seoDescription','description','contentVideoUrl','category','newsUrlCategory'];
 
 async function walk(dir: string): Promise<string[]> {

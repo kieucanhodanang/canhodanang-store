@@ -1,0 +1,51 @@
+---
+import {getEntry} from 'astro:content';
+import {activeInventory,locationGroups,groupUrl,type LocationGroup} from '../utils/locationGroups';
+import {matchesOpposite,oppositeScope} from '../utils/oppositeListings.mjs';
+import {sortFeaturedFirst} from '../utils/listingSort';
+import {listingUrl} from '../utils/listingUrl';
+import PropertyCard from './PropertyCard.astro';
+
+interface Props {group?:LocationGroup; kind?:'can-ho'|'nha-dat-tho-cu'; data?:any}
+const {group,kind,data}=Astro.props;
+const scope=oppositeScope({group,kind,data});
+const matches=(await activeInventory()).filter(row=>matchesOpposite(scope,row));
+const items=sortFeaturedFirst(matches).slice(0,3);
+const project=scope.dimension==='project'&&items.length ? await getEntry('du-an',scope.slug) : undefined;
+const isProject=scope.dimension==='project'||scope.dimension==='manual';
+const place=isProject ? (project?.data.title||scope.name||data?.manualProjectName||'cùng dự án')
+  : (scope.dimension==='duong'?'đường ':'phường ')+scope.name;
+const label=(k?:string|null)=>k==='can-ho'?'Căn hộ':k==='nha-dat-tho-cu'?'Nhà đất':'Bất động sản';
+const action=scope.rent?'cho thuê':'đang bán';
+const title=label(scope.kind)+' '+action+' '+place;
+const links:{href:string;label:string}[]=[];
+if(items.length&&isProject&&project?.data.status==='published'){
+  links.push({href:'/du-an/'+project.id+'/#'+(scope.rent?'can-ho-cho-thue':'can-ho-dang-ban'),label:'sản phẩm '+action+' tại dự án'});
+}else if(items.length&&!isProject){
+  const categories=scope.rent?['cho-thue']:[...new Set(matches.map(row=>row.kind))];
+  for(const category of categories){
+    const target=(await locationGroups()).find(g=>g.category===category&&g.dimension===scope.dimension&&g.slug===scope.slug&&g.items.length);
+    if(target)links.push({href:groupUrl(target),label:label(scope.rent?null:category).toLowerCase()+' '+action+' '+place});
+  }
+}
+---
+{items.length>0&&<section class="opposite-listings" data-opposite={scope.rent?'cho-thue':'ban'}>
+  <h2>{title}</h2>
+  <div class="opposite-grid">
+    {items.map(row=><article class="property-card-shell">
+      <PropertyCard kind={row.kind} data={row.data} href={listingUrl(row.kind,row.id,row.data.transaction)} variant={group?'default':'compact'}/>
+    </article>)}
+  </div>
+  {links.length>0&&<div class="opposite-links">{links.map(link=><a href={link.href}>Xem tất cả {link.label} →</a>)}</div>}
+</section>}
+<style>
+.opposite-listings{margin:26px 0 16px;padding-top:20px;border-top:1px solid #dce6ef;min-width:0}
+.opposite-listings h2{color:#173b60;font-size:clamp(19px,2vw,22px);line-height:1.35;margin:0 0 15px}
+.opposite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opposite-grid article{min-width:0;overflow:hidden;border:1px solid #dce6ef;border-radius:12px;background:white}
+.opposite-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.opposite-links a{border:1px solid #dce6ef;border-radius:8px;padding:11px 15px;color:#805719;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
+.opposite-links a:hover{background:#fcf7ee}
+@media(max-width:1023px){.opposite-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:540px){.opposite-grid{grid-template-columns:1fr}}
+</style>

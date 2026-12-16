@@ -1,4 +1,5 @@
 ---
+import OppositeListings from '../../../components/OppositeListings.astro';
 import StreetGuide from '../../../components/StreetGuide.astro';
 import PropertyCard from '../../../components/PropertyCard.astro';
 import ListingHighlightLabels from '../../../components/ListingHighlightLabels.astro';
@@ -41,14 +42,15 @@ const {apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,
   {group.items.length===0&&<div class="location-empty"><p>Hiện chưa có sản phẩm đang giao dịch tại {place}. Anh/chị có thể xem danh mục liên quan hoặc liên hệ để nhận thông tin khi có sản phẩm phù hợp.</p><a href="https://zalo.me/0869437415" rel="noopener noreferrer">Liên hệ Zalo →</a></div>}
   <div class="location-grid">{group.items.map(({kind,id,data})=><article class="property-card-shell" data-location-item data-date={data.date instanceof Date ? data.date.getTime() : ''} data-beds={data.bedrooms ?? ''} data-type={typeName(kind,data.propertyType)} data-price={data.priceValue??''} data-area={data.areaValue??''} data-term={data.transaction} data-floors={data.propertyType === 'dat-tho-cu' ? '' : (data.floors ?? '')}><PropertyCard data={data} kind={kind} href={listingUrl(kind,id,data.transaction)} projectName={kind==='can-ho'?apartmentName(data):undefined}/></article>)}</div>
   {group.dimension!=='duong'&&profile?.intro?.trim()&&<p class="location-intro">{profile.intro}</p>}
-  {group.dimension==='duong'&&<StreetGuide {group} {groups} {profile} {nearby}/>}
-  {(profile?.sections||[]).filter(s=>s.heading?.trim()&&s.text?.trim()).map(s=><section class="location-editorial"><h2>{s.heading}</h2><p>{s.text}</p></section>)}
-  {profile?.image&&profile.imageAlt&&<img class="location-editorial-image" src={profile.image} alt={profile.imageAlt} loading="lazy" decoding="async"/>}
   {priceGroups.length>0&&<section class="location-market"><h2>Giá chào bất động sản tại {place}</h2>
     <p>{priceGroups.map(p=>displayPrice(p.values,p.term)+' ('+p.values.length+' tin có số liệu)').join(' · ')}.</p>
     {statsGroups.length>0&&<div class="location-table"><table><thead><tr><th>Loại hình</th><th>Số tin</th><th>Giá chào/m²</th><th>Trung vị</th></tr></thead><tbody>{statsGroups.map(s=><tr><td>{s.label}</td><td>{s.count}</td><td>{ranges(s.values)} tr/m²</td><td>{s.count>=3?format.format(s.median)+' tr/m²':'Chưa đủ mẫu'}</td></tr>)}</tbody></table></div>}
     <p class="method">Tổng hợp từ tin đang giao dịch có số liệu trên website, không phải giá giao dịch hay giá thị trường chung. Đơn giá nhà tính theo diện tích đất và bao gồm công trình hiện hữu; không so sánh trực tiếp với đất trống.</p>
   </section>}
+  <OppositeListings {group}/>
+  {group.dimension==='duong'&&<StreetGuide {group} {groups} {profile} {nearby}/>}
+  {(profile?.sections||[]).filter(s=>s.heading?.trim()&&s.text?.trim()).map(s=><section class="location-editorial"><h2>{s.heading}</h2><p>{s.text}</p></section>)}
+  {profile?.image&&profile.imageAlt&&<img class="location-editorial-image" src={profile.image} alt={profile.imageAlt} loading="lazy" decoding="async"/>}
   {relatedNews.length>0&&<section class="location-news"><h2>Tin tức bất động sản liên quan</h2><div class="location-news-grid">{relatedNews.map(({a,score})=><article><a href={articleUrl(a)}><img src={a.data.image} alt={a.data.imageAlt||a.data.title} loading="lazy" decoding="async"/><div><h3>{a.data.title}</h3><small>{dateLabel(a.data.date)}{score >= 40 ? '' : ' · Tin khu vực'}</small></div></a></article>)}</div></section>}
   {faq.length>0&&<section class="location-faq"><h2>Câu hỏi thường gặp</h2>{faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
   {nearby.length>0&&<section><h2>Khu vực và tuyến đường liên quan</h2><div class="location-links">{nearby.map(g=><a href={groupUrl(g)}>{g.dimension==='duong'?'Đường ':'Phường '}{g.name} ({g.items.length})</a>)}</div></section>}

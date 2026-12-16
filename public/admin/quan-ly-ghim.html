@@ -73,7 +73,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
 <button type="button" data-pin-mode="rentals" aria-pressed="false">Cho thuê</button>
 </div>
 <div class="toolbar">
-<input class="search" id="search" type="search" placeholder="Tìm tên đường, mã căn, tiêu đề, giá, diện tích…" aria-label="Tìm sản phẩm">
+<input class="search" id="search" type="search" placeholder="Tìm đúng cụm từ trong tiêu đề" aria-label="Tìm sản phẩm">
 <button class="secondary" type="button" id="refresh">Tải lại</button>
 <button class="secondary" type="button" id="login">Đăng nhập GitHub</button>
 <button class="secondary" type="button" id="logout" hidden>Đăng xuất GitHub</button>
@@ -83,6 +83,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
 <label>Phường<select id="ward-filter"><option value="">Tất cả</option></select></label>
 <label>Loại hình<select id="type-filter"><option value="">Tất cả</option><option value="du-an">Dự án</option><option value="can-ho-ban">Căn hộ bán</option><option value="nha-ban">Nhà đất bán</option><option value="cho-thue">Cho thuê</option><option value="nha-thue">Nhà cho thuê</option><option value="can-ho-thue">Căn hộ cho thuê</option></select></label>
 <label>Khoảng giá<select id="price-filter"><option value="">Tất cả</option><option value="sale:0:3000">Bán dưới 3 tỷ</option><option value="sale:3000:5000">Bán 3–5 tỷ</option><option value="sale:5000:10000">Bán 5–10 tỷ</option><option value="sale:10000:">Bán từ 10 tỷ</option><option value="rent:0:15">Thuê tháng dưới 15 triệu</option><option value="rent:15:30">Thuê tháng 15–30 triệu</option><option value="rent:30:">Thuê tháng từ 30 triệu</option></select></label>
+<label>Xuất bản<select id="pub-filter"><option value="">Tất cả</option><option value="draft">Bản nháp</option><option value="published">Công khai</option></select></label>
 <label>Trạng thái ghim<select id="pin-filter"><option value="">Tất cả</option><option value="pinned">Đang ghim</option><option value="unpinned">Chưa ghim</option></select></label>
 <button type="button" id="clear-filters" class="secondary">Xóa bộ lọc</button>
 </div>
@@ -95,6 +96,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
 <footer>Quy trình: điều chỉnh các sản phẩm trong danh sách → đăng nhập GitHub → Lưu một lần → kiểm tra Cloudflare Success. Nếu CMS vừa được cập nhật bởi người khác, trang sẽ yêu cầu tải lại để tránh ghi đè dữ liệu mới. Thông tin đăng nhập chỉ giữ trong tab hiện tại, không lưu vào trình duyệt.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script src="/admin/title-search.js"></script>
 <script>
 (() => {
   'use strict';
@@ -218,7 +220,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
       d.showOnHome !== false && (collection === 'du-an' || norm(d.listingStatus || 'available') === 'available');
     return {
       path, collection, slug, raw, title: String(d.title || slug), transaction,
-      updated: d.date || '', active, status: norm(d.status || 'published'),
+      updated: d.date || '', created:window.CndTitleSearch.created(d), active, status: norm(d.status || 'published'),
       listing: norm(d.listingStatus || 'available'), visible: d.showOnHome !== false,
       price: String(d.price || ''), priceValue:d.priceValue==null||d.priceValue===''?null:Number(d.priceValue), area: String(d.area||d.areaValue||''), address:String(d.address||''), district:String(d.district||''), ward:String(d.ward||''), oldWard:String(d.oldWard||''), project:String(d.project||''), image:String(d.image||''), tags:Array.isArray(d.highlightTags)?d.highlightTags.map(x=>typeof x==='string'?x:x?.label).filter(Boolean).slice(0,3):[], pinned: pin, originalPinned: pin,
       position, originalPosition: position,
@@ -259,9 +261,12 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     if (r.transaction !== 'ban') return '/cho-thue/' + (r.collection === 'can-ho' ? 'can-ho' : 'nha') + '/' + slug + '/';
     return '/' + r.collection + '/' + slug + '/';
   }
+  function displayOrder(a,b){
+    return state.query?window.CndTitleSearch.newest({date:a.created,title:a.title},{date:b.created,title:b.title}):0;
+  }
   function matchSearch(r) {
-    const hay=norm([r.title,r.slug,r.price,r.area,r.area.replace('.',','),r.area.replace(',','.'),r.address,r.district,r.ward,r.oldWard,r.project,r.collection,r.transaction,...r.tags].join(' ').replace(/-/g,' '));
-    if(state.query&&!state.query.replace(/-/g,' ').split(/\s+/).every(q=>hay.includes(q)))return false;
+    if($('pub-filter').value&&$('pub-filter').value!==window.CndTitleSearch.status(r))return false;
+    if(!window.CndTitleSearch.matches(r.title,state.query))return false;
     const district=$('district-filter').value, ward=$('ward-filter').value, type=$('type-filter').value, price=$('price-filter').value, pin=$('pin-filter').value;
     if(district&&norm(r.district)!==district)return false;
     if(ward&&norm(r.ward)!==ward)return false;
@@ -286,8 +291,10 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     const link = el('a', '', r.title); link.href = urlFor(r); link.target = '_blank'; link.rel = 'noopener noreferrer';
     title.append(link);
     title.append(el('span', 'pill ' + (pinned ? '' : 'off'), pinned ? 'Đang ghim' : 'Chưa ghim'));
-    if (mode==='home'&&!r.active) title.append(el('span', 'pill warn', stateLabel(r)));
+    title.append(el('span','pill '+(r.status==='draft'?'warn':''),window.CndTitleSearch.badge(r)));
+    if (mode==='home'&&!r.active&&r.status!=='draft') title.append(el('span', 'pill warn', stateLabel(r)));
     main.append(title);
+    main.append(el('div','entry-meta',window.CndTitleSearch.label(r.created)));
     main.append(el('div','entry-price',[r.price,r.area?(r.area.replace(/m2$/i,'m²')+(/m²|m2|mét vuông/i.test(r.area)?'':' m²')):''].filter(Boolean).join(' · ')));
     main.append(el('div','entry-meta',[r.collection==='du-an'?'Dự án':r.collection==='can-ho'?'Căn hộ':'Nhà đất',r.address,r.ward,r.oldWard&&r.oldWard!==r.ward?'phường cũ '+r.oldWard:'',r.district].filter(Boolean).join(' · ')||r.slug));
     if(r.tags.length){const tags=el('div','entry-tags');r.tags.forEach(tag=>tags.append(el('span','',tag)));main.append(tags);}
@@ -336,9 +343,9 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     const label=el('label','category-mode'), check=el('input');check.type='checkbox';check.checked=custom;check.disabled=state.busy;check.addEventListener('change',()=>changeCategoryMode(mode,check.checked));label.append(check,document.createTextNode('Dùng danh sách ghim riêng'));panel.append(label);
     panel.append(el('p','subline',custom?'Danh sách này độc lập với trang chủ. Ghim tối đa 6 tin; kéo thả hoặc chọn vị trí.':'Đang lấy tối đa 6 tin từ ghim trang chủ. Bật danh sách riêng để chọn sản phẩm độc lập.'));
     const group={id:mode,matches:r=>eligible(r,mode)};
-    const shownPins=pins.filter(matchSearch);if(shownPins.length)shownPins.forEach(r=>panel.append(rowFor(r,group,custom?cfg[mode].length:pins.length,mode)));else panel.append(el('p','empty',pins.length?'Không có tin ghim khớp bộ lọc.':'Chưa có sản phẩm ghim.'));
+    const shownPins=pins.filter(matchSearch).sort(displayOrder);if(shownPins.length)shownPins.forEach(r=>panel.append(rowFor(r,group,custom?cfg[mode].length:pins.length,mode)));else panel.append(el('p','empty',pins.length?'Không có tin ghim khớp bộ lọc.':'Chưa có sản phẩm ghim.'));
     if(custom){const invalid=cfg[mode].filter(p=>!all.some(r=>samePin(p,r)));if(invalid.length){const warn=el('p','note','Có '+invalid.length+' mục ghim không còn đủ điều kiện hiển thị.');const clear=el('button','small danger','Bỏ mục không hợp lệ');clear.disabled=state.busy;clear.addEventListener('click',()=>{cfg[mode]=cfg[mode].filter(p=>all.some(r=>samePin(p,r)));render();});warn.append(clear);panel.append(warn);}}
-    const available=all.filter(r=>!pins.includes(r)&&matchSearch(r)).sort((a,b)=>date(b.updated)-date(a.updated)||a.title.localeCompare(b.title,'vi'));
+    const available=all.filter(r=>!pins.includes(r)&&matchSearch(r)).sort((a,b)=>displayOrder(a,b)||date(b.updated)-date(a.updated)||a.title.localeCompare(b.title,'vi'));
     const list=el('details');list.open=true;list.append(el('summary','','Sản phẩm có thể ghim ('+available.length+')'));if(available.length)available.forEach(r=>list.append(rowFor(r,group,pins.length,mode)));else list.append(el('p','empty','Không có sản phẩm phù hợp.'));panel.append(list);area.append(panel);
   }
   function refreshFilterOptions(){
@@ -355,9 +362,9 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     if(state.mode!=='home')renderCategory(state.mode);
     else for (const group of groups) {
       const all = state.entries.filter(group.matches);
-      const pins = pinnedFor(group), current = pins.filter(matchSearch);
+      const pins = pinnedFor(group), current = pins.filter(matchSearch).sort(displayOrder);
       const unpinned = all.filter(r => !r.pinned && matchSearch(r))
-        .sort((a, b) => date(b.updated) - date(a.updated) || a.title.localeCompare(b.title, 'vi'));
+        .sort((a, b) => displayOrder(a,b)||date(b.updated) - date(a.updated) || a.title.localeCompare(b.title, 'vi'));
       const panel = el('section', 'panel');
       const top = el('div', 'panel-heading');
       top.append(el('h2', '', group.title));
@@ -367,7 +374,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
       if (current.length) current.forEach(r => panel.append(rowFor(r, group, pins.length)));
       else panel.append(el('p', 'empty', state.query ? 'Không có sản phẩm ghim khớp tìm kiếm.' : 'Chưa ghim sản phẩm nào.'));
       const details = el('details');
-      if (state.query || ['district-filter','ward-filter','type-filter','price-filter','pin-filter'].some(id=>$(id).value)) details.open = true;
+      if (state.query || ['district-filter','ward-filter','type-filter','price-filter','pin-filter','pub-filter'].some(id=>$(id).value)) details.open = true;
       details.append(el('summary', '', 'Ghim thêm sản phẩm (' + unpinned.length + ')'));
       if (unpinned.length) unpinned.forEach(r => details.append(rowFor(r, group, pins.length)));
       else details.append(el('p', 'empty', 'Không có sản phẩm phù hợp.'));
@@ -617,10 +624,10 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
   logout.addEventListener('click', () => { state.token = ''; show('Đã ngắt kết nối GitHub.'); render(); });
   refresh.addEventListener('click', load);
   save.addEventListener('click', saveAll);
-  search.addEventListener('input', () => { state.query = norm(search.value); render(); });
+  search.addEventListener('input', () => { state.query = search.value.trim(); render(); });
   document.querySelectorAll('[data-pin-mode]').forEach(btn=>btn.addEventListener('click',()=>{state.mode=btn.dataset.pinMode;render();}));
-  for(const id of ['district-filter','ward-filter','type-filter','price-filter','pin-filter'])$(id).addEventListener('change',render);
-  $('clear-filters').addEventListener('click',()=>{search.value='';state.query='';for(const id of ['district-filter','ward-filter','type-filter','price-filter','pin-filter'])$(id).value='';render();});
+  for(const id of ['district-filter','ward-filter','type-filter','price-filter','pin-filter','pub-filter'])$(id).addEventListener('change',render);
+  $('clear-filters').addEventListener('click',()=>{search.value='';state.query='';for(const id of ['district-filter','ward-filter','type-filter','price-filter','pin-filter','pub-filter'])$(id).value='';render();});
   window.addEventListener('beforeunload', event => {
     if (hasChanges() && !state.busy) { event.preventDefault(); event.returnValue = ''; }
   });
