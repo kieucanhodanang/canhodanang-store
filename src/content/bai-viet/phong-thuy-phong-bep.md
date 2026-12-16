@@ -1,9 +1,11 @@
 ---
-articleAuthor: editorial
+articleAuthor: specialist
 title: Phong Thủy Phòng Bếp Cho Căn Hộ Và Nhà Phố Đà Nẵng
 customSlug: phong-thuy-phong-bep
 cmsGeneratedSlug: phong-thuy-phong-bep
-description: Đứng ở cửa chính thấy bàn ăn, chậu rửa hay cả mặt bếp? Mỗi trường hợp có một cách bố trí khác nhau. Cùng xem ví dụ bếp chữ L trong căn hộ 60 m² tại Đà Nẵng.
+description: Đứng ở cửa chính thấy bàn ăn, chậu rửa hay cả mặt bếp? Mỗi trường
+  hợp có một cách bố trí khác nhau. Cùng xem ví dụ bếp chữ L trong căn hộ 60 m²
+  tại Đà Nẵng.
 seoTitle: Phong Thủy Phòng Bếp Và Cách Xác Định Hướng Bếp Từ
 focusKeyword: phong thủy phòng bếp
 secondaryKeywords:
@@ -12,16 +14,32 @@ secondaryKeywords:
   - vị trí bếp và chậu rửa
   - phong thủy bếp chung cư
   - cách bố trí bếp nhà ống
-seoDescription: Cách xác định hướng bếp từ, bố trí bếp và chậu rửa, xử lý cửa chính nhìn thẳng vào bếp qua ví dụ căn hộ 60 m² và nhà phố Đà Nẵng.
+faq:
+  - question: Hướng bếp từ tính theo mặt hay lưng người nấu?
+    answer: Theo cách tính phổ biến dựa vào tư thế đứng nấu, hướng bếp là hướng lưng
+      người nấu. Nếu đứng nấu nhìn về Đông thì lưng quay về Tây, tức hướng bếp
+      là Tây theo quy ước này.
+  - question: Từ cửa chính nhìn thấy bàn ăn có phải là nhìn thẳng vào bếp?
+    answer: Chưa hẳn. Hãy đứng giữa cửa chính và nhìn thẳng vào nhà. Bàn ăn có thể
+      nằm trên trục cửa trong khi mặt bếp nấu nằm khuất ở cạnh bên.
+  - question: Bếp nấu và chậu rửa chung một dãy tủ có được không?
+    answer: Có thể bố trí cùng dãy và dành một khoảng mặt bàn ở giữa để ráo thực
+      phẩm, đặt thớt và chuẩn bị nguyên liệu.
+  - question: Nhà thuê có thể che bớt tầm nhìn vào bếp bằng cách nào?
+    answer: Thử xoay bàn ăn hoặc kê tủ thấp ở rìa bếp. Trước khi mua tủ, đánh dấu vị
+      trí trên sàn và thử mở cửa tủ lạnh, kéo ghế, đi lại như lúc nấu ăn.
+seoDescription: Cách xác định hướng bếp từ, bố trí bếp và chậu rửa, xử lý cửa
+  chính nhìn thẳng vào bếp qua ví dụ căn hộ 60 m² và nhà phố Đà Nẵng.
 newsUrlCategory: phong-thuy
 category: phong-thuy
 relatedLocationCategories:
   - can-ho
   - nha-dat-tho-cu
 image: /uploads/vicoland-le-thanh-nghi-tang-4-60m2-phong-khach-lien-bep.webp
-imageAlt: Phòng khách liên thông khu bếp trong căn hộ Vicoland 60 m² trên đường Lê Thanh Nghị, Đà Nẵng
+imageAlt: Phòng khách liên thông khu bếp trong căn hộ Vicoland 60 m² trên đường
+  Lê Thanh Nghị, Đà Nẵng
 date: 2026-12-16T18:00:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
@@ -30,15 +48,6 @@ sidebarCategories:
   - nha-dat-tho-cu
   - cho-thue
 contentMode: markdown
-faq:
-  - question: Hướng bếp từ tính theo mặt hay lưng người nấu?
-    answer: Theo cách tính phổ biến dựa vào tư thế đứng nấu, hướng bếp là hướng lưng người nấu. Nếu đứng nấu nhìn về Đông thì lưng quay về Tây, tức hướng bếp là Tây theo quy ước này.
-  - question: Từ cửa chính nhìn thấy bàn ăn có phải là nhìn thẳng vào bếp?
-    answer: Chưa hẳn. Hãy đứng giữa cửa chính và nhìn thẳng vào nhà. Bàn ăn có thể nằm trên trục cửa trong khi mặt bếp nấu nằm khuất ở cạnh bên.
-  - question: Bếp nấu và chậu rửa chung một dãy tủ có được không?
-    answer: Có thể bố trí cùng dãy và dành một khoảng mặt bàn ở giữa để ráo thực phẩm, đặt thớt và chuẩn bị nguyên liệu.
-  - question: Nhà thuê có thể che bớt tầm nhìn vào bếp bằng cách nào?
-    answer: Thử xoay bàn ăn hoặc kê tủ thấp ở rìa bếp. Trước khi mua tủ, đánh dấu vị trí trên sàn và thử mở cửa tủ lạnh, kéo ghế, đi lại như lúc nấu ăn.
 ---
 
 Khi đi xem căn hộ, anh chị thử đứng ngay cửa chính và nhìn thẳng vào nhà. Có căn nhìn thấy cả khu ăn uống nhưng bếp nấu lại nằm khuất sau một góc tường. Có căn chỉ nhìn qua một hành lang hẹp đã thấy ngay nồi chảo trên bếp. **Nếu anh chị quan tâm đến phong thủy phòng bếp, điểm cần xác định đầu tiên là vị trí mặt bếp nấu trên đường nhìn từ cửa.**
