@@ -39,7 +39,10 @@
         const ok=(!get('type')||d.type===get('type'))&&(!get('term')||d.term===get('term'))&&range(d.price,get('price'),1000)&&range(d.area,get('area'))&&(!floors||floor!==null&&(floors==='4'?floor>=4:floor===Number(floors)))&&(!beds||bed!==null&&(beds==='4'?bed>=4:bed===Number(beds)));
         card.hidden=!ok;return ok;
       });
-      if(empty)empty.hidden=visible.length!==0||cards.length===0;
+      if(empty){
+        empty.hidden=visible.length!==0||cards.length===0;
+        empty.textContent=empty.hidden?'':'Không có sản phẩm phù hợp bộ lọc.';
+      }
       const count=root.querySelector('[data-location-count]');if(count)count.textContent=visible.length+' tin';
       root.querySelectorAll('[data-location-summary-price]').forEach(el=>{
         const term=el.dataset.locationSummaryPrice,values=visible.filter(c=>c.dataset.term===term).map(c=>positive(c.dataset.price)).filter(v=>v!==null);

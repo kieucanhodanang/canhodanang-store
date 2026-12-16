@@ -38,7 +38,7 @@ export async function buildLocationHub(group: LocationGroup, groups: LocationGro
    const values=rows.map(x => x.data.priceValue / x.data.areaValue).sort((a,b)=>a-b);
    const middle=Math.floor(values.length/2);
    return {label,count:values.length,values,median:values.length%2?values[middle]:(values[middle-1]+values[middle])/2};
-  }).filter(x=>x.count>=2);
+  }).filter(x=>group.dimension==='duong'||x.count>=2);
   const types=group.category==='can-ho'?['Căn hộ']:group.category==='cho-thue'?['Căn hộ','Nhà riêng','Đất thổ cư']:['Nhà riêng','Đất thổ cư'];
   const ranges=(v:number[])=>v.length?format.format(Math.min(...v))+(Math.min(...v)===Math.max(...v)?'':' – '+format.format(Math.max(...v))):'';
   const priceGroups=(group.category==='cho-thue'?['cho-thue','cho-thue-ngay']:['ban']).map(term=>{
@@ -46,7 +46,19 @@ export async function buildLocationHub(group: LocationGroup, groups: LocationGro
    const values=items.map(x=>x.data.priceValue).filter(positive);
    return {term,values};
   }).filter(x=>x.values.length>=1);
+  const dates=group.items.map(x=>x.data.date).filter(d=>d instanceof Date&&Number.isFinite(d.getTime()));
+  const latestListing=group.dimension==='duong'&&dates.length
+    ? new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(Math.max(...dates.map(d=>d.getTime()))) : '';
+  if(group.dimension==='duong'&&profile.autoPriceFaq!==false&&priceGroups.length&&
+    !faq.some(f=>/\bgia\b/.test(placeKey(f.question)))){
+    const subject=group.category==='cho-thue'?'thuê bất động sản':group.category==='can-ho'?'bán căn hộ':'bán nhà đất';
+    const answer=priceGroups.map(({term,values})=>{
+      const action=term==='ban'?'đang bán':term==='cho-thue'?'cho thuê theo tháng':'cho thuê theo ngày';
+      return values.length+' tin '+action+' có giá chào '+displayPrice(values,term)+'.';
+    }).join(' ');
+    faq.push({question:'Giá '+subject+' trên '+place+' hiện khoảng bao nhiêu?',answer});
+  }
   const sonTraParent=group.category==='nha-dat-tho-cu' && group.items.some(item=>!item.data.project && placeKey(item.data.district).replace(/^quan /,'')==='son tra');
   const nearby=groups.filter(g=>g.category===group.category&&groupUrl(g)!==groupUrl(group)&&g.items.length>0&&(g.items.some(x=>group.items.some(y=>x.id===y.id&&x.kind===y.kind))||(!group.items.length&&g.districts.some(d=>group.districts.includes(d))))).slice(0,12);
-  return {projectNames,apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,description,categoryUrl,schema,format,areaValues,displayPrice,typeName,statsGroups,types,ranges,priceGroups,sonTraParent,nearby};
+  return {projectNames,apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,description,categoryUrl,schema,format,areaValues,displayPrice,typeName,statsGroups,types,ranges,priceGroups,latestListing,sonTraParent,nearby};
 }

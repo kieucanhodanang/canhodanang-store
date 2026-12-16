@@ -2,7 +2,7 @@
 import {groupUrl,placeKey,type LocationGroup} from '../utils/locationGroups';
 import type {RoadContent} from '../utils/locationSeo';
 import {listingUrl} from '../utils/listingUrl';
-import {roadHtml,matchesAlley} from '../utils/streetGuide.mjs';
+import {roadHtml,matchesAlley,meters} from '../utils/streetGuide.mjs';
 
 interface Props {group:LocationGroup; groups:LocationGroup[]; profile:RoadContent; nearby:LocationGroup[]}
 const {group,groups,profile,nearby}=Astro.props;
@@ -14,13 +14,15 @@ const prices=(market?.rows||[]).filter(row=>row.label?.trim()&&row.low?.trim());
 const hasPhoto=(b:{image?:string;imageAlt?:string})=>b.image?.trim()&&b.imageAlt?.trim();
 const blocks=(profile.roadBlocks||[]).map(b=>({...b,html:roadHtml(b.body)})).filter(b=>b.h2?.trim()||b.h3?.trim()||b.html.trim()||hasPhoto(b));
 const alleys=(profile.alleys||[]).filter(a=>a.number?.trim()).map(a=>({...a,items:group.items.filter(item=>matchesAlley(item.data,a.number,group.name))}));
-const selected=new Set((nearbyRoads||[]).map(name=>placeKey(name).replace(/^duong /,'')));
-const links=groups.filter(g=>g.dimension==='duong'&&g.category===group.category&&g.slug!==group.slug&&g.items.length&&selected.has(placeKey(g.name))&&!nearby.some(n=>groupUrl(n)===groupUrl(g)));
+const roadKey=(name:string)=>placeKey(name).replace(/^duong /,'');
+const selected=new Set([...(nearbyRoads||[]),road?.start,road?.end,...(road?.crossings||'').split(/[,;\n]/)].filter(Boolean).map(roadKey));
+const links=groups.filter(g=>g.dimension==='duong'&&g.category===group.category&&g.slug!==group.slug&&g.items.length&&selected.has(roadKey(g.name))&&!nearby.some(n=>groupUrl(n)===groupUrl(g)));
 ---
 {profile.editedOn?.trim()&&<small>Cập nhật nội dung ngày {profile.editedOn}</small>}
-{(facts.length>0||mapUrl)&&<section class="guide">
+{(facts.length>0||mapUrl||road?.localContext?.trim())&&<section class="guide">
   <h2>Tổng quan đường {group.name}</h2>
-  {facts.length>0&&<dl>{facts.map(([key,label])=><div><dt>{label}</dt><dd>{road[key]}</dd></div>)}</dl>}
+  {facts.length>0&&<dl>{facts.map(([key,label])=><div><dt>{label}</dt><dd>{['length','width','sidewalk'].includes(key)?meters(road[key]):road[key]}</dd></div>)}</dl>}
+  {road?.localContext?.trim()&&<p>{road.localContext}</p>}
   {mapUrl&&<a href={mapUrl} target="_blank" rel="noopener noreferrer">Xem đường {group.name} trên bản đồ ↗</a>}
 </section>}
 {prices.length>0&&<section class="guide">
@@ -41,14 +43,14 @@ const links=groups.filter(g=>g.dimension==='duong'&&g.category===group.category&
 {alleys.length>0&&<section class="guide">
   <h2>Các kiệt nổi bật trên đường {group.name}</h2>
   {alleys.map(a=><article>
-    <h3>Kiệt {a.number} {group.name}</h3>
-    {a.width&&<strong>Độ rộng {a.width}</strong>}
+    <h3>{'Kiệt '+a.number.trim()+' '+group.name}</h3>
+    {a.width&&<strong>Độ rộng {meters(a.width)}</strong>}
     {a.text&&<p>{a.text}</p>}
     {hasPhoto(a)&&<figure><img src={a.image} alt={a.imageAlt} loading="lazy" decoding="async"/>{a.caption&&<figcaption>{a.caption}</figcaption>}</figure>}
     {a.items.length>0&&<ul>{a.items.map(({data,kind,id})=><li><a href={listingUrl(kind,id,data.transaction)}>{data.title}</a></li>)}</ul>}
   </article>)}
 </section>}
-{links.length>0&&<section class="guide"><h2>Tuyến đường lân cận</h2><div class="links">{links.map(g=><a href={groupUrl(g)}>{g.name} ({g.items.length})</a>)}</div></section>}
+{links.length>0&&<section class="guide"><h2>Đường giao nhau và lân cận</h2><div class="links">{links.map(g=><a href={groupUrl(g)}>{g.name} ({g.items.length})</a>)}</div></section>}
 <style>
 .guide{margin:24px 0;line-height:1.65;overflow-wrap:anywhere;min-width:0}
 .guide h2,.guide h3{color:#143753;line-height:1.35;margin:1em 0 .5em}
