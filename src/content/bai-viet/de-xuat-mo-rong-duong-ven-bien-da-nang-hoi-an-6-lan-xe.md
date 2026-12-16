@@ -1,11 +1,12 @@
 ---
-articleAuthor: editorial
-title: "Đề Xuất Mở Rộng Đường Ven Biển Đà Nẵng – Hội An Lên Ít Nhất 6 Làn Xe"
+articleAuthor: specialist
+title: Đề Xuất Mở Rộng Đường Ven Biển Đà Nẵng – Hội An Lên Ít Nhất 6 Làn Xe
 customSlug: de-xuat-mo-rong-duong-ven-bien-da-nang-hoi-an-6-lan-xe
 cmsGeneratedSlug: de-xuat-mo-rong-duong-ven-bien-da-nang-hoi-an-6-lan-xe
-description: "Hai hầm chui tại Hồ Xuân Hương và Hai Bà Trưng nằm trong phương án nâng cấp 28,34 km đường ven biển. Người mua căn hộ dọc Võ Nguyên Giáp và Trường Sa cần chú ý những lối ra vào nào?"
-seoTitle: "Đường Ven Biển Đà Nẵng – Hội An Đề Xuất Mở Rộng 6 Làn Xe"
-seoDescription: "Đề xuất mở rộng đường ven biển Đà Nẵng – Hội An dài 28,34 km, vốn dự kiến 2.885 tỷ đồng. Xem sơ đồ tuyến, vị trí hai hầm chui và tác động tới căn hộ biển."
+description: Hai hầm chui tại Hồ Xuân Hương và Hai Bà Trưng nằm trong phương án
+  nâng cấp 28,34 km đường ven biển. Người mua căn hộ dọc Võ Nguyên Giáp và
+  Trường Sa cần chú ý những lối ra vào nào?
+seoTitle: Đường Ven Biển Đà Nẵng – Hội An Đề Xuất Mở Rộng 6 Làn Xe
 focusKeyword: đường ven biển Đà Nẵng – Hội An
 secondaryKeywords:
   - mở rộng đường Võ Nguyên Giáp Đà Nẵng
@@ -13,6 +14,20 @@ secondaryKeywords:
   - hầm chui Lạc Long Quân – Hai Bà Trưng
   - căn hộ đường Trường Sa Đà Nẵng
   - bất động sản ven biển Đà Nẵng
+faq:
+  - question: Đường ven biển Đà Nẵng – Hội An đã được duyệt mở rộng chưa?
+    answer: Theo cập nhật ngày 15/12/2026, ban quản lý dự án đang hoàn thiện hồ sơ
+      để trình lại chủ trương đầu tư. Mức vốn 2.885 tỷ đồng và thời gian thực
+      hiện 2027–2030 vẫn là dự kiến.
+  - question: Hai hầm chui trên trục ven biển dự kiến nằm ở đâu?
+    answer: Phương án bố trí một hầm tại giao lộ Võ Nguyên Giáp – Hồ Xuân Hương và
+      một hầm tại giao lộ Lạc Long Quân – Hai Bà Trưng.
+  - question: Có phải toàn bộ tuyến đường hiện chỉ có 4 làn xe?
+    answer: Không. Đoạn Đông Kinh Nghĩa Thục – Võ Văn Kiệt đã có 8 làn. Tại đây,
+      phương án tập trung tổ chức lối tiếp cận khách sạn.
+seoDescription: Đề xuất mở rộng đường ven biển Đà Nẵng – Hội An dài 28,34 km,
+  vốn dự kiến 2.885 tỷ đồng. Xem sơ đồ tuyến, vị trí hai hầm chui và tác động
+  tới căn hộ biển.
 newsUrlCategory: ha-tang-quy-hoach
 category: ha-tang-quy-hoach
 project: sun-saphia-residence-da-nang
@@ -24,26 +39,30 @@ relatedStreets:
   - Lạc Long Quân
   - Hồ Xuân Hương
   - Hai Bà Trưng
-relatedWards: [Sơn Trà, An Hải, Ngũ Hành Sơn, Điện Bàn Đông, Hội An Tây]
-relatedLocationCategories: [can-ho, nha-dat-tho-cu, cho-thue]
-sidebarCategories: [du-an, can-ho]
+relatedWards:
+  - Sơn Trà
+  - An Hải
+  - Ngũ Hành Sơn
+  - Điện Bàn Đông
+  - Hội An Tây
+relatedLocationCategories:
+  - can-ho
+  - nha-dat-tho-cu
+ogImage: /uploads/so-do-duong-ven-bien-da-nang-hoi-an-28-34-km.webp
+ogImageAlt: Sơ đồ minh họa trục ven biển Đà Nẵng – Hội An từ Lê Văn Lương đến
+  Trương Minh Hùng
 image: /uploads/ham-chui-vo-nguyen-giap-ho-xuan-huong-da-nang.webp
 imageAlt: Phối cảnh minh họa hầm chui Võ Nguyên Giáp – Hồ Xuân Hương nhìn về phía Hội An
-ogImage: /uploads/so-do-duong-ven-bien-da-nang-hoi-an-28-34-km.webp
-ogImageAlt: Sơ đồ minh họa trục ven biển Đà Nẵng – Hội An từ Lê Văn Lương đến Trương Minh Hùng
 date: 2026-12-16T15:18:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
+sidebarCategories:
+  - du-an
+  - can-ho
+  - nha-dat-tho-cu
 contentMode: markdown
-faq:
-  - question: Đường ven biển Đà Nẵng – Hội An đã được duyệt mở rộng chưa?
-    answer: "Theo cập nhật ngày 15/12/2026, ban quản lý dự án đang hoàn thiện hồ sơ để trình lại chủ trương đầu tư. Mức vốn 2.885 tỷ đồng và thời gian thực hiện 2027–2030 vẫn là dự kiến."
-  - question: Hai hầm chui trên trục ven biển dự kiến nằm ở đâu?
-    answer: "Phương án bố trí một hầm tại giao lộ Võ Nguyên Giáp – Hồ Xuân Hương và một hầm tại giao lộ Lạc Long Quân – Hai Bà Trưng."
-  - question: Có phải toàn bộ tuyến đường hiện chỉ có 4 làn xe?
-    answer: "Không. Đoạn Đông Kinh Nghĩa Thục – Võ Văn Kiệt đã có 8 làn. Tại đây, phương án tập trung tổ chức lối tiếp cận khách sạn."
 ---
 
 **Đường ven biển Đà Nẵng – Hội An** được đề xuất nâng cấp trên chiều dài **28,34 km**, với quy mô tối thiểu **6 làn xe** và tổng vốn dự kiến **2.885 tỷ đồng**. Hai vị trí đáng chú ý với người thường xuyên đi từ Mỹ Khê về Hội An là nút giao Hồ Xuân Hương và Hai Bà Trưng, nơi dự kiến làm hầm chui cho xe đi thẳng.
