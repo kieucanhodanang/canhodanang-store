@@ -4,6 +4,9 @@ import { join } from 'node:path';
 import { streetName, placeKey } from '../src/utils/streetName.mjs';
 
 for(const [address,expected] of [
+ ['Ngô Quyền','Ngô Quyền'],
+ ['Ngô Quang Huy','Ngô Quang Huy'],
+ ['Ngõ 8 Ngô Quyền','Ngô Quyền'],
  ['Hàm Nghi','Hàm Nghi'],
  ['72 Hàm Nghi','Hàm Nghi'],
  ['Số 72 Hàm Nghi','Hàm Nghi'],

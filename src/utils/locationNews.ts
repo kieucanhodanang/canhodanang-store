@@ -8,6 +8,7 @@ export function locationNewsScore(group: LocationGroup, data: any) {
   const key=placeKey(group.name);
   const streets=keys(data.relatedStreets), wards=keys(data.relatedWards), districts=keys(data.relatedDistricts);
   const groupDistricts=group.districts.map(placeKey);
+  if (group.dimension==='duong' && streets.includes(key)) return 100;
   if (districts.length && groupDistricts.length && !districts.some(d=>groupDistricts.includes(d))) return 0;
   const groupWards=[...new Set(group.items.map(x=>placeKey(x.data.ward).replace(/^(phuong|xa) /,'')))].filter(Boolean);
   const explicit=group.dimension==='duong'?streets:wards;
