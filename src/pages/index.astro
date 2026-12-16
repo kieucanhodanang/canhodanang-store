@@ -1,5 +1,4 @@
 ---
-import {houseCardFields} from '../utils/houseCard.mjs';
 import { articleUrl } from '../utils/newsPaths.mjs';
 import { formatCardAddress } from '../utils/cardAddress.mjs';
 import PropertyCard from '../components/PropertyCard.astro';
@@ -104,7 +103,6 @@ const searchableListings = listingCollections.flatMap((entries, index) =>
         priceText: formatListingPrice(d.price, transaction, priceMillion),
         area: numeric(d.areaValue),
         areaText: d.area || '',
-        houseFields: type==='nha-dat-tho-cu'?houseCardFields(d):undefined,
         compactArea: formatCompactArea(d.areaValue, d.area),
         bedrooms: numeric(d.bedrooms),
         direction: d.direction || '',
@@ -360,6 +358,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
     </div>
   </section>
   <script>
+    import {houseCardFields} from '../utils/houseCard.mjs';
       import { createListingSearch } from '../utils/listingLocationMatch.mjs';
     import { renderPagination } from "../utils/pagination.mjs";
     (() => {
@@ -390,7 +389,10 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         if (!pending) pending = fetch('/search-index.json', {cache:'no-cache'}).then(response => {
           if (!response.ok) throw new Error('Search index unavailable');
           return response.json();
-        }).then(data => { if (!Array.isArray(data)) throw new Error('Invalid search index'); items = data; return items; }).catch(error => { pending = null; throw error; });
+        }).then(data => { if (!Array.isArray(data)) throw new Error('Invalid search index'); items = data.map(item=>item.type==='nha-dat-tho-cu'
+            ? {...item,houseFields:houseCardFields({...item,areaValue:item.area,area:item.areaText})}
+            : item);
+          return items; }).catch(error => { pending = null; throw error; });
         return pending;
       };
       const section = document.getElementById('tim-kiem');
