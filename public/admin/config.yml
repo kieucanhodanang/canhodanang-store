@@ -6,6 +6,8 @@ backend:
   base_url: https://canhodanang.store
   auth_endpoint: auth
 publish_mode: editorial_workflow
+# The title-only search dialog replaces the fuzzy global search.
+search: false
 media_folder: public/uploads
 public_folder: /uploads
 locale: vi

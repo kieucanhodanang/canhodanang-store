@@ -44,11 +44,42 @@
     .cnd-optional-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
     .cnd-optional-tags button{background:#e0eaf2;color:#153d61;padding:5px 9px}
     .cnd-video-note{margin-top:10px!important;color:#176347;font-weight:600}
+    #cnd-search-open{bottom:122px;border:none;cursor:pointer;background:#174969}
+    #cnd-search-open[hidden]{display:none}
+    #cnd-title-search{width:min(720px,92vw);padding:0;border:0;border-radius:14px;color:#153d61;font:15px/1.5 system-ui,sans-serif;box-shadow:0 20px 80px #102c4655}
+    #cnd-title-search::backdrop{background:#10283f80}
+    #cnd-title-search header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px}
+    #cnd-title-search button{cursor:pointer;color:inherit;border:none;background:#eef4fa;padding:8px 12px;border-radius:7px}
+    #cnd-title-search .controls{display:flex;gap:8px;padding:0 20px}
+    #cnd-title-search input,#cnd-title-search select{font:inherit;border:1px solid #b6c9da;border-radius:7px;padding:10px;min-width:0}
+    #cnd-title-search input{flex:1}
+    #cnd-title-search small{display:block;color:#516e84;font-size:13px}
+    #cnd-search-summary{padding:10px 20px}
+    #cnd-search-results{overflow-y:auto;max-height:55vh}
+    #cnd-search-results a{display:block;padding:12px 20px;text-decoration:none;color:#143c5c;border-top:1px solid #e5edf4;overflow-wrap:anywhere}
+    #cnd-search-results a:is(:hover,:focus){background:#eff7ff}
+    @media(max-width:540px){#cnd-search-open{bottom:102px}#cnd-title-search .controls{flex-direction:column}}
   </style>
 </head>
 <body>
   <a class="pin-management-link" href="/admin/quan-ly-ghim.html" title="Quản lý ghim trang chủ và danh mục">📌 Quản lý sản phẩm nổi bật</a>
   <a class="pin-management-link seo-management-link" href="/admin/quan-ly-seo.html">Quản lý SEO</a>
+  <button id="cnd-search-open" class="pin-management-link" type="button" hidden>Tìm theo tiêu đề</button>
+  <dialog id="cnd-title-search" aria-labelledby="cnd-search-heading">
+    <header><strong id="cnd-search-heading">Tìm theo tiêu đề</strong><button type="button" id="cnd-search-close">Đóng</button></header>
+    <div class="controls">
+      <input id="cnd-search-query" type="search" placeholder="Nhập đúng cụm từ trong tiêu đề" aria-label="Từ khóa tiêu đề" autofocus>
+      <select id="cnd-search-kind" aria-label="Loại nội dung">
+        <option value="">Tất cả nội dung</option><option value="can-ho">Căn hộ bán</option>
+        <option value="nha-dat-tho-cu">Nhà đất bán</option><option value="rent">Cho thuê</option>
+        <option value="du-an">Dự án</option><option value="bai-viet">Tin tức</option>
+      </select>
+    </div>
+    <small id="cnd-search-summary" role="status"></small>
+    <div id="cnd-search-results"></div>
+  </dialog>
+  <script src="/admin/title-search.js"></script>
+  <script src="/admin/title-search-dialog.js"></script>
   <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="/admin/session-notice.js"></script>
   <script src="https://unpkg.com/decap-cms@3/dist/decap-cms.js"></script>

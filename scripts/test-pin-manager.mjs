@@ -18,6 +18,7 @@ const window={addEventListener(){},confirm(){return true;},jsyaml:{load:parse}};
 const context={window,document,console};
 const injected=source.replace('  render(); load();','  globalThis.test={state,record,eligible,categoryPins,categoryToggle,categoryMove,changeCategoryMode,matchSearch,rowFor,groups,hasChanges,saveAll,render,setGitHub(fn){gh=fn;}};');
 assert.notEqual(injected,source);
+vm.runInNewContext(readFileSync('public/admin/title-search.js','utf8'),context);
 vm.runInNewContext(injected,context);
 const T=context.test;
 const make=(path,fields)=>T.record(path,{title:'Nhà kiệt Trần Cao Vân',status:'published',listingStatus:'available',transaction:'ban',price:'2,69 tỷ',priceValue:2690,area:'44.5',ward:'Thanh Khê',district:'Thanh Khê',address:'K814 Trần Cao Vân',...fields},'---\ntitle: Nhà\nfeatured: false\n---\nNội dung');
@@ -35,6 +36,8 @@ assert.equal(b.pinned,false,'Category pin must not modify homepage');
 T.changeCategoryMode('rentals',true);T.categoryToggle(c,'rentals');assert.equal(T.categoryPins('rentals')[0].slug,'c');
 assert.equal(T.hasChanges(),true);
 T.state.mode='home';T.state.query='nha kiet tran cao van 44,5';
+assert.equal(T.matchSearch(a),false);
+T.state.query='tran cao van';
 assert.equal(T.matchSearch(a),true);
 T.state.query='';document.getElementById('price-filter').value='sale:0:3000';assert.equal(T.matchSearch(a),true);assert.equal(T.matchSearch(c),false);document.getElementById('price-filter').value='';
 T.rowFor(a,T.groups.find(g=>g.id==='nha-ban'),1); // exercise pinned row rendering
