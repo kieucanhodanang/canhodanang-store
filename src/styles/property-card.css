@@ -36,3 +36,17 @@
 }
 
 .home-image>.feature-label{top:auto!important;bottom:8px!important;left:8px!important;right:8px!important;max-width:calc(100% - 16px);width:max-content;overflow-wrap:anywhere}
+
+/* Compact the house facts before allowing a second line on narrow cards. */
+.cnd-property-card .cnd-card-body:has(.house-meta){container-type:inline-size}
+@container (max-width:275px){
+  .cnd-property-card .cnd-card-body .listing-meta-icons.house-meta{font-size:12px!important;gap:4px!important}
+  .cnd-property-card .house-meta .listing-meta-item+.listing-meta-item{padding-left:4px!important}
+}
+@container (max-width:230px){
+  .cnd-property-card .house-meta .listing-meta-item svg{display:none}
+}
+@container (max-width:180px){
+  .cnd-property-card .cnd-card-body .listing-meta-icons.house-meta{font-size:11px!important;gap:3px!important}
+  .cnd-property-card .house-meta .listing-meta-item+.listing-meta-item{padding-left:0!important;border:0!important}
+}
