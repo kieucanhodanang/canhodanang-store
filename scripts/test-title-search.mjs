@@ -15,6 +15,8 @@ assert(!matches('Bán nhà','---'));
 assert.deepEqual([{id:1,date:'2026-12-10',updatedAt:'2026-12-17'},{id:2,date:'2026-12-11'},{id:3},{id:4,date:'2026-12-11T08:00:00'}].sort(newest).map(x=>x.id),[4,2,1,3]);
 assert.equal(label('2026-12-16T01:35:00Z'),'Ngày tạo 16/12/2026 · 08:35');
 assert.equal(label('2026-12-16'),'Ngày tạo 16/12/2026');
+assert.equal(window.CndTitleSearch.badge({status:'draft'}),'Bản nháp');
+assert.equal(window.CndTitleSearch.badge({status:'published'}),'Công khai');
 assert.equal(label(null),'Chưa có ngày tạo');
 for(const file of ['title-search-dialog.js','title-search.js'])new vm.Script(readFileSync('public/admin/'+file,'utf8'));
 for(const file of ['quan-ly-ghim.html','quan-ly-seo.html'])new vm.Script(readFileSync('public/admin/'+file,'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1]);

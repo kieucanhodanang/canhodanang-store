@@ -55,6 +55,10 @@
     #cnd-title-search input{flex:1}
     #cnd-title-search small{display:block;color:#516e84;font-size:13px}
     #cnd-search-summary{padding:10px 20px}
+    #cnd-search-results .publication{display:inline-block;vertical-align:middle;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:700;margin-right:8px;background:#ddf5e7;color:#125936}
+    #cnd-search-results .draft{background:#fff0cc;color:#804600}
+    #cnd-title-search .controls{flex-wrap:wrap}
+    #cnd-title-search .controls input{flex-basis:240px}
     #cnd-search-results{overflow-y:auto;max-height:55vh}
     #cnd-search-results a{display:block;padding:12px 20px;text-decoration:none;color:#143c5c;border-top:1px solid #e5edf4;overflow-wrap:anywhere}
     #cnd-search-results a:is(:hover,:focus){background:#eff7ff}
@@ -74,11 +78,15 @@
         <option value="nha-dat-tho-cu">Nhà đất bán</option><option value="rent">Cho thuê</option>
         <option value="du-an">Dự án</option><option value="bai-viet">Tin tức</option>
       </select>
+      <select id="cnd-search-status" aria-label="Trạng thái xuất bản">
+        <option value="">Mọi trạng thái</option><option value="draft">Bản nháp</option><option value="published">Công khai</option>
+      </select>
     </div>
     <small id="cnd-search-summary" role="status"></small>
     <div id="cnd-search-results"></div>
   </dialog>
   <script src="/admin/title-search.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.1/dist/js-yaml.min.js"></script>
   <script src="/admin/title-search-dialog.js"></script>
   <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="/admin/session-notice.js"></script>
@@ -243,6 +251,7 @@
         }
         // The save event is emitted only once Decap has persisted the entry.
         CMS.registerEventListener({name:'postSave',handler:function ({entry}) {
+          window.dispatchEvent(new Event('cnd-draft-saved'));
           if (active && active.saving && entry.get('collection') === active.collection) {
             var savedSlug = String(entry.get('slug') || '').trim();
             if (!savedSlug) return;

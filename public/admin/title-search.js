@@ -28,5 +28,7 @@
   }
   const created=d=>d.createdAt||d.date;
   const newest=(a,b)=>timestamp(created(b))-timestamp(created(a))||String(a.title||'').localeCompare(String(b.title||''),'vi');
-  window.CndTitleSearch={matches,label,created,newest,timestamp};
+  const status=d=>d.status==='draft'?'draft':'published';
+  const badge=d=>status(d)==='draft'?'Bản nháp':'Công khai';
+  window.CndTitleSearch={status,badge,matches,label,created,newest,timestamp};
 })();
