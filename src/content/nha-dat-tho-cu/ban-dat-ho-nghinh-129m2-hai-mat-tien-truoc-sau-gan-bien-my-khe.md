@@ -62,12 +62,12 @@ ogImageAlt: Góc nhìn từ vỉa hè đường Hồ Nghinh về phía giao lộ
 image: /uploads/dat-ho-nghinh-129m2-pho-kinh-doanh.webp
 imageAlt: Vỉa hè dưới hàng cây và dãy cửa hàng trên đường Hồ Nghinh, Đà Nẵng
 date: 2026-12-16T09:42:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
   - 2 Mặt Tiền
-  - Gần Biển Mỹ Khê
+  - Biển Mỹ Khê
   - Ngang 4,7m
 ---
 
