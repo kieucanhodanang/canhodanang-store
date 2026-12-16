@@ -236,25 +236,20 @@
       ]
     },
     {
-      "path": "/nha-dat-tho-cu/duong/luong-the-vinh/",
-      "slug": "luong-the-vinh",
-      "seoTitle": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
-      "heading": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
-      "intro": "Tìm nhà đất đường Lương Thế Vinh, phường An Hải, quận Sơn Trà cũ. Anh chị có thể lọc theo ngân sách, diện tích và so sánh nhà kiệt với đất có sẵn nhà cấp 4.",
-      "seoDescription": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
-      "focusKeyword": "bán nhà Lương Thế Vinh Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Lương Thế Vinh Đà Nẵng",
-        "mua bán nhà đất đường Lương Thế Vinh Đà Nẵng",
-        "giá nhà đất Lương Thế Vinh Đà Nẵng",
-        "bán nhà kiệt Lương Thế Vinh Đà Nẵng",
-        "bán nhà mặt tiền Lương Thế Vinh Đà Nẵng"
-      ],
       "road": {
+        "sidewalk": "3",
+        "start": "Ngô Quyền",
+        "oldWard": "An Hải Tây",
+        "width": "5,5",
+        "length": "450",
         "district": "Sơn Trà",
+        "crossings": "Ngô Quyền, Mỹ Khê 7, Phạm Cự Lượng",
+        "end": "Mỹ Khê 7",
+        "map": "https://maps.app.goo.gl/nzkRtaSD6voCYe757",
         "ward": "An Hải"
       },
-      "editedOn": "16/12/2026",
+      "heading": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
+      "path": "/nha-dat-tho-cu/duong/luong-the-vinh/",
       "roadBlocks": [
         {
           "layout": "normal",
@@ -273,6 +268,23 @@
           "body": "Khi so sánh hai tin có cùng diện tích đất, hãy xem thêm độ rộng kiệt, chiều ngang lô đất và phần nhà còn sử dụng được. Với nhà hai tầng, giá chào đã bao gồm công trình nên đơn giá trên mỗi mét vuông đất có thể chênh đáng kể so với lô có nhà cấp 4."
         }
       ],
+      "editedOn": "16/12/2026",
+      "slug": "luong-the-vinh",
+      "intro": "Tìm nhà đất đường Lương Thế Vinh, phường An Hải, quận Sơn Trà cũ. Anh chị có thể lọc theo ngân sách, diện tích và so sánh nhà kiệt với đất có sẵn nhà cấp 4.",
+      "imageAlt": "Đường Lương Thế Vinh An Hải Đà Nẵng ngay trung tâm du lịch cầu Rồng",
+      "focusKeyword": "bán nhà Lương Thế Vinh Đà Nẵng",
+      "faq": [
+        {
+          "question": "Đường Lương Thế Vinh thuộc phường nào ở Đà Nẵng?",
+          "answer": "Các tin nhà đất đường Lương Thế Vinh trên trang này thuộc phường An Hải, quận Sơn Trà cũ."
+        },
+        {
+          "question": "Kiệt nào trên đường Lương Thế Vinh thông ra Mỹ Khê 7?",
+          "answer": "Kiệt 88 rộng 5 m, ô tô vào được và có lối thông ra Mỹ Khê 7."
+        }
+      ],
+      "image": "/uploads/duong-luong-the-vinh-an-hai-son-tra-da-nang.jpg",
+      "seoTitle": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
       "alleys": [
         {
           "number": "37",
@@ -284,16 +296,14 @@
           "text": "Kiệt ô tô thông ra Mỹ Khê 7."
         }
       ],
-      "faq": [
-        {
-          "question": "Đường Lương Thế Vinh thuộc phường nào ở Đà Nẵng?",
-          "answer": "Các tin nhà đất đường Lương Thế Vinh trên trang này thuộc phường An Hải, quận Sơn Trà cũ."
-        },
-        {
-          "question": "Kiệt nào trên đường Lương Thế Vinh thông ra Mỹ Khê 7?",
-          "answer": "Kiệt 88 rộng 5 m, ô tô vào được và có lối thông ra Mỹ Khê 7."
-        }
-      ]
+      "secondaryKeywords": [
+        "bán đất Lương Thế Vinh Đà Nẵng",
+        "mua bán nhà đất đường Lương Thế Vinh Đà Nẵng",
+        "giá nhà đất Lương Thế Vinh Đà Nẵng",
+        "bán nhà kiệt Lương Thế Vinh Đà Nẵng",
+        "bán nhà mặt tiền Lương Thế Vinh Đà Nẵng"
+      ],
+      "seoDescription": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
     },
     {
       "path": "/nha-dat-tho-cu/duong/nguyen-cong-tru/",
