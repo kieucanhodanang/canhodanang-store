@@ -1,21 +1,21 @@
 ---
-title: Cho Thuê Nhà Kiệt Hoàng Diệu Ngay Chợ, 3 Phòng Ngủ, Tầng 1 Tiện Kinh Doanh
+title: Cho Thuê Nhà Kiệt 580 Hoàng Diệu Gần Chợ Mới, Tầng 1 Tiện Kinh Doanh
 customSlug: cho-thue-nha-kiet-hoang-dieu-65m2-3-phong-ngu-tang-1-kinh-doanh-gan-cho
 cmsGeneratedSlug: cho-thue-nha-kiet-hoang-dieu-65m2-3-phong-ngu-tang-1-kinh-doanh-gan-cho
-description: Nhà trống 2 tầng, 65 m², có 3 phòng ngủ, 3 WC và 2 bếp. Hiên có mái che để xe máy, tầng 1 từng làm tiệm nail, tiện đón khách ngay tại nhà.
-seoTitle: Cho Thuê Nhà Kiệt Hoàng Diệu Hải Châu 65m², 3 Phòng Ngủ
-focusKeyword: cho thuê nhà kiệt Hoàng Diệu
+description: Gần chợ Mới Hoàng Diệu, nhà trống 2 tầng, 65 m², có 3 phòng ngủ, 3 WC và 2 bếp. Hiên có mái che để xe máy, tầng 1 từng làm tiệm nail, tiện đón khách ngay tại nhà.
+seoTitle: Cho Thuê Nhà Kiệt 580 Hoàng Diệu Gần Chợ Mới, 3 Phòng Ngủ
+focusKeyword: cho thuê nhà kiệt 580 Hoàng Diệu
 secondaryKeywords:
   - cho thuê nhà nguyên căn Hải Châu Đà Nẵng
-  - thuê nhà vừa ở vừa kinh doanh gần chợ
+  - thuê nhà vừa ở vừa kinh doanh gần chợ Mới Hoàng Diệu
   - cho thuê nhà 3 phòng ngủ Hoàng Diệu
-seoDescription: Cho thuê nhà kiệt Hoàng Diệu, Hải Châu, Đà Nẵng ngay chợ. Nhà 2 tầng, 65 m², 3 phòng ngủ, 3 WC, 2 bếp, tầng 1 tiện kinh doanh. Giá 9,5 triệu/tháng.
+seoDescription: Cho thuê nhà kiệt 580 Hoàng Diệu gần chợ Mới, phường Hòa Cường, Đà Nẵng. Nhà 65 m², 2 tầng, 3 phòng ngủ, 3 WC, 2 bếp, tiện kinh doanh. Giá 9,5 triệu/tháng.
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
 district: Hải Châu
-ward: Hải Châu
-oldWard: Bình Hiên
+ward: Hòa Cường
+oldWard: Hòa Thuận Đông
 address: Hoàng Diệu
 price: 9,5 triệu/tháng
 priceValue: 9.5
@@ -32,24 +32,24 @@ bathrooms: 3
 interior: Nhà trống
 legal: Sổ hồng lâu dài
 image: /uploads/cho-thue-nha-kiet-hoang-dieu-65m2-mat-bang-tang-1.webp
-imageAlt: Mặt bằng tầng 1 để trống nhìn về cầu thang nhà cho thuê kiệt Hoàng Diệu
+imageAlt: Mặt bằng tầng 1 để trống nhìn về cầu thang nhà cho thuê kiệt 580 Hoàng Diệu
 ogImage: /uploads/cho-thue-nha-kiet-hoang-dieu-65m2-phong-tang-2.webp
-ogImageAlt: Phòng tầng 2 nhà kiệt Hoàng Diệu có sàn vân gỗ và cửa kính đón sáng
+ogImageAlt: Phòng tầng 2 nhà kiệt 580 Hoàng Diệu có sàn vân gỗ và cửa kính đón sáng
 galleryItems:
   - image: /uploads/cho-thue-nha-kiet-hoang-dieu-65m2-mat-bang-tang-1.webp
-    imageAlt: Mặt bằng tầng 1 để trống nhìn về cầu thang nhà cho thuê kiệt Hoàng Diệu
+    imageAlt: Mặt bằng tầng 1 để trống nhìn về cầu thang nhà cho thuê kiệt 580 Hoàng Diệu
   - image: /uploads/cho-thue-nha-kiet-hoang-dieu-65m2-hien-de-xe.webp
-    imageAlt: Hiên có mái che và cửa kính nhà kiệt Hoàng Diệu khi tầng 1 còn bố trí tiệm nail
+    imageAlt: Hiên có mái che và cửa kính nhà kiệt 580 Hoàng Diệu khi tầng 1 còn bố trí tiệm nail
   - image: /uploads/cho-thue-nha-kiet-hoang-dieu-65m2-phong-tang-2.webp
-    imageAlt: Phòng tầng 2 nhà kiệt Hoàng Diệu có sàn vân gỗ và cửa kính đón sáng
+    imageAlt: Phòng tầng 2 nhà kiệt 580 Hoàng Diệu có sàn vân gỗ và cửa kính đón sáng
   - image: /uploads/cho-thue-nha-kiet-hoang-dieu-65m2-cua-so-don-sang.webp
-    imageAlt: Góc cửa sổ có rèm nhìn ra ngoài từ tầng 2 nhà kiệt Hoàng Diệu
+    imageAlt: Góc cửa sổ có rèm nhìn ra ngoài từ tầng 2 nhà kiệt 580 Hoàng Diệu
 date: 2026-12-16T11:38:00
 status: draft
 showOnHome: true
 featured: false
 highlightTags:
-  - Ngay Chợ
+  - Gần Chợ Mới
   - Tầng 1 Kinh Doanh
   - Hiên Để Xe
 suitableAudience: |-
@@ -57,6 +57,8 @@ suitableAudience: |-
   - **Người làm nail, nối mi hoặc trang điểm** muốn tự bố trí bàn ghế, thiết bị và có chỗ để xe cho khách.
   - **Người bán hàng online** cần nơi đóng gói, giao nhận hàng gần cửa ra vào.
 faq:
+  - question: Nhà kiệt 580 Hoàng Diệu gần chợ nào?
+    answer: Nhà gần chợ Mới Hoàng Diệu, thuộc phường Hòa Cường, Đà Nẵng.
   - question: Giá 9,5 triệu đồng mỗi tháng là thuê cả nhà hay chỉ tầng 1?
     answer: Đây là giá thuê nguyên căn 2 tầng, gồm cả mặt bằng phía trước tầng 1, 3 phòng ngủ, 3 WC và 2 bếp.
   - question: Nhà có sẵn thiết bị làm nail như trong ảnh không?
@@ -65,11 +67,11 @@ faq:
     answer: Phía trước cửa kính có hiên để xe máy, bên trên có mái che.
 ---
 
-**Cho thuê nhà kiệt Hoàng Diệu ngay chợ, giá 9,5 triệu đồng/tháng.** Tầng 1 từng làm tiệm nail, phía trước có hiên để xe máy. Gia đình có thể đón khách ngay sau cửa kính và dành phần trong nhà cho sinh hoạt riêng.
+**Cho thuê nhà kiệt 580 Hoàng Diệu gần chợ Mới, giá 9,5 triệu đồng/tháng.** Tầng 1 từng làm tiệm nail, phía trước có hiên để xe máy. Gia đình có thể đón khách ngay sau cửa kính và dành phần trong nhà cho sinh hoạt riêng.
 
-## Tầng 1 tiện mở tiệm nhỏ ngay gần chợ
+## Tầng 1 tiện mở tiệm nhỏ gần chợ Mới Hoàng Diệu
 
-Nhà nằm trong khu dân cư đông đúc thuộc phường Bình Hiên cũ, nay là phường Hải Châu, Đà Nẵng. Vị trí ngay chợ thuận tiện cho cả việc mua sắm hằng ngày và bán hàng cho khách quanh nhà.
+Nhà nằm trong khu dân cư đông đúc ở kiệt 580 Hoàng Diệu, phường Hòa Cường, Đà Nẵng. Trước đây, địa chỉ này thuộc phường Hòa Thuận Đông, quận Hải Châu. Vị trí gần chợ Mới thuận tiện cho cả việc mua sắm hằng ngày và bán hàng cho khách quanh nhà.
 
 Điểm tôi thích ở tầng 1 là cầu thang nằm lùi về phía trong, nên khoảng sàn ngay cửa khá liền mạch. Nếu mở tiệm nail hoặc nối mi, người thuê có thể kê bàn dọc một bên tường, chừa lối đi vào trong cho gia đình. Phần chân tường ốp gạch dễ lau dọn sau mỗi buổi làm việc.
 
