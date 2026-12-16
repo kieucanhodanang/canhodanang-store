@@ -2,6 +2,15 @@
   {
     "category": "can-ho",
     "dimension": "duong",
+    "slug": "duong-lam",
+    "name": "Dương Lâm",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "can-ho",
+    "dimension": "duong",
     "slug": "tran-hung-dao",
     "name": "Trần Hưng Đạo",
     "districts": [
