@@ -2,27 +2,51 @@
 title: Bán Căn Hộ Capital Square C1-2506A Tầng 25, 1PN View Nội Khu Và Sông Hàn
 customSlug: ban-can-ho-capital-square-c1-2506a-1pn-tang-25-view-song-han-tay-nam
 cmsGeneratedSlug: ban-can-ho-capital-square-c1-2506a-1pn-tang-25-view-song-han-tay-nam
-description: Căn 1 phòng ngủ tòa Times Place, 45,01 m² thông thủy, ban công Tây Nam nhìn ra nội khu và sông Hàn. Giá áp dụng khi thanh toán sớm 95%, đã gồm VAT và kinh phí bảo trì.
-seoTitle: Bán Căn Hộ Capital Square C1-2506A 1PN View Sông Hàn
+description: Căn 1 phòng ngủ tòa Times Place, 45,01 m² thông thủy, ban công Tây
+  Nam nhìn ra nội khu và sông Hàn. Giá áp dụng khi thanh toán sớm 95%, đã gồm
+  VAT và kinh phí bảo trì.
+seoTitle: Căn Hộ Capital Square C1-2506A 1PN View Sông Hàn
 focusKeyword: căn hộ Capital Square C1-2506A
 secondaryKeywords:
   - bán căn hộ 1 phòng ngủ Capital Square Đà Nẵng
   - căn hộ Times Place tầng 25
   - căn hộ ban công Tây Nam view sông Hàn
-seoDescription: Bán căn hộ Capital Square C1-2506A, tầng 25, 1PN, 45,01 m², ban công Tây Nam nhìn nội khu và sông Hàn. Giá 4,089 tỷ khi thanh toán sớm 95%.
+faq:
+  - question: Căn C1-2506A nhìn về đâu?
+    answer: Căn hộ nằm ở tầng 25 tòa C1 (Times Place), ban công hướng Tây Nam, nhìn
+      ra nội khu Capital Square và sông Hàn.
+  - question: Giá 4,089 tỷ đồng đã bao gồm những khoản nào?
+    answer: Tổng chính xác là 4.088.865.784 đồng, gồm VAT và kinh phí bảo trì. Mức
+      này áp dụng cho phương án thanh toán sớm 95%, không tham gia hỗ trợ lãi
+      suất.
+  - question: Đã cọc 100 triệu đồng thì khi ký hợp đồng mua bán cần đóng thêm bao nhiêu?
+    answer: Theo phiếu tính giá, số tiền đóng thêm khi ký hợp đồng là 3.714.963.489
+      đồng sau khi trừ cọc.
+  - question: Căn hộ có bàn giao đủ đồ như phối cảnh 3D không?
+    answer: Phiếu ghi tiêu chuẩn bàn giao là gói Sáng tạo Không gian sống. Phối cảnh
+      3D minh họa cách bố trí đồ đạc. Danh sách vật dụng bàn giao căn cứ vào phụ
+      lục hợp đồng.
+suitableAudience: >-
+  - **Người ở một mình hoặc hai vợ chồng** muốn có phòng ngủ riêng và không gian
+  tiếp khách nhìn ra nội khu, sông Hàn.
+
+  - **Người mua đã chuẩn bị sẵn vốn** muốn áp dụng phương án thanh toán sớm 95% và biết trước số tiền cần đóng ở từng đợt.
+priceHistory:
+  - date: 2026-12-16
+    price: 4,089 Tỷ
+    value: "4088.865784"
+    note: Tổng giá 4.088.865.784 đồng gồm VAT và kinh phí bảo trì, áp dụng thanh
+      toán sớm 95%, không tham gia hỗ trợ lãi suất.
+seoDescription: Bán căn hộ Capital Square C1-2506A, tầng 25, 1PN, 45,01 m², ban
+  công Tây Nam nhìn nội khu và sông Hàn. Giá 4,089 tỷ khi thanh toán sớm 95%.
 project: capital-square
-pinOnProject: false
+pinOnProject: true
 transaction: ban
 listingStatus: available
 price: 4,089 Tỷ
 priceValue: "4088.865784"
-priceHistory:
-  - date: "2026-12-16"
-    price: 4,089 Tỷ
-    value: "4088.865784"
-    note: Tổng giá 4.088.865.784 đồng gồm VAT và kinh phí bảo trì, áp dụng thanh toán sớm 95%, không tham gia hỗ trợ lãi suất.
-area: "45,01"
-areaValue: "45,01"
+area: 45,01
+areaValue: 45,01
 apartmentType: 1PN
 bedrooms: 1
 apartmentFloor: "25"
@@ -32,43 +56,40 @@ district: Sơn Trà
 ward: An Hải
 oldWard: An Hải Bắc
 address: Trần Hưng Đạo
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1916.9641841157493!2d108.22908253873875!3d16.06920652356442!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421936204e368b%3A0xff2d45444422abbd!2sCapital%20Square%20-%20C3!5e0!3m2!1svi!2s!4v1797408678357!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+legal: Sổ hồng lâu dài
 balconyDirection: Tây Nam
 interior: Gói Sáng tạo Không gian sống
-image: /uploads/capital-square-c1-2506a-layout-3d.webp
-imageAlt: Phối cảnh 3D gợi ý nội thất căn hộ 1 phòng ngủ C1-2506A Capital Square Đà Nẵng
-ogImage: /uploads/capital-square-c1-2506a-huong-nhin.webp
-ogImageAlt: Sơ đồ hướng nhìn từ căn C1-2506A tòa Times Place về phía nội khu và sông Hàn
 galleryItems:
   - image: /uploads/capital-square-c1-2506a-layout-3d.webp
-    imageAlt: Phối cảnh 3D gợi ý nội thất căn hộ 1 phòng ngủ C1-2506A Capital Square Đà Nẵng
+    imageAlt: Phối cảnh 3D gợi ý nội thất căn hộ 1 phòng ngủ C1-2506A Capital Square
+      Đà Nẵng
   - image: /uploads/capital-square-c1-2506a-mat-bang-1pn.webp
-    imageAlt: Mặt bằng căn C1-2506A Capital Square 45,01 m² với một phòng ngủ và một phòng vệ sinh
+    imageAlt: Mặt bằng căn C1-2506A Capital Square 45,01 m² với một phòng ngủ và một
+      phòng vệ sinh
   - image: /uploads/capital-square-c1-2506a-vi-tri-tang-25.webp
     imageAlt: Vị trí căn 06A trên mặt bằng tầng 25 tòa C1 Capital Square
   - image: /uploads/capital-square-c1-2506a-huong-nhin.webp
-    imageAlt: Sơ đồ hướng nhìn từ căn C1-2506A tòa Times Place về phía nội khu và sông Hàn
+    imageAlt: Sơ đồ hướng nhìn từ căn C1-2506A tòa Times Place về phía nội khu và
+      sông Hàn
   - image: /uploads/capital-square-c1-2506a-chinh-sach-ban-hang.webp
-    imageAlt: Bảng chính sách chung Capital Square có phương án thanh toán sớm 95% và phối cảnh căn C1-2506A
+    imageAlt: Bảng chính sách chung Capital Square có phương án thanh toán sớm 95%
+      và phối cảnh căn C1-2506A
+ogImage: /uploads/capital-square-c1-2506a-huong-nhin.webp
+ogImageAlt: Sơ đồ hướng nhìn từ căn C1-2506A tòa Times Place về phía nội khu và sông Hàn
+image: /uploads/capital-square-c1-2506a-layout-3d.webp
+imageAlt: Phối cảnh 3D gợi ý nội thất căn hộ 1 phòng ngủ C1-2506A Capital Square Đà Nẵng
 date: 2026-12-16T14:59:00
-status: draft
+status: published
 showOnHome: true
-featured: false
+featured: true
 highlightTags:
   - View Sông Hàn
   - Tầng 25
-  - Ban Công Tây Nam
-suitableAudience: |-
-  - **Người ở một mình hoặc hai vợ chồng** muốn có phòng ngủ riêng và không gian tiếp khách nhìn ra nội khu, sông Hàn.
-  - **Người mua đã chuẩn bị sẵn vốn** muốn áp dụng phương án thanh toán sớm 95% và biết trước số tiền cần đóng ở từng đợt.
-faq:
-  - question: Căn C1-2506A nhìn về đâu?
-    answer: Căn hộ nằm ở tầng 25 tòa C1 (Times Place), ban công hướng Tây Nam, nhìn ra nội khu Capital Square và sông Hàn.
-  - question: Giá 4,089 tỷ đồng đã bao gồm những khoản nào?
-    answer: Tổng chính xác là 4.088.865.784 đồng, gồm VAT và kinh phí bảo trì. Mức này áp dụng cho phương án thanh toán sớm 95%, không tham gia hỗ trợ lãi suất.
-  - question: Đã cọc 100 triệu đồng thì khi ký hợp đồng mua bán cần đóng thêm bao nhiêu?
-    answer: Theo phiếu tính giá, số tiền đóng thêm khi ký hợp đồng là 3.714.963.489 đồng sau khi trừ cọc.
-  - question: Căn hộ có bàn giao đủ đồ như phối cảnh 3D không?
-    answer: Phiếu ghi tiêu chuẩn bàn giao là gói Sáng tạo Không gian sống. Phối cảnh 3D minh họa cách bố trí đồ đạc. Danh sách vật dụng bàn giao căn cứ vào phụ lục hợp đồng.
+  - Tặng Gói Nội Thất
 ---
 
 **Căn C1-2506A tại Capital Square Đà Nẵng** nằm trên tầng 25 tòa Times Place. Từ ban công hướng **Tây Nam**, tầm nhìn mở ra nội khu và sông Hàn. Căn có một phòng ngủ riêng, diện tích thông thủy **45,01 m²**.
