@@ -16,5 +16,5 @@ assert(!matchesAlley(data,'8','Lương Thế Vinh'));
 assert(!matchesAlley(data,'88','Hoàng Diệu'));
 assert(!matchesAlley({address:'Kiệt 88/1 Lương Thế Vinh'},'88','Lương Thế Vinh'));
 assert.match(roadHtml('| A | B |\n|---|---|\n| a | b |'),/<table>/);
-assert.doesNotMatch(roadHtml('<script>alert(1)</script>[x](javascript:alert(1))'),/script|alert/);
+assert.doesNotMatch(roadHtml('<script>alert(1)</script>\n\n[x](javascript:alert(1))'),/script|alert/);
 console.log('Street fields, Markdown and alley matching passed');
