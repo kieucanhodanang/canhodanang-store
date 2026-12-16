@@ -170,6 +170,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "ho-nghinh",
+    "name": "Hồ Nghinh",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "hoang-dieu",
     "name": "Hoàng Diệu",
     "districts": [
