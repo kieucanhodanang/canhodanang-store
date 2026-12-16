@@ -42,7 +42,7 @@ pinOnProject: false
 transaction: ban
 listingStatus: available
 priceConfirmedAt: 2026-12-04
-listingConfirmedAt: 2026-12-12
+listingConfirmedAt: 2026-12-16
 price: 2,15 Tỷ
 priceValue: "2150"
 area: 51,2
@@ -56,7 +56,7 @@ areaSlug: son-tra
 district: Sơn Trà
 ward: Sơn Trà
 oldWard: Nại Hiên Đông
-address: Phạm Huy Thông
+address: Dương Lâm
 googleMapsEmbed: <iframe
   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.4851554027327!2d108.22609497576079!3d16.092184738822077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142181bcd74ccdd%3A0x32ff2e8d687c8c57!2zQ2h1bmcgY8awIEJsdWUgSG91c2UsIETGsMahbmcgTMOibSwgU8ahbiBUcsOgLCDEkMOgIE7hurVuZyA1NTAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1797063341223!5m2!1svi!2s"
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
@@ -79,7 +79,7 @@ galleryItems:
 image: /uploads/phong-khach-can-ho-bluehouse.jpg
 imageAlt: Phòng khách căn hộ BlueHouse đường Phạm Huy Thông Sơn Trà Đà Nẵng
 date: 2026-12-04T16:26:00
-updatedAt: 2026-12-12T15:15:00
+updatedAt: 2026-12-16T09:34:00
 status: published
 showOnHome: true
 featured: true
