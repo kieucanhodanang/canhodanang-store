@@ -170,6 +170,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "ngo-quyen",
+    "name": "Ngô Quyền",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "nguyen-cong-tru",
     "name": "Nguyễn Công Trứ",
     "districts": [
