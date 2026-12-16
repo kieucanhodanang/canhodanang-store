@@ -78,6 +78,15 @@
   },
   {
     "category": "cho-thue",
+    "dimension": "duong",
+    "slug": "hoang-dieu",
+    "name": "Hoàng Diệu",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "cho-thue",
     "dimension": "phuong",
     "slug": "an-hai",
     "name": "An Hải",
