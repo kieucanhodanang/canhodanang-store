@@ -1,0 +1,72 @@
+---
+import {groupUrl,placeKey,type LocationGroup} from '../utils/locationGroups';
+import type {RoadContent} from '../utils/locationSeo';
+import {listingUrl} from '../utils/listingUrl';
+import {roadHtml,matchesAlley} from '../utils/streetGuide.mjs';
+
+interface Props {group:LocationGroup; groups:LocationGroup[]; profile:RoadContent; nearby:LocationGroup[]}
+const {group,groups,profile,nearby}=Astro.props;
+const {road={},market={},nearbyRoads=[]}=profile;
+const labels={district:'Quận cũ',ward:'Phường hiện tại',oldWard:'Phường cũ',start:'Điểm đầu',end:'Điểm cuối',length:'Chiều dài',width:'Lòng đường',sidewalk:'Vỉa hè',crossings:'Đường giao nhau'};
+const facts=Object.entries(labels).filter(([key])=>road?.[key]?.trim());
+const mapUrl=/^https:\/\/[^\s/]+/i.test(road?.map||'') ? road.map : '';
+const prices=(market?.rows||[]).filter(row=>row.label?.trim()&&row.low?.trim());
+const hasPhoto=(b:{image?:string;imageAlt?:string})=>b.image?.trim()&&b.imageAlt?.trim();
+const blocks=(profile.roadBlocks||[]).map(b=>({...b,html:roadHtml(b.body)})).filter(b=>b.h2?.trim()||b.h3?.trim()||b.html.trim()||hasPhoto(b));
+const alleys=(profile.alleys||[]).filter(a=>a.number?.trim()).map(a=>({...a,items:group.items.filter(item=>matchesAlley(item.data,a.number,group.name))}));
+const selected=new Set((nearbyRoads||[]).map(name=>placeKey(name).replace(/^duong /,'')));
+const links=groups.filter(g=>g.dimension==='duong'&&g.category===group.category&&g.slug!==group.slug&&g.items.length&&selected.has(placeKey(g.name))&&!nearby.some(n=>groupUrl(n)===groupUrl(g)));
+---
+{profile.editedOn?.trim()&&<small>Cập nhật nội dung ngày {profile.editedOn}</small>}
+{(facts.length>0||mapUrl)&&<section class="guide">
+  <h2>Tổng quan đường {group.name}</h2>
+  {facts.length>0&&<dl>{facts.map(([key,label])=><div><dt>{label}</dt><dd>{road[key]}</dd></div>)}</dl>}
+  {mapUrl&&<a href={mapUrl} target="_blank" rel="noopener noreferrer">Xem đường {group.name} trên bản đồ ↗</a>}
+</section>}
+{prices.length>0&&<section class="guide">
+  <h2>{group.category==='cho-thue'?'Giá thuê tham khảo':group.category==='can-ho'?'Giá căn hộ tham khảo':'Giá nhà đất tham khảo'} đường {group.name}</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Loại hình</th><th>Mức giá</th>{prices.some(r=>r.unit)&&<th>Đơn giá/m²</th>}</tr></thead>
+    <tbody>{prices.map(r=><tr><td>{r.label}</td><td>{r.low}{r.high&&' – '+r.high}</td>{prices.some(r=>r.unit)&&<td>{r.unit||'—'}</td>}</tr>)}</tbody>
+  </table></div>
+  <small>{[market.source,market.date&&'Khảo sát ngày '+market.date].filter(Boolean).join(' · ')}</small>
+</section>}
+{blocks.map(b=><div class:list={['guide',{note:b.layout==='note'}]}>
+  {b.h2&&<h2>{b.h2}</h2>}{b.h3&&<h3>{b.h3}</h3>}
+  <div class:list={['content',{split:b.html&&hasPhoto(b)&&['left','right'].includes(b.layout||''),left:b.layout==='left'}]}>
+    {b.html&&<div class="scroll" set:html={b.html}/>}
+    {hasPhoto(b)&&<figure><img src={b.image} alt={b.imageAlt} loading="lazy" decoding="async"/>{b.caption&&<figcaption>{b.caption}</figcaption>}</figure>}
+  </div>
+</div>)}
+{alleys.length>0&&<section class="guide">
+  <h2>Các kiệt nổi bật trên đường {group.name}</h2>
+  {alleys.map(a=><article>
+    <h3>Kiệt {a.number} {group.name}</h3>
+    {a.width&&<strong>Độ rộng {a.width}</strong>}
+    {a.text&&<p>{a.text}</p>}
+    {hasPhoto(a)&&<figure><img src={a.image} alt={a.imageAlt} loading="lazy" decoding="async"/>{a.caption&&<figcaption>{a.caption}</figcaption>}</figure>}
+    {a.items.length>0&&<ul>{a.items.map(({data,kind,id})=><li><a href={listingUrl(kind,id,data.transaction)}>{data.title}</a></li>)}</ul>}
+  </article>)}
+</section>}
+{links.length>0&&<section class="guide"><h2>Tuyến đường lân cận</h2><div class="links">{links.map(g=><a href={groupUrl(g)}>{g.name} ({g.items.length})</a>)}</div></section>}
+<style>
+.guide{margin:24px 0;line-height:1.65;overflow-wrap:anywhere;min-width:0}
+.guide h2,.guide h3{color:#143753;line-height:1.35;margin:1em 0 .5em}
+.guide h2{font-size:clamp(19px,2vw,24px)}
+.guide h3{font-size:18px}
+.guide :global(a){color:#096399;text-decoration:underline;text-underline-offset:3px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1px;background:#dce6eb;border:1px solid #dce6eb;border-radius:10px;overflow:hidden}
+dl div{display:grid;grid-template-columns:40% 1fr;padding:10px 14px;gap:8px;background:white}
+dd,figure{margin:0}dt,small,figcaption{color:#536b7d}
+.note{background:#eff7fb;border-left:4px solid #16759c;padding:8px 18px;border-radius:6px}
+.scroll{overflow-x:auto;min-width:0}
+.scroll :global(table){width:100%;border-collapse:collapse;text-align:left}
+.scroll :global(th),.scroll :global(td){padding:10px;border-bottom:1px solid #dae5ea}
+.scroll :global(th){background:#edf5f9}
+.guide :global(img){max-width:100%;height:auto;border-radius:10px;display:block;margin:auto}
+figcaption{text-align:center;font-size:.88em;margin-top:6px}
+article{border-bottom:1px solid #dce6eb;padding:4px 0 12px}
+article p{white-space:pre-line}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:720px){.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.split.left figure{order:-1}}
+</style>

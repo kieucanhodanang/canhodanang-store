@@ -15,7 +15,8 @@ export function streetName(data, {allowProject = false} = {}) {
   }
   const key = placeKey(name);
   if (data.project && [data.project, data.manualProjectName].some(v=>placeKey(v)===key)) return '';
-  if (!key || key.length < 4 || /^(kiet|hem|ngo|khu|lo|can|toa|phuong|xa|quan|huyen|du an|gan|mat tien|kdt|chung cu|\d+)\b/.test(key) || [data.ward,data.district,'Đà Nẵng'].some(v=>placeKey(v)===key)) return '';
+  if (/^ngo\b/.test(key) && !/^ngô\s/iu.test(name)) return '';
+  if (!key || key.length < 4 || /^(kiet|hem|khu|lo|can|toa|phuong|xa|quan|huyen|du an|gan|mat tien|kdt|chung cu|\d+)\b/.test(key) || [data.ward,data.district,'Đà Nẵng'].some(v=>placeKey(v)===key)) return '';
   if (!/\p{L}/u.test(name) || /[;/]/.test(name)) return '';
   // Same normalized URL, but consistently display the correct street name.
   if (key === 'nguyen cong tru') return 'Nguyễn Công Trứ';

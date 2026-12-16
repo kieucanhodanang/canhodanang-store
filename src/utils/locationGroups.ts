@@ -30,17 +30,16 @@ async function buildGroups():Promise<LocationGroup[]>{
    const key=[category,dimension,slug].join('/');
    let g=map.get(key);
    if(!g){g={category,dimension,slug,name,items:[],districts:[]};map.set(key,g);}
-   if(retained.has(key)&&dimension==='duong'&&g.districts.length&&row.data.district&&!g.districts.some(x=>placeKey(x)===placeKey(row.data.district)))continue;
    g.items.push(row);
    if(row.data.district&&!g.districts.some(x=>placeKey(x)===placeKey(row.data.district)))g.districts.push(row.data.district);
   }
  }
- return [...map.entries()].filter(([key,g])=>retained.has(key)||(g.dimension==='phuong'?g.items.length>=1:g.items.length>=3&&g.districts.length<=1)).map(([,g])=>g).map(g=>({...g,items:sortFeaturedFirst(g.items)})).sort((a,b)=>groupUrl(a).localeCompare(groupUrl(b)));
+ return [...map.entries()].filter(([key,g])=>retained.has(key)||(g.dimension==='phuong'?g.items.length>=1:g.items.length>=3)).map(([,g])=>g).map(g=>({...g,items:sortFeaturedFirst(g.items)})).sort((a,b)=>groupUrl(a).localeCompare(groupUrl(b)));
 }
 export function matchingGroup(groups:LocationGroup[],kind:Kind,data:any,dimension:Dimension){
  const name=dimension==='duong'?streetName(data,{allowProject:kind==='can-ho'}):wardName(data);
  const slug=placeKey(name).replace(/ /g,'-');
- return groups.find(g=>g.category===categoryOf(kind,data.transaction)&&g.dimension===dimension&&g.slug===slug&&(dimension!=='duong'||!data.district||!g.districts.length||g.districts.some(x=>placeKey(x)===placeKey(data.district))));
+ return groups.find(g=>g.category===categoryOf(kind,data.transaction)&&g.dimension===dimension&&g.slug===slug );
 }
 
 // Breadcrumb destinations are existing static region pages or generated location groups.

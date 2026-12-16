@@ -1443,7 +1443,103 @@ collections:
       allow_add: false
       summary: '{{fields.heading}} — {{fields.path}}'
       hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
-      fields: *locationSeoProfileFields
+      fields: &roadSeoFields
+      - { label: Đường dẫn trang (tự động), name: path, widget: cnd-location-readonly }
+      - { label: Slug (tự động), name: slug, widget: cnd-location-readonly }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: H1, name: heading, widget: string, required: false }
+      - { label: Meta Description, name: seoDescription, widget: text, required: false }
+      - { label: Mô tả ngắn đầu trang (1–2 câu), name: intro, widget: string, required: false }
+      - { label: Từ khóa chính, name: focusKeyword, widget: string, required: false }
+      - { label: Từ khóa phụ, name: secondaryKeywords, widget: list, required: false }
+      - label: Nội dung H2 đã có
+        name: sections
+        collapsed: true
+        widget: list
+        required: false
+        fields:
+        - { label: Tiêu đề H2, name: heading, widget: string }
+        - { label: Nội dung, name: text, widget: text }
+      - { label: Ảnh thực tế tuyến đường, name: image, widget: image, required: false }
+      - { label: ALT ảnh, name: imageAlt, widget: string, required: false }
+      - label: FAQ
+        name: faq
+        collapsed: true
+        widget: list
+        required: false
+        fields:
+        - { label: Câu hỏi, name: question, widget: string }
+        - { label: Câu trả lời, name: answer, widget: text }
+      - label: Thông tin tuyến đường
+        name: road
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+        - { label: 'Quận cũ', name: district, widget: string, required: false }
+        - { label: 'Phường hiện tại', name: ward, widget: string, required: false }
+        - { label: 'Phường cũ', name: oldWard, widget: string, required: false }
+        - { label: 'Điểm đầu', name: start, widget: string, required: false }
+        - { label: 'Điểm cuối', name: end, widget: string, required: false }
+        - { label: 'Chiều dài', name: length, widget: string, required: false }
+        - { label: 'Lòng đường', name: width, widget: string, required: false }
+        - { label: 'Vỉa hè', name: sidewalk, widget: string, required: false }
+        - { label: 'Đường giao nhau', name: crossings, widget: string, required: false }
+        - { label: 'Liên kết bản đồ HTTPS', name: map, widget: string, required: false }
+      - { label: 'Ngày cập nhật nội dung (DD/MM/YYYY)', name: editedOn, widget: string, required: false }
+      - label: Bảng giá tham khảo
+        name: market
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+        - { label: Nguồn và loại giá (chào bán / giao dịch / thuê), name: source, widget: string, required: false }
+        - { label: Ngày khảo sát (DD/MM/YYYY), name: date, widget: string, required: false }
+        - label: Mức giá theo loại hình
+          name: rows
+          widget: list
+          required: false
+          fields:
+          - { label: Loại hình, name: label, widget: string }
+          - { label: Giá thấp nhất (kèm đơn vị và kỳ hạn), name: low, widget: string }
+          - { label: Giá cao nhất (kèm đơn vị và kỳ hạn), name: high, widget: string, required: false }
+          - { label: Đơn giá/m², name: unit, widget: string, required: false }
+      - label: Nội dung chuyên sâu · kéo thả để sắp xếp
+        name: roadBlocks
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{fields.h2}} {{fields.h3}} — {{fields.layout}}'
+        fields:
+        - label: Kiểu trình bày
+          name: layout
+          widget: select
+          default: normal
+          options:
+          - {label: Văn bản hoặc bảng Markdown, value: normal}
+          - {label: Ảnh trái, value: left}
+          - {label: Ảnh phải, value: right}
+          - {label: Hộp nổi bật, value: note}
+        - { label: 'Tiêu đề H2', name: h2, widget: string, required: false }
+        - { label: 'Tiêu đề H3', name: h3, widget: string, required: false }
+        - { label: 'Nội dung (Markdown hỗ trợ bảng và liên kết)', name: body, widget: markdown, required: false }
+        - { label: 'Ảnh', name: image, widget: image, required: false }
+        - { label: 'ALT ảnh', name: imageAlt, widget: string, required: false }
+        - { label: 'Chú thích ảnh', name: caption, widget: string, required: false }
+      - label: Các kiệt nổi bật
+        name: alleys
+        widget: list
+        collapsed: true
+        required: false
+        summary: 'Kiệt {{fields.number}}'
+        fields:
+        - { label: Số kiệt (ví dụ 88), name: number, widget: string }
+        - { label: 'Độ rộng kèm đơn vị', name: width, widget: string, required: false }
+        - { label: 'Đặc điểm', name: text, widget: text, required: false }
+        - { label: 'Ảnh', name: image, widget: image, required: false }
+        - { label: 'ALT ảnh', name: imageAlt, widget: string, required: false }
+        - { label: 'Chú thích ảnh', name: caption, widget: string, required: false }
+      - { label: Đường lân cận (nhập tên đường cách nhau bằng dấu phẩy), name: nearbyRoads, widget: list, required: false, hint: Chỉ hiện đường có trang cùng danh mục và có sản phẩm. }
   - name: seo-cho-thue
     label: Cho thuê
     file: src/data/location-seo/cho-thue.json
@@ -1476,7 +1572,7 @@ collections:
       allow_add: false
       summary: '{{fields.heading}} — {{fields.path}}'
       hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
-      fields: *locationSeoProfileFields
+      fields: *roadSeoFields
   - name: seo-nha-dat-tho-cu
     label: Mua bán nhà đất
     file: src/data/location-seo/nha-dat-tho-cu.json
@@ -1509,7 +1605,7 @@ collections:
       allow_add: false
       summary: '{{fields.heading}} — {{fields.path}}'
       hint: Hồ sơ được tạo tự động. Chỉ chỉnh nội dung SEO, không đổi URL.
-      fields: *locationSeoProfileFields
+      fields: *roadSeoFields
 - name: ghim-danh-muc
   label: Ghim nổi bật danh mục
   files:

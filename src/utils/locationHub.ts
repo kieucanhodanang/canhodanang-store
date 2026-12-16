@@ -6,7 +6,7 @@ import { publishedNews } from './newsHub';
 import { locationNewsScore } from './locationNews';
 import {getLocationSeo} from './locationSeo';
 import {defaultLocationProfile} from './locationSeoDefaults.mjs';
-type Profile = {path:string;slug?:string;focusKeyword?:string;secondaryKeywords?:string[];seoTitle?:string;heading?:string;seoDescription?:string;intro?:string;sections?:{heading:string;text:string}[];image?:string;imageAlt?:string;faq?:{question:string;answer:string}[]};
+import type { LocationSeoProfile as Profile } from './locationSeo';
 
 export async function buildLocationHub(group: LocationGroup, groups: LocationGroup[], pathname: string) {
   const projectNames = new Map((await getCollection('du-an')).filter(item => item.data.status === 'published').map(item => [item.id, item.data.title.trim().replace(/\s*[-–|,]\s*(?:TP\.?\s*)?Đà\s*Nẵng\s*$/i, '').replace(/\s+Đà\s*Nẵng\s*$/i, '').trim()]));
