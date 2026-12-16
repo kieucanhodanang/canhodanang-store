@@ -1,4 +1,5 @@
 ---
+import StreetRanking from './StreetRanking.astro';
 import PropertyCard from './PropertyCard.astro';
 import DetailLocationSidebar from './DetailLocationSidebar.astro';
 import NewsHubCard from './NewsHubCard.astro';
@@ -306,7 +307,8 @@ const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':page
           </div>
         </section>
         {featuredProjects.length > 0 && <section class="sidebar-projects" data-news-sidebar="projects"><h2>Dự án đang bán</h2><ul>{featuredProjects.map(project => <li><a href={`/du-an/${project.id}/`}>{project.data.image && <img src={project.data.image} alt="" loading="lazy" />}<span>{project.data.title}</span></a></li>)}</ul><a class="all-projects" href="/du-an/">Xem tất cả dự án</a></section>}
-        {sidebarPlan.categories.map(category=><DetailLocationSidebar category={category} includeStreets={category!=='can-ho'} />)}
+        {sidebarPlan.categories.map(category=><DetailLocationSidebar category={category} includeStreets={false} />)}
+        <StreetRanking />
         {sidebarArticles.length>0 && <section class="sidebar-projects sidebar-news" data-news-sidebar={sidebarPlan.news}><h2>{sidebarPlan.news==='projects'?'Tin tức nổi bật':'Tin tức liên quan'}</h2><div class="sidebar-news-list">{sidebarArticles.map(article=><NewsHubCard entry={article} layout="mini" projectNames={projectNames}/>)}</div></section>}
       </div>
     </aside></div>
