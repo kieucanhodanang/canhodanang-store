@@ -23,17 +23,18 @@ vm.runInNewContext(injected,context);
 const T=context.test;
 const make=(path,fields)=>T.record(path,{title:'Nhà kiệt Trần Cao Vân',status:'published',listingStatus:'available',transaction:'ban',price:'2,69 tỷ',priceValue:2690,area:'44.5',ward:'Thanh Khê',district:'Thanh Khê',address:'K814 Trần Cao Vân',...fields},'---\ntitle: Nhà\nfeatured: false\n---\nNội dung');
 const a=make('src/content/nha-dat-tho-cu/a.md',{featured:true,featuredOrder:1});
-const b=make('src/content/nha-dat-tho-cu/b.md',{});
-const c=make('src/content/can-ho/c.md',{transaction:'cho-thue',priceValue:12});
-const d=make('src/content/nha-dat-tho-cu/d.md',{project:'project-a'});
-T.state.entries=[a,b,c,d];T.state.categoryOriginal={customLand:false,land:[],customRentals:false,rentals:[]};T.state.categoryDraft=JSON.parse(JSON.stringify(T.state.categoryOriginal));
-assert.equal(T.categoryPins('land').map(r=>r.slug).join(','),'a');
+const b=make('src/content/nha-dat-tho-cu/b.md',{featured:true,featuredOrder:2});
+const c=make('src/content/can-ho/c.md',{featured:true,featuredOrder:1,transaction:'cho-thue',priceValue:12});
+const d=make('src/content/nha-dat-tho-cu/d.md',{featured:true,project:'project-a'});
+const plain=make('src/content/nha-dat-tho-cu/plain.md',{featured:false});
+T.state.entries=[a,b,c,d,plain];T.state.categoryOriginal={customLand:false,land:[],customRentals:false,rentals:[]};T.state.categoryDraft=JSON.parse(JSON.stringify(T.state.categoryOriginal));
+assert.equal(T.categoryPins('land').map(r=>r.slug).join(','),'a,b');
 assert.equal(T.eligible(d,'land'),false);
-T.changeCategoryMode('land',true);T.categoryToggle(b,'land');
+T.changeCategoryMode('land',true);T.categoryToggle(plain,'land');assert.equal(T.state.categoryDraft.land.length,2);
 assert.equal(T.categoryPins('land').map(r=>r.slug).join(','),'a,b');
 T.categoryMove(b,'land',0);assert.equal(T.categoryPins('land').map(r=>r.slug).join(','),'b,a');
-assert.equal(b.pinned,false,'Category pin must not modify homepage');
-T.changeCategoryMode('rentals',true);T.categoryToggle(c,'rentals');assert.equal(T.categoryPins('rentals')[0].slug,'c');
+assert.equal(b.pinned,true,'Category pin must not modify homepage');
+T.changeCategoryMode('rentals',true);assert.equal(T.categoryPins('rentals')[0].slug,'c');
 assert.equal(T.hasChanges(),true);
 T.state.mode='home';T.state.query='nha kiet tran cao van 44,5';
 assert.equal(T.matchSearch(a),false);
@@ -49,4 +50,19 @@ const payload=JSON.parse(calls.find(x=>x[0]==='/git/trees')[1].body);
 assert.equal(payload.tree.length,1);assert.equal(payload.tree[0].path,'src/data/category-pins.json');
 const saved=JSON.parse(payload.tree[0].content);assert.equal(saved.land[0].house,'b');assert.equal(saved.rentals[0].apartment,'c');
 assert.equal(T.hasChanges(),false);
+const cms=parse(readFileSync('public/admin/config.yml','utf8'),{maxAliasCount:1000});
+const fields=cms.collections.find(c=>c.name==='ghim-danh-muc').files[0].fields;
+for(const key of ['apartments','land','rentals','news']){
+  const list=fields.find(f=>f.name===key);
+  assert.equal(list.max,key==='news'?10:6);
+  for(const relation of list.fields){
+    assert(relation.filters.some(f=>f.field==='featured'&&f.values.includes(true)));
+    assert(relation.filters.some(f=>f.field==='status'&&f.values.includes('published')));
+  }
+}
+const {newsPinPool}=await import('../src/utils/newsPins.mjs');
+const posts=['a','b','draft','plain','legacy'].map(id=>({id,data:{status:id==='draft'?'draft':'published',featured:['a','b','draft'].includes(id),newsHubFeatured:id==='legacy'}}));
+assert.deepEqual(newsPinPool(posts,{}).map(p=>p.id),['legacy','a','b']);
+assert.deepEqual(newsPinPool(posts,{customNews:true,news:['b','draft','gone','plain','a'].map(article=>({article}))}).map(p=>p.id),['b','a']);
+assert.deepEqual(newsPinPool(posts,{customNews:true}),[]);
 console.log('Pin manager search, category isolation, ordering and atomic save verified.');

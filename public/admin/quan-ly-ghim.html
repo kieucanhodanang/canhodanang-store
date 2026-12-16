@@ -138,7 +138,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     if(file.encoding!=='base64'||typeof file.content!=='string')throw new Error('Không đọc được thiết lập ghim danh mục.');
     return validatePins(JSON.parse(decodedBase64(file.content)));
   }
-  function eligible(r,mode){return r.status==='published'&&r.listing==='available'&&(mode==='land'?r.collection==='nha-dat-tho-cu'&&r.transaction==='ban'&&!r.project:r.collection!=='du-an'&&['cho-thue','cho-thue-ngay'].includes(r.transaction));}
+  function eligible(r,mode){return r.pinned===true&&r.status==='published'&&r.listing==='available'&&(mode==='land'?r.collection==='nha-dat-tho-cu'&&r.transaction==='ban'&&!r.project:r.collection!=='du-an'&&['cho-thue','cho-thue-ngay'].includes(r.transaction));}
   const modeFlag=mode=>mode==='land'?'customLand':'customRentals';
   const pinKey=r=>r.collection==='can-ho'?'apartment':'house';
   const pinRow=r=>({[pinKey(r)]:r.slug});
@@ -341,7 +341,7 @@ footer{font-size:13px;color:#637e91;margin-top:26px;line-height:1.6}
     const panel=el('section','panel'), top=el('div','panel-heading');
     top.append(el('h2','',mode==='land'?'Nhà đất đang bán nổi bật':'Cho thuê nổi bật'),el('span','counter',pins.length+'/6 sản phẩm'));panel.append(top);
     const label=el('label','category-mode'), check=el('input');check.type='checkbox';check.checked=custom;check.disabled=state.busy;check.addEventListener('change',()=>changeCategoryMode(mode,check.checked));label.append(check,document.createTextNode('Dùng danh sách ghim riêng'));panel.append(label);
-    panel.append(el('p','subline',custom?'Danh sách này độc lập với trang chủ. Ghim tối đa 6 tin; kéo thả hoặc chọn vị trí.':'Đang lấy tối đa 6 tin từ ghim trang chủ. Bật danh sách riêng để chọn sản phẩm độc lập.'));
+    panel.append(el('p','subline',custom?'Chọn tối đa 6 sản phẩm có nhãn đỏ Nổi Bật. Kéo thả để đổi thứ tự.':'Đang lấy tối đa 6 tin từ ghim trang chủ. Bật danh sách riêng để chọn trong các sản phẩm có nhãn đỏ Nổi Bật.'));
     const group={id:mode,matches:r=>eligible(r,mode)};
     const shownPins=pins.filter(matchSearch).sort(displayOrder);if(shownPins.length)shownPins.forEach(r=>panel.append(rowFor(r,group,custom?cfg[mode].length:pins.length,mode)));else panel.append(el('p','empty',pins.length?'Không có tin ghim khớp bộ lọc.':'Chưa có sản phẩm ghim.'));
     if(custom){const invalid=cfg[mode].filter(p=>!all.some(r=>samePin(p,r)));if(invalid.length){const warn=el('p','note','Có '+invalid.length+' mục ghim không còn đủ điều kiện hiển thị.');const clear=el('button','small danger','Bỏ mục không hợp lệ');clear.disabled=state.busy;clear.addEventListener('click',()=>{cfg[mode]=cfg[mode].filter(p=>all.some(r=>samePin(p,r)));render();});warn.append(clear);panel.append(warn);}}

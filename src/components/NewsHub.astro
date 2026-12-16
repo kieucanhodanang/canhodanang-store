@@ -25,9 +25,8 @@ const title=(category?headline:'Tin Tức Bất Động Sản Đà Nẵng: Giá,
 const crumbs=[{name:'Tin tức',href:'/tin-tuc/'},...(category?[{name:category.label,href:base}]:[]),...(!first?[{name:'Trang '+page,href:newsPageUrl(base,page)}]:[])];
 const schema=collectionSchema(Astro.url.pathname,crumbs,items.map(a=>({name:a.data.title,href:articleUrl(a)})));
 const active=activeCategories(articles);
-const curatedPrefixes=['cach-dinh-gia-nha-dat-da-nang-','luat-nha-o-2026-','gia-nha-dat-son-tra-','chinh-sach-vay-von-','bat-dong-san-da-nang-sau-ky-hop-','canh-bao-lua-dao-nha-o-xa-hoi-'];
-const pinned=articles.filter(a=>a.data.newsHubFeatured===true).sort((a,b)=>(a.data.newsHubOrder??999)-(b.data.newsHubOrder??999)||b.data.date.getTime()-a.data.date.getTime());
-const curated=curatedPrefixes.flatMap(prefix=>articles.filter(a=>a.id.startsWith(prefix)).slice(0,1));
+import categoryPins from '../data/category-pins.json';
+import { newsPinPool } from '../utils/newsPins.mjs';
 // Reserve one appearance for the complete chronological feed (including load-more).
 // Every article can be used at most once across all secondary blocks.
 const used = new Set<string>();
@@ -42,7 +41,7 @@ const take = (pool:typeof articles, limit:number) => {
 };
 const projects=(await getCollection('du-an')).filter(p=>p.data.status==='published');
 const projectNames=Object.fromEntries(projects.map(p=>[p.id,p.data.title]));
-const featured=home?take([...pinned,...curated,...articles.filter(a=>a.data.featured),...articles],6):[];
+const featured=home?take(newsPinPool(articles,categoryPins),10):[];
 // Primary project is authoritative; secondary associations never displace a dedicated article.
 // If there is only shared news, keep a link to that project's news area without repeating a generic headline.
 const projectNews=home?projects.flatMap(project=>{
@@ -107,7 +106,7 @@ const recommended=home?(hasRank?popular:take([...articles.filter(a=>a.data.featu
         </section>
         {fengShui&&<aside class="hub-sidebar" aria-label="Tiện ích hỗ trợ phong thủy"><FengShuiUtilities /></aside>}
         {home&&<aside class="hub-sidebar" aria-label="Tin tức chọn lọc">
-          <section><h2>Tin tức bất động sản nổi bật</h2>{featured.map(entry=><NewsHubCard entry={entry} projectNames={projectNames} layout="mini"/>)}</section>
+          {featured.length>0&&<section><h2>Tin tức bất động sản nổi bật</h2>{featured.map(entry=><NewsHubCard entry={entry} projectNames={projectNames} layout="mini"/>)}</section>}
           {recommended.length>0&&<section class="hub-popular"><h2>Bài viết đáng đọc</h2>{hasRank&&<p class="hub-period">Theo lượt xem GA4 trong 30 ngày đã kết thúc, không lặp các tin đã giới thiệu ở khối khác.</p>}<ol>{recommended.map((entry,i)=><li>{hasRank&&<span class="hub-rank" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}<NewsHubCard entry={entry} projectNames={projectNames} layout="mini"/></li>)}</ol></section>}
         </aside>}
       </div>
