@@ -197,6 +197,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "le-tan-trung",
+    "name": "Lê Tấn Trung",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "luong-the-vinh",
     "name": "Lương Thế Vinh",
     "districts": [
