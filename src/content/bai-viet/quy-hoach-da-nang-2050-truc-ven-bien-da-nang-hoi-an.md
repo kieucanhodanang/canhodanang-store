@@ -1,33 +1,57 @@
 ---
-title: "Quy Hoạch Đà Nẵng Đến Năm 2050 – Trục Ven Biển Đà Nẵng – Hội An Có Lợi Thế Gì?"
+articleAuthor: specialist
+title: Quy Hoạch Đà Nẵng Đến Năm 2050 – Trục Ven Biển Đà Nẵng – Hội An Có Lợi Thế Gì?
 customSlug: quy-hoach-da-nang-2050-truc-ven-bien-da-nang-hoi-an
 cmsGeneratedSlug: quy-hoach-da-nang-2050-truc-ven-bien-da-nang-hoi-an
-description: "Đà Nẵng định hướng phát triển khoảng 30 đô thị. Nhìn từ đường Võ Nguyên Giáp, Trường Sa và dự án Newtown Diamond, người mua căn hộ ven biển nên chú ý điều gì?"
-seoTitle: "Quy Hoạch Đà Nẵng 2050 Và Trục Ven Biển Đi Hội An"
-seoDescription: "Quy hoạch Đà Nẵng 2050 định hướng khoảng 30 đô thị. Phân tích kết nối đường Võ Nguyên Giáp, Trường Sa và vị trí căn hộ Newtown Diamond trên tuyến đi Hội An."
+description: Đà Nẵng định hướng phát triển khoảng 30 đô thị. Nhìn từ đường Võ
+  Nguyên Giáp, Trường Sa và dự án Newtown Diamond, người mua căn hộ ven biển nên
+  chú ý điều gì?
+seoTitle: Quy Hoạch Đà Nẵng 2050 Và Trục Ven Biển Đi Hội An
 focusKeyword: Quy hoạch Đà Nẵng 2050
-secondaryKeywords: [đường Trường Sa Đà Nẵng, đường Võ Nguyên Giáp, Newtown Diamond Đà Nẵng, trục ven biển Đà Nẵng – Hội An]
-category: ha-tang-quy-hoach
-newsUrlCategory: ha-tang-quy-hoach
-project: newtown-diamond-da-nang
-relatedStreets: [Trường Sa, Võ Nguyên Giáp]
-relatedDistricts: [Ngũ Hành Sơn, Sơn Trà]
-relatedLocationCategories: [can-ho, nha-dat-tho-cu]
-image: /uploads/cong-bo-quy-hoach-da-nang-2050.webp
-imageAlt: "Ảnh minh họa các đại biểu trước bản đồ quy hoạch Đà Nẵng tại hội nghị ngày 15/12/2026, đã chỉnh sửa bằng AI"
-date: 2026-12-16
-status: draft
-featured: false
-newsHubFeatured: false
-showOnHome: true
-contentMode: markdown
+secondaryKeywords:
+  - đường Trường Sa Đà Nẵng
+  - đường Võ Nguyên Giáp
+  - Newtown Diamond Đà Nẵng
+  - trục ven biển Đà Nẵng – Hội An
 faq:
   - question: Đà Nẵng có xây mới 30 đô thị đến năm 2050 không?
-    answer: "Con số khoảng 30 là tổng số đô thị theo định hướng đến năm 2050, gồm 23 đô thị hiện hữu và 7 đô thị mới."
+    answer: Con số khoảng 30 là tổng số đô thị theo định hướng đến năm 2050, gồm 23
+      đô thị hiện hữu và 7 đô thị mới.
   - question: Newtown Diamond nằm trên đường Võ Nguyên Giáp hay Trường Sa?
-    answer: "Dự án nằm trên đường Trường Sa, quận Ngũ Hành Sơn cũ. Từ phía biển Mỹ Khê có thể đi theo đường Võ Nguyên Giáp về phía nam để tiếp cận đường Trường Sa."
+    answer: Dự án nằm trên đường Trường Sa, quận Ngũ Hành Sơn cũ. Từ phía biển Mỹ
+      Khê có thể đi theo đường Võ Nguyên Giáp về phía nam để tiếp cận đường
+      Trường Sa.
   - question: Quy hoạch chung có xác định vị trí ga metro cạnh Newtown Diamond không?
-    answer: "Thông tin công bố tại hội nghị ngày 15/12 chưa đủ để xác định khoảng cách từ dự án đến ga. Cần đối chiếu vị trí nhà ga và lối ra vào khi có hồ sơ chi tiết của tuyến."
+    answer: Thông tin công bố tại hội nghị ngày 15/12 chưa đủ để xác định khoảng
+      cách từ dự án đến ga. Cần đối chiếu vị trí nhà ga và lối ra vào khi có hồ
+      sơ chi tiết của tuyến.
+seoDescription: Quy hoạch Đà Nẵng 2050 định hướng khoảng 30 đô thị. Phân tích
+  kết nối đường Võ Nguyên Giáp, Trường Sa và vị trí căn hộ Newtown Diamond trên
+  tuyến đi Hội An.
+newsUrlCategory: ha-tang-quy-hoach
+category: ha-tang-quy-hoach
+project: newtown-diamond-da-nang
+relatedStreets:
+  - Trường Sa
+  - Võ Nguyên Giáp
+relatedDistricts:
+  - Ngũ Hành Sơn
+  - Sơn Trà
+relatedLocationCategories:
+  - can-ho
+  - nha-dat-tho-cu
+image: /uploads/cong-bo-quy-hoach-da-nang-2050.webp
+imageAlt: Ảnh minh họa các đại biểu trước bản đồ quy hoạch Đà Nẵng tại hội nghị
+  ngày 15/12/2026, đã chỉnh sửa bằng AI
+date: 2026-12-16
+status: published
+showOnHome: true
+featured: false
+newsHubFeatured: false
+sidebarCategories:
+  - du-an
+  - nha-dat-tho-cu
+contentMode: markdown
 ---
 
 Một gia đình làm việc ở trung tâm Đà Nẵng và một người thường xuyên đi Hội An có thể chọn hai vị trí rất khác nhau dù cùng muốn mua căn hộ ven biển. Với người đi về phía nam nhiều lần mỗi tuần, đoạn đường từ cổng dự án ra trục Trường Sa có khi quan trọng hơn khoảng cách từ căn hộ tới bãi biển.
