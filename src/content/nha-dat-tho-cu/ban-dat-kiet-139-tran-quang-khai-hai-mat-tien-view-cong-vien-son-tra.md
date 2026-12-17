@@ -18,11 +18,27 @@ ward: Sơn Trà
 oldWard: Thọ Quang
 price: 3,7 Tỷ
 priceValue: "3700"
-priceHistory:
-  - date: 2026-12-17
-    price: 3,7 Tỷ
-    value: "3700"
-    note: Ghi nhận giá chào bán.
+marketPrices:
+  - area: Trần Quang Khải, Sơn Trà
+    month: "2026-12"
+    kind: land
+    group: Kiệt ô tô · 70 m²
+    min: "61.43"
+    max: "61.43"
+    samples: 1
+    source: Guland
+    sourceUrl: "https://guland.vn/post/ban-dat-kiet-o-to-tran-quang-khai-son-tra-da-nang-gia-43-ty-2422129"
+    note: Khảo sát tháng 12, tin chào 4,3 tỷ đồng, ngang 4,8 m. Chưa rõ ngày đăng và số mặt tiền. Đây là một tin tham khảo, chưa có giá giao dịch.
+  - area: Trần Quang Khải, Sơn Trà
+    month: "2026-08"
+    kind: land
+    group: Hai mặt kiệt 2,3 m · 60 m²
+    min: "58.33"
+    max: "58.33"
+    samples: 1
+    source: BDS68
+    sourceUrl: "https://bds68.com.vn/ban-dat/da-nang/son-tra/phuong-tho-quang?dientich=50-80&gia=0-15000"
+    note: Tin ngày 11/08/2026 chào 3,5 tỷ đồng. Diện tích gần tương đương nhưng kiệt hẹp hơn lô 61 m² ở kiệt 139.
 area: "61"
 areaValue: 61
 frontage: "5,3"

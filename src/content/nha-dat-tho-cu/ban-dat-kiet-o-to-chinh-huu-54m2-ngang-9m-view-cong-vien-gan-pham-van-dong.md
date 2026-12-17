@@ -25,11 +25,6 @@ suitableAudience: >-
   chỗ đỗ ô tô trước nhà.
 
   - **Người mua để xây căn hộ cho thuê** muốn tận dụng chiều ngang 9 m để bố trí nhiều ô cửa lấy sáng phía trước.
-priceHistory:
-  - date: 2026-12-17
-    price: 4,9 Tỷ
-    value: "4900"
-    note: Giá chào bán ghi nhận ngày 17/12/2026.
 seoDescription: Bán đất kiệt Chính Hữu, phường An Hải, Đà Nẵng. Diện tích 54 m²,
   ngang 9 m, kiệt ô tô 5 m, nhìn ra công viên, gần biển Mỹ Khê. Giá 4,9 tỷ đồng.
 propertyType: dat-tho-cu
@@ -43,6 +38,17 @@ googleMapsEmbed: <iframe
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 4,9 Tỷ
 priceValue: "4900"
+marketPrices:
+  - area: Chính Hữu, An Hải
+    month: "2026-09"
+    kind: land
+    group: Kiệt 5 m · 104 m²
+    min: "90.87"
+    max: "90.87"
+    samples: 1
+    source: BDS68
+    sourceUrl: "https://bds68.com.vn/ban-dat/da-nang/son-tra?gia=0-15000&pg=2"
+    note: Tin ngày 30/09/2026 chào 9,45 tỷ đồng. Lô so sánh ngang 5 m, diện tích gần gấp đôi lô 54 m² ngang 9 m.
 area: "54"
 areaValue: 54
 ward: An Hải

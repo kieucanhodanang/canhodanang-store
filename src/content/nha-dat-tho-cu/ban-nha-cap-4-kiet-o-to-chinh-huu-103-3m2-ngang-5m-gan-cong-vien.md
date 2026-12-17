@@ -25,11 +25,6 @@ suitableAudience: >-
   - **Người mua cần mặt bằng làm kho** muốn tận dụng công trình cấp 4 hiện có.
 
   - **Nhà đầu tư căn hộ dịch vụ** đang tìm thửa đất ngang 5 m gần khu du lịch để nghiên cứu phương án xây mới.
-priceHistory:
-  - date: 2026-12-17
-    price: 9,55 Tỷ
-    value: "9550"
-    note: Ghi nhận giá chào bán lần đầu.
 seoDescription: Bán nhà cấp 4 kiệt ô tô Chính Hữu, phường An Hải, Đà Nẵng. Đất
   103,3 m² ngang 5 m, cách đường chính 20 m, gần công viên, giá 9,55 tỷ đồng.
 propertyType: nha-rieng
@@ -39,6 +34,17 @@ district: Sơn Trà
 address: Chính Hữu
 price: 9,55 Tỷ
 priceValue: "9550"
+marketPrices:
+  - area: Chính Hữu, An Hải
+    month: "2026-12"
+    kind: house
+    group: Dãy trọ cấp 4 · kiệt 5 m
+    min: "83.04"
+    max: "83.04"
+    samples: 1
+    source: Tin chào bán trên canhodanang.store
+    sourceUrl: "https://canhodanang.store/nha-dat-tho-cu/ban-day-tro-kiet-03-chinh-huu-112m2-6-phong-dong-tien-15-trieu/"
+    note: Kiệt 03, đất 112 m² chào 9,3 tỷ đồng, có 6 phòng cho thuê. Khác với nhà kho về công năng. Đơn giá tính cả công trình trên mỗi m² đất.
 area: 103,3
 areaValue: 103.3
 ward: An Hải
