@@ -36,7 +36,6 @@ relatedDistricts:
   - Liên Chiểu
 relatedLocationCategories:
   - nha-dat-tho-cu
-  - du-an
 image: /uploads/ben-cang-lien-chieu-phuong-hai-van-da-nang.webp
 imageAlt: Toàn cảnh khu bến cảng Liên Chiểu nhìn từ trên cao với tuyến đường ven
   núi, kè biển và tàu thi công ở phường Hải Vân, Đà Nẵng
