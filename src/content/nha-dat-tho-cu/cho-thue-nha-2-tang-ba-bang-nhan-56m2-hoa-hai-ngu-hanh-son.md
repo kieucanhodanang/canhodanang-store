@@ -25,15 +25,16 @@ suitableAudience: >-
 
   - **Gia đình nhỏ hoặc người đi làm tại Hòa Hải** cần nhà hai tầng, gần chợ và siêu thị với ngân sách 5 triệu đồng mỗi tháng.
 marketPrices:
-  - area: Bà Bang Nhãn
-    month: "2026-12"
-    kind: house
-    group: Nhà trong kiệt
-    min: "5.00"
+  - month: 2026-12
     max: "10.00"
     samples: 2
+    area: Bà Bang Nhãn
+    min: "5.00"
+    note: Căn 2 tầng 56 m² chào 5 triệu đồng/tháng. Căn cấp 4 rộng 100 m² có đủ nội
+      thất chào 10 triệu đồng/tháng.
+    kind: house
     source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
-    note: Căn 2 tầng 56 m² chào 5 triệu đồng/tháng. Căn cấp 4 rộng 100 m² có đủ nội thất chào 10 triệu đồng/tháng.
+    group: Nhà trong kiệt
 seoDescription: Cho thuê nhà Bà Bang Nhãn, phường Ngũ Hành Sơn, Đà Nẵng. Nhà 2
   tầng, 56 m², có ban công, cách đường chính 20 m, gần Đại học Việt Hàn và FPT.
   Giá 5 triệu/tháng.
@@ -72,7 +73,7 @@ image: /uploads/cho-thue-nha-ba-bang-nhan-56m2-cua-so.webp
 imageAlt: Cửa sổ rèm xanh và cửa ra ban công nhà cho thuê đường Bà Bang Nhãn
 date: 2026-12-17T15:47:00
 status: published
-showOnHome: false
+showOnHome: true
 featured: false
 highlightTags:
   - Có Ban Công
