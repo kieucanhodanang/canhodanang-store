@@ -100,6 +100,7 @@ const pageUrl = canonicalPath(articleUrl(entry));
 const seoTitle = data.seoTitle?.trim() || data.title;
 const description = data.description?.trim() || `Tin tức bất động sản Đà Nẵng: ${data.title}`;
 const image = data.ogImage || data.image || undefined;
+const articlePhoto = data.image || image;
 const dateText = data.date instanceof Date && !Number.isNaN(data.date.getTime())
   ? data.date.toISOString() : undefined;
 const updatedText = data.updatedAt instanceof Date && data.updatedAt.getTime() > data.date.getTime()
@@ -113,7 +114,7 @@ const schemaNodes = [
       description,
       mainEntityOfPage: pageUrl,
       url: pageUrl,
-      ...(image ? { image: new URL(image, siteUrl).href } : {}),
+      ...(articlePhoto ? { image: new URL(articlePhoto, siteUrl).href } : {}),
       ...(dateText ? { datePublished: dateText } : {}),
       ...(updatedText ? { dateModified: updatedText } : {}),
       publisher: { '@id': siteUrl + '/#organization' },
@@ -132,7 +133,7 @@ const schemaNodes = [
   ];
 const schemaPage = {mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':pageUrl+'#breadcrumb'}};
 ---
-<Base socialDescription={description} schemaPage={schemaPage} schemaNodes={schemaNodes} title={seoTitle} description={data.seoDescription?.trim() || description} image={image} imageAlt={data.ogImage ? (data.ogImageAlt || data.title) : (data.imageAlt || data.title)} type="article" publishedTime={dateText} modifiedTime={updatedText}>
+<Base primaryPhotos={articlePhoto ? [articlePhoto] : []} primaryCaption={data.imageAlt || data.title} socialDescription={description} schemaPage={schemaPage} schemaNodes={schemaNodes} title={seoTitle} description={data.seoDescription?.trim() || description} image={image} imageAlt={data.ogImage ? (data.ogImageAlt || data.title) : (data.imageAlt || data.title)} type="article" publishedTime={dateText} modifiedTime={updatedText}>
   <main class="news-page">
     <div class="news-layout"><article class="news-wrap">
       <nav class="breadcrumbs" aria-label="Đường dẫn">

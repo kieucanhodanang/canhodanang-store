@@ -117,7 +117,13 @@ for(const file of html){
   const nodes=documents.flatMap(doc=>doc['@graph']||[doc]);
   const pageNode=nodes.find(n=>n['@id']===url+'#webpage');
   const primary=pageNode?.primaryImageOfPage?.url;
-  if(pageNode&&(!primary||primary!==decode(og))) schemaIssues.push(rel+': primaryImageOfPage differs from og:image');
+  const photo=pageNode?.primaryImageOfPage;
+  if(pageNode && (!primary || photo['@type']!=='ImageObject' || photo.contentUrl!==primary || !nonempty(photo.caption)))
+    schemaIssues.push(rel+': incomplete primaryImageOfPage');
+  const entity=nodes.find(n=>n['@id'] && n['@id']===pageNode?.mainEntity?.['@id']);
+  const first=asArray(entity?.image)[0];
+  if(pageNode?.['@type']==='RealEstateListing' && typeof first==='string' && !/placeholder|\.svg$/i.test(first) && primary!==first)
+    schemaIssues.push(rel+': primary photo differs from listing cover');
   if(primary) await localAsset(primary,rel,'primaryImageOfPage');
  }
  const twitter=metas.find(x=>x.name==='twitter:image')?.content;
