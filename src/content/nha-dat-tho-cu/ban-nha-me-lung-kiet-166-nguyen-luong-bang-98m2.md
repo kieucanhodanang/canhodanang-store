@@ -5,6 +5,10 @@ description: Nhà mê lửng 98m², ngang 4,92m, ô tô đỗ tận nhà, cách 
   Lương Bằng 50m, gần Đại học Bách khoa. Giá 3,86 tỷ.
 seoTitle: Bán Nhà Kiệt 166 Nguyễn Lương Bằng 98m², Kiệt Ô Tô
 focusKeyword: bán nhà kiệt 166 Nguyễn Lương Bằng
+secondaryKeywords:
+  - kiệt 166 Nguyễn Lương Bằng
+  - bán nhà Nguyễn Lương Bằng
+  - đường Nguyễn Lương Bằng
 faq:
   - question: Ô tô có đến tận nhà không?
     answer: Ô tô đỗ tận nhà, đường kiệt lưu thông thuận tiện.
