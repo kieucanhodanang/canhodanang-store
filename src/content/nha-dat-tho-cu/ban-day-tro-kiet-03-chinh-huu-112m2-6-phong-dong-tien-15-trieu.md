@@ -28,6 +28,10 @@ priceHistory:
     price: 9,3 Tỷ
     value: "9300"
     note: Ghi nhận giá chào sau khi giảm 300 triệu đồng từ 9,6 tỷ đồng.
+  - date: 2026-11-15
+    price: 9,6 Tỷ
+    value: "9600"
+    note: Giá chào lần đầu
 seoDescription: Bán dãy trọ kiệt 03 Chính Hữu, Sơn Trà, Đà Nẵng. Đất 112 m² (4 ×
   28 m), kiệt 5 m, đối diện sân nhà văn hóa. Thu 15 triệu đồng/tháng, giá chào
   9,3 tỷ.
