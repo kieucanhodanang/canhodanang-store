@@ -72,7 +72,7 @@ featured: false
 highlightTags:
   - Kiệt 4m
   - Full Nội Thất
-  - Sân Thượng Thoáng
+  - 4 PN Master
 ---
 Căn **nhà cho thuê 4 tầng tại kiệt 49 Bình An 7, phường Hòa Cường, Đà Nẵng** có diện tích đất 50m², kiệt rộng 4m, gần đường chính. Nhà bố trí 4 phòng ngủ master, 3 WC, đầy đủ nội thất và sân thượng rộng thoáng. Giá thuê **25 triệu đồng/tháng**.
 
