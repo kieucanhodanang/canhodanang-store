@@ -1,35 +1,52 @@
 ---
+articleAuthor: specialist
 title: "Voucher Vinhomes Hải Vân Bay: Hạn Ký HĐMB 31/12/2026, Giá Mới Từ 01/01/2027"
 cmsGeneratedSlug: voucher-vinhomes-hai-van-bay-han-ky-hdmb-31-12-2026
-category: du-an
-newsUrlCategory: du-an
-project: vinhomes-hai-van-bay
-articleAuthor: specialist
-status: draft
-date: "2026-12-17T20:29:00+07:00"
-showOnHome: true
-featured: false
-newsHubFeatured: false
-contentMode: markdown
-description: "Theo MICC Group, khách mua Vinhomes Hải Vân Bay có thể dùng voucher thanh toán tối đa 30% giá trị căn nếu ký hợp đồng chậm nhất ngày 31/12/2026 và đáp ứng điều kiện chương trình."
+description: Theo MICC Group, khách mua Vinhomes Hải Vân Bay có thể dùng voucher
+  thanh toán tối đa 30% giá trị căn nếu ký hợp đồng chậm nhất ngày 31/12/2026 và
+  đáp ứng điều kiện chương trình.
 seoTitle: "Voucher Vinhomes Hải Vân Bay: Hạn Ký HĐMB 31/12/2026"
-seoDescription: "Voucher Vinhomes Hải Vân Bay thanh toán tối đa 30% giá trị căn. Xem hạn ký HĐMB 31/12/2026, mốc giá mới từ 01/01/2027 và các phương án lãi suất."
 focusKeyword: Voucher Vinhomes Hải Vân Bay
 secondaryKeywords:
   - chính sách bán hàng Vinhomes Hải Vân Bay tháng 12/2026
   - giá mới Vinhomes Hải Vân Bay 2027
   - voucher Vinhomes 30%
-image: /uploads/voucher-vinhomes-hai-van-bay-han-ky-hdmb-31-12-2026.webp
-imageAlt: "Thông báo của MICC Group về hạn ký HĐMB 31/12/2026 và mức thanh toán bằng voucher tối đa 30% tại Vinhomes Hải Vân Bay"
-ogImage: /uploads/vinhomes-hai-van-bay.webp
-ogImageAlt: "Bản đồ dự án Vinhomes Hải Vân Bay Đà Nẵng"
 faq:
-  - question: "Đặt cọc trước ngày 31/12/2026 có đủ để dùng voucher không?"
-    answer: "Thông báo nêu mốc ký hợp đồng mua bán chậm nhất ngày 31/12/2026. Nếu mới đặt cọc, người mua cần xác nhận lịch ký và điều kiện sử dụng voucher cho mã căn đã chọn."
-  - question: "Voucher 3 tỷ đồng cần căn có giá trị bao nhiêu để nằm trong hạn mức 30%?"
-    answer: "Nếu chỉ xét giới hạn 30%, giá trị căn dùng để tính hạn mức phải từ 10 tỷ đồng. Việc sử dụng đủ 3 tỷ đồng còn phụ thuộc vào điều kiện của voucher và mã căn."
-  - question: "Mức tăng giá từ ngày 01/01/2027 là bao nhiêu?"
-    answer: "Thông báo của MICC Group chưa nêu tỷ lệ tăng hoặc giá mới từng căn. Cần đối chiếu bảng giá cùng mã căn và cùng phương án thanh toán ở hai thời điểm."
+  - question: Đặt cọc trước ngày 31/12/2026 có đủ để dùng voucher không?
+    answer: Thông báo nêu mốc ký hợp đồng mua bán chậm nhất ngày 31/12/2026. Nếu mới
+      đặt cọc, người mua cần xác nhận lịch ký và điều kiện sử dụng voucher cho
+      mã căn đã chọn.
+  - question: Voucher 3 tỷ đồng cần căn có giá trị bao nhiêu để nằm trong hạn mức 30%?
+    answer: Nếu chỉ xét giới hạn 30%, giá trị căn dùng để tính hạn mức phải từ 10 tỷ
+      đồng. Việc sử dụng đủ 3 tỷ đồng còn phụ thuộc vào điều kiện của voucher và
+      mã căn.
+  - question: Mức tăng giá từ ngày 01/01/2027 là bao nhiêu?
+    answer: Thông báo của MICC Group chưa nêu tỷ lệ tăng hoặc giá mới từng căn. Cần
+      đối chiếu bảng giá cùng mã căn và cùng phương án thanh toán ở hai thời
+      điểm.
+seoDescription: Voucher Vinhomes Hải Vân Bay thanh toán tối đa 30% giá trị căn.
+  Xem hạn ký HĐMB 31/12/2026, mốc giá mới từ 01/01/2027 và các phương án lãi
+  suất.
+newsUrlCategory: du-an
+category: du-an
+project: vinhomes-hai-van-bay
+relatedWards:
+  - Hải Vân
+relatedDistricts:
+  - Liên Chiểu
+ogImage: /uploads/vinhomes-hai-van-bay.webp
+ogImageAlt: Bản đồ dự án Vinhomes Hải Vân Bay Đà Nẵng
+image: /uploads/voucher-vinhomes-hai-van-bay-han-ky-hdmb-31-12-2026.webp
+imageAlt: Thông báo của MICC Group về hạn ký HĐMB 31/12/2026 và mức thanh toán
+  bằng voucher tối đa 30% tại Vinhomes Hải Vân Bay
+date: 2026-12-17T20:29:00+07:00
+status: published
+showOnHome: true
+featured: false
+newsHubFeatured: false
+sidebarCategories:
+  - du-an
+contentMode: markdown
 ---
 
 Theo thông báo ngày 17/12/2026 của MICC Group, khách mua tại [Vinhomes Hải Vân Bay Đà Nẵng](/du-an/vinhomes-hai-van-bay/) còn 14 ngày để ký hợp đồng mua bán (HĐMB) nếu muốn sử dụng voucher theo chương trình cuối năm. **Hạn ký là ngày 31/12/2026**. Từ **01/01/2027**, đơn vị phân phối thông báo dự án sẽ áp dụng mức giá mới trên toàn dự án.
