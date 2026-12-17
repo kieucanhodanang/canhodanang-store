@@ -2,7 +2,8 @@
 title: Bán Đất Mặt Tiền Trần Sâm, Sơn Trà – Lô Đôi 300m², Ngang 10m
 customSlug: ban-dat-mat-tien-tran-sam-son-tra-300m2-lo-doi-ngang-10m
 cmsGeneratedSlug: ban-dat-mat-tien-tran-sam-son-tra-300m2-lo-doi-ngang-10m
-description: Lô đôi đất mặt tiền Trần Sâm 300m², ngang 10m dài 30m, đường 7,5m, vỉa hè 3m, khu villa và nhà hàng. Giá 25 tỷ.
+description: Lô đôi đất mặt tiền Trần Sâm 300m², ngang 10m dài 30m, đường 7,5m,
+  vỉa hè 3m, khu villa và nhà hàng. Giá 25 tỷ.
 seoTitle: Bán Đất Mặt Tiền Trần Sâm Sơn Trà – Lô Đôi 300m²
 focusKeyword: bán đất mặt tiền Trần Sâm
 secondaryKeywords:
@@ -10,55 +11,63 @@ secondaryKeywords:
   - bán đất 300m2 Sơn Trà
   - bán đất ngang 10m Đà Nẵng
   - đất xây căn hộ dịch vụ Sơn Trà
-seoDescription: Bán đất lô đôi mặt tiền Trần Sâm, Sơn Trà, 300m² ngang 10m dài 30m, đường 7,5m, vỉa hè 3m, khu villa và nhà hàng. Giá 25 tỷ.
-propertyType: dat-tho-cu
-transaction: ban
-listingStatus: available
-district: Sơn Trà
-address: Trần Sâm
-ward: Sơn Trà
-oldWard: Nại Hiên Đông
-price: 25 Tỷ
-priceValue: "25000"
-area: "300"
-areaValue: "300"
-frontage: 10m
-roadWidth: 7.5
-legal: Sổ hồng lâu dài
-date: 2026-12-17T17:42:00
-status: draft
-showOnHome: true
-featured: false
-highlightTags:
-  - Lô Đôi
-  - Ngang 10m
-  - Khu Villa
-image: /uploads/dat-tran-sam-300m2-lo-doi.webp
-imageAlt: Lô đôi đất mặt tiền Trần Sâm 300m² ngang 10m tại Sơn Trà
-ogImage: /uploads/duong-tran-sam-khu-villa.webp
-ogImageAlt: Đường Trần Sâm qua khu Villa Sơn Trà Đà Nẵng
-galleryItems:
-  - image: /uploads/dat-tran-sam-300m2-lo-doi.webp
-    imageAlt: Lô đôi đất mặt tiền Trần Sâm 300m² ngang 10m tại Sơn Trà
-  - image: /uploads/duong-tran-sam-khu-villa.webp
-    imageAlt: Đường Trần Sâm rộng 7,5m qua khu Villa Sơn Trà Đà Nẵng
-  - image: /uploads/dat-mat-tien-tran-sam-180m2-02-long-duong-va-canh-quan.webp
-    imageAlt: Cảnh quan và lòng đường Trần Sâm Sơn Trà Đà Nẵng (ảnh tuyến đường tham khảo)
-  - image: /uploads/dat-mat-tien-tran-sam-180m2-01-khu-dan-cu-va-via-he.webp
-    imageAlt: Nhà phố và vỉa hè trên đường Trần Sâm (ảnh khu vực tham khảo)
 faq:
   - question: Lô đôi Trần Sâm 300m² giá bao nhiêu?
     answer: Giá chào 25 tỷ đồng, tương đương khoảng 83,33 triệu đồng/m².
   - question: Kích thước lô đất và đường trước đất thế nào?
     answer: Ngang 10m, dài 30m, lòng đường 7,5m, vỉa hè 3m.
   - question: Có phù hợp xây căn hộ dịch vụ không?
-    answer: Quỹ đất 300m² phù hợp nghiên cứu bố trí căn hộ dịch vụ, sảnh và khu để xe; quy mô thực tế phụ thuộc chỉ tiêu xây dựng và phương án được phép triển khai.
+    answer: Quỹ đất 300m² phù hợp nghiên cứu bố trí căn hộ dịch vụ, sảnh và khu để
+      xe; quy mô thực tế phụ thuộc chỉ tiêu xây dựng và phương án được phép
+      triển khai.
   - question: Có lựa chọn diện tích nhỏ hơn trên cùng đường không?
-    answer: Có lô 180m² ngang 10m với giá chào 11,3 tỷ đồng theo tin đã đăng trên website.
-suitableAudience: |-
-  - **Nhà đầu tư căn hộ dịch vụ:** Cần quỹ đất lớn để nghiên cứu bố trí công năng và khai thác cho thuê.
+    answer: Có lô 180m² ngang 10m với giá chào 11,3 tỷ đồng theo tin đã đăng trên
+      website.
+suitableAudience: >-
+  - **Nhà đầu tư căn hộ dịch vụ:** Cần quỹ đất lớn để nghiên cứu bố trí công
+  năng và khai thác cho thuê.
+
   - **Khách xây Villa:** Ưu tiên mặt ngang rộng và chiều sâu để bố trí sân vườn.
+
   - **Nhà đầu tư tích sản:** Quan tâm đất mặt tiền tại khu vực ven biển Sơn Trà.
+seoDescription: Bán đất lô đôi mặt tiền Trần Sâm, Sơn Trà, 300m² ngang 10m dài
+  30m, đường 7,5m, vỉa hè 3m, khu villa và nhà hàng. Giá 25 tỷ.
+propertyType: dat-tho-cu
+transaction: ban
+listingStatus: available
+district: Sơn Trà
+address: Trần Sâm
+price: 25 Tỷ
+priceValue: "25000"
+area: "300"
+areaValue: "300"
+ward: Sơn Trà
+oldWard: Nại Hiên Đông
+frontage: 10m
+roadWidth: 7.5
+legal: Sổ hồng lâu dài
+galleryItems:
+  - image: /uploads/dat-tran-sam-300m2-lo-doi.webp
+    imageAlt: Lô đôi đất mặt tiền Trần Sâm 300m² ngang 10m tại Sơn Trà
+  - image: /uploads/duong-tran-sam-khu-villa.webp
+    imageAlt: Đường Trần Sâm rộng 7,5m qua khu Villa Sơn Trà Đà Nẵng
+  - image: /uploads/dat-mat-tien-tran-sam-180m2-02-long-duong-va-canh-quan.webp
+    imageAlt: Cảnh quan và lòng đường Trần Sâm Sơn Trà Đà Nẵng (ảnh tuyến đường tham
+      khảo)
+  - image: /uploads/dat-mat-tien-tran-sam-180m2-01-khu-dan-cu-va-via-he.webp
+    imageAlt: Nhà phố và vỉa hè trên đường Trần Sâm (ảnh khu vực tham khảo)
+ogImage: /uploads/duong-tran-sam-khu-villa.webp
+ogImageAlt: Đường Trần Sâm qua khu Villa Sơn Trà Đà Nẵng
+image: /uploads/dat-tran-sam-300m2-lo-doi.webp
+imageAlt: Lô đôi đất mặt tiền Trần Sâm 300m² ngang 10m tại Sơn Trà
+date: 2026-12-17T17:42:00
+status: published
+showOnHome: true
+featured: false
+highlightTags:
+  - Lô Đôi
+  - Ngang 10m
+  - Khu Villa
 ---
 Lô **đất mặt tiền Trần Sâm, Sơn Trà, Đà Nẵng** có diện tích 300m², ngang 10m, dài 30m. Lợi thế lô đôi nằm trên tuyến đường rộng 7,5m, vỉa hè 3m, khu vực tập trung Villa và nhà hàng. Giá chào bán **25 tỷ đồng**, tương đương khoảng **83,33 triệu đồng/m²**.
 
