@@ -51,6 +51,8 @@ galleryItems:
   - image: /uploads/dat-kiet-139-tran-quang-khai-61m2-cong-vien.webp
     imageAlt: Sân chơi trẻ em và cầu trượt ở công viên trong khu dân cư kiệt 139
       Trần Quang Khải
+  - image: /uploads/kiet-139-tran-quang-khai-son-tra-truoc-nha-2-tang-48-1m2.webp
+    imageAlt: Kiệt ô tô K139 Trần Quang Khải với chiều rộng hơn 4m đỗ ô tô
 ogImage: /uploads/dat-kiet-139-tran-quang-khai-61m2-cong-vien.webp
 ogImageAlt: Sân chơi trẻ em và cầu trượt ở công viên trong khu dân cư kiệt 139
   Trần Quang Khải
