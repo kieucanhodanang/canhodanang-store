@@ -1,29 +1,35 @@
 ---
-title: "Vingroup Và Vinhomes Nhận Ba Giải Thưởng Tại FChoice Awards 2026"
-cmsGeneratedSlug: vingroup-vinhomes-ba-giai-thuong-fchoice-awards-2026
-category: thi-truong
-newsUrlCategory: thi-truong
-relatedProjects:
-  - vinhomes-hai-van-bay
 articleAuthor: editorial
-status: draft
-date: "2026-12-17T20:46:00+07:00"
-showOnHome: true
-featured: false
-newsHubFeatured: false
-contentMode: markdown
-description: "Vinhomes nhận giải Doanh nghiệp bất động sản của năm. Vingroup được vinh danh ở hai hạng mục về hoạt động doanh nghiệp và phát triển hạ tầng quốc gia."
-seoTitle: "Vingroup Và Vinhomes Nhận 3 Giải Tại FChoice Awards 2026"
-seoDescription: "FChoice Awards 2026 vinh danh Vinhomes là Doanh nghiệp bất động sản của năm. Vingroup nhận hai giải về hoạt động doanh nghiệp và kiến tạo hạ tầng quốc gia."
+title: Vingroup Và Vinhomes Nhận Ba Giải Thưởng Tại FChoice Awards 2026
+cmsGeneratedSlug: vingroup-vinhomes-ba-giai-thuong-fchoice-awards-2026
+description: Vinhomes nhận giải Doanh nghiệp bất động sản của năm. Vingroup được
+  vinh danh ở hai hạng mục về hoạt động doanh nghiệp và phát triển hạ tầng quốc
+  gia.
+seoTitle: Vingroup Và Vinhomes Nhận 3 Giải Tại FChoice Awards 2026
 focusKeyword: Vingroup và Vinhomes tại FChoice Awards 2026
 secondaryKeywords:
   - Vinhomes doanh nghiệp bất động sản của năm
   - Vingroup doanh nghiệp của năm
   - FChoice Awards 2026
-image: /uploads/vinhomes-doanh-nghiep-bat-dong-san-cua-nam-fchoice-2026.webp
-imageAlt: "Vinhomes nhận giải Doanh nghiệp bất động sản của năm tại FChoice Awards 2026"
+seoDescription: FChoice Awards 2026 vinh danh Vinhomes là Doanh nghiệp bất động
+  sản của năm. Vingroup nhận hai giải về hoạt động doanh nghiệp và kiến tạo hạ
+  tầng quốc gia.
+newsUrlCategory: thi-truong
+category: thi-truong
+relatedProjects:
+  - vinhomes-hai-van-bay
 ogImage: /uploads/vingroup-doanh-nghiep-cua-nam-fchoice-2026.webp
-ogImageAlt: "Vingroup nhận giải Doanh nghiệp của năm tại FChoice Awards 2026"
+ogImageAlt: Vingroup nhận giải Doanh nghiệp của năm tại FChoice Awards 2026
+image: /uploads/vinhomes-doanh-nghiep-bat-dong-san-cua-nam-fchoice-2026.webp
+imageAlt: Vinhomes nhận giải Doanh nghiệp bất động sản của năm tại FChoice Awards 2026
+date: 2026-12-17T20:46:00+07:00
+status: published
+showOnHome: true
+featured: false
+newsHubFeatured: false
+sidebarCategories:
+  - du-an
+contentMode: markdown
 ---
 
 Ngày 14/12/2026, CafeF công bố kết quả **FChoice Awards 2026**. Vinhomes nhận danh hiệu **Doanh nghiệp bất động sản của năm**. Vingroup được vinh danh ở hai hạng mục **Doanh nghiệp của năm** và **Doanh nghiệp kiến tạo hạ tầng quốc gia**.
