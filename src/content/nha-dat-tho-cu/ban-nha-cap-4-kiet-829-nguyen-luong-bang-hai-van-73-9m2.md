@@ -1,54 +1,15 @@
 ---
 title: Bán Nhà Cấp 4 Kiệt 829 Nguyễn Lương Bằng, Hải Vân – 73,9m²
 cmsGeneratedSlug: ban-nha-cap-4-kiet-829-nguyen-luong-bang-hai-van-73-9m2
-description: Nhà cấp 4 diện tích 73,9m², ngang 4,3m, 2 phòng ngủ, cách Nguyễn Lương Bằng 20m và biển Nguyễn Tất Thành khoảng 300m. Giá 2,38 tỷ.
+description: Nhà cấp 4 diện tích 73,9m², ngang 4,3m, 2 phòng ngủ, cách Nguyễn
+  Lương Bằng 20m và biển Nguyễn Tất Thành khoảng 300m. Giá 2,38 tỷ.
 seoTitle: Bán Nhà Kiệt 829 Nguyễn Lương Bằng Hải Vân 73,9m²
-seoDescription: Bán nhà cấp 4 kiệt 829 Nguyễn Lương Bằng, Hải Vân, 73,9m², ngang 4,3m, 2 phòng ngủ, cách đường chính 20m, gần biển. Giá 2,38 tỷ.
-focusKeyword: bán nhà kiệt Nguyễn Lương Bằng
+focusKeyword: bán nhà kiệt 829 Nguyễn Lương Bằng
 secondaryKeywords:
   - bán nhà kiệt 829 Nguyễn Lương Bằng
   - bán nhà Hải Vân
   - bán nhà Hòa Hiệp Nam
   - bán nhà Liên Chiểu dưới 2,5 tỷ
-propertyType: nha-rieng
-transaction: ban
-listingStatus: available
-status: draft
-district: Liên Chiểu
-ward: Hải Vân
-oldWard: Hòa Hiệp Nam
-address: Nguyễn Lương Bằng
-price: 2,38 tỷ
-priceValue: "2380"
-area: "73,9"
-areaValue: "73.9"
-frontage: "4,3"
-floors: "1"
-bedrooms: 2
-interior: Nội thất cơ bản
-legal: Sổ hồng lâu dài
-image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-phong-khach.webp
-imageAlt: Phòng khách nhà cấp 4 kiệt 829 Nguyễn Lương Bằng Đà Nẵng
-ogImage: /uploads/ban-nha-kiet-829-nguyen-luong-bang-tu-bep.webp
-ogImageAlt: Hệ tủ bếp nhà cấp 4 Nguyễn Lương Bằng Đà Nẵng
-galleryItems:
-  - image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-phong-khach.webp
-    imageAlt: Phòng khách nhà cấp 4 kiệt 829 Nguyễn Lương Bằng Đà Nẵng
-  - image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-phong-ve-sinh.webp
-    imageAlt: Phòng vệ sinh nhà Nguyễn Lương Bằng Đà Nẵng
-  - image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-tu-bep.webp
-    imageAlt: Hệ tủ bếp nhà cấp 4 Nguyễn Lương Bằng Đà Nẵng
-  - image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-khong-gian-bep.webp
-    imageAlt: Không gian bếp nhà kiệt 829 Nguyễn Lương Bằng Đà Nẵng
-date: 2026-12-17T18:52:00
-featured: false
-highlightTags:
-  - Chủ Cần Bán Gấp
-  - Cách Đường 20m
-  - Gần Biển
-suitableAudience: |-
-  - **Gia đình trẻ:** Tìm nhà riêng 2 phòng ngủ với ngân sách dưới 2,5 tỷ.
-  - **Người làm việc tại Liên Chiểu:** Cần nơi ở gần khu công nghiệp và các tuyến giao thông chính.
 faq:
   - question: Nhà kiệt 829 Nguyễn Lương Bằng giá bao nhiêu?
     answer: Giá chào 2,38 tỷ đồng, có thể thương lượng.
@@ -58,6 +19,50 @@ faq:
     answer: Phường Hải Vân, trước đây thuộc phường Hòa Hiệp Nam, quận Liên Chiểu.
   - question: Nhà có bao nhiêu phòng ngủ?
     answer: Nhà cấp 4 có 2 phòng ngủ.
+suitableAudience: >-
+  - **Gia đình trẻ:** Tìm nhà riêng 2 phòng ngủ với ngân sách dưới 2,5 tỷ.
+
+  - **Người làm việc tại Liên Chiểu:** Cần nơi ở gần khu công nghiệp và các tuyến giao thông chính.
+seoDescription: Bán nhà cấp 4 kiệt 829 Nguyễn Lương Bằng, Hải Vân, 73,9m², ngang
+  4,3m, 2 phòng ngủ, cách đường chính 20m, gần biển. Giá 2,38 tỷ.
+propertyType: nha-rieng
+transaction: ban
+listingStatus: available
+district: Liên Chiểu
+address: Nguyễn Lương Bằng
+price: 2,38 tỷ
+priceValue: "2380"
+area: 73,9
+areaValue: "73.9"
+ward: Hải Vân
+oldWard: Hòa Hiệp Nam
+frontage: 4,3
+roadWidth: 4
+interior: Nội thất cơ bản
+legal: Sổ hồng lâu dài
+floors: "1"
+bedrooms: 2
+bathrooms: 2
+galleryItems:
+  - image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-phong-khach.webp
+    imageAlt: Phòng khách nhà cấp 4 kiệt 829 Nguyễn Lương Bằng Đà Nẵng
+  - image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-phong-ve-sinh.webp
+    imageAlt: Phòng vệ sinh nhà Nguyễn Lương Bằng Đà Nẵng
+  - image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-tu-bep.webp
+    imageAlt: Hệ tủ bếp nhà cấp 4 Nguyễn Lương Bằng Đà Nẵng
+  - image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-khong-gian-bep.webp
+    imageAlt: Không gian bếp nhà kiệt 829 Nguyễn Lương Bằng Đà Nẵng
+ogImage: /uploads/ban-nha-kiet-829-nguyen-luong-bang-tu-bep.webp
+ogImageAlt: Hệ tủ bếp nhà cấp 4 Nguyễn Lương Bằng Đà Nẵng
+image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-phong-khach.webp
+imageAlt: Phòng khách nhà cấp 4 kiệt 829 Nguyễn Lương Bằng Đà Nẵng
+date: 2026-12-17T18:52:00
+status: published
+featured: false
+highlightTags:
+  - Chủ Bán Gấp
+  - Cách Đường 20m
+  - Gần Biển
 ---
 Căn **nhà cấp 4 kiệt 829 Nguyễn Lương Bằng** có diện tích 73,9m², ngang 4,3m, công năng 2 phòng ngủ. Chủ cần bán gấp, giá chào 2,38 tỷ đồng, tương đương khoảng 32,2 triệu đồng/m² đất.
 
