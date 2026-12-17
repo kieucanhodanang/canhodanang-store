@@ -38,6 +38,8 @@ seoDescription: Bán dãy trọ kiệt 03 Chính Hữu, Sơn Trà, Đà Nẵng. 
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
+priceConfirmedAt: 2026-12-17
+listingConfirmedAt: 2026-12-17
 district: Sơn Trà
 address: Chính Hữu
 googleMapsEmbed: <iframe
@@ -53,14 +55,10 @@ oldWard: An Hải Bắc
 frontage: "4"
 roadWidth: 5
 interior: Nội thất cơ bản
-floors: 1
-bathrooms: 6
-ogImage: /uploads/day-tro-kiet-03-chinh-huu-112m2-san-nha-van-hoa.webp
-ogImageAlt: Sân nhà văn hóa trước dãy trọ kiệt 03 Chính Hữu với cây xanh và dụng
-  cụ tập thể dục
-length: "28"
 legal: Sổ hồng lâu dài
+floors: 1
 bedrooms: 6
+bathrooms: 6
 galleryItems:
   - image: /uploads/day-tro-kiet-03-chinh-huu-112m2-day-tro.webp
     imageAlt: Mặt trước và lối đi vào dãy trọ cấp 4 tại kiệt 03 Chính Hữu
@@ -69,6 +67,10 @@ galleryItems:
       cụ tập thể dục
   - image: /uploads/day-tro-kiet-03-chinh-huu-112m2-duong.webp
     imageAlt: Đường gần kiệt 03 Chính Hữu vào buổi tối
+ogImage: /uploads/day-tro-kiet-03-chinh-huu-112m2-san-nha-van-hoa.webp
+ogImageAlt: Sân nhà văn hóa trước dãy trọ kiệt 03 Chính Hữu với cây xanh và dụng
+  cụ tập thể dục
+length: "28"
 image: /uploads/day-tro-kiet-03-chinh-huu-112m2-day-tro.webp
 imageAlt: Mặt trước và lối đi vào dãy trọ cấp 4 tại kiệt 03 Chính Hữu
 date: 2026-12-17T09:51:00
