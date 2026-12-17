@@ -1,8 +1,33 @@
 ---
-title: "Đà Nẵng Chấp Thuận Đầu Tư Bến Cảng Liên Chiểu 12.800 Tỷ Đồng Tại Phường Hải Vân"
+articleAuthor: editorial
+title: Đà Nẵng Chấp Thuận Đầu Tư Bến Cảng Liên Chiểu 12.800 Tỷ Đồng Tại Phường Hải Vân
 cmsGeneratedSlug: ben-cang-lien-chieu-12800-ty-dong-phuong-hai-van
-category: ha-tang-quy-hoach
+description: Bến cảng tổng hợp Liên Chiểu tại phường Hải Vân dự kiến khởi công
+  năm 2028, khai thác từ năm 2032 và đạt công suất thiết kế 17–19 triệu tấn mỗi
+  năm khi hoàn thiện.
+seoTitle: Bến Cảng Liên Chiểu 12.800 Tỷ Đồng Dự Kiến Khởi Công 2028
+focusKeyword: Bến cảng Liên Chiểu
+secondaryKeywords:
+  - quy hoạch cảng Liên Chiểu Đà Nẵng
+  - tiến độ cảng Liên Chiểu
+  - bến cảng tổng hợp Liên Chiểu
+  - hạ tầng phường Hải Vân
+faq:
+  - question: Bến cảng Liên Chiểu 12.800 tỷ đồng do đơn vị nào đầu tư?
+    answer: UBND thành phố Đà Nẵng chấp thuận Công ty Cổ phần Cảng Đà Nẵng làm nhà
+      đầu tư dự án bến cảng tổng hợp, hàng rời, container tại phường Hải Vân.
+  - question: Vì sao dự án dự kiến khai thác từ năm 2032 nhưng đến năm 2038 mới hoàn
+      thiện?
+    answer: Năm 2032 là mốc dự kiến bắt đầu khai thác trong giai đoạn 1. Giai đoạn
+      này kéo dài đến năm 2034, còn năm 2038 là mốc dự kiến hoàn thành giai đoạn
+      2.
+  - question: Tàu 100.000 DWT có thể cập cả 11 cầu cảng không?
+    answer: Sáu cầu cảng chính được thiết kế cho tàu từ 50.000 đến 100.000 DWT. Năm
+      cầu gom hàng phục vụ tàu có trọng tải đến 5.000 DWT.
+seoDescription: Đà Nẵng chấp thuận đầu tư bến cảng Liên Chiểu 12.800 tỷ đồng tại
+  phường Hải Vân. Xem quy mô 66,55 ha, tiến độ đến 2038 và kết nối khu Tây Bắc.
 newsUrlCategory: ha-tang-quy-hoach
+category: ha-tang-quy-hoach
 relatedProjects:
   - vinhomes-hai-van-bay
 relatedWards:
@@ -12,31 +37,17 @@ relatedDistricts:
 relatedLocationCategories:
   - nha-dat-tho-cu
   - du-an
-articleAuthor: editorial
-status: draft
-date: "2026-12-17T20:35:00+07:00"
+image: /uploads/ben-cang-lien-chieu-phuong-hai-van-da-nang.webp
+imageAlt: Toàn cảnh khu bến cảng Liên Chiểu nhìn từ trên cao với tuyến đường ven
+  núi, kè biển và tàu thi công ở phường Hải Vân, Đà Nẵng
+date: 2026-12-17T20:35:00+07:00
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
+sidebarCategories:
+  - du-an
 contentMode: markdown
-description: "Bến cảng tổng hợp Liên Chiểu tại phường Hải Vân dự kiến khởi công năm 2028, khai thác từ năm 2032 và đạt công suất thiết kế 17–19 triệu tấn mỗi năm khi hoàn thiện."
-seoTitle: "Bến Cảng Liên Chiểu 12.800 Tỷ Đồng Dự Kiến Khởi Công 2028"
-seoDescription: "Đà Nẵng chấp thuận đầu tư bến cảng Liên Chiểu 12.800 tỷ đồng tại phường Hải Vân. Xem quy mô 66,55 ha, tiến độ đến 2038 và kết nối khu Tây Bắc."
-focusKeyword: Bến cảng Liên Chiểu
-secondaryKeywords:
-  - quy hoạch cảng Liên Chiểu Đà Nẵng
-  - tiến độ cảng Liên Chiểu
-  - bến cảng tổng hợp Liên Chiểu
-  - hạ tầng phường Hải Vân
-image: /uploads/ben-cang-lien-chieu-phuong-hai-van-da-nang.webp
-imageAlt: "Toàn cảnh khu bến cảng Liên Chiểu nhìn từ trên cao với tuyến đường ven núi, kè biển và tàu thi công ở phường Hải Vân, Đà Nẵng"
-faq:
-  - question: "Bến cảng Liên Chiểu 12.800 tỷ đồng do đơn vị nào đầu tư?"
-    answer: "UBND thành phố Đà Nẵng chấp thuận Công ty Cổ phần Cảng Đà Nẵng làm nhà đầu tư dự án bến cảng tổng hợp, hàng rời, container tại phường Hải Vân."
-  - question: "Vì sao dự án dự kiến khai thác từ năm 2032 nhưng đến năm 2038 mới hoàn thiện?"
-    answer: "Năm 2032 là mốc dự kiến bắt đầu khai thác trong giai đoạn 1. Giai đoạn này kéo dài đến năm 2034, còn năm 2038 là mốc dự kiến hoàn thành giai đoạn 2."
-  - question: "Tàu 100.000 DWT có thể cập cả 11 cầu cảng không?"
-    answer: "Sáu cầu cảng chính được thiết kế cho tàu từ 50.000 đến 100.000 DWT. Năm cầu gom hàng phục vụ tàu có trọng tải đến 5.000 DWT."
 ---
 
 UBND TP. Đà Nẵng đã chấp thuận chủ trương đầu tư và chọn **Công ty Cổ phần Cảng Đà Nẵng** làm nhà đầu tư dự án Bến cảng tổng hợp, hàng rời, container Liên Chiểu theo Quyết định số 5847/QĐ-UBND. Dự án có tổng vốn **12.800 tỷ đồng**, sử dụng khoảng **66,55 ha tại phường Hải Vân**, thuộc quận Liên Chiểu cũ.
