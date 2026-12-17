@@ -161,6 +161,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "chinh-huu",
+    "name": "Chính Hữu",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "ha-huy-tap",
     "name": "Hà Huy Tập",
     "districts": [
