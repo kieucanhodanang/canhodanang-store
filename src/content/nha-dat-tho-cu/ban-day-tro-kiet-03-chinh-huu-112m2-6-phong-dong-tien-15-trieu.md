@@ -1,0 +1,75 @@
+---
+title: Bán Dãy Trọ 6 Phòng Kiệt 03 Chính Hữu, 112 m² Đối Diện Sân Nhà Văn Hóa
+customSlug: ban-day-tro-kiet-03-chinh-huu-112m2-6-phong-dong-tien-15-trieu
+cmsGeneratedSlug: ban-day-tro-kiet-03-chinh-huu-112m2-6-phong-dong-tien-15-trieu
+description: Dãy trọ cấp 4 gồm 6 phòng đang cho thuê 15 triệu đồng/tháng. Đất ngang 4 m, dài 28 m, kiệt rộng 5 m, cách đường Chính Hữu khoảng 50 m.
+seoTitle: Bán Dãy Trọ Kiệt 03 Chính Hữu, Sơn Trà | 112 m², 6 Phòng
+focusKeyword: bán dãy trọ kiệt 03 Chính Hữu
+secondaryKeywords:
+  - bán nhà trọ Sơn Trà
+  - dãy trọ 6 phòng Đà Nẵng
+seoDescription: Bán dãy trọ kiệt 03 Chính Hữu, Sơn Trà, Đà Nẵng. Đất 112 m² (4 × 28 m), kiệt 5 m, đối diện sân nhà văn hóa. Thu 15 triệu đồng/tháng, giá chào 9,3 tỷ.
+propertyType: nha-rieng
+transaction: ban
+listingStatus: available
+district: Sơn Trà
+address: Chính Hữu
+ward: An Hải
+price: 9,3 Tỷ
+priceValue: "9300"
+priceHistory:
+  - date: 2026-12-17
+    price: 9,3 Tỷ
+    value: "9300"
+    note: Ghi nhận giá chào sau khi giảm 300 triệu đồng từ 9,6 tỷ đồng.
+area: "112"
+areaValue: 112
+frontage: "4"
+length: "28"
+roadWidth: 5
+floors: 1
+legal: Sổ hồng lâu dài
+image: /uploads/day-tro-kiet-03-chinh-huu-112m2-day-tro.webp
+imageAlt: Mặt trước và lối đi vào dãy trọ cấp 4 tại kiệt 03 Chính Hữu
+ogImage: /uploads/day-tro-kiet-03-chinh-huu-112m2-san-nha-van-hoa.webp
+ogImageAlt: Sân nhà văn hóa trước dãy trọ kiệt 03 Chính Hữu với cây xanh và dụng cụ tập thể dục
+galleryItems:
+  - image: /uploads/day-tro-kiet-03-chinh-huu-112m2-day-tro.webp
+    imageAlt: Mặt trước và lối đi vào dãy trọ cấp 4 tại kiệt 03 Chính Hữu
+  - image: /uploads/day-tro-kiet-03-chinh-huu-112m2-san-nha-van-hoa.webp
+    imageAlt: Sân nhà văn hóa trước dãy trọ kiệt 03 Chính Hữu với cây xanh và dụng cụ tập thể dục
+  - image: /uploads/day-tro-kiet-03-chinh-huu-112m2-duong.webp
+    imageAlt: Đường gần kiệt 03 Chính Hữu vào buổi tối
+date: 2026-12-17T09:51:00
+status: draft
+showOnHome: true
+featured: false
+highlightTags:
+  - Kiệt 5m
+  - 6 Phòng Trọ
+  - Dòng Tiền 15 Triệu/Tháng
+suitableAudience: |-
+  - **Người mua để cho thuê** muốn tiếp tục khai thác 6 phòng trọ hiện có.
+  - **Gia đình dự định xây nhà sau này** muốn có nguồn thu trong thời gian giữ đất.
+faq:
+  - question: Dãy trọ cách đường Chính Hữu bao xa?
+    answer: Từ mặt tiền đường Chính Hữu đi vào kiệt 03 khoảng 50 m là đến dãy trọ. Kiệt rộng 5 m.
+  - question: 15 triệu đồng mỗi tháng là tiền thuê một phòng hay cả dãy?
+    answer: Đây là tổng tiền thuê của cả 6 phòng, tương đương bình quân 2,5 triệu đồng mỗi phòng mỗi tháng.
+  - question: Giá chào tính theo diện tích đất là bao nhiêu?
+    answer: Với giá 9,3 tỷ đồng cho 112 m², đơn giá khoảng 83,04 triệu đồng/m², bao gồm cả dãy trọ hiện hữu.
+---
+
+Dãy trọ cấp 4 tại **kiệt 03 Chính Hữu** có 6 phòng, hiện thu **15 triệu đồng/tháng**. Chủ vừa giảm 300 triệu đồng, từ 9,6 tỷ xuống **9,3 tỷ đồng** cho cả đất và dãy trọ.
+
+## Kiệt rộng 5 m, trước nhà là sân nhà văn hóa
+
+Từ đường Chính Hữu vào khoảng 50 m là đến nhà. Phía đối diện là sân nhà văn hóa có nhiều cây xanh, chỗ ngồi và dụng cụ tập thể dục. Khoảng sân rộng giúp mặt trước dãy trọ thoáng, cư dân có chỗ đi bộ và sinh hoạt ngay gần nhà.
+
+## Đất ngang 4 m, dài 28 m
+
+Thửa đất vuông vức, diện tích **112 m²**. Các phòng trọ bố trí dọc theo chiều sâu đất, có lối đi bên hông. Khi xem nhà, anh chị có thể đi từ phòng đầu đến cuối dãy để xem độ thoáng từng phòng và chỗ để xe của khách thuê.
+
+Ở mức thuê hiện tại, nếu duy trì đủ 12 tháng, tổng tiền thuê là **180 triệu đồng/năm** trước chi phí vận hành, sửa chữa và thời gian trống phòng.
+
+Sổ hồng chính chủ. Anh chị muốn xem dãy trọ và trao đổi về tình hình cho thuê từng phòng, vui lòng liên hệ **Mr. Kiều - 0869 437 415**
