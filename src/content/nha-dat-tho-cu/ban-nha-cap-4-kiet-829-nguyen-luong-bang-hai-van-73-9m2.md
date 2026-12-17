@@ -30,6 +30,10 @@ transaction: ban
 listingStatus: available
 district: Liên Chiểu
 address: Nguyễn Lương Bằng
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d958.306210767739!2d108.1319169433106!3d16.105665662927784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421f50765b50af%3A0x6c61b5c010802f4b!2zODI5IE5ndXnhu4VuIEzGsMahbmcgQuG6sW5nLCBOYW0gw5QgMSwgSOG6o2kgVsOibiwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797509881937!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 2,38 tỷ
 priceValue: "2380"
 area: 73,9
