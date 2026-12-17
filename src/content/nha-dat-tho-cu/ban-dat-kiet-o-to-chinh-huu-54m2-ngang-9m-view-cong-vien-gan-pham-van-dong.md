@@ -39,16 +39,15 @@ googleMapsEmbed: <iframe
 price: 4,9 Tỷ
 priceValue: "4900"
 marketPrices:
-  - area: Chính Hữu, An Hải
-    month: "2026-09"
+  - area: Chính Hữu
+    month: "2026-12"
     kind: land
-    group: Kiệt 5 m · 104 m²
-    min: "90.87"
+    group: Kiệt 5 m
+    min: "90.74"
     max: "90.87"
-    samples: 1
-    source: BDS68
-    sourceUrl: "https://bds68.com.vn/ban-dat/da-nang/son-tra?gia=0-15000&pg=2"
-    note: Tin ngày 30/09/2026 chào 9,45 tỷ đồng. Lô so sánh ngang 5 m, diện tích gần gấp đôi lô 54 m² ngang 9 m.
+    samples: 2
+    source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
+    note: Lô 54 m² ngang 9 m đang chào 4,9 tỷ đồng. Mốc đối chiếu là lô 104 m² ngang 5 m chào 9,45 tỷ đồng tháng 9/2026.
 area: "54"
 areaValue: 54
 ward: An Hải

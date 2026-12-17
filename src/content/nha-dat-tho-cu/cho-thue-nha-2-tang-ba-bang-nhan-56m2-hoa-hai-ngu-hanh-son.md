@@ -25,16 +25,15 @@ suitableAudience: >-
 
   - **Gia đình nhỏ hoặc người đi làm tại Hòa Hải** cần nhà hai tầng, gần chợ và siêu thị với ngân sách 5 triệu đồng mỗi tháng.
 marketPrices:
-  - area: Hòa Hải, Ngũ Hành Sơn
-    month: "2026-11"
+  - area: Bà Bang Nhãn
+    month: "2026-12"
     kind: house
-    group: Nhà 2 tầng · 68 m²
-    min: "6.5"
-    max: "6.5"
-    samples: 1
-    source: BDS68
-    sourceUrl: "https://bds68.com.vn/thue-nha-rieng/da-nang/ngu-hanh-son/duong-truong-dang-que/cho-thue-nha-bao-dep-2pn-1wc-68m2-65-trieu-tai-truong-dang-que-hoa-hai-ngu-hanh-son-pr31341160"
-    note: Tin ngày 18/11/2026 trên đường Trương Đăng Quế, 2 phòng ngủ, đủ nội thất. Nhà rộng hơn căn Bà Bang Nhãn 12 m². Đây là giá thuê chào theo tháng.
+    group: Nhà trong kiệt
+    min: "5.00"
+    max: "10.00"
+    samples: 2
+    source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
+    note: Căn 2 tầng 56 m² chào 5 triệu đồng/tháng. Căn cấp 4 rộng 100 m² có đủ nội thất chào 10 triệu đồng/tháng.
 seoDescription: Cho thuê nhà Bà Bang Nhãn, phường Ngũ Hành Sơn, Đà Nẵng. Nhà 2
   tầng, 56 m², có ban công, cách đường chính 20 m, gần Đại học Việt Hàn và FPT.
   Giá 5 triệu/tháng.

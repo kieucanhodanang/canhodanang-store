@@ -56,16 +56,15 @@ address: Nguyễn Công Trứ
 price: 4,15 Tỷ
 priceValue: "4150"
 marketPrices:
-  - area: Nguyễn Công Trứ, An Hải
+  - area: Nguyễn Công Trứ
     month: "2026-12"
     kind: house
-    group: Nhà 2 tầng · kiệt 3 m
-    min: "70.59"
+    group: Nhà trong kiệt 3 m
+    min: "69.17"
     max: "70.59"
-    samples: 1
-    source: Tin chào bán trên canhodanang.store
-    sourceUrl: "https://canhodanang.store/nha-dat-tho-cu/ban-nha-2-tang-kiet-250-nguyen-cong-tru-son-tra-59-5m2-3pn/"
-    note: Nhà kiệt 250, đất 59,5 m², 3 phòng ngủ, chào 4,2 tỷ đồng. Diện tích đất tương đương, khác kết cấu nhà mê lửng ở kiệt 231.
+    samples: 2
+    source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
+    note: Gồm nhà mê lửng tại kiệt 231 và nhà 2 tầng tại kiệt 250. Diện tích đất hai căn chỉ chênh 0,5 m².
 area: "60"
 areaValue: 60
 ward: An Hải

@@ -49,16 +49,15 @@ googleMapsEmbed: <iframe
 price: 9,3 Tỷ
 priceValue: "9300"
 marketPrices:
-  - area: Chính Hữu, An Hải
+  - area: Chính Hữu
     month: "2026-12"
     kind: house
-    group: Nhà kho cấp 4 · kiệt 5 m
-    min: "92.45"
+    group: Nhà cấp 4 trong kiệt 5 m
+    min: "83.04"
     max: "92.45"
-    samples: 1
-    source: Tin chào bán trên canhodanang.store
-    sourceUrl: "https://canhodanang.store/nha-dat-tho-cu/ban-nha-cap-4-kiet-o-to-chinh-huu-103-3m2-ngang-5m-gan-cong-vien/"
-    note: Nhà kho trên đất 103,3 m² chào 9,55 tỷ đồng. Đơn giá gồm cả công trình, chưa tính đến chênh lệch thu nhập cho thuê so với dãy trọ.
+    samples: 2
+    source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
+    note: Gồm dãy trọ 6 phòng trên đất 112 m² và nhà kho trên đất 103,3 m². Đơn giá tính cả công trình trên mỗi m² đất.
 area: "112"
 areaValue: 112
 ward: An Hải

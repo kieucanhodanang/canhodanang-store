@@ -47,16 +47,15 @@ googleMapsEmbed: <iframe
 price: 4,95 Tỷ
 priceValue: "4950"
 marketPrices:
-  - area: Hoàng Văn Thái, Hòa Khánh
+  - area: Hoàng Văn Thái
     month: "2026-12"
     kind: house
-    group: Nhà 2 tầng · 3 phòng ngủ
+    group: Nhà 2–3 tầng trong kiệt
     min: "68.26"
-    max: "68.26"
-    samples: 1
-    source: BDS68
-    sourceUrl: "https://bds68.com.vn/ban-nha-rieng/da-nang/lien-chieu/duong-hoang-van-thai/ban-nha-2-tang-kiet-hoang-van-thai-hoa-khanh--dt-61m2-ngang-6m--gia-415-ty-tl-pr31476433"
-    note: Tin ngày 10/12/2026 chào 4,15 tỷ đồng trên đất 60,8 m². Nhà so sánh ít hơn một tầng so với căn kiệt 157B. Đơn giá tính theo diện tích đất.
+    max: "76.86"
+    samples: 2
+    source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
+    note: Mức thấp là nhà 2 tầng trên đất 60,8 m². Mức cao là nhà 3 tầng trên đất 64,4 m² tại kiệt 157B.
 area: 64,4
 areaValue: 64.4
 ward: Hòa Khánh

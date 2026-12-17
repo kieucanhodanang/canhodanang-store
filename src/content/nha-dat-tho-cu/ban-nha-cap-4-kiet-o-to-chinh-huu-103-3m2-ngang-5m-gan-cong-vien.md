@@ -35,16 +35,15 @@ address: Chính Hữu
 price: 9,55 Tỷ
 priceValue: "9550"
 marketPrices:
-  - area: Chính Hữu, An Hải
+  - area: Chính Hữu
     month: "2026-12"
     kind: house
-    group: Dãy trọ cấp 4 · kiệt 5 m
+    group: Nhà cấp 4 trong kiệt 5 m
     min: "83.04"
-    max: "83.04"
-    samples: 1
-    source: Tin chào bán trên canhodanang.store
-    sourceUrl: "https://canhodanang.store/nha-dat-tho-cu/ban-day-tro-kiet-03-chinh-huu-112m2-6-phong-dong-tien-15-trieu/"
-    note: Kiệt 03, đất 112 m² chào 9,3 tỷ đồng, có 6 phòng cho thuê. Khác với nhà kho về công năng. Đơn giá tính cả công trình trên mỗi m² đất.
+    max: "92.45"
+    samples: 2
+    source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
+    note: Gồm dãy trọ 6 phòng trên đất 112 m² và nhà kho trên đất 103,3 m². Đơn giá tính cả công trình trên mỗi m² đất.
 area: 103,3
 areaValue: 103.3
 ward: An Hải
