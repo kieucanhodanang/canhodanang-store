@@ -28,7 +28,15 @@ highlightTags:
   - Giảm 550 Triệu
   - Kiệt 3m
   - Đất Tặng Nhà
+image: /uploads/kiet-455-nguyen-luong-bang-3m.webp
 imageAlt: "Kiệt 455 Nguyễn Lương Bằng rộng 3m tại Đà Nẵng"
+ogImage: /uploads/phong-khach-nha-cap-4-nguyen-luong-bang.webp
+ogImageAlt: "Phòng khách nhà cấp 4 kiệt 455 Nguyễn Lương Bằng"
+galleryItems:
+  - image: /uploads/phong-khach-nha-cap-4-nguyen-luong-bang.webp
+    imageAlt: "Phòng khách nhà cấp 4 kiệt 455 Nguyễn Lương Bằng"
+  - image: /uploads/hien-trang-nha-kiet-455-nguyen-luong-bang.webp
+    imageAlt: "Hiện trạng bên trong nhà cấp 4 kiệt 455 Nguyễn Lương Bằng"
 priceHistory:
   - date: "2026-08-12"
     price: "2,95 tỷ"
