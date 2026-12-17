@@ -51,6 +51,8 @@ const seoFields = {
 
 const propertyFields = {
   ...seoFields,
+  // Tin bất động sản thiếu cờ này dùng mặc định của CMS. Giữ nguyên lựa chọn ẩn.
+  showOnHome: z.boolean().default(true),
   project: optionalText,
   manualProjectName: optionalText,
   // Ghim riêng trong từng dự án; không thay đổi cờ featured của trang chủ.
