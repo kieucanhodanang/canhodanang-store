@@ -60,6 +60,7 @@ image: /uploads/ban-nha-kiet-166-nguyen-luong-bang-phong-khach.webp
 imageAlt: Phòng khách nhà mê lửng kiệt 166 Nguyễn Lương Bằng Đà Nẵng
 date: 2026-12-17T18:58:00
 status: published
+showOnHome: true
 featured: false
 highlightTags:
   - Ô Tô Đỗ Tận Nhà
