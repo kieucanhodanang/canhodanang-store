@@ -231,6 +231,28 @@
         "giá nhà đất Hoàng Diệu Đà Nẵng",
         "bán nhà kiệt Hoàng Diệu Đà Nẵng",
         "bán nhà mặt tiền Hoàng Diệu Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Hoàng Diệu thuộc phường Hải Châu hay Hòa Cường?",
+          "answer": "Các tin trên đường Hoàng Diệu thuộc cả phường Hải Châu và phường Hòa Cường, trong phạm vi quận Hải Châu cũ. Khi tìm nhà theo phường hiện nay, nên đối chiếu địa chỉ từng căn, nhất là với nhà nằm sâu trong kiệt."
+        },
+        {
+          "question": "Dưới 3 tỷ đồng có nhà kiệt Hoàng Diệu nào để ở?",
+          "answer": "Hai ví dụ là nhà mê lửng 40 m² tại kiệt 266 chào 2,35 tỷ đồng và nhà 2 tầng 52 m² gần chợ Mới chào 2,8 tỷ đồng. Cả hai đều có 2 phòng ngủ. Căn gần chợ có thêm 12 m² đất, còn căn kiệt 266 có giá chào thấp hơn 450 triệu đồng."
+        },
+        {
+          "question": "Kiệt 266 Hoàng Diệu có ô tô vào được không?",
+          "answer": "Tùy nhánh kiệt. Căn nhà mê lửng 40 m² có lối vào rộng 3 m, còn tòa 15 phòng nằm ở đoạn kiệt rộng 4 m. Nếu cần đỗ ô tô tại nhà, hãy kiểm tra đoạn hẹp nhất, góc rẽ cuối và chiều rộng cửa của đúng căn định mua."
+        },
+        {
+          "question": "Mua nhà Hoàng Diệu gần chợ Mới hay gần Nguyễn Văn Linh thì phù hợp hơn?",
+          "answer": "Nếu thường đi chợ và muốn có thêm diện tích sinh hoạt, có thể xem căn 2 tầng 52 m² gần chợ Mới. Nếu hay đi qua trục Nguyễn Văn Linh và ưu tiên ánh sáng tự nhiên, có thể so sánh với căn mê lửng 50,5 m² có ba mặt thoáng."
+        },
+        {
+          "question": "Tòa căn hộ kiệt 266 và kiệt 356 Hoàng Diệu khác nhau thế nào?",
+          "answer": "Tòa kiệt 266 có 4 tầng, 15 phòng khép kín trên đất 160 m². Tòa kiệt 356 có 3 tầng, 10 căn trên đất 97 m². Để so sánh hiệu quả cho thuê, nên lấy tiền thuê thực thu trong cùng 12 tháng, trừ chi phí vận hành rồi đối chiếu với giá mua từng tòa."
+        }
       ]
     },
     {
@@ -549,7 +571,29 @@
         "Mỹ Khê 7",
         "Đặng Vũ Hỷ"
       ],
-      "image": "/uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp"
+      "image": "/uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp",
+      "faq": [
+        {
+          "question": "Đường Chính Hữu ở Đà Nẵng thuộc phường nào?",
+          "answer": "Các tin nhà đất trên trang này nằm tại phường An Hải, trước đây thuộc phường An Hải Bắc, quận Sơn Trà. Khi tìm theo địa chỉ cũ, anh chị có thể dùng cụm “Chính Hữu, An Hải Bắc”."
+        },
+        {
+          "question": "Ngân sách dưới 5 tỷ đồng có thể mua đất kiệt ô tô Chính Hữu không?",
+          "answer": "Một ví dụ là lô đất 54 m² nhìn ra công viên, giá chào 4,9 tỷ đồng, tương đương khoảng 90,7 triệu đồng/m². Lô này ngang 9 m, sâu 6 m, có lối vào rộng 5 m. Đây là giá chào của riêng lô đất này."
+        },
+        {
+          "question": "Kiệt 03 Chính Hữu rộng bao nhiêu, ô tô vào được không?",
+          "answer": "Đoạn kiệt dẫn tới dãy trọ 6 phòng rộng khoảng 5 m, ô tô vào được. Từ đường Chính Hữu đi vào khoảng 50 m là tới dãy trọ đối diện sân nhà văn hóa. Nếu cần đưa xe vào sân, nên xem thêm chiều rộng cổng và khoảng quay đầu."
+        },
+        {
+          "question": "Đất ngang 9 m gần công viên và đất ngang 5 m ở Chính Hữu khác nhau thế nào khi xây nhà?",
+          "answer": "Lô 54 m² có mặt ngang 9 m nên có thể bố trí hai phòng cùng nhìn ra công viên, nhưng chiều sâu chỉ 6 m. Thửa 103,3 m² có nhà cấp 4 dùng làm kho, ngang 5 m và sâu khoảng 20,7 m. Với thửa dài, nên tính trước chỗ lấy sáng cho các phòng ở giữa nhà."
+        },
+        {
+          "question": "Dãy trọ 6 phòng ở kiệt 03 Chính Hữu có doanh thu cho thuê bao nhiêu?",
+          "answer": "Tin bán ghi nhận tổng tiền thuê 15 triệu đồng/tháng. Nếu duy trì đủ 12 tháng, doanh thu là 180 triệu đồng/năm trước chi phí sửa chữa, quản lý và thời gian trống phòng. Khi xem nhà, nên đối chiếu tiền thuê thực thu và thời hạn hợp đồng của từng phòng."
+        }
+      ]
     },
     {
       "path": "/nha-dat-tho-cu/duong/nguyen-luong-bang/",
