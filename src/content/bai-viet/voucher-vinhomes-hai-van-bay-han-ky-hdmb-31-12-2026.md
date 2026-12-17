@@ -43,7 +43,7 @@ date: 2026-12-17T20:29:00+07:00
 status: published
 showOnHome: true
 featured: false
-newsHubFeatured: false
+newsHubFeatured: true
 sidebarCategories:
   - du-an
 contentMode: markdown
