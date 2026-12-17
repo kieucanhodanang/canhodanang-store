@@ -2,64 +2,68 @@
 title: Bán Đất Hai Mặt Tiền Kiệt 139 Trần Quang Khải, 61 m² Nhìn Ra Công Viên
 customSlug: ban-dat-kiet-139-tran-quang-khai-hai-mat-tien-view-cong-vien-son-tra
 cmsGeneratedSlug: ban-dat-kiet-139-tran-quang-khai-hai-mat-tien-view-cong-vien-son-tra
-description: Lô đất ngang 5,3 m, hai mặt tiền kiệt, nhìn ra công viên. Kiệt ô tô rộng 4 m, thông Nguyễn Phan Vinh và Trần Nhật Duật, gần chợ Mai.
+description: Lô đất ngang 5,3 m, hai mặt tiền kiệt, nhìn ra công viên. Kiệt ô tô
+  rộng 4 m, thông Nguyễn Phan Vinh và Trần Nhật Duật, gần chợ Mai.
 seoTitle: Bán Đất Kiệt 139 Trần Quang Khải, Sơn Trà | 61 m², Ngang 5,3 m
 focusKeyword: bán đất kiệt 139 Trần Quang Khải
 secondaryKeywords:
   - đất hai mặt tiền kiệt Sơn Trà
   - đất gần chợ Mai Thọ Quang
-seoDescription: Bán đất kiệt 139 Trần Quang Khải, Sơn Trà, Đà Nẵng. Diện tích 61 m², ngang 5,3 m, hai mặt tiền, nhìn ra công viên. Kiệt ô tô 4 m, giá 3,7 tỷ đồng.
+faq:
+  - question: Kiệt 139 Trần Quang Khải thông ra những đường nào?
+    answer: Kiệt rộng khoảng 4 m, ô tô đi được và có lối thông ra đường Nguyễn Phan
+      Vinh và đường Trần Nhật Duật.
+  - question: Hai mặt tiền của lô đất rộng bao nhiêu?
+    answer: Hai cạnh trước và sau đều rộng 5,30 m. Hai cạnh bên lần lượt dài 11,72 m
+      và 11,28 m theo sơ đồ trên sổ.
+  - question: Đơn giá đất tính theo diện tích trên sổ là bao nhiêu?
+    answer: Giá chào 3,7 tỷ đồng cho 61 m² tương đương khoảng 60,66 triệu đồng/m².
+suitableAudience: >-
+  - **Gia đình có con nhỏ** muốn xây nhà gần sân chơi, trường học và chợ Mai.
+
+  - **Người mua để ở kết hợp cho thuê** muốn tận dụng hai mặt tiền để bố trí lối đi riêng cho gia đình và khách thuê.
+marketPrices: []
+seoDescription: Bán đất kiệt 139 Trần Quang Khải, Sơn Trà, Đà Nẵng. Diện tích 61
+  m², ngang 5,3 m, hai mặt tiền, nhìn ra công viên. Kiệt ô tô 4 m, giá 3,7 tỷ
+  đồng.
 propertyType: dat-tho-cu
 transaction: ban
 listingStatus: available
 district: Sơn Trà
 address: Trần Quang Khải
-ward: Sơn Trà
-oldWard: Thọ Quang
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1611.7064083565615!2d108.2499750348251!3d16.101492083912905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314217e36a01c17b%3A0xc42a842374d62019!2zSzEzOSBUcuG6p24gUXVhbmcgS2jhuqNpLCBTxqFuIFRyw6AsIMSQw6AgTuG6tW5nLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797499254628!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 3,7 Tỷ
 priceValue: "3700"
-marketPrices:
-  - area: Trần Quang Khải
-    month: "2026-12"
-    kind: land
-    group: Kiệt ô tô
-    min: "60.66"
-    max: "61.43"
-    samples: 2
-    source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
-    note: Gồm lô 61 m² tại kiệt 139 và lô 70 m² cùng đường. Lô 61 m² có hai mặt tiền, nhìn ra công viên.
 area: "61"
 areaValue: 61
-frontage: "5,3"
+ward: Sơn Trà
+oldWard: Thọ Quang
+frontage: 5,3
 roadWidth: 4
 legal: Sổ hồng lâu dài
-image: /uploads/dat-kiet-139-tran-quang-khai-61m2-duong-kiet-4m.webp
-imageAlt: Kiệt ô tô 4 m với cây xanh và hoa giấy tại kiệt 139 Trần Quang Khải, Sơn Trà
-ogImage: /uploads/dat-kiet-139-tran-quang-khai-61m2-cong-vien.webp
-ogImageAlt: Sân chơi trẻ em và cầu trượt ở công viên trong khu dân cư kiệt 139 Trần Quang Khải
 galleryItems:
   - image: /uploads/dat-kiet-139-tran-quang-khai-61m2-duong-kiet-4m.webp
-    imageAlt: Kiệt ô tô 4 m với cây xanh và hoa giấy tại kiệt 139 Trần Quang Khải, Sơn Trà
+    imageAlt: Kiệt ô tô 4 m với cây xanh và hoa giấy tại kiệt 139 Trần Quang Khải,
+      Sơn Trà
   - image: /uploads/dat-kiet-139-tran-quang-khai-61m2-cong-vien.webp
-    imageAlt: Sân chơi trẻ em và cầu trượt ở công viên trong khu dân cư kiệt 139 Trần Quang Khải
+    imageAlt: Sân chơi trẻ em và cầu trượt ở công viên trong khu dân cư kiệt 139
+      Trần Quang Khải
+ogImage: /uploads/dat-kiet-139-tran-quang-khai-61m2-cong-vien.webp
+ogImageAlt: Sân chơi trẻ em và cầu trượt ở công viên trong khu dân cư kiệt 139
+  Trần Quang Khải
+image: /uploads/dat-kiet-139-tran-quang-khai-61m2-duong-kiet-4m.webp
+imageAlt: Kiệt ô tô 4 m với cây xanh và hoa giấy tại kiệt 139 Trần Quang Khải, Sơn Trà
 date: 2026-12-17T15:57:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
   - Hai Mặt Tiền
   - Kiệt Ô Tô 4m
   - View Công Viên
-suitableAudience: |-
-  - **Gia đình có con nhỏ** muốn xây nhà gần sân chơi, trường học và chợ Mai.
-  - **Người mua để ở kết hợp cho thuê** muốn tận dụng hai mặt tiền để bố trí lối đi riêng cho gia đình và khách thuê.
-faq:
-  - question: Kiệt 139 Trần Quang Khải thông ra những đường nào?
-    answer: Kiệt rộng khoảng 4 m, ô tô đi được và có lối thông ra đường Nguyễn Phan Vinh và đường Trần Nhật Duật.
-  - question: Hai mặt tiền của lô đất rộng bao nhiêu?
-    answer: Hai cạnh trước và sau đều rộng 5,30 m. Hai cạnh bên lần lượt dài 11,72 m và 11,28 m theo sơ đồ trên sổ.
-  - question: Đơn giá đất tính theo diện tích trên sổ là bao nhiêu?
-    answer: Giá chào 3,7 tỷ đồng cho 61 m² tương đương khoảng 60,66 triệu đồng/m².
 ---
 
 Lô đất **61 m² tại kiệt 139 Trần Quang Khải** có hai mặt tiền trước và sau, mỗi mặt rộng **5,3 m**. Từ đất nhìn ra công viên có sân chơi trẻ em, thuận tiện cho gia đình đưa con xuống chơi vào buổi chiều.
