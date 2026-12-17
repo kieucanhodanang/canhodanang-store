@@ -60,7 +60,7 @@ ogImage: /uploads/ban-nha-kiet-829-nguyen-luong-bang-tu-bep.webp
 ogImageAlt: Hệ tủ bếp nhà cấp 4 Nguyễn Lương Bằng Đà Nẵng
 image: /uploads/ban-nha-kiet-829-nguyen-luong-bang-phong-khach.webp
 imageAlt: Phòng khách nhà cấp 4 kiệt 829 Nguyễn Lương Bằng Đà Nẵng
-date: 2026-12-17T18:52:00
+date: "2026-12-17T18:52:00+07:00"
 status: published
 showOnHome: true
 featured: false

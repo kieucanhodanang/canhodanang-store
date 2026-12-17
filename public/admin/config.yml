@@ -1483,11 +1483,13 @@ collections:
         - { label: 'Phường cũ', name: oldWard, widget: string, required: false }
         - { label: 'Điểm đầu', name: start, widget: string, required: false }
         - { label: 'Điểm cuối', name: end, widget: string, required: false }
-        - { label: 'Chiều dài', name: length, widget: string, required: false }
-        - { label: 'Lòng đường', name: width, widget: string, required: false }
-        - { label: 'Vỉa hè', name: sidewalk, widget: string, required: false }
-        - { label: 'Đường giao nhau', name: crossings, widget: string, required: false }
+        - { label: 'Chiều dài', name: length, widget: string, required: false, hint: 'Nhập số theo mét, ví dụ 5,5. Trang tự thêm m.' }
+        - { label: 'Lòng đường', name: width, widget: string, required: false, hint: 'Nhập số theo mét, ví dụ 5,5. Trang tự thêm m.' }
+        - { label: 'Vỉa hè', name: sidewalk, widget: string, required: false, hint: 'Nhập số theo mét, ví dụ 5,5. Trang tự thêm m.' }
+        - { label: 'Đường giao nhau', name: crossings, widget: string, required: false, hint: 'Phân cách bằng dấu phẩy. Điểm đầu, điểm cuối và đường giao nhau tự liên kết nếu có trang cùng danh mục còn tin.' }
+        - { label: 'Đặc điểm khu dân cư và kết nối', name: localContext, widget: text, required: false, hint: 'Viết 2–3 câu về lối đi, tiện ích hoặc kết nối thực tế. Tránh lặp phần mở đầu.' }
         - { label: 'Liên kết bản đồ HTTPS', name: map, widget: string, required: false }
+      - { label: 'Tự thêm câu hỏi về giá chào', name: autoPriceFaq, widget: boolean, required: false, default: true, hint: 'Giá lấy từ tin đang giao dịch. Có thể thêm câu hỏi riêng về cách chọn nhà, kiệt hoặc đất ở phần FAQ.' }
       - { label: 'Ngày cập nhật nội dung (DD/MM/YYYY)', name: editedOn, widget: string, required: false }
       - label: Bảng giá tham khảo
         name: market

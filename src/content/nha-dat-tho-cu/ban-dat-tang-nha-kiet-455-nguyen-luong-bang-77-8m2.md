@@ -66,7 +66,7 @@ ogImage: /uploads/phong-khach-nha-cap-4-nguyen-luong-bang.webp
 ogImageAlt: Phòng khách nhà cấp 4 kiệt 455 Nguyễn Lương Bằng
 image: /uploads/kiet-455-nguyen-luong-bang-3m.webp
 imageAlt: Kiệt 455 Nguyễn Lương Bằng rộng 3m tại Đà Nẵng
-date: 2026-12-17T19:07:00
+date: "2026-12-17T19:07:00+07:00"
 status: published
 showOnHome: true
 featured: false

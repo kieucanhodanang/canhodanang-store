@@ -3,6 +3,7 @@ import '../styles/property-card.css';
 import '../styles/global.css';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { primaryImage } from '../utils/primaryImage.mjs';
 import Analytics from '../components/Analytics.astro';
 import { getCollection } from 'astro:content';
 import homepage from '../data/homepage.json';
@@ -15,6 +16,8 @@ interface Props {
   title?: string;
   description?: string;
   socialDescription?: string;
+  primaryPhotos?: string[];
+  primaryCaption?: string;
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
@@ -28,6 +31,8 @@ interface Props {
 const {
   title = 'Căn Hộ Đà Nẵng | Mua Bán, Cho Thuê & Dự Án',
   description = 'Thông tin căn hộ Đà Nẵng mua bán, cho thuê, dự án bất động sản và thị trường nhà đất.',
+  primaryPhotos = [],
+  primaryCaption,
   image: requestedImage,
   imageAlt: requestedImageAlt,
   socialDescription,
@@ -118,6 +123,11 @@ const safeBannerLink = (value?: string) => {
     : /^https:\/\//i.test(link) ? link : '#';
 };
 const projectUrl = (id: string) => `/du-an/${encodeURIComponent(id)}/`;
+const pagePhoto = await primaryImage(siteUrl, [
+  ...primaryPhotos.map((src, i) => ({src, caption: (i === 0 && primaryCaption) || title})),
+  {src: image, caption: previewAlt},
+  {src: imageUrl, caption: previewAlt}
+]);
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -141,7 +151,7 @@ const structuredData = {
       isPartOf: { '@id': websiteId },
       publisher: { '@id': organizationId },
       ...(publishedTime ? { datePublished: publishedTime } : {}),
-      ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl } } : {}),
+      ...(pagePhoto ? { primaryImageOfPage: pagePhoto } : {}),
       ...(modifiedTime ? { dateModified: modifiedTime } : {}),
       ...schemaPage,
     },

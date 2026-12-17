@@ -21,7 +21,7 @@ export async function getStaticPaths(){
 const {group,groups}=Astro.props;
 const wardStreets=group.dimension==='phuong'?topStreets(groups,group.category,group.items):[];
 const streetTitle=({'can-ho':'Căn hộ','cho-thue':'Cho thuê','nha-dat-tho-cu':'Nhà đất'})[group.category]+' theo đường';
-const {apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,description,categoryUrl,schema,format,areaValues,displayPrice,typeName,statsGroups,types,ranges,priceGroups,sonTraParent,nearby}=await buildLocationHub(group,groups,Astro.url.pathname);
+const {apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,description,categoryUrl,schema,format,areaValues,displayPrice,typeName,statsGroups,types,ranges,priceGroups,latestListing,sonTraParent,nearby}=await buildLocationHub(group,groups,Astro.url.pathname);
 ---
 <Base {...categorySeoImage(group.category === 'can-ho' ? 'apartments' : group.category === 'cho-thue' ? 'rentals' : 'land', group.items, title, undefined, false)} title={seoTitle} description={profile?.seoDescription?.trim() || description} schemaPage={schema.page} schemaNodes={schema.nodes}>
  <main class:list={['location-page',{'ward-layout':wardStreets.length>0}]}>
@@ -43,16 +43,17 @@ const {apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,
   <div class="location-list-heading"><h2 class="location-list-title">{group.category === 'nha-dat-tho-cu' ? 'Danh sách nhà đất' : group.category === 'can-ho' ? 'Danh sách căn hộ' : 'Danh sách cho thuê'}</h2>
     {group.items.length>0&&<label class="location-sort"><span>Sắp xếp</span><select data-location-sort aria-label="Sắp xếp sản phẩm"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-asc">Diện tích nhỏ đến lớn</option><option value="area-desc">Diện tích lớn đến nhỏ</option></select></label>}
   </div>
-  <p data-location-empty hidden>Không có sản phẩm phù hợp bộ lọc.</p>
+  <p data-location-empty role="status" hidden></p>
   {group.items.length===0&&<div class="location-empty"><p>Hiện chưa có sản phẩm đang giao dịch tại {place}. Anh/chị có thể xem danh mục liên quan hoặc liên hệ để nhận thông tin khi có sản phẩm phù hợp.</p><a href="https://zalo.me/0869437415" rel="noopener noreferrer">Liên hệ Zalo →</a></div>}
   <div class="location-grid">{group.items.map(({kind,id,data})=><article class="property-card-shell" data-location-item data-date={data.date instanceof Date ? data.date.getTime() : ''} data-beds={data.bedrooms ?? ''} data-type={typeName(kind,data.propertyType)} data-price={data.priceValue??''} data-area={data.areaValue??''} data-term={data.transaction} data-floors={data.propertyType === 'dat-tho-cu' ? '' : (data.floors ?? '')}><PropertyCard data={data} kind={kind} href={listingUrl(kind,id,data.transaction)} projectName={kind==='can-ho'?apartmentName(data):undefined}/></article>)}</div>
   {group.dimension!=='duong'&&profile?.intro?.trim()&&<p class="location-intro">{profile.intro}</p>}
   {priceGroups.length>0&&<section class="location-market"><h2>Giá chào bất động sản tại {place}</h2>
     <p>{priceGroups.map(p=>displayPrice(p.values,p.term)+' ('+p.values.length+' tin có số liệu)').join(' · ')}.</p>
     {statsGroups.length>0&&<div class="location-table"><table><thead><tr><th>Loại hình</th><th>Số tin</th><th>Giá chào/m²</th><th>Trung vị</th></tr></thead><tbody>{statsGroups.map(s=><tr><td>{s.label}</td><td>{s.count}</td><td>{ranges(s.values)} tr/m²</td><td>{s.count>=3?format.format(s.median)+' tr/m²':'Chưa đủ mẫu'}</td></tr>)}</tbody></table></div>}
-    <p class="method">Tổng hợp từ tin đang giao dịch có số liệu trên website, không phải giá giao dịch hay giá thị trường chung. Đơn giá nhà tính theo diện tích đất và bao gồm công trình hiện hữu; không so sánh trực tiếp với đất trống.</p>
+    <p class="method">Giá chào của toàn bộ tin đang giao dịch trên trang, trước khi lọc. Giá giao dịch thực tế có thể khác.{statsGroups.length>0&&' Bảng chỉ tính tin có cả giá và diện tích. Trung vị hiển thị khi cùng loại hình có ít nhất 3 tin.'}{group.category==='nha-dat-tho-cu'&&' Đơn giá nhà tính trên diện tích đất và bao gồm giá trị công trình hiện hữu.'}</p>
   </section>}
   <OppositeListings {group}/>
+  {latestListing&&<p class="method">Tin đăng mới nhất trên đường {group.name} ngày {latestListing}</p>}
   {group.dimension==='duong'&&<StreetGuide {group} {groups} {profile} {nearby}/>}
   {(profile?.sections||[]).filter(s=>s.heading?.trim()&&s.text?.trim()).map(s=><section class="location-editorial"><h2>{s.heading}</h2><p>{s.text}</p></section>)}
   {profile?.image&&profile.imageAlt&&<img class="location-editorial-image" src={profile.image} alt={profile.imageAlt} loading="lazy" decoding="async"/>}
@@ -65,7 +66,7 @@ const {apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,
   {wardStreets.length>0&&<aside><StreetRanking rows={wardStreets} title={streetTitle}/></aside>}
  </main>
 </Base>
-<script is:inline src="/js/location-filter.js"></script>
+<script is:inline src="/js/location-filter.js?v=20261217"></script>
 <style>
 .location-body{min-width:0}
 @media(min-width:1024px){.ward-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:24px;align-items:start}.ward-layout aside{padding-left:16px;border-left:1px solid #e1e7ea}}
