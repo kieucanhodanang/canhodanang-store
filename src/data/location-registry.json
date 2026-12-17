@@ -251,6 +251,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "nguyen-luong-bang",
+    "name": "Nguyễn Lương Bằng",
+    "districts": [
+      "Liên Chiểu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "nguyen-phuoc-nguyen",
     "name": "Nguyễn Phước Nguyên",
     "districts": [
@@ -359,6 +368,15 @@
     "dimension": "phuong",
     "slug": "hoa-khanh",
     "name": "Hòa Khánh",
+    "districts": [
+      "Liên Chiểu"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "phuong",
+    "slug": "lien-chieu",
+    "name": "Liên Chiểu",
     "districts": [
       "Liên Chiểu"
     ]
