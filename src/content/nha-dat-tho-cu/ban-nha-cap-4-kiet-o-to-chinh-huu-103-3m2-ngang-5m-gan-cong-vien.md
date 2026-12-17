@@ -2,37 +2,55 @@
 title: Bán Nhà Cấp 4 Kiệt Ô Tô Chính Hữu, 103,3 m² Ngang 5 m Gần Công Viên
 customSlug: ban-nha-cap-4-kiet-o-to-chinh-huu-103-3m2-ngang-5m-gan-cong-vien
 cmsGeneratedSlug: ban-nha-cap-4-kiet-o-to-chinh-huu-103-3m2-ngang-5m-gan-cong-vien
-description: Nhà cấp 4 đang dùng làm kho, cách mặt tiền Chính Hữu khoảng 20 m. Kiệt thông, hai ô tô tránh nhau, gần công viên và biển.
+description: Nhà cấp 4 đang dùng làm kho, cách mặt tiền Chính Hữu khoảng 20 m.
+  Kiệt thông, hai ô tô tránh nhau, gần công viên và biển.
 seoTitle: Bán Nhà Cấp 4 Kiệt Ô Tô Chính Hữu 103,3 m², Sơn Trà
 focusKeyword: bán nhà cấp 4 kiệt ô tô Chính Hữu
 secondaryKeywords:
   - nhà kiệt Chính Hữu gần công viên
   - bán nhà An Hải Bắc Sơn Trà
-seoDescription: Bán nhà cấp 4 kiệt ô tô Chính Hữu, phường An Hải, Đà Nẵng. Đất 103,3 m² ngang 5 m, cách đường chính 20 m, gần công viên, giá 9,55 tỷ đồng.
-propertyType: nha-rieng
-transaction: ban
-listingStatus: available
-district: Sơn Trà
-address: Chính Hữu
-ward: An Hải
-oldWard: An Hải Bắc
-price: 9,55 Tỷ
-priceValue: "9550"
+faq:
+  - question: Từ mặt tiền Chính Hữu vào nhà bao xa?
+    answer: Khoảng 20 m. Kiệt thông, hai ô tô có thể tránh nhau.
+  - question: Nhà hiện có phòng cho thuê không?
+    answer: Công trình hiện là nhà kho cấp 4. Người mua có thể cho thuê làm kho hoặc
+      sử dụng cho nhu cầu riêng.
+  - question: Giá chào quy đổi theo diện tích đất là bao nhiêu?
+    answer: Giá 9,55 tỷ đồng cho 103,3 m² tương đương khoảng 92,45 triệu đồng/m²,
+      tính cả nhà kho hiện hữu.
+suitableAudience: >-
+  - **Gia đình tìm đất xây nhà gần biển** cần lối vào thuận tiện cho ô tô và có
+  công viên gần nhà.
+
+  - **Người mua cần mặt bằng làm kho** muốn tận dụng công trình cấp 4 hiện có.
+
+  - **Nhà đầu tư căn hộ dịch vụ** đang tìm thửa đất ngang 5 m gần khu du lịch để nghiên cứu phương án xây mới.
 priceHistory:
   - date: 2026-12-17
     price: 9,55 Tỷ
     value: "9550"
     note: Ghi nhận giá chào bán lần đầu.
-area: "103,3"
+seoDescription: Bán nhà cấp 4 kiệt ô tô Chính Hữu, phường An Hải, Đà Nẵng. Đất
+  103,3 m² ngang 5 m, cách đường chính 20 m, gần công viên, giá 9,55 tỷ đồng.
+propertyType: nha-rieng
+transaction: ban
+listingStatus: available
+district: Sơn Trà
+address: Chính Hữu
+price: 9,55 Tỷ
+priceValue: "9550"
+area: 103,3
 areaValue: 103.3
+ward: An Hải
+oldWard: An Hải Bắc
 frontage: "5"
-length: "20,7"
+roadWidth: 5
+interior: Sẵn nhà kho
 floors: 1
-legal: Sổ hồng lâu dài
-image: /uploads/nha-cap-4-chinh-huu-103-3m2-kiet-gan-cong-vien.webp
-imageAlt: Lối đi cạnh công viên cây xanh trong kiệt Chính Hữu, Đà Nẵng
 ogImage: /uploads/nha-cap-4-chinh-huu-103-3m2-san-tap-the-duc.webp
 ogImageAlt: Dụng cụ tập thể dục dưới hàng cây ở công viên gần nhà kiệt Chính Hữu
+length: 20,7
+legal: Sổ hồng lâu dài
 galleryItems:
   - image: /uploads/nha-cap-4-chinh-huu-103-3m2-kiet-gan-cong-vien.webp
     imageAlt: Lối đi cạnh công viên cây xanh trong kiệt Chính Hữu, Đà Nẵng
@@ -42,25 +60,16 @@ galleryItems:
     imageAlt: Dụng cụ tập thể dục dưới hàng cây ở công viên gần nhà kiệt Chính Hữu
   - image: /uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp
     imageAlt: Trục đường lớn gần Chính Hữu với các khách sạn cao tầng
+image: /uploads/nha-cap-4-chinh-huu-103-3m2-kiet-gan-cong-vien.webp
+imageAlt: Lối đi cạnh công viên cây xanh trong kiệt Chính Hữu, Đà Nẵng
 date: 2026-12-17T10:15:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
   - Kiệt 2 Ô Tô Tránh
   - Gần Công Viên
   - Ngang 5 m
-suitableAudience: |-
-  - **Gia đình tìm đất xây nhà gần biển** cần lối vào thuận tiện cho ô tô và có công viên gần nhà.
-  - **Người mua cần mặt bằng làm kho** muốn tận dụng công trình cấp 4 hiện có.
-  - **Nhà đầu tư căn hộ dịch vụ** đang tìm thửa đất ngang 5 m gần khu du lịch để nghiên cứu phương án xây mới.
-faq:
-  - question: Từ mặt tiền Chính Hữu vào nhà bao xa?
-    answer: Khoảng 20 m. Kiệt thông, hai ô tô có thể tránh nhau.
-  - question: Nhà hiện có phòng cho thuê không?
-    answer: Công trình hiện là nhà kho cấp 4. Người mua có thể cho thuê làm kho hoặc sử dụng cho nhu cầu riêng.
-  - question: Giá chào quy đổi theo diện tích đất là bao nhiêu?
-    answer: Giá 9,55 tỷ đồng cho 103,3 m² tương đương khoảng 92,45 triệu đồng/m², tính cả nhà kho hiện hữu.
 ---
 
 Từ mặt tiền đường **Chính Hữu** đi vào khoảng **20 m** là đến nhà. Kiệt thông, hai ô tô tránh nhau được. Ngay gần nhà có công viên với lối đi lát gạch, hàng cây và dụng cụ tập thể dục ngoài trời.
