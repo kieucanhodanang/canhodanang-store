@@ -358,6 +358,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
     </div>
   </section>
   <script>
+    import {houseCardFields} from '../utils/houseCard.mjs';
       import { createListingSearch } from '../utils/listingLocationMatch.mjs';
     import { renderPagination } from "../utils/pagination.mjs";
     (() => {
@@ -388,7 +389,10 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
         if (!pending) pending = fetch('/search-index.json', {cache:'no-cache'}).then(response => {
           if (!response.ok) throw new Error('Search index unavailable');
           return response.json();
-        }).then(data => { if (!Array.isArray(data)) throw new Error('Invalid search index'); items = data; return items; }).catch(error => { pending = null; throw error; });
+        }).then(data => { if (!Array.isArray(data)) throw new Error('Invalid search index'); items = data.map(item=>item.type==='nha-dat-tho-cu'
+            ? {...item,houseFields:houseCardFields({...item,areaValue:item.area,area:item.areaText})}
+            : item);
+          return items; }).catch(error => { pending = null; throw error; });
         return pending;
       };
       const section = document.getElementById('tim-kiem');
@@ -546,15 +550,15 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       const metaIcons={"area":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\"/><path d=\"M2 6v12M22 6v12M6 2h12M6 22h12\"/>","bed":"<path d=\"M3 19V6m18 13v-7H3m0 4h18M8 12V8h4a3 3 0 0 1 3 3v1\"/>","floor":"<path d=\"M5 21V3h14v18M3 21h18M8 7h8M8 11h8M8 15h8\"/>","width":"<path d=\"M3 8h18v8H3zM7 8v4m5-4v3m5-3v4\"/>"};
       const metaItem=(icon,label,title)=>label?'<span class="listing-meta-item" title="'+title+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">'+metaIcons[icon]+'</svg><strong>'+escapeHTML(label)+'</strong></span>':'';
       const resultMeta=item=>{
-        const land=item.type!=='can-ho'&&item.propertyType==='dat-tho-cu';
+        if(item.houseFields)return item.houseFields.map(f=>metaItem(f.icon,f.label,f.title)).join('');
         const a=item.area!=null?format(item.area)+' m²':String(item.areaText||'').trim();
         return metaItem('area',a&&!/m²|m2|㎡/i.test(a)?a+' m²':a,'Diện tích')+
-          (!land&&item.bedrooms!=null?metaItem('bed',item.bedrooms===0?'Studio':item.bedrooms+' PN','Phòng ngủ'):'')+
-          (!land?(item.type==='can-ho'?(item.apartmentFloor?metaItem('floor','Tầng '+item.apartmentFloor,'Tầng căn hộ'):''):(item.floors!=null?metaItem('floor',(item.floors===1.5?'Nhà mê lửng':item.floors>1&&item.floors%1===0.5?Math.floor(item.floors)+' tầng + lửng':format(item.floors)+' tầng'),'Số tầng'):'')):(item.frontage?metaItem('width','Ngang '+String(item.frontage).replace(/\s*m$/i,'')+' m','Mặt tiền'):''));
+          (item.bedrooms!=null?metaItem('bed',item.bedrooms===0?'Studio':item.bedrooms+' PN','Phòng ngủ'):'')+
+          (item.apartmentFloor?metaItem('floor','Tầng '+item.apartmentFloor,'Tầng căn hộ'):'');
       };
       const renderSidebar=(relevant,matched,hasKeyword=false)=>{
         const rank=(a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(a.featuredOrder??999999)-(b.featuredOrder??999999)||(b.publishedAt||0)-(a.publishedAt||0);
-        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong><small'+(mode!=='can-ho'?' class="sidebar-listing-price"':'')+'>'+escapeHTML(mode==='can-ho'?(item.place||''):[item.priceText,item.compactArea].filter(Boolean).join(' · '))+'</small></span></a>';
+        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong>'+(item.houseFields?'<small>'+escapeHTML(item.houseFields.map(f=>f.label).join(' · '))+'</small>':'')+'<small'+(mode!=='can-ho'?' class="sidebar-listing-price"':'')+'>'+escapeHTML(mode==='can-ho'?(item.place||''):[item.priceText,item.houseFields?'':item.compactArea].filter(Boolean).join(' · '))+'</small></span></a>';
         let selected=[],heading='',link='',label='';
         if(mode==='can-ho'){
           const ps=JSON.parse(section.dataset.searchProjects||'[]');
@@ -707,7 +711,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
            const dateBadge = publishedLabel
              ? `<time class="listing-posted-date" datetime="${publishedDate.toISOString().slice(0, 10)}">Ngày đăng: ${escapeHTML(publishedLabel)}</time>`
              : '';
-           card.innerHTML = `<a class="cnd-property-card cnd-property-card--default" href="${escapeHTML(item.url)}"><div class="cnd-card-photo">${image}${badgeHTML}${item.featured||item.hasVideo?`<div class="home-card-status-badges" aria-label="Trạng thái sản phẩm">${item.featured?'<span class="home-card-featured-badge">Nổi Bật</span>':''}${item.hasVideo?'<span class="home-card-video-badge">Video</span>':''}</div>`:''}</div><div class="cnd-card-body"><h3 class="cnd-card-title">${escapeHTML(item.title)}</h3>${address?`<p class="cnd-card-address" title="${escapeHTML(address)}"><span>${escapeHTML(address)}</span></p>`:''}<div class="listing-meta-icons">${details}</div><div class="cnd-card-footer"><strong class="cnd-card-price">${escapeHTML(shownPrice)}</strong>${dateBadge}</div></div></a>`;
+           card.innerHTML = `<a class="cnd-property-card cnd-property-card--default" href="${escapeHTML(item.url)}"><div class="cnd-card-photo">${image}${badgeHTML}${item.featured||item.hasVideo?`<div class="home-card-status-badges" aria-label="Trạng thái sản phẩm">${item.featured?'<span class="home-card-featured-badge">Nổi Bật</span>':''}${item.hasVideo?'<span class="home-card-video-badge">Video</span>':''}</div>`:''}</div><div class="cnd-card-body"><h3 class="cnd-card-title">${escapeHTML(item.title)}</h3>${address?`<p class="cnd-card-address" title="${escapeHTML(address)}"><span>${escapeHTML(address)}</span></p>`:''}<div class="listing-meta-icons${item.houseFields?' house-meta':''}">${details}</div><div class="cnd-card-footer"><strong class="cnd-card-price">${escapeHTML(shownPrice)}</strong>${dateBadge}</div></div></a>`;
            list.append(card);
          });
          renderPagination(pagination,currentPage,totalPages,(n:number)=>{
