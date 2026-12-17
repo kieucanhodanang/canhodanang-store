@@ -33,7 +33,15 @@ highlightTags:
   - Lô Đôi
   - Ngang 10m
   - Khu Villa
+image: /uploads/dat-tran-sam-300m2-lo-doi.webp
+imageAlt: Lô đôi đất mặt tiền Trần Sâm 300m² ngang 10m tại Sơn Trà
+ogImage: /uploads/duong-tran-sam-khu-villa.webp
+ogImageAlt: Đường Trần Sâm qua khu Villa Sơn Trà Đà Nẵng
 galleryItems:
+  - image: /uploads/dat-tran-sam-300m2-lo-doi.webp
+    imageAlt: Lô đôi đất mặt tiền Trần Sâm 300m² ngang 10m tại Sơn Trà
+  - image: /uploads/duong-tran-sam-khu-villa.webp
+    imageAlt: Đường Trần Sâm rộng 7,5m qua khu Villa Sơn Trà Đà Nẵng
   - image: /uploads/dat-mat-tien-tran-sam-180m2-02-long-duong-va-canh-quan.webp
     imageAlt: Cảnh quan và lòng đường Trần Sâm Sơn Trà Đà Nẵng (ảnh tuyến đường tham khảo)
   - image: /uploads/dat-mat-tien-tran-sam-180m2-01-khu-dan-cu-va-via-he.webp
