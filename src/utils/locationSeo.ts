@@ -5,6 +5,7 @@ import {flattenLocationProfiles} from './locationSeoDefaults.mjs';
 type RoadPhoto = {image?:string;imageAlt?:string;caption?:string};
 export type RoadContent = {
   road?:Record<string,string>;
+  autoPriceFaq?:boolean;
   editedOn?:string;
   market?:{date?:string;source?:string;rows?:{label:string;low:string;high?:string;unit?:string}[]};
   roadBlocks?:(RoadPhoto & {layout?:string;h2?:string;h3?:string;body?:string})[];

@@ -20,3 +20,9 @@ export function matchesAlley(data, number, road) {
     return match && match[1].toLowerCase()===id && (' '+placeKey(match[2])+' ').startsWith(' '+placeKey(road)+' ');
   });
 }
+
+export function meters(value) {
+  const s=String(value??'').trim();
+  return /^\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?$/.test(s)
+    ? s.replaceAll('.',',')+' m' : s;
+}

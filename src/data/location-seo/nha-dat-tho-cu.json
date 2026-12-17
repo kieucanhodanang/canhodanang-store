@@ -274,7 +274,8 @@
         "crossings": "Ngô Quyền, Mỹ Khê 7, Phạm Cự Lượng",
         "end": "Mỹ Khê 7",
         "map": "https://maps.app.goo.gl/nzkRtaSD6voCYe757",
-        "ward": "An Hải"
+        "ward": "An Hải",
+        "localContext": "Từ đường Lương Thế Vinh, cư dân có thể theo Ngô Quyền ra trục Võ Văn Kiệt để đi về phía cầu Rồng hoặc biển Mỹ Khê. Với nhà trong kiệt 88, lối thông ra Mỹ Khê 7 giúp người đi ô tô có thêm lựa chọn khi ra vào khu dân cư."
       },
       "roadBlocks": [
         {
@@ -304,6 +305,10 @@
         {
           "question": "Kiệt nào trên đường Lương Thế Vinh thông ra Mỹ Khê 7?",
           "answer": "Kiệt 88 rộng 5 m, ô tô vào được và có lối thông ra Mỹ Khê 7."
+        },
+        {
+          "question": "Chọn nhà kiệt hay đất có nhà cấp 4 trên đường Lương Thế Vinh, nên xem gì trước?",
+          "answer": "Nếu mua để ở ngay, anh chị nên đi thử từ đầu kiệt đến tận cửa nhà, chú ý đoạn hẹp nhất, góc rẽ và chỗ để xe. Nếu dự định xây lại, hãy so sánh chiều ngang, hình dáng lô đất và chi phí tháo dỡ. Nếu giữ nhà cấp 4 để ở tạm, nên tính thêm chi phí sửa mái, điện và nước."
         }
       ],
       "image": "/uploads/duong-luong-the-vinh-an-hai-son-tra-da-nang.jpg",
