@@ -2,36 +2,48 @@
 title: Cho Thuê Nhà 2 Tầng Bà Bang Nhãn, 56 m² Có Ban Công, Gần Đại Học Việt Hàn
 customSlug: cho-thue-nha-2-tang-ba-bang-nhan-56m2-hoa-hai-ngu-hanh-son
 cmsGeneratedSlug: cho-thue-nha-2-tang-ba-bang-nhan-56m2-hoa-hai-ngu-hanh-son
-description: Nhà 2 tầng có cửa sổ và ban công thoáng, cách mặt tiền Bà Bang Nhãn khoảng 20 m. Thuận tiện đi Đại học Việt Hàn và FPT, giá thuê 5 triệu đồng/tháng.
+description: Nhà 2 tầng có cửa sổ và ban công thoáng, cách mặt tiền Bà Bang Nhãn
+  khoảng 20 m. Thuận tiện đi Đại học Việt Hàn và FPT, giá thuê 5 triệu
+  đồng/tháng.
 seoTitle: Cho Thuê Nhà 2 Tầng Bà Bang Nhãn, Hòa Hải, Ngũ Hành Sơn
 focusKeyword: cho thuê nhà Bà Bang Nhãn
 secondaryKeywords:
   - thuê nhà 2 tầng Hòa Hải
   - thuê nhà gần Đại học Việt Hàn
   - nhà cho thuê Ngũ Hành Sơn
-seoDescription: Cho thuê nhà Bà Bang Nhãn, phường Ngũ Hành Sơn, Đà Nẵng. Nhà 2 tầng, 56 m², có ban công, cách đường chính 20 m, gần Đại học Việt Hàn và FPT. Giá 5 triệu/tháng.
+faq:
+  - question: Giá thuê nhà Bà Bang Nhãn là bao nhiêu?
+    answer: Giá chào thuê căn nhà 2 tầng, diện tích 56 m² là 5 triệu đồng mỗi tháng.
+  - question: Từ đường Bà Bang Nhãn vào nhà bao xa?
+    answer: Từ mặt tiền đường Bà Bang Nhãn vào nhà khoảng 20 m.
+  - question: Nhà ở Hòa Hải hay Ngũ Hành Sơn?
+    answer: Nhà nằm tại phường Hòa Hải cũ, quận Ngũ Hành Sơn cũ, nay thuộc phường
+      Ngũ Hành Sơn, Đà Nẵng.
+suitableAudience: >-
+  - **Sinh viên Việt Hàn hoặc FPT** muốn thuê nhà gần trường và có chỗ tự nấu
+  ăn.
+
+  - **Gia đình nhỏ hoặc người đi làm tại Hòa Hải** cần nhà hai tầng, gần chợ và siêu thị với ngân sách 5 triệu đồng mỗi tháng.
+priceHistory: []
+seoDescription: Cho thuê nhà Bà Bang Nhãn, phường Ngũ Hành Sơn, Đà Nẵng. Nhà 2
+  tầng, 56 m², có ban công, cách đường chính 20 m, gần Đại học Việt Hàn và FPT.
+  Giá 5 triệu/tháng.
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
 district: Ngũ Hành Sơn
 address: Bà Bang Nhãn
-ward: Ngũ Hành Sơn
-oldWard: Hòa Hải
 price: 5 triệu/tháng
 priceValue: "5"
-priceHistory:
-  - date: 2026-12-17
-    price: 5 triệu/tháng
-    value: "5"
-    note: Ghi nhận giá chào thuê.
 area: "56"
 areaValue: 56
+ward: Ngũ Hành Sơn
+oldWard: Hòa Hải
+interior: Nội thất cơ bản
+legal: null
 floors: 2
-legal: Sổ hồng lâu dài
-image: /uploads/cho-thue-nha-ba-bang-nhan-56m2-cua-so.webp
-imageAlt: Cửa sổ rèm xanh và cửa ra ban công nhà cho thuê đường Bà Bang Nhãn
-ogImage: /uploads/cho-thue-nha-ba-bang-nhan-56m2-ban-cong.webp
-ogImageAlt: Ban công lát gạch hoa với cây xanh tại nhà đường Bà Bang Nhãn
+bedrooms: 2
+bathrooms: 2
 galleryItems:
   - image: /uploads/cho-thue-nha-ba-bang-nhan-56m2-cua-so.webp
     imageAlt: Cửa sổ rèm xanh và cửa ra ban công nhà cho thuê đường Bà Bang Nhãn
@@ -45,24 +57,18 @@ galleryItems:
     imageAlt: Phòng tắm có vòi sen, lavabo và bồn cầu tại nhà Bà Bang Nhãn
   - image: /uploads/cho-thue-nha-ba-bang-nhan-56m2-goc-bep.webp
     imageAlt: Góc bếp có tủ dưới và tủ lạnh tại nhà cho thuê Bà Bang Nhãn
+ogImage: /uploads/cho-thue-nha-ba-bang-nhan-56m2-ban-cong.webp
+ogImageAlt: Ban công lát gạch hoa với cây xanh tại nhà đường Bà Bang Nhãn
+image: /uploads/cho-thue-nha-ba-bang-nhan-56m2-cua-so.webp
+imageAlt: Cửa sổ rèm xanh và cửa ra ban công nhà cho thuê đường Bà Bang Nhãn
 date: 2026-12-17T15:47:00
-status: draft
+status: published
 showOnHome: false
 featured: false
 highlightTags:
   - Có Ban Công
   - Cách Mặt Tiền 20 m
   - Gần Đại Học Việt Hàn
-suitableAudience: |-
-  - **Sinh viên Việt Hàn hoặc FPT** muốn thuê nhà gần trường và có chỗ tự nấu ăn.
-  - **Gia đình nhỏ hoặc người đi làm tại Hòa Hải** cần nhà hai tầng, gần chợ và siêu thị với ngân sách 5 triệu đồng mỗi tháng.
-faq:
-  - question: Giá thuê nhà Bà Bang Nhãn là bao nhiêu?
-    answer: Giá chào thuê căn nhà 2 tầng, diện tích 56 m² là 5 triệu đồng mỗi tháng.
-  - question: Từ đường Bà Bang Nhãn vào nhà bao xa?
-    answer: Từ mặt tiền đường Bà Bang Nhãn vào nhà khoảng 20 m.
-  - question: Nhà ở Hòa Hải hay Ngũ Hành Sơn?
-    answer: Nhà nằm tại phường Hòa Hải cũ, quận Ngũ Hành Sơn cũ, nay thuộc phường Ngũ Hành Sơn, Đà Nẵng.
 ---
 
 Từ mặt tiền đường **Bà Bang Nhãn** đi vào khoảng **20 m** là đến nhà. Căn nhà 2 tầng có diện tích 56 m², giá thuê **5 triệu đồng/tháng**, phù hợp với người cần chỗ ở gần các trường đại học tại Hòa Hải.
