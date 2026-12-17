@@ -2,48 +2,63 @@
 title: Cho Thuê Nhà Nguyên Căn Kiệt Nguyễn Văn Linh, Hải Châu, 2 Phòng Ngủ Riêng
 customSlug: cho-thue-nha-nguyen-can-kiet-nguyen-van-linh-50m2-2-phong-ngu-hai-chau
 cmsGeneratedSlug: cho-thue-nha-nguyen-can-kiet-nguyen-van-linh-50m2-2-phong-ngu-hai-chau
-description: Nhà mới 100% trong kiệt yên tĩnh giữa trung tâm Hải Châu. Diện tích 50 m², có 2 phòng ngủ riêng, bếp, chỗ phơi đồ, điều hòa và máy nước nóng.
+description: Nhà mới 100% trong kiệt yên tĩnh giữa trung tâm Hải Châu. Diện tích
+  50 m², có 2 phòng ngủ riêng, bếp, chỗ phơi đồ, điều hòa và máy nước nóng.
 seoTitle: Cho Thuê Nhà Kiệt Nguyễn Văn Linh, Hải Châu, 50 m², 2 Phòng Ngủ
-seoDescription: Cho thuê nhà nguyên căn kiệt Nguyễn Văn Linh, phường Hải Châu, Đà Nẵng. Nhà mới 50 m², 2 phòng ngủ riêng, 1 WC, giá 5,5 triệu/tháng, có thương lượng.
 focusKeyword: cho thuê nhà kiệt Nguyễn Văn Linh
 secondaryKeywords:
   - thuê nhà nguyên căn 2 phòng ngủ Hải Châu
   - cho thuê nhà Bình Hiên Đà Nẵng
+  - thuê nhà nguyên căn Hải Châu
+  - thuê nhà giá rẻ Đà Nẵng
+faq:
+  - question: Giá thuê 5,5 triệu đồng mỗi tháng là cho cả nhà hay từng phòng?
+    answer: Đây là giá thuê nguyên căn 50 m² với hai phòng ngủ riêng. Người thuê có
+      thể thương lượng trực tiếp với chủ nhà.
+  - question: Nhà đã có sẵn những thiết bị gì?
+    answer: Nhà có điều hòa, máy nước nóng, tủ bếp dưới và bồn rửa. Anh chị có thể
+      tự bố trí thêm đồ dùng theo nhu cầu.
+  - question: Nhà thuộc phường Bình Hiên hay phường Hải Châu?
+    answer: Địa chỉ trước đây thuộc phường Bình Hiên, quận Hải Châu. Hiện nhà thuộc
+      phường Hải Châu, Đà Nẵng.
+suitableAudience: >-
+  - **Gia đình nhỏ** cần phòng riêng cho con, có bếp để nấu ăn và chỗ phơi đồ
+  ngoài phòng ở.
+
+  - **Hai người đi làm ở chung** muốn mỗi người có một phòng ngủ và chia sẻ tiền thuê nhà ở trung tâm.
+marketPrices:
+  - month: 2026-12
+    max: "12"
+    samples: 2
+    area: Nguyễn Văn Linh
+    min: "10"
+    note: Hai căn đối chiếu rộng 45 m² và 55 m², đều có 2 tầng, 2 WC và lối ô tô
+      vào. Cả hai cùng chào 10 triệu đồng/tháng. Căn 50 m² có 1 WC và không nằm
+      trong hai mẫu này.
+    kind: house
+    source: Facebook Group
+    group: 2PN Kiệt ô tô
+seoDescription: Cho thuê nhà nguyên căn kiệt Nguyễn Văn Linh, phường Hải Châu,
+  Đà Nẵng. Nhà mới 50 m², 2 phòng ngủ riêng, 1 WC, giá 5,5 triệu/tháng, có
+  thương lượng.
 propertyType: nha-rieng
 transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: 2026-12-17
 listingConfirmedAt: 2026-12-17
 district: Hải Châu
-ward: Hải Châu
-oldWard: Bình Hiên
 address: Nguyễn Văn Linh
 price: 5,5 triệu/tháng
 priceValue: "5.5"
 area: "50"
 areaValue: 50
-bedrooms: 2
-bathrooms: 1
+ward: Hải Châu
+oldWard: Bình Hiên
+roadWidth: 3
 interior: Nội thất cơ bản gồm điều hòa, máy nước nóng và tủ bếp dưới
 legal: Sổ hồng lâu dài
-marketPrices:
-  - area: Nguyễn Văn Linh
-    month: "2026-12"
-    kind: house
-    group: Nhà 2 phòng ngủ trong kiệt ô tô
-    min: "10"
-    max: "10"
-    samples: 2
-    source: Tổng hợp tin chào · Tham khảo thêm tại Facebook Group
-    note: Hai căn đối chiếu rộng 45 m² và 55 m², đều có 2 tầng, 2 WC và lối ô tô vào. Cả hai cùng chào 10 triệu đồng/tháng. Căn 50 m² có 1 WC và không nằm trong hai mẫu này.
-highlightTags:
-  - Nhà Mới 100%
-  - 2 Phòng Ngủ Riêng
-  - Trung Tâm Hải Châu
-image: /uploads/cho-thue-nha-nguyen-van-linh-50m2-bep.webp
-imageAlt: Bếp có tủ dưới và bồn rửa tại nhà cho thuê kiệt Nguyễn Văn Linh
-ogImage: /uploads/cho-thue-nha-nguyen-van-linh-50m2-san-phoi.webp
-ogImageAlt: Khoảng sân lát gạch cạnh cửa kính nhà cho thuê Nguyễn Văn Linh
+bedrooms: 2
+bathrooms: 1
 galleryItems:
   - image: /uploads/cho-thue-nha-nguyen-van-linh-50m2-bep.webp
     imageAlt: Bếp có tủ dưới và bồn rửa tại nhà cho thuê kiệt Nguyễn Văn Linh
@@ -55,20 +70,18 @@ galleryItems:
     imageAlt: Phòng tắm có sen cây và máy nước nóng tại nhà kiệt Nguyễn Văn Linh
   - image: /uploads/cho-thue-nha-nguyen-van-linh-50m2-loi-vao.webp
     imageAlt: Lối vào nhà trong kiệt Nguyễn Văn Linh, phường Hải Châu
-suitableAudience: |-
-  - **Gia đình nhỏ** cần phòng riêng cho con, có bếp để nấu ăn và chỗ phơi đồ ngoài phòng ở.
-  - **Hai người đi làm ở chung** muốn mỗi người có một phòng ngủ và chia sẻ tiền thuê nhà ở trung tâm.
-faq:
-  - question: Giá thuê 5,5 triệu đồng mỗi tháng là cho cả nhà hay từng phòng?
-    answer: Đây là giá thuê nguyên căn 50 m² với hai phòng ngủ riêng. Người thuê có thể thương lượng trực tiếp với chủ nhà.
-  - question: Nhà đã có sẵn những thiết bị gì?
-    answer: Nhà có điều hòa, máy nước nóng, tủ bếp dưới và bồn rửa. Anh chị có thể tự bố trí thêm đồ dùng theo nhu cầu.
-  - question: Nhà thuộc phường Bình Hiên hay phường Hải Châu?
-    answer: Địa chỉ trước đây thuộc phường Bình Hiên, quận Hải Châu. Hiện nhà thuộc phường Hải Châu, Đà Nẵng.
+ogImage: /uploads/cho-thue-nha-nguyen-van-linh-50m2-san-phoi.webp
+ogImageAlt: Khoảng sân lát gạch cạnh cửa kính nhà cho thuê Nguyễn Văn Linh
+image: /uploads/cho-thue-nha-nguyen-van-linh-50m2-bep.webp
+imageAlt: Bếp có tủ dưới và bồn rửa tại nhà cho thuê kiệt Nguyễn Văn Linh
 date: 2026-12-17T16:44:00
-status: draft
+status: published
 showOnHome: true
 featured: false
+highlightTags:
+  - Nhà Mới 100%
+  - 2 Phòng Ngủ Riêng
+  - Trung Tâm Hải Châu
 ---
 
 Với **5,5 triệu đồng/tháng**, anh chị thuê trọn căn nhà mới 100% trong kiệt Nguyễn Văn Linh, ngay trung tâm Đà Nẵng. Nhà rộng **50 m²**, có hai phòng ngủ riêng. Nếu hai người đi làm thuê chung và chia đều, mỗi người trả 2,75 triệu đồng tiền nhà mỗi tháng, chưa tính điện nước.
