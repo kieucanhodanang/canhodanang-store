@@ -3,35 +3,43 @@ articleAuthor: editorial
 title: The Legend Danang Được Vinh Danh “Dự Án Đáng Sống 2026”
 customSlug: the-legend-danang-du-an-dang-song-2026
 cmsGeneratedSlug: the-legend-danang-du-an-dang-song-2026
-description: The Legend Danang tại đầu cầu Rồng được vinh danh trong chương trình bình chọn Dự án đáng sống năm 2026. Chứng nhận ghi nhận dự án ở nhóm “Dự án tiềm năng”.
+description: The Legend Danang tại đầu cầu Rồng được vinh danh trong chương
+  trình bình chọn Dự án đáng sống năm 2026. Chứng nhận ghi nhận dự án ở nhóm “Dự
+  án tiềm năng”.
 seoTitle: The Legend Danang Được Vinh Danh Dự Án Đáng Sống 2026
-seoDescription: The Legend Danang bên cầu Rồng, Đà Nẵng được vinh danh trong chương trình Dự án đáng sống năm 2026. Xem hình ảnh lễ trao giải và chứng nhận.
 focusKeyword: The Legend Danang
 secondaryKeywords:
   - The Legend Danang Dự án đáng sống 2026
   - Dự án đáng sống năm 2026
   - ROX Signature
   - căn hộ đầu cầu Rồng Đà Nẵng
+faq:
+  - question: The Legend Danang được vinh danh ở nhóm nào?
+    answer: Trên chứng nhận của chương trình Dự án đáng sống năm 2026, The Legend
+      Danang được ghi ở nhóm “Dự án tiềm năng”.
+  - question: Ai tổ chức chương trình bình chọn Dự án đáng sống năm 2026?
+    answer: Tạp chí Diễn đàn Doanh nghiệp tổ chức chương trình dưới sự chỉ đạo của
+      Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI).
+  - question: The Legend Danang nằm ở đâu?
+    answer: Dự án nằm trên khu đất A20 đường Võ Văn Kiệt, phường An Hải, Đà Nẵng,
+      ngay đầu phía Đông cầu Rồng.
+seoDescription: The Legend Danang bên cầu Rồng, Đà Nẵng được vinh danh trong
+  chương trình Dự án đáng sống năm 2026. Xem hình ảnh lễ trao giải và chứng
+  nhận.
 newsUrlCategory: du-an
 category: du-an
 project: the-legend-danang
 image: /uploads/the-legend-danang-vinh-danh-du-an-dang-song-2026.webp
-imageAlt: Đại diện nhận cúp và chứng nhận trên sân khấu vinh danh The Legend Danang tại chương trình Dự án đáng sống năm 2026
+imageAlt: Đại diện nhận cúp và chứng nhận trên sân khấu vinh danh The Legend
+  Danang tại chương trình Dự án đáng sống năm 2026
 date: 2026-12-18T09:40:00+07:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
 sidebarCategories:
   - du-an
 contentMode: markdown
-faq:
-  - question: The Legend Danang được vinh danh ở nhóm nào?
-    answer: Trên chứng nhận của chương trình Dự án đáng sống năm 2026, The Legend Danang được ghi ở nhóm “Dự án tiềm năng”.
-  - question: Ai tổ chức chương trình bình chọn Dự án đáng sống năm 2026?
-    answer: Tạp chí Diễn đàn Doanh nghiệp tổ chức chương trình dưới sự chỉ đạo của Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI).
-  - question: The Legend Danang nằm ở đâu?
-    answer: Dự án nằm trên khu đất A20 đường Võ Văn Kiệt, phường An Hải, Đà Nẵng, ngay đầu phía Đông cầu Rồng.
 ---
 
 [The Legend Danang](/du-an/the-legend-danang/) được Hội đồng đánh giá và bạn đọc Tạp chí Diễn đàn Doanh nghiệp bình chọn là **Dự án đáng sống năm 2026**. Trên chứng nhận, tên dự án tại đầu cầu Rồng, Đà Nẵng được ghi dưới dòng chữ **“Dự án tiềm năng”**.
