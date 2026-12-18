@@ -36,6 +36,10 @@ transaction: ban
 listingStatus: available
 district: Thanh Khê
 address: Phạm Văn Nghị
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1355.5860958604815!2d108.21000550277368!3d16.056329097418274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219b6e0476403%3A0xbe316c2054596539!2zNzkgxJAuIFBo4bqhbSBWxINuIE5naOG7iywgVGhhbmggS2jDqiwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797586113161!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 6,5 tỷ
 priceValue: "6500"
 area: "87"
@@ -43,6 +47,7 @@ areaValue: "87"
 ward: Thanh Khê
 oldWard: Thạc Gián
 frontage: "4.5"
+roadWidth: 3
 legal: Sổ hồng lâu dài
 floors: 2
 bedrooms: 2
