@@ -51,7 +51,7 @@ export async function buildLocationHub(group: LocationGroup, groups: LocationGro
   const latestListing=group.dimension==='duong'&&dates.length
     ? new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(Math.max(...dates.map(d=>d.getTime()))) : '';
   if(group.dimension==='duong'&&profile.autoPriceFaq!==false&&priceGroups.length&&
-    !faq.some(f=>/\bgia\b/.test(placeKey(f.question)))){
+    faq.length<4 && !faq.some(f=>/\b(gia|tien thue)\b.*\b(bao nhieu|muc nao|tu may|khoang nao)\b/.test(placeKey(f.question)))){
     const subject=group.category==='cho-thue'?'thuê bất động sản':group.category==='can-ho'?'bán căn hộ':'bán nhà đất';
     const answer=priceGroups.map(({term,values})=>{
       const action=term==='ban'?'đang bán':term==='cho-thue'?'cho thuê theo tháng':'cho thuê theo ngày';

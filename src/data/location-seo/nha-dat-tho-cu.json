@@ -1111,11 +1111,7 @@
       "faq": [
         {
           "question": "Đường Chính Hữu thuộc phường nào trước đây?",
-          "answer": "Ngay trước ngày 01/07/2025, đường Chính Hữu thuộc các phường An Hải Bắc và Phước Mỹ. Tên phường phụ thuộc vào đoạn đường và số nhà."
-        },
-        {
-          "question": "Đường Chính Hữu ở Đà Nẵng thuộc phường nào?",
-          "answer": "Các tin nhà đất trên trang này nằm tại phường An Hải, trước đây thuộc phường An Hải Bắc, quận Sơn Trà. Khi tìm theo địa chỉ cũ, anh chị có thể dùng cụm “Chính Hữu, An Hải Bắc”."
+          "answer": "Ngay trước ngày 01/07/2025, đường Chính Hữu thuộc các phường An Hải Bắc và Phước Mỹ. Tên phường phụ thuộc vào đoạn đường và số nhà. Hiện cả hai đoạn đều thuộc phường An Hải, quận Sơn Trà cũ."
         },
         {
           "question": "Ngân sách dưới 5 tỷ đồng có thể mua đất kiệt ô tô Chính Hữu không?",
@@ -1126,10 +1122,6 @@
           "answer": "Đoạn kiệt dẫn tới dãy trọ 6 phòng rộng khoảng 5 m, ô tô vào được. Từ đường Chính Hữu đi vào khoảng 50 m là tới dãy trọ đối diện sân nhà văn hóa. Nếu cần đưa xe vào sân, nên xem thêm chiều rộng cổng và khoảng quay đầu."
         },
         {
-          "question": "Đất ngang 9 m gần công viên và đất ngang 5 m ở Chính Hữu khác nhau thế nào khi xây nhà?",
-          "answer": "Lô 54 m² có mặt ngang 9 m nên có thể bố trí hai phòng cùng nhìn ra công viên, nhưng chiều sâu chỉ 6 m. Thửa 103,3 m² có nhà cấp 4 dùng làm kho, ngang 5 m và sâu khoảng 20,7 m. Với thửa dài, nên tính trước chỗ lấy sáng cho các phòng ở giữa nhà."
-        },
-        {
           "question": "Dãy trọ 6 phòng ở kiệt 03 Chính Hữu có doanh thu cho thuê bao nhiêu?",
           "answer": "Tin bán ghi nhận tổng tiền thuê 15 triệu đồng/tháng. Nếu duy trì đủ 12 tháng, doanh thu là 180 triệu đồng/năm trước chi phí sửa chữa, quản lý và thời gian trống phòng. Khi xem nhà, nên đối chiếu tiền thuê thực thu và thời hạn hợp đồng của từng phòng."
         }
@@ -1137,7 +1129,7 @@
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Chính Hữu",
-          "text": "Đất kiệt gần công viên có lô ngang 9 m và lô ngang 5 m. Cùng nhu cầu xây nhà, lô rộng ngang dễ bố trí sân và phòng ở tầng một. Với dãy trọ sáu phòng, nên xem hợp đồng và chi phí duy tu từng phòng."
+          "text": "Đất kiệt gần công viên có lô ngang 9 m và lô ngang 5 m. Cùng nhu cầu xây nhà, lô rộng ngang dễ bố trí sân và phòng ở tầng một. Với dãy trọ sáu phòng, nên xem hợp đồng và chi phí duy tu từng phòng.\nLô 54 m² có mặt ngang 9 m nên có thể bố trí hai phòng cùng nhìn ra công viên, nhưng chiều sâu chỉ 6 m. Thửa 103,3 m² có nhà cấp 4 dùng làm kho, ngang 5 m và sâu khoảng 20,7 m. Với thửa dài, nên tính trước chỗ lấy sáng cho các phòng ở giữa nhà."
         }
       ]
     },
