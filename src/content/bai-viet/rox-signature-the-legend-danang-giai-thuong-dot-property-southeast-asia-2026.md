@@ -60,7 +60,7 @@ sidebarCategories:
 contentMode: markdown
 ---
 
-ROX Signature, thương hiệu phát triển bất động sản hạng sang thuộc hệ sinh thái ROX Group, vừa ghi dấu ấn tại giải thưởng bất động sản khu vực Đông Nam Á năm 2026. Thành tích này thu hút sự quan tâm của thị trường Đà Nẵng bởi thương hiệu đang tham gia tư vấn phát triển The Legend Danang, tổ hợp căn hộ cao cấp, khách sạn và thương mại tại vị trí ngay đầu cầu Rồng.
+ROX Signature, thương hiệu phát triển bất động sản hạng sang thuộc hệ sinh thái ROX Group, vừa ghi dấu ấn tại giải thưởng bất động sản khu vực Đông Nam Á năm 2026. Thành tích này thu hút sự quan tâm của thị trường Đà Nẵng bởi thương hiệu đang tham gia tư vấn phát triển [The Legend Danang](https://canhodanang.store/tin-tuc/du-an/the-legend-danang-du-an-dang-song-2026/), được bình chọn là dự án đáng sống năm 2026 dưới sự chỉ đạo của Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI), dự án tổ hợp căn hộ cao cấp, khách sạn và thương mại tại vị trí ngay đầu cầu Rồng.
 
 Không chỉ chú trọng kiến trúc và hệ tiện ích, ROX Signature định hướng phát triển bất động sản hạng sang từ chất lượng trải nghiệm của cư dân, sự riêng tư và bản sắc của từng không gian sống.
 
