@@ -296,6 +296,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "pham-van-nghi",
+    "name": "Phạm Văn Nghị",
+    "districts": [
+      "Thanh Khê"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "tran-cao-van",
     "name": "Trần Cao Vân",
     "districts": [
