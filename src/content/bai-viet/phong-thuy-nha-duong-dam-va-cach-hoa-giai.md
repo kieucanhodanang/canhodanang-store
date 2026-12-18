@@ -139,6 +139,10 @@ Cần tránh dùng vật có bề mặt phản chiếu mạnh hướng ra đư�
 
 Khi chọn nhà tại khu dân cư hiện hữu, nên nhìn vào cả môi trường sống, nhu cầu sử dụng và đặc điểm giao thông ở đúng địa chỉ. Anh chị có thể khảo sát vào ban ngày, giờ tan tầm và sau khi trời tối.
 
+![Nhà phố kinh doanh tại nút giao khu vực đường Trưng Nữ Vương, Hải Châu, Đà Nẵng](/uploads/khu-vuc-kinh-doanh-trung-nu-vuong-hai-chau.webp)
+
+*Hình ảnh khu vực kinh doanh Trưng Nữ Vương, Hải Châu: cần phân biệt nhà ở góc giao lộ với nhà có trục đường đâm thẳng vào cửa chính; không phải mọi căn nhà tại nút giao đều có thế lộ xung.*
+
 | Nội dung khảo sát | Cần quan sát |
 | --- | --- |
 | Trục đường | Đường hướng vào cửa, sân, tường hay đi lệch một bên. |
