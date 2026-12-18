@@ -2,18 +2,20 @@
   "category": "nha-dat-tho-cu",
   "quan": [
     {
+      "heading": "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng",
       "path": "/nha-dat-tho-cu/son-tra/",
       "slug": "son-tra",
-      "seoTitle": "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng | Nhà Kiệt, Đất Thổ Cư",
-      "heading": "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng",
       "intro": "Tìm nhà kiệt, nhà phố mặt tiền và đất thổ cư tại Sơn Trà cũ, từ các khu dân cư gần biển đến tuyến đường ven sông Hàn. Đối chiếu giá chào bán, chiều ngang, lối đi, diện tích trên giấy chứng nhận và quy hoạch từng thửa trước khi đặt cọc.",
-      "seoDescription": "Tìm mua nhà kiệt, nhà mặt tiền và đất thổ cư Sơn Trà, Đà Nẵng. Lọc theo phường, tuyến đường, giá chào và diện tích; xem tin đang bán và tham khảo giá.",
-      "focusKeyword": "bán nhà Sơn Trà Đà Nẵng",
+      "imageAlt": "Đường hoa tuyệt đẹp ở bán đảo Sơn Trà với khách du lịch",
+      "focusKeyword": "bán nhà đất Sơn Trà",
+      "image": "/uploads/duong-hoa-o-son-tra.webp",
+      "seoTitle": "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng | Nhà Kiệt, Đất Thổ Cư",
       "secondaryKeywords": [
         "bán đất Sơn Trà Đà Nẵng",
         "mua bán nhà đất quận cũ Sơn Trà Đà Nẵng",
         "giá nhà đất Sơn Trà Đà Nẵng"
-      ]
+      ],
+      "seoDescription": "Tìm mua nhà kiệt, nhà mặt tiền và đất thổ cư Sơn Trà, Đà Nẵng. Lọc theo phường, tuyến đường, giá chào và diện tích; xem tin đang bán và tham khảo giá."
     },
     {
       "path": "/nha-dat-tho-cu/hai-chau/",
@@ -218,20 +220,11 @@
       ]
     },
     {
+      "heading": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
       "path": "/nha-dat-tho-cu/duong/hoang-dieu/",
       "slug": "hoang-dieu",
-      "seoTitle": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
-      "heading": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hoàng Diệu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
-      "seoDescription": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Hoàng Diệu Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Hoàng Diệu Đà Nẵng",
-        "mua bán nhà đất đường Hoàng Diệu Đà Nẵng",
-        "giá nhà đất Hoàng Diệu Đà Nẵng",
-        "bán nhà kiệt Hoàng Diệu Đà Nẵng",
-        "bán nhà mặt tiền Hoàng Diệu Đà Nẵng"
-      ],
       "faq": [
         {
           "question": "Đường Hoàng Diệu thuộc phường Hải Châu hay Hòa Cường?",
@@ -253,7 +246,16 @@
           "question": "Tòa căn hộ kiệt 266 và kiệt 356 Hoàng Diệu khác nhau thế nào?",
           "answer": "Tòa kiệt 266 có 4 tầng, 15 phòng khép kín trên đất 160 m². Tòa kiệt 356 có 3 tầng, 10 căn trên đất 97 m². Để so sánh hiệu quả cho thuê, nên lấy tiền thuê thực thu trong cùng 12 tháng, trừ chi phí vận hành rồi đối chiếu với giá mua từng tòa."
         }
-      ]
+      ],
+      "seoTitle": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hoàng Diệu Đà Nẵng",
+        "mua bán nhà đất đường Hoàng Diệu Đà Nẵng",
+        "giá nhà đất Hoàng Diệu Đà Nẵng",
+        "bán nhà kiệt Hoàng Diệu Đà Nẵng",
+        "bán nhà mặt tiền Hoàng Diệu Đà Nẵng"
+      ],
+      "seoDescription": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
     },
     {
       "path": "/nha-dat-tho-cu/duong/le-huu-trac/",
@@ -272,33 +274,21 @@
       ]
     },
     {
-      "path": "/nha-dat-tho-cu/duong/luong-the-vinh/",
-      "slug": "luong-the-vinh",
-      "seoTitle": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
-      "heading": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
-      "intro": "Tìm nhà đất đường Lương Thế Vinh, phường An Hải, quận Sơn Trà cũ. Anh chị có thể lọc theo ngân sách, diện tích và so sánh nhà kiệt với đất có sẵn nhà cấp 4.",
-      "seoDescription": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
-      "focusKeyword": "bán nhà Lương Thế Vinh Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Lương Thế Vinh Đà Nẵng",
-        "mua bán nhà đất đường Lương Thế Vinh Đà Nẵng",
-        "giá nhà đất Lương Thế Vinh Đà Nẵng",
-        "bán nhà kiệt Lương Thế Vinh Đà Nẵng",
-        "bán nhà mặt tiền Lương Thế Vinh Đà Nẵng"
-      ],
       "road": {
         "sidewalk": "3",
         "start": "Ngô Quyền",
         "oldWard": "An Hải Tây",
+        "localContext": "Từ đường Lương Thế Vinh, cư dân có thể theo Ngô Quyền ra trục Võ Văn Kiệt để đi về phía cầu Rồng hoặc biển Mỹ Khê. Với nhà trong kiệt 88, lối thông ra Mỹ Khê 7 giúp người đi ô tô có thêm lựa chọn khi ra vào khu dân cư.",
         "width": "5,5",
         "length": "450",
         "district": "Sơn Trà",
         "crossings": "Ngô Quyền, Mỹ Khê 7, Phạm Cự Lượng",
         "end": "Mỹ Khê 7",
         "map": "https://maps.app.goo.gl/nzkRtaSD6voCYe757",
-        "ward": "An Hải",
-        "localContext": "Từ đường Lương Thế Vinh, cư dân có thể theo Ngô Quyền ra trục Võ Văn Kiệt để đi về phía cầu Rồng hoặc biển Mỹ Khê. Với nhà trong kiệt 88, lối thông ra Mỹ Khê 7 giúp người đi ô tô có thêm lựa chọn khi ra vào khu dân cư."
+        "ward": "An Hải"
       },
+      "heading": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
+      "path": "/nha-dat-tho-cu/duong/luong-the-vinh/",
       "roadBlocks": [
         {
           "layout": "normal",
@@ -318,7 +308,10 @@
         }
       ],
       "editedOn": "16/12/2026",
+      "slug": "luong-the-vinh",
+      "intro": "Tìm nhà đất đường Lương Thế Vinh, phường An Hải, quận Sơn Trà cũ. Anh chị có thể lọc theo ngân sách, diện tích và so sánh nhà kiệt với đất có sẵn nhà cấp 4.",
       "imageAlt": "Đường Lương Thế Vinh An Hải Đà Nẵng ngay trung tâm du lịch cầu Rồng",
+      "focusKeyword": "bán nhà Lương Thế Vinh Đà Nẵng",
       "faq": [
         {
           "question": "Đường Lương Thế Vinh thuộc phường nào ở Đà Nẵng?",
@@ -334,6 +327,7 @@
         }
       ],
       "image": "/uploads/duong-luong-the-vinh-an-hai-son-tra-da-nang.jpg",
+      "seoTitle": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
       "alleys": [
         {
           "number": "37",
@@ -344,7 +338,15 @@
           "width": "5 m",
           "text": "Kiệt ô tô thông ra Mỹ Khê 7."
         }
-      ]
+      ],
+      "secondaryKeywords": [
+        "bán đất Lương Thế Vinh Đà Nẵng",
+        "mua bán nhà đất đường Lương Thế Vinh Đà Nẵng",
+        "giá nhà đất Lương Thế Vinh Đà Nẵng",
+        "bán nhà kiệt Lương Thế Vinh Đà Nẵng",
+        "bán nhà mặt tiền Lương Thế Vinh Đà Nẵng"
+      ],
+      "seoDescription": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
     },
     {
       "path": "/nha-dat-tho-cu/duong/nguyen-cong-tru/",
@@ -539,20 +541,6 @@
       ]
     },
     {
-      "path": "/nha-dat-tho-cu/duong/chinh-huu/",
-      "slug": "chinh-huu",
-      "seoTitle": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng",
-      "heading": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Chính Hữu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
-      "seoDescription": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
-      "focusKeyword": "bán nhà Chính Hữu Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Chính Hữu Đà Nẵng",
-        "mua bán nhà đất đường Chính Hữu Đà Nẵng",
-        "giá nhà đất Chính Hữu Đà Nẵng",
-        "bán nhà kiệt Chính Hữu Đà Nẵng",
-        "bán nhà mặt tiền Chính Hữu Đà Nẵng"
-      ],
       "road": {
         "sidewalk": "5",
         "start": "Vương Thừa Vũ",
@@ -565,13 +553,17 @@
         "map": "https://maps.app.goo.gl/J6fQF3aRJbKs2Xs76",
         "ward": "An Hải"
       },
+      "heading": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng",
+      "path": "/nha-dat-tho-cu/duong/chinh-huu/",
       "editedOn": "17/12/2026",
+      "slug": "chinh-huu",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Chính Hữu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "imageAlt": "Đường Chính Hữu An Hải Đà Nẵng",
+      "focusKeyword": "bán nhà Chính Hữu Đà Nẵng",
       "nearbyRoads": [
         "Mỹ Khê 7",
         "Đặng Vũ Hỷ"
       ],
-      "image": "/uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp",
       "faq": [
         {
           "question": "Đường Chính Hữu ở Đà Nẵng thuộc phường nào?",
@@ -593,7 +585,17 @@
           "question": "Dãy trọ 6 phòng ở kiệt 03 Chính Hữu có doanh thu cho thuê bao nhiêu?",
           "answer": "Tin bán ghi nhận tổng tiền thuê 15 triệu đồng/tháng. Nếu duy trì đủ 12 tháng, doanh thu là 180 triệu đồng/năm trước chi phí sửa chữa, quản lý và thời gian trống phòng. Khi xem nhà, nên đối chiếu tiền thuê thực thu và thời hạn hợp đồng của từng phòng."
         }
-      ]
+      ],
+      "image": "/uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp",
+      "seoTitle": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Chính Hữu Đà Nẵng",
+        "mua bán nhà đất đường Chính Hữu Đà Nẵng",
+        "giá nhà đất Chính Hữu Đà Nẵng",
+        "bán nhà kiệt Chính Hữu Đà Nẵng",
+        "bán nhà mặt tiền Chính Hữu Đà Nẵng"
+      ],
+      "seoDescription": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
     },
     {
       "path": "/nha-dat-tho-cu/duong/nguyen-luong-bang/",
