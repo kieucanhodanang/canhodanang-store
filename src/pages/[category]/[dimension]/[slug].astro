@@ -1,4 +1,6 @@
 ---
+import {streetPrices,cardAlts} from '../../../utils/streetAskingPrices.mjs';
+import {placeKey} from '../../../utils/locationGroups';
 import StreetRanking from '../../../components/StreetRanking.astro';
 import {topStreets} from '../../../utils/topStreets.mjs';
 import OppositeListings from '../../../components/OppositeListings.astro';
@@ -22,8 +24,33 @@ const {group,groups}=Astro.props;
 const wardStreets=group.dimension==='phuong'?topStreets(groups,group.category,group.items):[];
 const streetTitle=({'can-ho':'Căn hộ','cho-thue':'Cho thuê','nha-dat-tho-cu':'Nhà đất'})[group.category]+' theo đường';
 const {apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,description,categoryUrl,schema,format,areaValues,displayPrice,typeName,statsGroups,types,ranges,priceGroups,latestListing,sonTraParent,nearby}=await buildLocationHub(group,groups,Astro.url.pathname);
+const street=group.dimension==='duong';
+const land=group.category==='nha-dat-tho-cu';
+const rent=group.category==='cho-thue';
+const subject=land?'nhà đất':rent?'bất động sản cho thuê':'căn hộ';
+const prices=street?streetPrices(group):[];
+const alts=cardAlts(group.items);
+const segments=prices.filter(p=>p.count).map(p=>p.label);
+const summary=[...new Set(segments)].join(', ');
+const totals=priceGroups.map(p=>displayPrice(p.values,p.term)).join(', ');
+const meta=street && group.items.length
+  ? group.items.length+' tin '+(rent?'':'bán ')+subject+' trên '+place+', Đà Nẵng.'+(totals?' Giá chào '+totals+'.':'')+' '+segments.slice(0,3).join(', ')+'. Xem diện tích và đơn giá/m².'
+  : profile?.seoDescription?.trim()||description;
+const districts=street?['Sơn Trà','Hải Châu','Ngũ Hành Sơn','Thanh Khê'].filter(name=>group.districts.some(d=>placeKey(d).replace(/^quan /,'')===placeKey(name))):[];
+const label=land?'Nhà đất thổ cư':rent?'Cho thuê':'Căn hộ';
+const hood=(!street||group.items.length>1?[]:groups).filter(g=>g.category===group.category&&g.dimension==='phuong'&&g.districts.some(d=>group.districts.includes(d)));
+const alternatives=street&&group.items.length<=1?hood.flatMap(g=>g.items).filter(i=>!group.items.some(x=>x.id===i.id&&x.kind===i.kind)&&(!group.items.length||(i.data.transaction===group.items[0].data.transaction&&i.data.priceValue>0&&Math.abs(i.data.priceValue/group.items[0].data.priceValue-1)<=0.2))).slice(0,3):[];
+const saleHouses=group.items.filter(i=>/^bán nhà .*?(kiệt|hẻm)/i.test(i.data.title)&&i.data.priceValue>0).map(i=>i.data.priceValue);
+for(const item of faq){
+  if(street&&land&&item.question==='Giá nhà kiệt '+group.name+' khoảng bao nhiêu?'&&saleHouses.length)
+    faq[faq.indexOf(item)]={...item,answer:saleHouses.length+' tin bán nhà trong kiệt có giá chào '+displayPrice(saleHouses,'ban')+' đồng, chưa tính tòa căn hộ cho thuê.'};
+}
+const customSections=(profile.sections||[]).filter(s=>s.heading?.trim()&&s.text?.trim());
+const housingTypes=land?'So sánh riêng đất trống, nhà ở và tòa nhà cho thuê. Với nhà trong kiệt, cần đi thử từ đường chính đến cửa nhà. Với mặt tiền, nên xem lưu lượng khách và chỗ dừng xe.':rent?'Với nhà nguyên căn, cần xem lối đi riêng và chỗ để xe. Khi thuê căn hộ, đối chiếu nội thất bàn giao và phí quản lý. So sánh giá theo cùng kỳ thuê.':'Đối chiếu mặt bằng từng loại căn, hướng ban công, diện tích thông thủy và số phòng ngủ. Với hai căn cùng diện tích, hãy so diện tích thực dùng của phòng khách và phòng ngủ.';
+const checks=rent?'Đối chiếu người cho thuê với giấy tờ sở hữu hoặc ủy quyền. Ghi vào hợp đồng tiền cọc, thời hạn, điều kiện tăng giá và danh mục nội thất bàn giao.':land?'Đo bề ngang thửa đất và đoạn hẹp nhất của kiệt. Đối chiếu hiện trạng nhà với sổ hồng, giấy phép xây dựng và hồ sơ hoàn công nếu có. Kiểm tra quy hoạch thửa đất, lộ giới và chỉ giới xây dựng trước khi đặt cọc.':'Đối chiếu mã căn, tầng, diện tích và thời hạn sở hữu trên hồ sơ với thông tin chào bán. Kiểm tra các khoản phí còn lại, tiến độ thanh toán và điều kiện chuyển nhượng.';
+
 ---
-<Base {...categorySeoImage(group.category === 'can-ho' ? 'apartments' : group.category === 'cho-thue' ? 'rentals' : 'land', group.items, title, undefined, false)} title={seoTitle} description={profile?.seoDescription?.trim() || description} schemaPage={schema.page} schemaNodes={schema.nodes}>
+<Base {...categorySeoImage(group.category === 'can-ho' ? 'apartments' : group.category === 'cho-thue' ? 'rentals' : 'land', group.items, title, undefined, false)} title={seoTitle} description={meta} schemaPage={schema.page} schemaNodes={schema.nodes}>
  <main class:list={['location-page',{'ward-layout':wardStreets.length>0}]}>
   <div class="location-body">
   <div class="location-toolbar">
@@ -37,30 +64,43 @@ const {apartmentName,categoryLabel,place,profile,title,seoTitle,relatedNews,faq,
     {group.category === 'can-ho' ? <label>Phòng ngủ<select data-location-field="beds"><option value="">Tất cả</option><option value="0">Studio</option><option value="1">1 PN</option><option value="2">2 PN</option><option value="3">3 PN</option><option value="4">4+ PN</option></select></label> : <label data-location-floor-label>Số tầng<select data-location-field="floors"><option value="">Tất cả</option>{[0.5,1,1.5,2,2.5,3,3.5,4].map(n=><option value={n}>{n===1.5?'Nhà mê lửng':n===4?'4+ tầng':String(n).replace('.',',')+' tầng'}</option>)}</select></label>}
     <div class="location-filter-actions"><button type="button" data-location-reset>Xóa lọc</button><button type="button" data-location-done>Áp dụng</button></div>
   </div>}
-<nav aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href={categoryUrl}>{categoryLabel}</a> / {place}</nav>
+<nav aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href={categoryUrl}>{street?label:categoryLabel}</a> / {street?'Đường '+group.name:place}</nav>
   <h1>{title}</h1>
-  {group.dimension==='duong'&&profile.intro?.trim()&&<p class="location-intro">{profile.intro}</p>}
+  {street&&<small>{profile.editedOn?'Cập nhật nội dung ngày '+profile.editedOn:''}{latestListing&&(profile.editedOn?' · ':'')+'Tin đăng mới nhất trên đường '+group.name+' ngày '+latestListing}</small>}
+  {street&&group.items.length<2&&profile.intro?.trim()&&<p class="location-intro">{profile.intro}</p>}
   <div class="location-list-heading"><h2 class="location-list-title">{group.category === 'nha-dat-tho-cu' ? 'Danh sách nhà đất' : group.category === 'can-ho' ? 'Danh sách căn hộ' : 'Danh sách cho thuê'}</h2>
     {group.items.length>0&&<label class="location-sort"><span>Sắp xếp</span><select data-location-sort aria-label="Sắp xếp sản phẩm"><option value="default">Nổi bật / Mới nhất</option><option value="newest">Mới nhất</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="area-asc">Diện tích nhỏ đến lớn</option><option value="area-desc">Diện tích lớn đến nhỏ</option></select></label>}
   </div>
   <p data-location-empty role="status" hidden></p>
   {group.items.length===0&&<div class="location-empty"><p>Hiện chưa có sản phẩm đang giao dịch tại {place}. Anh/chị có thể xem danh mục liên quan hoặc liên hệ để nhận thông tin khi có sản phẩm phù hợp.</p><a href="https://zalo.me/0869437415" rel="noopener noreferrer">Liên hệ Zalo →</a></div>}
-  <div class="location-grid">{group.items.map(({kind,id,data})=><article class="property-card-shell" data-location-item data-date={data.date instanceof Date ? data.date.getTime() : ''} data-beds={data.bedrooms ?? ''} data-type={typeName(kind,data.propertyType)} data-price={data.priceValue??''} data-area={data.areaValue??''} data-term={data.transaction} data-floors={data.propertyType === 'dat-tho-cu' ? '' : (data.floors ?? '')}><PropertyCard data={data} kind={kind} href={listingUrl(kind,id,data.transaction)} projectName={kind==='can-ho'?apartmentName(data):undefined}/></article>)}</div>
+  <div class="location-grid">{group.items.map(({kind,id,data},i)=><article class="property-card-shell" data-location-item data-date={data.date instanceof Date ? data.date.getTime() : ''} data-beds={data.bedrooms ?? ''} data-type={typeName(kind,data.propertyType)} data-price={data.priceValue??''} data-area={data.areaValue??''} data-term={data.transaction} data-floors={data.propertyType === 'dat-tho-cu' ? '' : (data.floors ?? '')}><PropertyCard data={{...data,imageAlt:alts[i]}} kind={kind} href={listingUrl(kind,id,data.transaction)} projectName={kind==='can-ho'?apartmentName(data):undefined}/></article>)}</div>
   {group.dimension!=='duong'&&profile?.intro?.trim()&&<p class="location-intro">{profile.intro}</p>}
-  {priceGroups.length>0&&<section class="location-market"><h2>Giá chào bất động sản tại {place}</h2>
-    <p>{priceGroups.map(p=>displayPrice(p.values,p.term)+' ('+p.values.length+' tin có số liệu)').join(' · ')}.</p>
+  {street&&<StreetGuide overview {group} {groups} {profile} {nearby}/>}
+  {(street||priceGroups.length>0)&&<section class="location-market"><h2>{street?'Mặt bằng giá '+(rent?'thuê':subject)+' tại '+place+' hiện nay':'Giá chào bất động sản tại '+place}</h2>
+    {street&&prices.length>0&&<div class="location-table"><table>
+      <thead><tr><th>Phân khúc</th><th>Số tin</th><th>Giá chào</th><th>Đơn giá/m²</th></tr></thead>
+      <tbody>{prices.map(r=><tr><th scope="row">{r.label}{r.term==='cho-thue'?' (tháng)':r.term==='cho-thue-ngay'?' (ngày)':''}</th><td>{r.count}</td><td>{r.prices.length?displayPrice(r.prices,r.term):'Chưa có giá'}</td><td>{r.units.length?(r.term==='ban'?ranges(r.units)+' triệu':ranges(r.units.map(v=>v*1000))+' nghìn'+(r.term==='cho-thue'?'/tháng':'/ngày')):'—'}</td></tr>)}</tbody>
+    </table></div>}
+    {street&&land&&<p class="method">Kiệt thông có thể chỉ đủ cho xe máy. Các tin chưa mô tả loại xe tiếp cận được xếp riêng. Đơn giá tính trên diện tích đất và bao gồm cả công trình nếu có.</p>}
+    {priceGroups.length>0?<p>{priceGroups.map(p=>displayPrice(p.values,p.term)+' ('+p.values.length+' tin có số liệu)').join(' · ')}.</p>:<p>Chưa có tin đủ dữ liệu để tính khoảng giá.</p>}
     {statsGroups.length>0&&<div class="location-table"><table><thead><tr><th>Loại hình</th><th>Số tin</th><th>Giá chào/m²</th><th>Trung vị</th></tr></thead><tbody>{statsGroups.map(s=><tr><td>{s.label}</td><td>{s.count}</td><td>{ranges(s.values)} tr/m²</td><td>{s.count>=3?format.format(s.median)+' tr/m²':'Chưa đủ mẫu'}</td></tr>)}</tbody></table></div>}
     <p class="method">Giá chào của toàn bộ tin đang giao dịch trên trang, trước khi lọc. Giá giao dịch thực tế có thể khác.{statsGroups.length>0&&' Bảng chỉ tính tin có cả giá và diện tích. Trung vị hiển thị khi cùng loại hình có ít nhất 3 tin.'}{group.category==='nha-dat-tho-cu'&&' Đơn giá nhà tính trên diện tích đất và bao gồm giá trị công trình hiện hữu.'}</p>
   </section>}
-  <OppositeListings {group}/>
-  {latestListing&&<p class="method">Tin đăng mới nhất trên đường {group.name} ngày {latestListing}</p>}
+  {street&&!customSections.length&&<>
+    <section><h2>Các loại hình {subject} trên {place}</h2>{summary&&<p>Các tin hiện có gồm {summary.toLowerCase()}.</p>}<p>{housingTypes}</p></section>
+    <section><h2>Kinh nghiệm {rent?'thuê':'mua bán'} và kiểm tra pháp lý {subject} trên {place}</h2><p>{checks}</p></section>
+  </>}
+  {!street&&<OppositeListings {group}/>}
+  {alternatives.length>0&&<section><h2>{group.items.length?'Tin cùng quận cũ trong khoảng giá ±20%':'Tin khác cùng quận cũ'}</h2><div class="location-links">{alternatives.map(i=><a href={listingUrl(i.kind,i.id,i.data.transaction)}>{i.data.title}</a>)}</div></section>}
   {group.dimension==='duong'&&<StreetGuide {group} {groups} {profile} {nearby}/>}
   {(profile?.sections||[]).filter(s=>s.heading?.trim()&&s.text?.trim()).map(s=><section class="location-editorial"><h2>{s.heading}</h2><p>{s.text}</p></section>)}
   {profile?.image&&profile.imageAlt&&<img class="location-editorial-image" src={profile.image} alt={profile.imageAlt} loading="lazy" decoding="async"/>}
   {relatedNews.length>0&&<section class="location-news"><h2>Tin tức bất động sản liên quan</h2><div class="location-news-grid">{relatedNews.map(({a,score})=><article><a href={articleUrl(a)}><img src={a.data.image} alt={a.data.imageAlt||a.data.title} loading="lazy" decoding="async"/><div><h3>{a.data.title}</h3><small>{dateLabel(a.data.date)}{score >= 40 ? '' : ' · Tin khu vực'}</small></div></a></article>)}</div></section>}
-  {faq.length>0&&<section class="location-faq"><h2>Câu hỏi thường gặp</h2>{faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
+  {faq.length>0&&<section class="location-faq"><h2>{street?'Câu hỏi thường gặp về '+subject+' trên '+place+' (FAQ)':'Câu hỏi thường gặp'}</h2>{faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
   {group.dimension!=='phuong'&&nearby.length>0&&<section><h2>Khu vực và tuyến đường liên quan</h2><div class="location-links">{nearby.map(g=><a href={groupUrl(g)}>{g.dimension==='duong'?'Đường ':'Phường '}{g.name} ({g.items.length})</a>)}</div></section>}
-  {sonTraParent && <p><a href="/nha-dat-tho-cu/son-tra/">Xem toàn bộ nhà đất đang bán tại Sơn Trà →</a></p>}
+  {street&&<OppositeListings {group}/>}
+  {districts.map(d=><p><a href={categoryUrl+placeKey(d).replaceAll(' ','-')+'/'}>{label} quận {d} cũ →</a></p>)}
+  {!street&&sonTraParent && <p><a href="/nha-dat-tho-cu/son-tra/">Xem toàn bộ nhà đất đang bán tại Sơn Trà →</a></p>}
   <p><a href={categoryUrl}>Xem toàn bộ {categoryLabel.toLowerCase()} tại Đà Nẵng →</a></p>
   </div>
   {wardStreets.length>0&&<aside><StreetRanking rows={wardStreets} title={streetTitle}/></aside>}

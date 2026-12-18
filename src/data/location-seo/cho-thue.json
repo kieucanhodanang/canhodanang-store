@@ -291,6 +291,14 @@
           "question": "Thuê nhà tại đường Hàm Nghi cần tính thêm những khoản nào ngoài tiền thuê?",
           "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
         }
+      ],
+      "road": {
+        "oldWard": "Thạc Gián",
+        "localContext": "Đường Hàm Nghi dài khoảng 730 m từ nút Hoàng Hoa Thám – Lý Thái Tổ – Hùng Vương, qua hồ Thạc Gián đến Nguyễn Văn Linh. Người thuê đi làm về phía Lê Đình Lý nên thử lộ trình lúc tan tầm."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hoàng Diệu"
       ]
     },
     {
@@ -327,6 +335,18 @@
           "question": "Thuê nhà có sẵn nội thất và kiệt ô tô ở Hoàng Diệu nên xem ở đâu?",
           "answer": "Có thể xem căn 3 tầng tại kiệt 266, phường Hòa Cường. Nhà ngang 7,5 m, có nội thất và nằm trong kiệt rộng 4 m. Nếu thường xuyên đi ô tô, nên xác nhận chỗ đỗ qua đêm và thử lối rẽ vào nhà bằng xe của mình."
         }
+      ],
+      "road": {
+        "oldWard": "Phước Ninh và Bình Thuận",
+        "localContext": "Đường Hoàng Diệu dài khoảng 1,98 km từ Phan Châu Trinh đến Duy Tân, qua Lê Đình Dương và Nguyễn Văn Linh. Mặt tiền tập trung nhiều cửa hàng. Với văn phòng hoặc điểm bán lẻ, hãy khảo sát chỗ dừng xe và lượng người qua lại đúng giờ mở cửa."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ông Ích Khiêm",
+        "Trưng Nữ Vương",
+        "Nguyễn Văn Linh",
+        "Lê Đình Dương",
+        "Núi Thành"
       ]
     },
     {
@@ -351,6 +371,15 @@
           "question": "Thuê nhà tại đường Trần Cao Vân cần tính thêm những khoản nào ngoài tiền thuê?",
           "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
         }
+      ],
+      "road": {
+        "oldWard": "Thanh Khê Đông và Xuân Hà",
+        "localContext": "Đường Trần Cao Vân dài khoảng 3,97 km từ Điện Biên Phủ qua phía sau ga Đà Nẵng tới Ông Ích Khiêm. Với nhà gần đường sắt, nên ghé vào giờ tàu qua để đánh giá tiếng ồn."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hà Huy Tập",
+        "Ông Ích Khiêm"
       ]
     }
   ]

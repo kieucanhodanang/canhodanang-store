@@ -264,7 +264,7 @@ const structuredData = {
     <footer class="site-footer">
       <div class="wrap footer-layout">
         <section class="footer-projects" aria-label="Dự án đang phân phối">
-          <h2>DỰ ÁN ĐANG PHÂN PHỐI</h2>
+          <p class="footer-heading">DỰ ÁN ĐANG PHÂN PHỐI</p>
           {logoProjects.length > 0 ? (
             <div class="footer-carousel" data-footer-carousel>
               <div class="footer-logo-track">
@@ -283,7 +283,7 @@ const structuredData = {
           )}
         </section>
         <section class="footer-contact" aria-label="Thông tin liên hệ">
-          <h2>THÔNG TIN LIÊN HỆ</h2>
+          <p class="footer-heading">THÔNG TIN LIÊN HỆ</p>
           <p class="footer-contact-name">{brand.name.toLocaleUpperCase("vi")}</p>
           {brand.personName && <p class="footer-mobile-owner">{brand.personName}</p>}
           {brand.phone && <p>Hotline: <a href={"tel:"+brand.phone}>{brand.phoneLabel}</a></p>}
@@ -542,7 +542,7 @@ const structuredData = {
       @media(max-width:767px){.social-dock{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);flex-direction:row;gap:clamp(15px,5vw,30px);padding:7px 15px;border-radius:35px;background:#ffffffed;box-shadow:0 5px 20px #0002}.social-dock-link{width:43px;height:43px}.social-dock-link svg{width:23px;height:23px}body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
       .site-footer { background:#10243a; color:#e8eef5; padding:38px 0; }
       .footer-layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:36px; }
-      .site-footer h2 { color:#d4a85e; font-size:15px; letter-spacing:.035em; margin:0 0 20px; }
+      .site-footer .footer-heading { font-weight:700; color:#d4a85e; font-size:15px; letter-spacing:.035em; margin:0 0 20px; }
       .footer-logo-track { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:none; scrollbar-width:none; }
       .footer-logo-track::-webkit-scrollbar { display:none; }
       .footer-logo-item {

@@ -244,6 +244,16 @@
           "question": "Khi so sánh căn hộ tại đường Võ Văn Kiệt, nên tính đơn giá theo diện tích nào?",
           "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
         }
+      ],
+      "road": {
+        "oldWard": "An Hải Nam và Phước Mỹ",
+        "localContext": "Đường Võ Văn Kiệt dài khoảng 1,62 km từ cầu Rồng đến đường Võ Nguyên Giáp bên biển Mỹ Khê. Khi xem căn hộ hướng ra trục chính, nên kiểm tra tiếng xe vào buổi tối."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ngô Quyền",
+        "Hồ Nghinh",
+        "Chính Hữu"
       ]
     },
     {
@@ -268,6 +278,16 @@
           "question": "Khi so sánh căn hộ tại đường Trần Hưng Đạo, nên tính đơn giá theo diện tích nào?",
           "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
         }
+      ],
+      "road": {
+        "oldWard": "Nại Hiên Đông, An Hải Bắc và An Hải Nam",
+        "localContext": "Đường Trần Hưng Đạo dài khoảng 4,4 km dọc bờ đông sông Hàn, từ nút Vân Đồn – Lê Văn Duyệt đến chân cầu Nguyễn Văn Trỗi. Vị trí so với cầu gần nhất ảnh hưởng đáng kể đến thời gian qua trung tâm."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ngô Quyền",
+        "Nguyễn Công Trứ",
+        "Lương Thế Vinh"
       ]
     },
     {
@@ -292,7 +312,13 @@
           "question": "Khi so sánh căn hộ tại đường Trường Sa, nên tính đơn giá theo diện tích nào?",
           "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
         }
-      ]
+      ],
+      "road": {
+        "oldWard": "Khuê Mỹ và Hòa Hải",
+        "localContext": "Đường Trường Sa dài khoảng 7 km dọc bờ biển, từ nút Võ Nguyên Giáp – Minh Mạng về phía Hội An. Khi chọn căn hộ nghỉ dưỡng, nên kiểm tra lối đi bộ ra biển và tầm nhìn từ đúng tầng."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": []
     },
     {
       "path": "/can-ho/duong/duong-lam/",
@@ -316,6 +342,14 @@
           "question": "Khi so sánh căn hộ tại đường Dương Lâm, nên tính đơn giá theo diện tích nào?",
           "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
         }
+      ],
+      "road": {
+        "oldWard": "Nại Hiên Đông",
+        "localContext": "Đường Dương Lâm dài khoảng 670 m từ Hồ Hán Thương đến Nguyễn Đình Hoàn, trong khu dân cư làng cá Nại Hiên Đông. Khi xem căn hộ, hãy đi thử từ sảnh ra đường chính và kiểm tra lối xuống bãi xe."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Trần Hưng Đạo"
       ]
     }
   ]

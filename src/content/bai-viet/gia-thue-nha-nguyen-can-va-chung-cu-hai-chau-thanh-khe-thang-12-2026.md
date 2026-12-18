@@ -99,6 +99,8 @@ Trong bốn mẫu trên, ba nhà kiệt chào từ 9–13 triệu đồng/tháng
 
 Xem toàn bộ [nhà và căn hộ cho thuê tại Hải Châu](/cho-thue/hai-chau/), hoặc lọc theo [phường Hải Châu](/cho-thue/phuong/hai-chau/) và [phường Hòa Cường](/cho-thue/phuong/hoa-cuong/).
 
+Nếu đang cân nhắc giữa thuê và mua ở trung tâm, có thể đối chiếu tiền thuê hằng tháng với giá chào [nhà đất đường Hoàng Diệu](/nha-dat-tho-cu/duong/hoang-dieu/) và [nhà đất đường Núi Thành](/nha-dat-tho-cu/duong/nui-thanh/).
+
 ## Giá Thuê Nhà Nguyên Căn Thanh Khê
 
 | Nhà cho thuê | Diện tích đất | Phòng ngủ | Giá chào/tháng |

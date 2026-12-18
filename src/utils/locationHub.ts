@@ -21,7 +21,8 @@ export async function buildLocationHub(group: LocationGroup, groups: LocationGro
   const faq=(profile?.faq||[]).filter(f=>f.question?.trim()&&f.answer?.trim());
   const description=group.items.length?'Danh sách '+group.items.length+' tin '+categoryLabel.toLowerCase()+' tại '+place+', Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.':'Cập nhật nguồn bất động sản tại '+place+', Đà Nẵng. Xem khu vực liên quan và liên hệ tư vấn khi có sản phẩm mới.';
   const categoryUrl='/'+group.category+'/';
-  const schema=collectionSchema(pathname,[{name:categoryLabel,href:categoryUrl},{name:place,href:groupUrl(group)}],group.items.map(item=>({name:item.data.title,href:listingUrl(item.kind,item.id,item.data.transaction)})));
+  const crumbCategory=group.dimension==='duong'?({'nha-dat-tho-cu':'Nhà đất thổ cư','can-ho':'Căn hộ','cho-thue':'Cho thuê'})[group.category]:categoryLabel;
+  const schema=collectionSchema(pathname,[{name:crumbCategory,href:categoryUrl},{name:group.dimension==='duong'?'Đường '+group.name:place,href:groupUrl(group)}],group.items.map(item=>({name:item.data.title,href:listingUrl(item.kind,item.id,item.data.transaction)})));
   const listingHighlightTags = (raw: unknown) => Array.isArray(raw)
     ? raw.map(value => typeof value === 'string' ? value : value?.label)
         .filter(value => typeof value === 'string' && value.trim())

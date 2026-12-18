@@ -365,6 +365,15 @@
           "question": "So sánh giá nhà trong kiệt tại đường Hà Huy Tập thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Xuân Hà, Thanh Khê Đông, Chính Gián và An Khê",
+        "localContext": "Đường Hà Huy Tập dài khoảng 2,4 km nối Trần Cao Vân với Trường Chinh và cắt qua đường sắt Bắc – Nam. Nên so sánh thời gian đi làm từ hai phía đường sắt."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Trần Cao Vân",
+        "Nguyễn Phước Nguyên"
       ]
     },
     {
@@ -372,7 +381,7 @@
       "slug": "hoang-dieu",
       "seoTitle": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
       "heading": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hoàng Diệu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "intro": "Tìm nhà gần chợ Mới, nhà kiệt sát Nguyễn Văn Linh và tòa căn hộ cho thuê trên đường Hoàng Diệu.",
       "seoDescription": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Hoàng Diệu Đà Nẵng",
       "secondaryKeywords": [
@@ -385,28 +394,42 @@
       "faq": [
         {
           "question": "Đường Hoàng Diệu thuộc phường nào trước đây?",
-          "answer": "Ngay trước ngày 01/07/2025, đường Hoàng Diệu thuộc các phường Phước Ninh và Bình Thuận. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Phước Ninh, Nam Dương, Bình Hiên, Bình Thuận và Hòa Thuận Đông. Tên phường phụ thuộc vào đoạn đường và số nhà."
+          "answer": "Ngay trước ngày 01/07/2025, đường Hoàng Diệu thuộc các phường Phước Ninh và Bình Thuận. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Phước Ninh, Nam Dương, Bình Hiên, Bình Thuận và Hòa Thuận Đông. Tên phường phụ thuộc vào đoạn đường và số nhà. Hiện nay tuyến đường thuộc hai phường Hải Châu và Hòa Cường."
         },
         {
-          "question": "Đường Hoàng Diệu thuộc phường Hải Châu hay Hòa Cường?",
-          "answer": "Các tin trên đường Hoàng Diệu thuộc cả phường Hải Châu và phường Hòa Cường, trong phạm vi quận Hải Châu cũ. Khi tìm nhà theo phường hiện nay, nên đối chiếu địa chỉ từng căn, nhất là với nhà nằm sâu trong kiệt."
-        },
-        {
-          "question": "Dưới 3 tỷ đồng có nhà kiệt Hoàng Diệu nào để ở?",
-          "answer": "Hai ví dụ là nhà mê lửng 40 m² tại kiệt 266 chào 2,35 tỷ đồng và nhà 2 tầng 52 m² gần chợ Mới chào 2,8 tỷ đồng. Cả hai đều có 2 phòng ngủ. Căn gần chợ có thêm 12 m² đất, còn căn kiệt 266 có giá chào thấp hơn 450 triệu đồng."
+          "question": "Giá nhà kiệt Hoàng Diệu khoảng bao nhiêu?",
+          "answer": "Giá từng nhóm được cập nhật theo tin đang bán trong bảng phía trên. Nên so riêng nhà để ở với tòa căn hộ khai thác cho thuê."
         },
         {
           "question": "Kiệt 266 Hoàng Diệu có ô tô vào được không?",
           "answer": "Tùy nhánh kiệt. Căn nhà mê lửng 40 m² có lối vào rộng 3 m, còn tòa 15 phòng nằm ở đoạn kiệt rộng 4 m. Nếu cần đỗ ô tô tại nhà, hãy kiểm tra đoạn hẹp nhất, góc rẽ cuối và chiều rộng cửa của đúng căn định mua."
         },
         {
-          "question": "Mua nhà Hoàng Diệu gần chợ Mới hay gần Nguyễn Văn Linh thì phù hợp hơn?",
-          "answer": "Nếu thường đi chợ và muốn có thêm diện tích sinh hoạt, có thể xem căn 2 tầng 52 m² gần chợ Mới. Nếu hay đi qua trục Nguyễn Văn Linh và ưu tiên ánh sáng tự nhiên, có thể so sánh với căn mê lửng 50,5 m² có ba mặt thoáng."
+          "question": "Nên chọn đoạn nào để kinh doanh hoặc ở lâu dài?",
+          "answer": "Để kinh doanh, nên xem mặt tiền gần nút giao Nguyễn Văn Linh và kiểm tra chỗ dừng xe. Để ở, có thể ưu tiên kiệt gần chợ Mới hoặc nhánh thông ra Nguyễn Hoàng nếu thuận đường đi làm."
+        }
+      ],
+      "editedOn": "18/12/2026",
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất phổ biến trên đường Hoàng Diệu",
+          "text": "Nhà phố mặt tiền phù hợp với cửa hàng cần dễ nhận diện. Nhà kiệt hai tầng hoặc mê lửng gần chợ Mới phù hợp với gia đình muốn ở trung tâm. Nếu nhà có người cao tuổi, nên ưu tiên phòng ngủ và nhà vệ sinh ở tầng một, đồng thời kiểm tra khoảng sân để xe.\nVới nhu cầu cho thuê, có thể so sánh mô hình tòa ba tầng, 10 căn ở kiệt 356 với tòa bốn tầng, 15 phòng ở kiệt 266. Nên đối chiếu tiền thuê thực thu trong 12 tháng, tỷ lệ phòng trống và chi phí vận hành."
         },
         {
-          "question": "Tòa căn hộ kiệt 266 và kiệt 356 Hoàng Diệu khác nhau thế nào?",
-          "answer": "Tòa kiệt 266 có 4 tầng, 15 phòng khép kín trên đất 160 m². Tòa kiệt 356 có 3 tầng, 10 căn trên đất 97 m². Để so sánh hiệu quả cho thuê, nên lấy tiền thuê thực thu trong cùng 12 tháng, trừ chi phí vận hành rồi đối chiếu với giá mua từng tòa."
+          "heading": "Kinh nghiệm mua bán & kiểm tra pháp lý nhà đất đường Hoàng Diệu",
+          "text": "Đo chiều ngang thực tế, đoạn kiệt hẹp nhất và góc rẽ cuối vào nhà. Cùng ở kiệt 266 nhưng lối vào từng nhánh có thể rộng 3 m hoặc 4 m. Nếu cần đỗ ô tô trong nhà, hãy lái thử đến tận cửa.\nĐối chiếu diện tích đất, ranh thửa và phần nhà ghi trên sổ hồng với hiện trạng, giấy phép xây dựng và hồ sơ hoàn công nếu có. Trước khi đặt cọc, tra cứu quy hoạch thửa đất và khu vực xung quanh, kiểm tra lộ giới và chỉ giới xây dựng tại cơ quan có thẩm quyền."
         }
+      ],
+      "road": {
+        "oldWard": "Phước Ninh và Bình Thuận",
+        "localContext": "Đường Hoàng Diệu dài khoảng 1,98 km từ Phan Châu Trinh đến Duy Tân, qua Lê Đình Dương và Nguyễn Văn Linh. Mặt tiền tập trung nhiều cửa hàng. Với văn phòng hoặc điểm bán lẻ, hãy khảo sát chỗ dừng xe và lượng người qua lại đúng giờ mở cửa."
+      },
+      "nearbyRoads": [
+        "Ông Ích Khiêm",
+        "Trưng Nữ Vương",
+        "Nguyễn Văn Linh",
+        "Lê Đình Dương",
+        "Núi Thành"
       ]
     },
     {
@@ -433,6 +456,16 @@
           "question": "So sánh giá nhà trong kiệt tại đường Lê Hữu Trác thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "An Hải Nam và Phước Mỹ",
+        "localContext": "Đường Lê Hữu Trác dài khoảng 900 m từ Ngô Quyền đến Lâm Hoành. Bề rộng lòng đường thay đổi theo đoạn nên cần xem chỗ dừng xe ngay trước nhà nếu dự định kinh doanh."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ngô Quyền",
+        "Lương Thế Vinh",
+        "Mỹ Khê 7"
       ]
     },
     {
@@ -461,7 +494,7 @@
         "end": "Mỹ Khê 7",
         "map": "https://maps.app.goo.gl/nzkRtaSD6voCYe757",
         "ward": "An Hải",
-        "localContext": "Từ đường Lương Thế Vinh, cư dân có thể theo Ngô Quyền ra trục Võ Văn Kiệt để đi về phía cầu Rồng hoặc biển Mỹ Khê. Với nhà trong kiệt 88, lối thông ra Mỹ Khê 7 giúp người đi ô tô có thêm lựa chọn khi ra vào khu dân cư."
+        "localContext": "Đường Lương Thế Vinh dài khoảng 450 m từ Ngô Quyền vào khu dân cư. Với nhà kiệt 88, nên đối chiếu đường ra Mỹ Khê 7 với lối ra Ngô Quyền theo hướng đi hằng ngày. Từ Ngô Quyền có thể đi theo Võ Văn Kiệt về cầu Rồng hoặc biển Mỹ Khê."
       },
       "roadBlocks": [
         {
@@ -481,7 +514,7 @@
           "body": "Khi so sánh hai tin có cùng diện tích đất, hãy xem thêm độ rộng kiệt, chiều ngang lô đất và phần nhà còn sử dụng được. Với nhà hai tầng, giá chào đã bao gồm công trình nên đơn giá trên mỗi mét vuông đất có thể chênh đáng kể so với lô có nhà cấp 4."
         }
       ],
-      "editedOn": "16/12/2026",
+      "editedOn": "18/12/2026",
       "imageAlt": "Đường Lương Thế Vinh An Hải Đà Nẵng ngay trung tâm du lịch cầu Rồng",
       "faq": [
         {
@@ -512,6 +545,11 @@
           "width": "5 m",
           "text": "Kiệt ô tô thông ra Mỹ Khê 7."
         }
+      ],
+      "nearbyRoads": [
+        "Mỹ Khê 7",
+        "Ngô Quyền",
+        "Lê Hữu Trác"
       ]
     },
     {
@@ -538,6 +576,17 @@
           "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Công Trứ thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "An Hải Nam, An Hải Bắc và Phước Mỹ",
+        "localContext": "Đường Nguyễn Công Trứ dài khoảng 1,6 km nối Trần Hưng Đạo bên sông Hàn với Hồ Nghinh ở phía biển. Nên so thời gian ra cầu sông Hàn và biển từ từng nhánh kiệt."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Trần Hưng Đạo",
+        "Hồ Nghinh",
+        "Ngô Quyền",
+        "Chính Hữu"
       ]
     },
     {
@@ -564,6 +613,14 @@
           "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Phước Nguyên thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "An Khê",
+        "localContext": "Đường Nguyễn Phước Nguyên dài khoảng 2,15 km từ Điện Biên Phủ gần cầu vượt Ngã Ba Huế đến Trường Chinh. Với nhà trong kiệt, nên đo khoảng cách từ cửa nhà đến nơi ô tô có thể dừng."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hà Huy Tập"
       ]
     },
     {
@@ -590,6 +647,16 @@
           "question": "So sánh giá nhà trong kiệt tại đường Ông Ích Khiêm thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Thanh Bình, Thạch Thang, Hải Châu và Phước Ninh",
+        "localContext": "Đường Ông Ích Khiêm dài khoảng 2,3 km từ Nguyễn Tất Thành phía biển Thanh Bình đến nút giao Hoàng Diệu. Nên so chỗ để xe giữa đoạn gần chợ và các nhánh kiệt dân cư."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hoàng Diệu",
+        "Trần Cao Vân",
+        "Trưng Nữ Vương"
       ]
     },
     {
@@ -616,6 +683,16 @@
           "question": "So sánh giá nhà trong kiệt tại đường Trưng Nữ Vương thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Phước Ninh, Bình Thuận và Hòa Thuận Tây",
+        "localContext": "Đường Trưng Nữ Vương dài khoảng 2,95 km từ Nguyễn Văn Linh gần Bảo tàng Điêu khắc Chăm về phía Đài Khí tượng Thủy văn khu vực Trung Trung Bộ. Khi xem nhà, nên thử cả chiều đi lẫn chiều về."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hoàng Diệu",
+        "Núi Thành",
+        "Ông Ích Khiêm"
       ]
     },
     {
@@ -642,6 +719,15 @@
           "question": "So sánh giá nhà trong kiệt tại đường Trần Cao Vân thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Thanh Khê Đông và Xuân Hà",
+        "localContext": "Đường Trần Cao Vân dài khoảng 3,97 km từ Điện Biên Phủ qua phía sau ga Đà Nẵng tới Ông Ích Khiêm. Với nhà gần đường sắt, nên ghé vào giờ tàu qua để đánh giá tiếng ồn."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hà Huy Tập",
+        "Ông Ích Khiêm"
       ]
     },
     {
@@ -668,6 +754,15 @@
           "question": "So sánh giá nhà trong kiệt tại đường Võ Duy Ninh thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Thọ Quang và Mân Thái",
+        "localContext": "Đường Võ Duy Ninh dài khoảng 470 m trong khu dân cư Bắc – Nam Phan Bá Phiến, kết nối với Đinh Công Trứ. Nên khảo sát các lối ra trục chính khi chọn nhà cho gia đình có ô tô."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Lê Tấn Trung",
+        "Ngô Quyền"
       ]
     },
     {
@@ -694,6 +789,15 @@
           "question": "So sánh giá nhà trong kiệt tại đường Núi Thành thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Bình Thuận, Hòa Cường Bắc và Hòa Cường Nam",
+        "localContext": "Đường Núi Thành dài khoảng 3,2 km từ ngã ba Núi Thành đến Cách Mạng Tháng Tám. Nếu ưu tiên ở lâu dài, nên xem cả lối ô tô tránh nhau và đường đi học vào buổi sáng."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Trưng Nữ Vương",
+        "Hoàng Diệu"
       ]
     },
     {
@@ -720,6 +824,16 @@
           "question": "So sánh giá nhà trong kiệt tại đường Trần Hưng Đạo thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Nại Hiên Đông, An Hải Bắc và An Hải Nam",
+        "localContext": "Đường Trần Hưng Đạo dài khoảng 4,4 km dọc bờ đông sông Hàn, từ nút Vân Đồn – Lê Văn Duyệt đến chân cầu Nguyễn Văn Trỗi. Vị trí so với cầu gần nhất ảnh hưởng đáng kể đến thời gian qua trung tâm."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ngô Quyền",
+        "Nguyễn Công Trứ",
+        "Lương Thế Vinh"
       ]
     },
     {
@@ -746,6 +860,17 @@
           "question": "So sánh giá nhà trong kiệt tại đường Ngô Quyền thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Thọ Quang, Mân Thái, An Hải Bắc và An Hải Nam",
+        "localContext": "Đường Ngô Quyền dài khoảng 6,2 km từ Yết Kiêu tới nút Nguyễn Văn Thoại – Ngũ Hành Sơn. Với nhà mặt tiền, hướng lưu thông và vị trí quay đầu xe ảnh hưởng trực tiếp đến khả năng tiếp cận cửa hàng."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Lê Hữu Trác",
+        "Lương Thế Vinh",
+        "Nguyễn Công Trứ",
+        "Trần Hưng Đạo"
       ]
     },
     {
@@ -772,6 +897,16 @@
           "question": "So sánh giá nhà trong kiệt tại đường Hồ Nghinh thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Phước Mỹ",
+        "localContext": "Đường Hồ Nghinh dài khoảng 2,2 km song song với Võ Nguyên Giáp, từ phía Vương Thừa Vũ qua khu vực biển Phước Mỹ. Với nhà làm lưu trú, nên đo quãng đường đi bộ thực tế đến bãi tắm."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Chính Hữu",
+        "Nguyễn Công Trứ",
+        "Mỹ Khê 7"
       ]
     },
     {
@@ -798,6 +933,15 @@
           "question": "So sánh giá nhà trong kiệt tại đường Lê Tấn Trung thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Thọ Quang và Mân Thái",
+        "localContext": "Tuyến đường đi qua khu dân cư Thọ Quang và Mân Thái, có các đoạn gần Phan Bá Phiến và Đinh Công Trứ. Với nhà trong kiệt, hãy khảo sát lối ra chợ và bãi biển Mân Thái."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Võ Duy Ninh",
+        "Ngô Quyền"
       ]
     },
     {
@@ -824,6 +968,16 @@
           "question": "So sánh giá nhà trong kiệt tại đường Mỹ Khê 7 thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
+      ],
+      "road": {
+        "oldWard": "Phước Mỹ",
+        "localContext": "Tuyến đường nằm trong khu dân cư gần Võ Văn Kiệt, có lối kết nối Mỹ Khê 2. Khi so sánh đất ở và đất xây căn hộ, cần xem chiều ngang, góc tiếp cận và chỗ đỗ xe."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Lương Thế Vinh",
+        "Hồ Nghinh",
+        "Lê Hữu Trác"
       ]
     },
     {
@@ -848,16 +1002,20 @@
         "width": "10,5",
         "length": "1,1km",
         "district": "Sơn Trà",
-        "crossings": "Phạm Văn Đồng, Nguyễn Công Trữ, Dương Đình Nghệ, Marrison",
+        "crossings": "Phạm Văn Đồng, Nguyễn Công Trứ, Dương Đình Nghệ, Morrison",
         "end": "Võ Văn Kiệt",
         "map": "https://maps.app.goo.gl/J6fQF3aRJbKs2Xs76",
-        "ward": "An Hải"
+        "ward": "An Hải",
+        "localContext": "Đường Chính Hữu dài khoảng 1,1 km trong khu dân cư An Đồn, kết nối Phạm Văn Đồng và Võ Văn Kiệt. Khi chọn nhà cho thuê, nên đi thử tuyến ra biển và đường về cầu Rồng."
       },
-      "editedOn": "17/12/2026",
+      "editedOn": "18/12/2026",
       "imageAlt": "Đường Chính Hữu An Hải Đà Nẵng",
       "nearbyRoads": [
         "Mỹ Khê 7",
-        "Đặng Vũ Hỷ"
+        "Đặng Vũ Hỷ",
+        "Hồ Nghinh",
+        "Nguyễn Công Trứ",
+        "Võ Văn Kiệt"
       ],
       "image": "/uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp",
       "faq": [
@@ -911,7 +1069,13 @@
           "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Lương Bằng thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ]
+      ],
+      "road": {
+        "oldWard": "Hòa Khánh Bắc và Hòa Hiệp Nam",
+        "localContext": "Đường Nguyễn Lương Bằng dài khoảng 6,35 km từ nút Tôn Đức Thắng – Âu Cơ gần chợ Hòa Khánh đến cầu Nam Ô, tiếp nối Nguyễn Văn Cừ. Khi chọn nhà, cần đối chiếu số kiệt vì hai đầu tuyến cách nhau khá xa."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": []
     }
   ]
 }
