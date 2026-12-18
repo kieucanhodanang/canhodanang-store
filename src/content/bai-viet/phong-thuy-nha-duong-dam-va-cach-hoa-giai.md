@@ -1,11 +1,12 @@
 ---
 articleAuthor: editorial
-title: "Nhà Đường Đâm Có Sao Không? 7 Cách Hóa Giải Thế Lộ Xung"
+title: Nhà Đường Đâm Có Sao Không? 7 Cách Hóa Giải Thế Lộ Xung
 customSlug: phong-thuy-nha-duong-dam-va-cach-hoa-giai
 cmsGeneratedSlug: phong-thuy-nha-duong-dam-va-cach-hoa-giai
-description: Nhà ở ngã ba chữ T, đường đâm vào cửa chính hay đâm lệch một bên có gì khác nhau? Tham khảo 7 cách hóa giải theo phong thủy và giải pháp bố trí nhà ở an toàn.
+description: Nhà ở ngã ba chữ T, đường đâm vào cửa chính hay đâm lệch một bên có
+  gì khác nhau? Tham khảo 7 cách hóa giải theo phong thủy và giải pháp bố trí
+  nhà ở an toàn.
 seoTitle: Nhà Đường Đâm Có Sao Không? 7 Cách Hóa Giải Phong Thủy
-seoDescription: Tìm hiểu phong thủy nhà bị đường đâm thẳng vào cửa, đâm lệch, nhà cuối kiệt và 7 cách hóa giải bằng cây xanh, bình phong, cửa lệch và bố trí nội thất.
 focusKeyword: nhà đường đâm
 secondaryKeywords:
   - đường đâm thẳng vào nhà
@@ -19,23 +20,40 @@ secondaryKeywords:
   - có nên mua nhà đường đâm
 faq:
   - question: Nhà đường đâm có sao không?
-    answer: "Phong thủy hình thế truyền thống gọi trường hợp trục đường hướng thẳng vào nhà là lộ xung. Mức độ bất tiện trong sinh hoạt phụ thuộc chiều rộng đường, lưu lượng xe, khoảng lùi và vị trí cửa. Cần đánh giá an toàn, ánh sáng, tiếng ồn và sự riêng tư của từng căn nhà."
+    answer: Phong thủy hình thế truyền thống gọi trường hợp trục đường hướng thẳng
+      vào nhà là lộ xung. Mức độ bất tiện trong sinh hoạt phụ thuộc chiều rộng
+      đường, lưu lượng xe, khoảng lùi và vị trí cửa. Cần đánh giá an toàn, ánh
+      sáng, tiếng ồn và sự riêng tư của từng căn nhà.
   - question: Đường đâm lệch vào nhà có cần hóa giải không?
-    answer: "Cần xác định trục đường hướng vào cửa, cửa sổ, sân hay tường bên. Nếu cửa nằm lệch trục và nhà ít bị ánh đèn xe chiếu trực tiếp, có thể chỉ cần điều chỉnh lớp che chắn hoặc bố trí cây xanh để tăng sự riêng tư."
+    answer: Cần xác định trục đường hướng vào cửa, cửa sổ, sân hay tường bên. Nếu
+      cửa nằm lệch trục và nhà ít bị ánh đèn xe chiếu trực tiếp, có thể chỉ cần
+      điều chỉnh lớp che chắn hoặc bố trí cây xanh để tăng sự riêng tư.
   - question: Đường đâm vào hông nhà khác gì đường đâm vào cửa chính?
-    answer: "Hông nhà có mảng tường kín thường đỡ bị nhìn thẳng vào không gian sinh hoạt hơn cửa chính. Tuy nhiên vẫn cần khảo sát đường xe tiếp cận, các ô cửa bên hông và nguy cơ va chạm."
+    answer: Hông nhà có mảng tường kín thường đỡ bị nhìn thẳng vào không gian sinh
+      hoạt hơn cửa chính. Tuy nhiên vẫn cần khảo sát đường xe tiếp cận, các ô
+      cửa bên hông và nguy cơ va chạm.
   - question: Có thể dùng cây xanh hoặc bình phong để hóa giải nhà đường đâm không?
-    answer: "Có thể tham khảo cây xanh, lam che hoặc bình phong trong phạm vi đất nhà để hạn chế ánh đèn và tầm nhìn trực tiếp. Bố trí sao cho không cản lối thoát hiểm, thông gió và tầm nhìn an toàn tại nút giao."
+    answer: Có thể tham khảo cây xanh, lam che hoặc bình phong trong phạm vi đất nhà
+      để hạn chế ánh đèn và tầm nhìn trực tiếp. Bố trí sao cho không cản lối
+      thoát hiểm, thông gió và tầm nhìn an toàn tại nút giao.
   - question: Treo gương bát quái có hóa giải hoàn toàn đường đâm không?
-    answer: "Đây là vật phẩm theo quan niệm dân gian. Chưa có bằng chứng khoa học đáng tin cậy cho thấy gương bát quái loại bỏ được vận hạn hoặc nguy cơ tai nạn. Nếu sử dụng vì tín ngưỡng, tránh gây chói mắt cho người đi đường và ảnh hưởng hàng xóm."
+    answer: Đây là vật phẩm theo quan niệm dân gian. Chưa có bằng chứng khoa học
+      đáng tin cậy cho thấy gương bát quái loại bỏ được vận hạn hoặc nguy cơ tai
+      nạn. Nếu sử dụng vì tín ngưỡng, tránh gây chói mắt cho người đi đường và
+      ảnh hưởng hàng xóm.
   - question: Nhà cuối kiệt có phải đều là nhà bị đường đâm không?
-    answer: "Nhà cuối kiệt nằm ngay trục giao thông có thể mang hình thế lộ xung theo phong thủy. Những kiệt ít xe, có sân lùi hoặc cửa lệch trục cần được xem xét khác với ngã ba có xe lưu thông thường xuyên."
+    answer: Nhà cuối kiệt nằm ngay trục giao thông có thể mang hình thế lộ xung theo
+      phong thủy. Những kiệt ít xe, có sân lùi hoặc cửa lệch trục cần được xem
+      xét khác với ngã ba có xe lưu thông thường xuyên.
+seoDescription: Tìm hiểu phong thủy nhà bị đường đâm thẳng vào cửa, đâm lệch,
+  nhà cuối kiệt và 7 cách hóa giải bằng cây xanh, bình phong, cửa lệch và bố trí
+  nội thất.
 newsUrlCategory: phong-thuy
 category: phong-thuy
 image: /uploads/nha-duong-dam-nga-ba-chu-t.webp
 imageAlt: Hình minh họa nhà phố có cửa chính đối diện trục đường tại ngã ba chữ T
 date: 2026-12-18T16:37:57+07:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
