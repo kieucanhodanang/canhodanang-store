@@ -13,6 +13,16 @@
         "cho thuê căn hộ Sơn Trà Đà Nẵng",
         "thuê nhà nguyên căn Sơn Trà Đà Nẵng",
         "bất động sản cho thuê quận cũ Sơn Trà Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Sơn Trà cũ nay thuộc những phường nào?",
+          "answer": "Quận Sơn Trà cũ nay gồm phường An Hải và phường Sơn Trà. Nếu tìm ở Phước Mỹ hoặc An Hải Bắc, hãy chọn phường An Hải. Với Thọ Quang, Mân Thái hoặc Nại Hiên Đông, hãy chọn phường Sơn Trà."
+        },
+        {
+          "question": "Thuê nhà tại quận Sơn Trà cũ cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -27,6 +37,16 @@
         "cho thuê căn hộ Hải Châu Đà Nẵng",
         "thuê nhà nguyên căn Hải Châu Đà Nẵng",
         "bất động sản cho thuê quận cũ Hải Châu Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Hải Châu cũ nay thuộc những phường nào?",
+          "answer": "Địa bàn quận Hải Châu cũ nay gồm phường Hải Châu và phường Hòa Cường. Ví dụ, địa chỉ ở Thạch Thang nay thuộc Hải Châu, còn Hòa Cường Bắc nay thuộc Hòa Cường."
+        },
+        {
+          "question": "Thuê nhà tại quận Hải Châu cũ cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -41,6 +61,16 @@
         "cho thuê căn hộ Thanh Khê Đà Nẵng",
         "thuê nhà nguyên căn Thanh Khê Đà Nẵng",
         "bất động sản cho thuê quận cũ Thanh Khê Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Thanh Khê cũ nay thuộc những phường nào?",
+          "answer": "Phần lớn địa bàn quận Thanh Khê cũ nay thuộc phường Thanh Khê. Riêng phường An Khê cũ hợp với Hòa An và Hòa Phát của quận Cẩm Lệ cũ thành phường An Khê mới."
+        },
+        {
+          "question": "Thuê nhà tại quận Thanh Khê cũ cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -55,6 +85,16 @@
         "cho thuê căn hộ Ngũ Hành Sơn Đà Nẵng",
         "thuê nhà nguyên căn Ngũ Hành Sơn Đà Nẵng",
         "bất động sản cho thuê quận cũ Ngũ Hành Sơn Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Ngũ Hành Sơn cũ nay thuộc phường nào?",
+          "answer": "Bốn phường Mỹ An, Khuê Mỹ, Hòa Hải và Hòa Quý của quận Ngũ Hành Sơn cũ nay cùng thuộc phường Ngũ Hành Sơn. Khi tìm nhà gần biển, hãy đối chiếu thêm tên đường và lối ra bãi tắm."
+        },
+        {
+          "question": "Thuê nhà tại quận Ngũ Hành Sơn cũ cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     }
   ],
@@ -71,6 +111,16 @@
         "cho thuê căn hộ An Hải Đà Nẵng",
         "thuê nhà nguyên căn An Hải Đà Nẵng",
         "bất động sản cho thuê phường An Hải Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường An Hải gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường An Hải được hình thành từ các phường Phước Mỹ, An Hải Bắc và An Hải Nam. Từ 01/01/2025, An Hải Đông và An Hải Tây đã hợp thành An Hải Nam."
+        },
+        {
+          "question": "Thuê nhà tại phường An Hải cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -85,6 +135,16 @@
         "cho thuê căn hộ Hải Châu Đà Nẵng",
         "thuê nhà nguyên căn Hải Châu Đà Nẵng",
         "bất động sản cho thuê phường Hải Châu Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hải Châu gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hải Châu được hình thành từ các phường Thanh Bình, Thuận Phước, Thạch Thang, Phước Ninh và Hải Châu. Từ 01/01/2025, Nam Dương và Bình Hiên nhập vào Phước Ninh, còn Hải Châu I và Hải Châu II hợp thành Hải Châu."
+        },
+        {
+          "question": "Thuê nhà tại phường Hải Châu cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -99,6 +159,16 @@
         "cho thuê căn hộ Hòa Cường Đà Nẵng",
         "thuê nhà nguyên căn Hòa Cường Đà Nẵng",
         "bất động sản cho thuê phường Hòa Cường Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hòa Cường gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hòa Cường được hình thành từ các phường Bình Thuận, Hòa Thuận Tây, Hòa Cường Bắc và Hòa Cường Nam. Địa chỉ cũ ghi Hòa Thuận Đông cũng thuộc Hòa Cường vì Hòa Thuận Đông đã nhập vào Bình Thuận từ 01/01/2025."
+        },
+        {
+          "question": "Thuê nhà tại phường Hòa Cường cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -113,6 +183,16 @@
         "cho thuê căn hộ Ngũ Hành Sơn Đà Nẵng",
         "thuê nhà nguyên căn Ngũ Hành Sơn Đà Nẵng",
         "bất động sản cho thuê phường Ngũ Hành Sơn Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Ngũ Hành Sơn gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Ngũ Hành Sơn được hình thành từ bốn phường Mỹ An, Khuê Mỹ, Hòa Hải và Hòa Quý của quận Ngũ Hành Sơn cũ."
+        },
+        {
+          "question": "Thuê nhà tại phường Ngũ Hành Sơn cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -127,6 +207,16 @@
         "cho thuê căn hộ Sơn Trà Đà Nẵng",
         "thuê nhà nguyên căn Sơn Trà Đà Nẵng",
         "bất động sản cho thuê phường Sơn Trà Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Sơn Trà gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Sơn Trà được hình thành từ ba phường Thọ Quang, Mân Thái và Nại Hiên Đông. Các địa chỉ ở Phước Mỹ thuộc phường An Hải hiện nay, dù trước đây cùng thuộc quận Sơn Trà."
+        },
+        {
+          "question": "Thuê nhà tại phường Sơn Trà cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -141,6 +231,16 @@
         "cho thuê căn hộ Thanh Khê Đà Nẵng",
         "thuê nhà nguyên căn Thanh Khê Đà Nẵng",
         "bất động sản cho thuê phường Thanh Khê Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Thanh Khê gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Thanh Khê được hình thành từ các phường Xuân Hà, Chính Gián, Thạc Gián, Thanh Khê Tây và Thanh Khê Đông. Từ 01/01/2025, Tam Thuận nhập vào Xuân Hà, Tân Chính vào Chính Gián, Vĩnh Trung vào Thạc Gián và Hòa Khê vào Thanh Khê Đông."
+        },
+        {
+          "question": "Thuê nhà tại phường Thanh Khê cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -155,6 +255,16 @@
         "cho thuê căn hộ Hòa Khánh Đà Nẵng",
         "thuê nhà nguyên căn Hòa Khánh Đà Nẵng",
         "bất động sản cho thuê phường Hòa Khánh Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hòa Khánh gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hòa Khánh được hình thành từ hai phường Hòa Khánh Nam, Hòa Minh và xã Hòa Sơn. Hòa Khánh Bắc thuộc phường Liên Chiểu hiện nay."
+        },
+        {
+          "question": "Thuê nhà tại phường Hòa Khánh cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     }
   ],
@@ -171,6 +281,16 @@
         "cho thuê căn hộ Hàm Nghi Đà Nẵng",
         "thuê nhà nguyên căn Hàm Nghi Đà Nẵng",
         "bất động sản cho thuê đường Hàm Nghi Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Hàm Nghi thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Hàm Nghi thuộc phường Thạc Gián. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Thạc Gián và Vĩnh Trung."
+        },
+        {
+          "question": "Thuê nhà tại đường Hàm Nghi cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     },
     {
@@ -187,6 +307,10 @@
         "bất động sản cho thuê đường Hoàng Diệu Đà Nẵng"
       ],
       "faq": [
+        {
+          "question": "Đường Hoàng Diệu thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Hoàng Diệu thuộc các phường Phước Ninh và Bình Thuận. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Phước Ninh, Nam Dương, Bình Hiên, Bình Thuận và Hòa Thuận Đông. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
         {
           "question": "Thuê nhà nguyên căn 3 phòng ngủ đường Hoàng Diệu khoảng bao nhiêu tiền?",
           "answer": "Căn ở kiệt 580 gần chợ Mới có giá chào 9,5 triệu đồng/tháng. Căn 51 m² có 3 phòng ngủ khép kín được chào 12,5 triệu đồng/tháng. Hai mức giá này tương ứng với hai căn cụ thể, có cách bố trí và vị trí khác nhau."
@@ -217,6 +341,16 @@
         "cho thuê căn hộ Trần Cao Vân Đà Nẵng",
         "thuê nhà nguyên căn Trần Cao Vân Đà Nẵng",
         "bất động sản cho thuê đường Trần Cao Vân Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Trần Cao Vân thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Trần Cao Vân thuộc các phường Thanh Khê Đông và Xuân Hà. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Thanh Khê Đông, Xuân Hà và Tam Thuận. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "Thuê nhà tại đường Trần Cao Vân cần tính thêm những khoản nào ngoài tiền thuê?",
+          "answer": "Hãy hỏi riêng giá điện, nước, phí quản lý, chỗ để xe và internet. Tiền cọc và số tháng trả trước quyết định số tiền cần chuẩn bị khi nhận nhà."
+        }
       ]
     }
   ]
