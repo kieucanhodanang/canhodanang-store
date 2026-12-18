@@ -110,6 +110,8 @@ Trong nhóm bất động sản mặt tiền, một căn nhà 3 tầng diện t�
 
 Bất động sản mặt tiền có thể phù hợp với hoạt động kinh doanh cửa hàng, văn phòng, dịch vụ ăn uống, căn hộ cho thuê hoặc các mô hình lưu trú tùy đặc điểm từng vị trí.
 
+Để so với các mức khảo sát trong tháng, xem [nhà đất đang bán trên đường Lê Hữu Trác](/nha-dat-tho-cu/duong/le-huu-trac/).
+
 ## Vì sao nhà đất đường Lê Hữu Trác có giá trị đầu tư?
 
 ### 1. Vị trí gần biển Mỹ Khê

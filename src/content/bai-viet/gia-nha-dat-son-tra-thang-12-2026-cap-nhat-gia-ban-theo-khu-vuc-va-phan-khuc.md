@@ -181,6 +181,8 @@ Bất động sản tại đây phục vụ nhiều nhóm nhu cầu, từ an cư
 
 Khi lựa chọn nhà đất tại Thọ Quang, khách hàng nên ưu tiên khảo sát vị trí thực tế, khả năng kết nối giao thông, môi trường sống và quy hoạch xây dựng.
 
+Có thể đối chiếu thêm giá chào từng căn trên [đường Nguyễn Công Trứ](/nha-dat-tho-cu/duong/nguyen-cong-tru/), [đường Ngô Quyền](/nha-dat-tho-cu/duong/ngo-quyen/) và [đường Hồ Nghinh](/nha-dat-tho-cu/duong/ho-nghinh/).
+
 ## Giá nhà kiệt và nhà mặt tiền Sơn Trà khác nhau như thế nào?
 
 ### Nhà kiệt nhỏ

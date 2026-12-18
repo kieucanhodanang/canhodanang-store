@@ -13,6 +13,16 @@
         "bán đất Sơn Trà Đà Nẵng",
         "mua bán nhà đất quận cũ Sơn Trà Đà Nẵng",
         "giá nhà đất Sơn Trà Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Sơn Trà cũ nay thuộc những phường nào?",
+          "answer": "Quận Sơn Trà cũ nay gồm phường An Hải và phường Sơn Trà. Nếu tìm ở Phước Mỹ hoặc An Hải Bắc, hãy chọn phường An Hải. Với Thọ Quang, Mân Thái hoặc Nại Hiên Đông, hãy chọn phường Sơn Trà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại quận Sơn Trà cũ thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -27,6 +37,16 @@
         "bán đất Hải Châu Đà Nẵng",
         "mua bán nhà đất quận cũ Hải Châu Đà Nẵng",
         "giá nhà đất Hải Châu Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Hải Châu cũ nay thuộc những phường nào?",
+          "answer": "Địa bàn quận Hải Châu cũ nay gồm phường Hải Châu và phường Hòa Cường. Ví dụ, địa chỉ ở Thạch Thang nay thuộc Hải Châu, còn Hòa Cường Bắc nay thuộc Hòa Cường."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại quận Hải Châu cũ thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -41,6 +61,16 @@
         "bán đất Thanh Khê Đà Nẵng",
         "mua bán nhà đất quận cũ Thanh Khê Đà Nẵng",
         "giá nhà đất Thanh Khê Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Thanh Khê cũ nay thuộc những phường nào?",
+          "answer": "Phần lớn địa bàn quận Thanh Khê cũ nay thuộc phường Thanh Khê. Riêng phường An Khê cũ hợp với Hòa An và Hòa Phát của quận Cẩm Lệ cũ thành phường An Khê mới."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại quận Thanh Khê cũ thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -55,6 +85,16 @@
         "bán đất Ngũ Hành Sơn Đà Nẵng",
         "mua bán nhà đất quận cũ Ngũ Hành Sơn Đà Nẵng",
         "giá nhà đất Ngũ Hành Sơn Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Ngũ Hành Sơn cũ nay thuộc phường nào?",
+          "answer": "Bốn phường Mỹ An, Khuê Mỹ, Hòa Hải và Hòa Quý của quận Ngũ Hành Sơn cũ nay cùng thuộc phường Ngũ Hành Sơn. Khi tìm nhà gần biển, hãy đối chiếu thêm tên đường và lối ra bãi tắm."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại quận Ngũ Hành Sơn cũ thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     }
   ],
@@ -71,6 +111,16 @@
         "bán đất An Hải Đà Nẵng",
         "mua bán nhà đất phường An Hải Đà Nẵng",
         "giá nhà đất An Hải Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường An Hải gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường An Hải được hình thành từ các phường Phước Mỹ, An Hải Bắc và An Hải Nam. Từ 01/01/2025, An Hải Đông và An Hải Tây đã hợp thành An Hải Nam."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường An Hải thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -85,6 +135,16 @@
         "bán đất An Khê Đà Nẵng",
         "mua bán nhà đất phường An Khê Đà Nẵng",
         "giá nhà đất An Khê Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường An Khê gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường An Khê được hình thành từ ba phường An Khê, Hòa An và Hòa Phát. An Khê cũ thuộc quận Thanh Khê, còn Hòa An và Hòa Phát thuộc quận Cẩm Lệ."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường An Khê thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -99,6 +159,16 @@
         "bán đất Hải Châu Đà Nẵng",
         "mua bán nhà đất phường Hải Châu Đà Nẵng",
         "giá nhà đất Hải Châu Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hải Châu gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hải Châu được hình thành từ các phường Thanh Bình, Thuận Phước, Thạch Thang, Phước Ninh và Hải Châu. Từ 01/01/2025, Nam Dương và Bình Hiên nhập vào Phước Ninh, còn Hải Châu I và Hải Châu II hợp thành Hải Châu."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường Hải Châu thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -113,6 +183,16 @@
         "bán đất Ngũ Hành Sơn Đà Nẵng",
         "mua bán nhà đất phường Ngũ Hành Sơn Đà Nẵng",
         "giá nhà đất Ngũ Hành Sơn Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Ngũ Hành Sơn gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Ngũ Hành Sơn được hình thành từ bốn phường Mỹ An, Khuê Mỹ, Hòa Hải và Hòa Quý của quận Ngũ Hành Sơn cũ."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường Ngũ Hành Sơn thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -127,6 +207,16 @@
         "bán đất Sơn Trà Đà Nẵng",
         "mua bán nhà đất phường Sơn Trà Đà Nẵng",
         "giá nhà đất Sơn Trà Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Sơn Trà gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Sơn Trà được hình thành từ ba phường Thọ Quang, Mân Thái và Nại Hiên Đông. Các địa chỉ ở Phước Mỹ thuộc phường An Hải hiện nay, dù trước đây cùng thuộc quận Sơn Trà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường Sơn Trà thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -141,6 +231,16 @@
         "bán đất Thanh Khê Đà Nẵng",
         "mua bán nhà đất phường Thanh Khê Đà Nẵng",
         "giá nhà đất Thanh Khê Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Thanh Khê gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Thanh Khê được hình thành từ các phường Xuân Hà, Chính Gián, Thạc Gián, Thanh Khê Tây và Thanh Khê Đông. Từ 01/01/2025, Tam Thuận nhập vào Xuân Hà, Tân Chính vào Chính Gián, Vĩnh Trung vào Thạc Gián và Hòa Khê vào Thanh Khê Đông."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường Thanh Khê thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -155,6 +255,16 @@
         "bán đất Hải Vân Đà Nẵng",
         "mua bán nhà đất phường Hải Vân Đà Nẵng",
         "giá nhà đất Hải Vân Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hải Vân gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hải Vân được hình thành từ hai phường Hòa Hiệp Bắc, Hòa Hiệp Nam, xã Hòa Bắc và một phần xã Hòa Liên. Với địa chỉ ghi Hòa Liên, cần đối chiếu vị trí cụ thể vì phần còn lại thuộc phường Liên Chiểu."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường Hải Vân thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -169,6 +279,16 @@
         "bán đất Hòa Cường Đà Nẵng",
         "mua bán nhà đất phường Hòa Cường Đà Nẵng",
         "giá nhà đất Hòa Cường Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hòa Cường gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hòa Cường được hình thành từ các phường Bình Thuận, Hòa Thuận Tây, Hòa Cường Bắc và Hòa Cường Nam. Địa chỉ cũ ghi Hòa Thuận Đông cũng thuộc Hòa Cường vì Hòa Thuận Đông đã nhập vào Bình Thuận từ 01/01/2025."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường Hòa Cường thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -183,6 +303,16 @@
         "bán đất Hòa Khánh Đà Nẵng",
         "mua bán nhà đất phường Hòa Khánh Đà Nẵng",
         "giá nhà đất Hòa Khánh Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hòa Khánh gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hòa Khánh được hình thành từ hai phường Hòa Khánh Nam, Hòa Minh và xã Hòa Sơn. Hòa Khánh Bắc thuộc phường Liên Chiểu hiện nay."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường Hòa Khánh thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     },
     {
@@ -197,6 +327,16 @@
         "bán đất Liên Chiểu Đà Nẵng",
         "mua bán nhà đất phường Liên Chiểu Đà Nẵng",
         "giá nhà đất Liên Chiểu Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Liên Chiểu gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Liên Chiểu được hình thành từ phường Hòa Khánh Bắc và phần xã Hòa Liên còn lại sau khi một phần được nhập vào phường Hải Vân."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại phường Liên Chiểu thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
       ]
     }
   ],
@@ -215,6 +355,31 @@
         "giá nhà đất Hà Huy Tập Đà Nẵng",
         "bán nhà kiệt Hà Huy Tập Đà Nẵng",
         "bán nhà mặt tiền Hà Huy Tập Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Hà Huy Tập thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Hà Huy Tập thuộc các phường Xuân Hà, Thanh Khê Đông, Chính Gián và An Khê. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Xuân Hà, Thanh Khê Đông, Chính Gián, Hòa Khê và An Khê. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Hà Huy Tập thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Xuân Hà, Thanh Khê Đông, Chính Gián và An Khê",
+        "localContext": "Đường Hà Huy Tập dài khoảng 2,4 km nối Trần Cao Vân với Trường Chinh và cắt qua đường sắt Bắc – Nam. Nên so sánh thời gian đi làm từ hai phía đường sắt."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Trần Cao Vân",
+        "Nguyễn Phước Nguyên"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Hà Huy Tập",
+          "text": "Lô đất 53 m² tại kiệt 457 phù hợp để tính phương án xây mới. Khi so với nhà ba tầng trên đất 55 m², hãy cộng cả tiền xây dựng và tiền thuê chỗ ở trong thời gian thi công."
+        }
       ]
     },
     {
@@ -222,7 +387,7 @@
       "slug": "hoang-dieu",
       "seoTitle": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
       "heading": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hoàng Diệu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "intro": "Tìm nhà gần chợ Mới, nhà kiệt sát Nguyễn Văn Linh và tòa căn hộ cho thuê trên đường Hoàng Diệu.",
       "seoDescription": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Hoàng Diệu Đà Nẵng",
       "secondaryKeywords": [
@@ -234,25 +399,43 @@
       ],
       "faq": [
         {
-          "question": "Đường Hoàng Diệu thuộc phường Hải Châu hay Hòa Cường?",
-          "answer": "Các tin trên đường Hoàng Diệu thuộc cả phường Hải Châu và phường Hòa Cường, trong phạm vi quận Hải Châu cũ. Khi tìm nhà theo phường hiện nay, nên đối chiếu địa chỉ từng căn, nhất là với nhà nằm sâu trong kiệt."
+          "question": "Đường Hoàng Diệu thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Hoàng Diệu thuộc các phường Phước Ninh và Bình Thuận. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Phước Ninh, Nam Dương, Bình Hiên, Bình Thuận và Hòa Thuận Đông. Tên phường phụ thuộc vào đoạn đường và số nhà. Hiện nay tuyến đường thuộc hai phường Hải Châu và Hòa Cường."
         },
         {
-          "question": "Dưới 3 tỷ đồng có nhà kiệt Hoàng Diệu nào để ở?",
-          "answer": "Hai ví dụ là nhà mê lửng 40 m² tại kiệt 266 chào 2,35 tỷ đồng và nhà 2 tầng 52 m² gần chợ Mới chào 2,8 tỷ đồng. Cả hai đều có 2 phòng ngủ. Căn gần chợ có thêm 12 m² đất, còn căn kiệt 266 có giá chào thấp hơn 450 triệu đồng."
+          "question": "Giá nhà kiệt Hoàng Diệu khoảng bao nhiêu?",
+          "answer": "Giá từng nhóm được cập nhật theo tin đang bán trong bảng phía trên. Nên so riêng nhà để ở với tòa căn hộ khai thác cho thuê."
         },
         {
           "question": "Kiệt 266 Hoàng Diệu có ô tô vào được không?",
           "answer": "Tùy nhánh kiệt. Căn nhà mê lửng 40 m² có lối vào rộng 3 m, còn tòa 15 phòng nằm ở đoạn kiệt rộng 4 m. Nếu cần đỗ ô tô tại nhà, hãy kiểm tra đoạn hẹp nhất, góc rẽ cuối và chiều rộng cửa của đúng căn định mua."
         },
         {
-          "question": "Mua nhà Hoàng Diệu gần chợ Mới hay gần Nguyễn Văn Linh thì phù hợp hơn?",
-          "answer": "Nếu thường đi chợ và muốn có thêm diện tích sinh hoạt, có thể xem căn 2 tầng 52 m² gần chợ Mới. Nếu hay đi qua trục Nguyễn Văn Linh và ưu tiên ánh sáng tự nhiên, có thể so sánh với căn mê lửng 50,5 m² có ba mặt thoáng."
+          "question": "Nên chọn đoạn nào để kinh doanh hoặc ở lâu dài?",
+          "answer": "Để kinh doanh, nên xem mặt tiền gần nút giao Nguyễn Văn Linh và kiểm tra chỗ dừng xe. Để ở, có thể ưu tiên kiệt gần chợ Mới hoặc nhánh thông ra Nguyễn Hoàng nếu thuận đường đi làm."
+        }
+      ],
+      "editedOn": "18/12/2026",
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất phổ biến trên đường Hoàng Diệu",
+          "text": "Nhà phố mặt tiền phù hợp với cửa hàng cần dễ nhận diện. Nhà kiệt hai tầng hoặc mê lửng gần chợ Mới phù hợp với gia đình muốn ở trung tâm. Nếu nhà có người cao tuổi, nên ưu tiên phòng ngủ và nhà vệ sinh ở tầng một, đồng thời kiểm tra khoảng sân để xe.\nVới nhu cầu cho thuê, có thể so sánh mô hình tòa ba tầng, 10 căn ở kiệt 356 với tòa bốn tầng, 15 phòng ở kiệt 266. Nên đối chiếu tiền thuê thực thu trong 12 tháng, tỷ lệ phòng trống và chi phí vận hành."
         },
         {
-          "question": "Tòa căn hộ kiệt 266 và kiệt 356 Hoàng Diệu khác nhau thế nào?",
-          "answer": "Tòa kiệt 266 có 4 tầng, 15 phòng khép kín trên đất 160 m². Tòa kiệt 356 có 3 tầng, 10 căn trên đất 97 m². Để so sánh hiệu quả cho thuê, nên lấy tiền thuê thực thu trong cùng 12 tháng, trừ chi phí vận hành rồi đối chiếu với giá mua từng tòa."
+          "heading": "Kinh nghiệm mua bán & kiểm tra pháp lý nhà đất đường Hoàng Diệu",
+          "text": "Đo chiều ngang thực tế, đoạn kiệt hẹp nhất và góc rẽ cuối vào nhà. Cùng ở kiệt 266 nhưng lối vào từng nhánh có thể rộng 3 m hoặc 4 m. Nếu cần đỗ ô tô trong nhà, hãy lái thử đến tận cửa.\nĐối chiếu diện tích đất, ranh thửa và phần nhà ghi trên sổ hồng với hiện trạng, giấy phép xây dựng và hồ sơ hoàn công nếu có. Trước khi đặt cọc, tra cứu quy hoạch thửa đất và khu vực xung quanh, kiểm tra lộ giới và chỉ giới xây dựng tại cơ quan có thẩm quyền."
         }
+      ],
+      "road": {
+        "oldWard": "Phước Ninh và Bình Thuận",
+        "localContext": "Đường Hoàng Diệu dài khoảng 1,98 km từ Phan Châu Trinh đến Duy Tân, qua Lê Đình Dương và Nguyễn Văn Linh. Mặt tiền tập trung nhiều cửa hàng. Với văn phòng hoặc điểm bán lẻ, hãy khảo sát chỗ dừng xe và lượng người qua lại đúng giờ mở cửa."
+      },
+      "nearbyRoads": [
+        "Ông Ích Khiêm",
+        "Trưng Nữ Vương",
+        "Nguyễn Văn Linh",
+        "Lê Đình Dương",
+        "Núi Thành"
       ]
     },
     {
@@ -269,6 +452,32 @@
         "giá nhà đất Lê Hữu Trác Đà Nẵng",
         "bán nhà kiệt Lê Hữu Trác Đà Nẵng",
         "bán nhà mặt tiền Lê Hữu Trác Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Lê Hữu Trác thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Lê Hữu Trác thuộc các phường An Hải Nam và Phước Mỹ. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi An Hải Đông và Phước Mỹ. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Lê Hữu Trác thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "An Hải Nam và Phước Mỹ",
+        "localContext": "Đường Lê Hữu Trác dài khoảng 900 m từ Ngô Quyền đến Lâm Hoành. Bề rộng lòng đường thay đổi theo đoạn nên cần xem chỗ dừng xe ngay trước nhà nếu dự định kinh doanh."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ngô Quyền",
+        "Lương Thế Vinh",
+        "Mỹ Khê 7"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Lê Hữu Trác",
+          "text": "Ở các kiệt rộng 5–6 m có cả đất góc và nhà hai tầng. Nếu mua để ở ngay, hãy dự tính chi phí sửa nhà. Nếu mua đất xây mới, cần xem lối xe chở vật liệu vào công trình."
+        }
       ]
     },
     {
@@ -289,7 +498,7 @@
       "road": {
         "sidewalk": "3",
         "start": "Ngô Quyền",
-        "oldWard": "An Hải Tây",
+        "oldWard": "An Hải Nam",
         "width": "5,5",
         "length": "450",
         "district": "Sơn Trà",
@@ -297,7 +506,7 @@
         "end": "Mỹ Khê 7",
         "map": "https://maps.app.goo.gl/nzkRtaSD6voCYe757",
         "ward": "An Hải",
-        "localContext": "Từ đường Lương Thế Vinh, cư dân có thể theo Ngô Quyền ra trục Võ Văn Kiệt để đi về phía cầu Rồng hoặc biển Mỹ Khê. Với nhà trong kiệt 88, lối thông ra Mỹ Khê 7 giúp người đi ô tô có thêm lựa chọn khi ra vào khu dân cư."
+        "localContext": "Đường Lương Thế Vinh dài khoảng 450 m từ Ngô Quyền vào khu dân cư. Với nhà kiệt 88, nên đối chiếu đường ra Mỹ Khê 7 với lối ra Ngô Quyền theo hướng đi hằng ngày. Từ Ngô Quyền có thể đi theo Võ Văn Kiệt về cầu Rồng hoặc biển Mỹ Khê."
       },
       "roadBlocks": [
         {
@@ -317,9 +526,13 @@
           "body": "Khi so sánh hai tin có cùng diện tích đất, hãy xem thêm độ rộng kiệt, chiều ngang lô đất và phần nhà còn sử dụng được. Với nhà hai tầng, giá chào đã bao gồm công trình nên đơn giá trên mỗi mét vuông đất có thể chênh đáng kể so với lô có nhà cấp 4."
         }
       ],
-      "editedOn": "16/12/2026",
+      "editedOn": "18/12/2026",
       "imageAlt": "Đường Lương Thế Vinh An Hải Đà Nẵng ngay trung tâm du lịch cầu Rồng",
       "faq": [
+        {
+          "question": "Đường Lương Thế Vinh thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Lương Thế Vinh thuộc phường An Hải Nam. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi An Hải Đông và An Hải Tây."
+        },
         {
           "question": "Đường Lương Thế Vinh thuộc phường nào ở Đà Nẵng?",
           "answer": "Các tin nhà đất đường Lương Thế Vinh trên trang này thuộc phường An Hải, quận Sơn Trà cũ."
@@ -344,6 +557,17 @@
           "width": "5 m",
           "text": "Kiệt ô tô thông ra Mỹ Khê 7."
         }
+      ],
+      "nearbyRoads": [
+        "Mỹ Khê 7",
+        "Ngô Quyền",
+        "Lê Hữu Trác"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Lương Thế Vinh",
+          "text": "Kiệt 88 có đất ở lối ô tô rộng 5 m. Với nhà hai tầng nở hậu, nên đối chiếu chiều ngang ở cửa và cuối thửa để tính vị trí cầu thang, bếp và chỗ đỗ xe."
+        }
       ]
     },
     {
@@ -360,6 +584,33 @@
         "giá nhà đất Nguyễn Công Trứ Đà Nẵng",
         "bán nhà kiệt Nguyễn Công Trứ Đà Nẵng",
         "bán nhà mặt tiền Nguyễn Công Trứ Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Nguyễn Công Trứ thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Nguyễn Công Trứ thuộc các phường An Hải Nam, An Hải Bắc và Phước Mỹ. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi An Hải Đông, An Hải Tây, An Hải Bắc và Phước Mỹ. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Công Trứ thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "An Hải Nam, An Hải Bắc và Phước Mỹ",
+        "localContext": "Đường Nguyễn Công Trứ dài khoảng 1,6 km nối Trần Hưng Đạo bên sông Hàn với Hồ Nghinh ở phía biển. Nên so thời gian ra cầu sông Hàn và biển từ từng nhánh kiệt."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Trần Hưng Đạo",
+        "Hồ Nghinh",
+        "Ngô Quyền",
+        "Chính Hữu"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Nguyễn Công Trứ",
+          "text": "Nhà hai tầng kiệt 250 phù hợp để đối chiếu với nhà ba tầng có phòng cho thuê. Nếu chọn đất mặt tiền phía biển để kinh doanh, hãy đếm lượng khách qua lại theo từng khung giờ."
+        }
       ]
     },
     {
@@ -376,6 +627,30 @@
         "giá nhà đất Nguyễn Phước Nguyên Đà Nẵng",
         "bán nhà kiệt Nguyễn Phước Nguyên Đà Nẵng",
         "bán nhà mặt tiền Nguyễn Phước Nguyên Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Nguyễn Phước Nguyên thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Nguyễn Phước Nguyên thuộc phường An Khê."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Phước Nguyên thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "An Khê",
+        "localContext": "Đường Nguyễn Phước Nguyên dài khoảng 2,15 km từ Điện Biên Phủ gần cầu vượt Ngã Ba Huế đến Trường Chinh. Với nhà trong kiệt, nên đo khoảng cách từ cửa nhà đến nơi ô tô có thể dừng."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hà Huy Tập"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Nguyễn Phước Nguyên",
+          "text": "Nhà hai tầng ở kiệt 62 có diện tích đất 47 m², còn nhà cấp 4 ở kiệt 375 có 89 m². Nếu cần sân và phòng ngủ tầng một, nên so phần diện tích sử dụng được ngay trên mặt đất."
+        }
       ]
     },
     {
@@ -392,6 +667,32 @@
         "giá nhà đất Ông Ích Khiêm Đà Nẵng",
         "bán nhà kiệt Ông Ích Khiêm Đà Nẵng",
         "bán nhà mặt tiền Ông Ích Khiêm Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Ông Ích Khiêm thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Ông Ích Khiêm thuộc các phường Thanh Bình, Thạch Thang, Hải Châu và Phước Ninh. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Thanh Bình, Thạch Thang, Hải Châu II và Nam Dương. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Ông Ích Khiêm thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Thanh Bình, Thạch Thang, Hải Châu và Phước Ninh",
+        "localContext": "Đường Ông Ích Khiêm dài khoảng 2,3 km từ Nguyễn Tất Thành phía biển Thanh Bình đến nút giao Hoàng Diệu. Nên so chỗ để xe giữa đoạn gần chợ và các nhánh kiệt dân cư."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hoàng Diệu",
+        "Trần Cao Vân",
+        "Trưng Nữ Vương"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Ông Ích Khiêm",
+          "text": "Khi chọn đất trong kiệt, nên xem đồng thời lối ô tô 4 m và bề ngang thửa đất. Đất rộng ngang nhưng nằm sau góc cua hẹp vẫn có thể khó đưa xe vào sân."
+        }
       ]
     },
     {
@@ -408,6 +709,32 @@
         "giá nhà đất Trưng Nữ Vương Đà Nẵng",
         "bán nhà kiệt Trưng Nữ Vương Đà Nẵng",
         "bán nhà mặt tiền Trưng Nữ Vương Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Trưng Nữ Vương thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Trưng Nữ Vương thuộc các phường Phước Ninh, Bình Thuận và Hòa Thuận Tây. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Bình Hiên, Bình Thuận, Hòa Thuận Đông và Hòa Thuận Tây. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Trưng Nữ Vương thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Phước Ninh, Bình Thuận và Hòa Thuận Tây",
+        "localContext": "Đường Trưng Nữ Vương dài khoảng 2,95 km từ Nguyễn Văn Linh gần Bảo tàng Điêu khắc Chăm về phía Đài Khí tượng Thủy văn khu vực Trung Trung Bộ. Khi xem nhà, nên thử cả chiều đi lẫn chiều về."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hoàng Diệu",
+        "Núi Thành",
+        "Ông Ích Khiêm"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Trưng Nữ Vương",
+          "text": "Nhà ở kiệt 50 và kiệt 448 có diện tích đất khoảng 28–30 m². Khi so với nhà ba tầng lô góc tại kiệt 60, cần xem diện tích còn lại sau khi bố trí cầu thang và khu vệ sinh."
+        }
       ]
     },
     {
@@ -424,6 +751,31 @@
         "giá nhà đất Trần Cao Vân Đà Nẵng",
         "bán nhà kiệt Trần Cao Vân Đà Nẵng",
         "bán nhà mặt tiền Trần Cao Vân Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Trần Cao Vân thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Trần Cao Vân thuộc các phường Thanh Khê Đông và Xuân Hà. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Thanh Khê Đông, Xuân Hà và Tam Thuận. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Trần Cao Vân thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Thanh Khê Đông và Xuân Hà",
+        "localContext": "Đường Trần Cao Vân dài khoảng 3,97 km từ Điện Biên Phủ qua phía sau ga Đà Nẵng tới Ông Ích Khiêm. Với nhà gần đường sắt, nên ghé vào giờ tàu qua để đánh giá tiếng ồn."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Hà Huy Tập",
+        "Ông Ích Khiêm"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Trần Cao Vân",
+          "text": "Nhà hai mặt kiệt và nhà trong kiệt thông ra Nguyễn Tất Thành có lợi thế khác nhau. Với nhà hai mặt kiệt, kiểm tra cửa phụ và độ riêng tư. Với kiệt thông, nên thử đi vào cả hai đầu."
+        }
       ]
     },
     {
@@ -440,6 +792,31 @@
         "giá nhà đất Võ Duy Ninh Đà Nẵng",
         "bán nhà kiệt Võ Duy Ninh Đà Nẵng",
         "bán nhà mặt tiền Võ Duy Ninh Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Võ Duy Ninh thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Võ Duy Ninh thuộc các phường Thọ Quang và Mân Thái. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Võ Duy Ninh thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Thọ Quang và Mân Thái",
+        "localContext": "Đường Võ Duy Ninh dài khoảng 470 m trong khu dân cư Bắc – Nam Phan Bá Phiến, kết nối với Đinh Công Trứ. Nên khảo sát các lối ra trục chính khi chọn nhà cho gia đình có ô tô."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Lê Tấn Trung",
+        "Ngô Quyền"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Võ Duy Ninh",
+          "text": "Có thể so đất mặt tiền đoạn nối dài với nhà cấp 4 trong kiệt gần biển Mân Thái. Với nhà góc nở hậu, cần đo cả chiều ngang phía trước và phía sau để dự tính mặt bằng xây mới."
+        }
       ]
     },
     {
@@ -456,6 +833,31 @@
         "giá nhà đất Núi Thành Đà Nẵng",
         "bán nhà kiệt Núi Thành Đà Nẵng",
         "bán nhà mặt tiền Núi Thành Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Núi Thành thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Núi Thành thuộc các phường Bình Thuận, Hòa Cường Bắc và Hòa Cường Nam. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Hòa Thuận Đông, Hòa Cường Bắc và Hòa Cường Nam. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Núi Thành thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Bình Thuận, Hòa Cường Bắc và Hòa Cường Nam",
+        "localContext": "Đường Núi Thành dài khoảng 3,2 km từ ngã ba Núi Thành đến Cách Mạng Tháng Tám. Nếu ưu tiên ở lâu dài, nên xem cả lối ô tô tránh nhau và đường đi học vào buổi sáng."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Trưng Nữ Vương",
+        "Hoàng Diệu"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Núi Thành",
+          "text": "Nhà ba tầng trong kiệt 374 có lối ô tô rộng 5 m. Với gia đình cần nhiều chỗ đỗ xe, có thể đối chiếu với Villa ngang 9 m và kiểm tra khoảng sân sau khi mở cổng."
+        }
       ]
     },
     {
@@ -472,6 +874,32 @@
         "giá nhà đất Trần Hưng Đạo Đà Nẵng",
         "bán nhà kiệt Trần Hưng Đạo Đà Nẵng",
         "bán nhà mặt tiền Trần Hưng Đạo Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Trần Hưng Đạo thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Trần Hưng Đạo thuộc các phường Nại Hiên Đông, An Hải Bắc và An Hải Nam. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Nại Hiên Đông, An Hải Bắc và An Hải Tây. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Trần Hưng Đạo thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Nại Hiên Đông, An Hải Bắc và An Hải Nam",
+        "localContext": "Đường Trần Hưng Đạo dài khoảng 4,4 km dọc bờ đông sông Hàn, từ nút Vân Đồn – Lê Văn Duyệt đến chân cầu Nguyễn Văn Trỗi. Vị trí so với cầu gần nhất ảnh hưởng đáng kể đến thời gian qua trung tâm."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ngô Quyền",
+        "Nguyễn Công Trứ",
+        "Lương Thế Vinh"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Trần Hưng Đạo",
+          "text": "Lô mặt tiền 118 m² nở hậu phù hợp để nghiên cứu phương án kết hợp ở và kinh doanh. Với nhu cầu ở riêng, có thể so lô đất kiệt ô tô 62 m² với nhà kiệt ngang 8 m theo tổng chi phí sau xây sửa."
+        }
       ]
     },
     {
@@ -488,6 +916,33 @@
         "giá nhà đất Ngô Quyền Đà Nẵng",
         "bán nhà kiệt Ngô Quyền Đà Nẵng",
         "bán nhà mặt tiền Ngô Quyền Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Ngô Quyền thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Ngô Quyền thuộc các phường Thọ Quang, Mân Thái, An Hải Bắc và An Hải Nam. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Thọ Quang, Mân Thái, An Hải Bắc, An Hải Tây và An Hải Đông. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Ngô Quyền thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Thọ Quang, Mân Thái, An Hải Bắc và An Hải Nam",
+        "localContext": "Đường Ngô Quyền dài khoảng 6,2 km từ Yết Kiêu tới nút Nguyễn Văn Thoại – Ngũ Hành Sơn. Với nhà mặt tiền, hướng lưu thông và vị trí quay đầu xe ảnh hưởng trực tiếp đến khả năng tiếp cận cửa hàng."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Lê Hữu Trác",
+        "Lương Thế Vinh",
+        "Nguyễn Công Trứ",
+        "Trần Hưng Đạo"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Ngô Quyền",
+          "text": "Với nhà kiệt 847 thông Phan Bôi, có thể thử cả hai đường tiếp cận. Nếu chọn nhà mặt tiền làm cửa hàng, nên đứng ở phía khách thường đi tới để kiểm tra tầm nhìn và điểm dừng xe."
+        }
       ]
     },
     {
@@ -504,6 +959,32 @@
         "giá nhà đất Hồ Nghinh Đà Nẵng",
         "bán nhà kiệt Hồ Nghinh Đà Nẵng",
         "bán nhà mặt tiền Hồ Nghinh Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Hồ Nghinh thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Hồ Nghinh thuộc phường Phước Mỹ."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Hồ Nghinh thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Phước Mỹ",
+        "localContext": "Đường Hồ Nghinh dài khoảng 2,2 km song song với Võ Nguyên Giáp, từ phía Vương Thừa Vũ qua khu vực biển Phước Mỹ. Với nhà làm lưu trú, nên đo quãng đường đi bộ thực tế đến bãi tắm."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Chính Hữu",
+        "Nguyễn Công Trứ",
+        "Mỹ Khê 7"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Hồ Nghinh",
+          "text": "Đất hai mặt trước sau có thể tách lối giao hàng khỏi lối đón khách. Với lô góc gần Ngô Quang Huy, nên kiểm tra phần vát góc và diện tích xây dựng còn lại trước khi so đơn giá."
+        }
       ]
     },
     {
@@ -520,6 +1001,31 @@
         "giá nhà đất Lê Tấn Trung Đà Nẵng",
         "bán nhà kiệt Lê Tấn Trung Đà Nẵng",
         "bán nhà mặt tiền Lê Tấn Trung Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Lê Tấn Trung thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Lê Tấn Trung thuộc các phường Thọ Quang và Mân Thái. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Lê Tấn Trung thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Thọ Quang và Mân Thái",
+        "localContext": "Tuyến đường đi qua khu dân cư Thọ Quang và Mân Thái, có các đoạn gần Phan Bá Phiến và Đinh Công Trứ. Với nhà trong kiệt, hãy khảo sát lối ra chợ và bãi biển Mân Thái."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Võ Duy Ninh",
+        "Ngô Quyền"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Lê Tấn Trung",
+          "text": "Các căn ba phòng ngủ ở kiệt 45 có diện tích đất khác nhau. Khi so nhà 50 m² với nhà 88 m², hãy đối chiếu sân để xe, độ thoáng và chiều ngang sử dụng thực tế."
+        }
       ]
     },
     {
@@ -536,6 +1042,32 @@
         "giá nhà đất Mỹ Khê 7 Đà Nẵng",
         "bán nhà kiệt Mỹ Khê 7 Đà Nẵng",
         "bán nhà mặt tiền Mỹ Khê 7 Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Mỹ Khê 7 thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Mỹ Khê 7 thuộc phường Phước Mỹ."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Mỹ Khê 7 thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Phước Mỹ",
+        "localContext": "Tuyến đường nằm trong khu dân cư gần Võ Văn Kiệt, có lối kết nối Mỹ Khê 2. Khi so sánh đất ở và đất xây căn hộ, cần xem chiều ngang, góc tiếp cận và chỗ đỗ xe."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Lương Thế Vinh",
+        "Hồ Nghinh",
+        "Lê Hữu Trác"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Mỹ Khê 7",
+          "text": "Đất mặt tiền 72 m² và 196 m² phù hợp với hai quy mô xây dựng khác nhau. Trước khi so với nhà ba tầng có sẵn, nên trừ phần diện tích cần dành cho thang, lối đi và chỗ để xe."
+        }
       ]
     },
     {
@@ -556,23 +1088,31 @@
       "road": {
         "sidewalk": "5",
         "start": "Vương Thừa Vũ",
-        "oldWard": "An Hải",
+        "oldWard": "An Hải Bắc và Phước Mỹ",
         "width": "10,5",
         "length": "1,1km",
         "district": "Sơn Trà",
-        "crossings": "Phạm Văn Đồng, Nguyễn Công Trữ, Dương Đình Nghệ, Marrison",
+        "crossings": "Phạm Văn Đồng, Nguyễn Công Trứ, Dương Đình Nghệ, Morrison",
         "end": "Võ Văn Kiệt",
         "map": "https://maps.app.goo.gl/J6fQF3aRJbKs2Xs76",
-        "ward": "An Hải"
+        "ward": "An Hải",
+        "localContext": "Đường Chính Hữu dài khoảng 1,1 km trong khu dân cư An Đồn, kết nối Phạm Văn Đồng và Võ Văn Kiệt. Khi chọn nhà cho thuê, nên đi thử tuyến ra biển và đường về cầu Rồng."
       },
-      "editedOn": "17/12/2026",
+      "editedOn": "18/12/2026",
       "imageAlt": "Đường Chính Hữu An Hải Đà Nẵng",
       "nearbyRoads": [
         "Mỹ Khê 7",
-        "Đặng Vũ Hỷ"
+        "Đặng Vũ Hỷ",
+        "Hồ Nghinh",
+        "Nguyễn Công Trứ",
+        "Võ Văn Kiệt"
       ],
       "image": "/uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp",
       "faq": [
+        {
+          "question": "Đường Chính Hữu thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Chính Hữu thuộc các phường An Hải Bắc và Phước Mỹ. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
         {
           "question": "Đường Chính Hữu ở Đà Nẵng thuộc phường nào?",
           "answer": "Các tin nhà đất trên trang này nằm tại phường An Hải, trước đây thuộc phường An Hải Bắc, quận Sơn Trà. Khi tìm theo địa chỉ cũ, anh chị có thể dùng cụm “Chính Hữu, An Hải Bắc”."
@@ -593,6 +1133,12 @@
           "question": "Dãy trọ 6 phòng ở kiệt 03 Chính Hữu có doanh thu cho thuê bao nhiêu?",
           "answer": "Tin bán ghi nhận tổng tiền thuê 15 triệu đồng/tháng. Nếu duy trì đủ 12 tháng, doanh thu là 180 triệu đồng/năm trước chi phí sửa chữa, quản lý và thời gian trống phòng. Khi xem nhà, nên đối chiếu tiền thuê thực thu và thời hạn hợp đồng của từng phòng."
         }
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Chính Hữu",
+          "text": "Đất kiệt gần công viên có lô ngang 9 m và lô ngang 5 m. Cùng nhu cầu xây nhà, lô rộng ngang dễ bố trí sân và phòng ở tầng một. Với dãy trọ sáu phòng, nên xem hợp đồng và chi phí duy tu từng phòng."
+        }
       ]
     },
     {
@@ -609,6 +1155,28 @@
         "giá nhà đất Nguyễn Lương Bằng Đà Nẵng",
         "bán nhà kiệt Nguyễn Lương Bằng Đà Nẵng",
         "bán nhà mặt tiền Nguyễn Lương Bằng Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Nguyễn Lương Bằng thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Nguyễn Lương Bằng thuộc các phường Hòa Khánh Bắc và Hòa Hiệp Nam. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Lương Bằng thế nào cho sát?",
+          "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
+        }
+      ],
+      "road": {
+        "oldWard": "Hòa Khánh Bắc và Hòa Hiệp Nam",
+        "localContext": "Đường Nguyễn Lương Bằng dài khoảng 6,35 km từ nút Tôn Đức Thắng – Âu Cơ gần chợ Hòa Khánh đến cầu Nam Ô, tiếp nối Nguyễn Văn Cừ. Khi chọn nhà, cần đối chiếu số kiệt vì hai đầu tuyến cách nhau khá xa."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [],
+      "sections": [
+        {
+          "heading": "Các loại hình nhà đất trên đường Nguyễn Lương Bằng",
+          "text": "Có thể so đất kèm nhà ở kiệt 455, nhà cấp 4 tại kiệt 829 và nhà mê lửng ở kiệt 166. Lối vào kiệt 455 rộng 3 m. Khi tính ngân sách, cần tách chi phí cải tạo khỏi giá mua đất."
+        }
       ]
     }
   ]

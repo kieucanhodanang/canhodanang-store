@@ -13,6 +13,16 @@
         "mua căn hộ Sơn Trà Đà Nẵng",
         "chung cư Sơn Trà Đà Nẵng",
         "giá căn hộ Sơn Trà Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Sơn Trà cũ nay thuộc những phường nào?",
+          "answer": "Quận Sơn Trà cũ nay gồm phường An Hải và phường Sơn Trà. Nếu tìm ở Phước Mỹ hoặc An Hải Bắc, hãy chọn phường An Hải. Với Thọ Quang, Mân Thái hoặc Nại Hiên Đông, hãy chọn phường Sơn Trà."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại quận Sơn Trà cũ, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     },
     {
@@ -27,6 +37,16 @@
         "mua căn hộ Hải Châu Đà Nẵng",
         "chung cư Hải Châu Đà Nẵng",
         "giá căn hộ Hải Châu Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Hải Châu cũ nay thuộc những phường nào?",
+          "answer": "Địa bàn quận Hải Châu cũ nay gồm phường Hải Châu và phường Hòa Cường. Ví dụ, địa chỉ ở Thạch Thang nay thuộc Hải Châu, còn Hòa Cường Bắc nay thuộc Hòa Cường."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại quận Hải Châu cũ, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     },
     {
@@ -41,6 +61,16 @@
         "mua căn hộ Thanh Khê Đà Nẵng",
         "chung cư Thanh Khê Đà Nẵng",
         "giá căn hộ Thanh Khê Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Thanh Khê cũ nay thuộc những phường nào?",
+          "answer": "Phần lớn địa bàn quận Thanh Khê cũ nay thuộc phường Thanh Khê. Riêng phường An Khê cũ hợp với Hòa An và Hòa Phát của quận Cẩm Lệ cũ thành phường An Khê mới."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại quận Thanh Khê cũ, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     },
     {
@@ -55,6 +85,16 @@
         "mua căn hộ Ngũ Hành Sơn Đà Nẵng",
         "chung cư Ngũ Hành Sơn Đà Nẵng",
         "giá căn hộ Ngũ Hành Sơn Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Quận Ngũ Hành Sơn cũ nay thuộc phường nào?",
+          "answer": "Bốn phường Mỹ An, Khuê Mỹ, Hòa Hải và Hòa Quý của quận Ngũ Hành Sơn cũ nay cùng thuộc phường Ngũ Hành Sơn. Khi tìm nhà gần biển, hãy đối chiếu thêm tên đường và lối ra bãi tắm."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại quận Ngũ Hành Sơn cũ, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     }
   ],
@@ -71,6 +111,16 @@
         "mua căn hộ An Hải Đà Nẵng",
         "chung cư An Hải Đà Nẵng",
         "giá căn hộ An Hải Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường An Hải gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường An Hải được hình thành từ các phường Phước Mỹ, An Hải Bắc và An Hải Nam. Từ 01/01/2025, An Hải Đông và An Hải Tây đã hợp thành An Hải Nam."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại phường An Hải, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     },
     {
@@ -85,6 +135,16 @@
         "mua căn hộ Ngũ Hành Sơn Đà Nẵng",
         "chung cư Ngũ Hành Sơn Đà Nẵng",
         "giá căn hộ Ngũ Hành Sơn Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Ngũ Hành Sơn gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Ngũ Hành Sơn được hình thành từ bốn phường Mỹ An, Khuê Mỹ, Hòa Hải và Hòa Quý của quận Ngũ Hành Sơn cũ."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại phường Ngũ Hành Sơn, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     },
     {
@@ -99,6 +159,16 @@
         "mua căn hộ Hải Châu Đà Nẵng",
         "chung cư Hải Châu Đà Nẵng",
         "giá căn hộ Hải Châu Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hải Châu gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hải Châu được hình thành từ các phường Thanh Bình, Thuận Phước, Thạch Thang, Phước Ninh và Hải Châu. Từ 01/01/2025, Nam Dương và Bình Hiên nhập vào Phước Ninh, còn Hải Châu I và Hải Châu II hợp thành Hải Châu."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại phường Hải Châu, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     },
     {
@@ -113,6 +183,16 @@
         "mua căn hộ Hòa Cường Đà Nẵng",
         "chung cư Hòa Cường Đà Nẵng",
         "giá căn hộ Hòa Cường Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Hòa Cường gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Hòa Cường được hình thành từ các phường Bình Thuận, Hòa Thuận Tây, Hòa Cường Bắc và Hòa Cường Nam. Địa chỉ cũ ghi Hòa Thuận Đông cũng thuộc Hòa Cường vì Hòa Thuận Đông đã nhập vào Bình Thuận từ 01/01/2025."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại phường Hòa Cường, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     },
     {
@@ -127,6 +207,16 @@
         "mua căn hộ Sơn Trà Đà Nẵng",
         "chung cư Sơn Trà Đà Nẵng",
         "giá căn hộ Sơn Trà Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Phường Sơn Trà gồm những phường nào trước đây?",
+          "answer": "Từ ngày 01/07/2025, phường Sơn Trà được hình thành từ ba phường Thọ Quang, Mân Thái và Nại Hiên Đông. Các địa chỉ ở Phước Mỹ thuộc phường An Hải hiện nay, dù trước đây cùng thuộc quận Sơn Trà."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại phường Sơn Trà, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
       ]
     }
   ],
@@ -144,6 +234,32 @@
         "chung cư Võ Văn Kiệt Đà Nẵng",
         "giá căn hộ Võ Văn Kiệt Đà Nẵng",
         "căn hộ The Legend Danang Võ Văn Kiệt"
+      ],
+      "faq": [
+        {
+          "question": "Đường Võ Văn Kiệt thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Võ Văn Kiệt thuộc các phường An Hải Nam và Phước Mỹ. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi An Hải Tây, An Hải Đông và Phước Mỹ. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại đường Võ Văn Kiệt, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
+      ],
+      "road": {
+        "oldWard": "An Hải Nam và Phước Mỹ",
+        "localContext": "Đường Võ Văn Kiệt dài khoảng 1,62 km từ cầu Rồng đến đường Võ Nguyên Giáp bên biển Mỹ Khê. Khi xem căn hộ hướng ra trục chính, nên kiểm tra tiếng xe vào buổi tối."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ngô Quyền",
+        "Hồ Nghinh",
+        "Chính Hữu"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình căn hộ trên đường Võ Văn Kiệt",
+          "text": "Với căn hộ trên trục cầu Rồng – Mỹ Khê, nên so căn hướng biển với căn hướng sông ở cùng khoảng tầng. Hãy kiểm tra tầm nhìn thực tế từ phòng khách và tiếng xe khi đóng cửa ban công."
+        }
       ]
     },
     {
@@ -158,6 +274,32 @@
         "mua căn hộ Trần Hưng Đạo Đà Nẵng",
         "chung cư Trần Hưng Đạo Đà Nẵng",
         "giá căn hộ Trần Hưng Đạo Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Trần Hưng Đạo thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Trần Hưng Đạo thuộc các phường Nại Hiên Đông, An Hải Bắc và An Hải Nam. Trên giấy tờ trước ngày 01/01/2025, các địa chỉ dọc tuyến có thể ghi Nại Hiên Đông, An Hải Bắc và An Hải Tây. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại đường Trần Hưng Đạo, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
+      ],
+      "road": {
+        "oldWard": "Nại Hiên Đông, An Hải Bắc và An Hải Nam",
+        "localContext": "Đường Trần Hưng Đạo dài khoảng 4,4 km dọc bờ đông sông Hàn, từ nút Vân Đồn – Lê Văn Duyệt đến chân cầu Nguyễn Văn Trỗi. Vị trí so với cầu gần nhất ảnh hưởng đáng kể đến thời gian qua trung tâm."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Ngô Quyền",
+        "Nguyễn Công Trứ",
+        "Lương Thế Vinh"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình căn hộ trên đường Trần Hưng Đạo",
+          "text": "Căn hộ ven sông có thể nhìn trực diện sông Hàn hoặc nhìn chéo về các cầu. Nên xem hướng phòng khách, khoảng cách đến tòa đối diện và phí quản lý theo diện tích từng căn."
+        }
       ]
     },
     {
@@ -172,6 +314,28 @@
         "mua căn hộ Trường Sa Đà Nẵng",
         "chung cư Trường Sa Đà Nẵng",
         "giá căn hộ Trường Sa Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Trường Sa thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Trường Sa thuộc các phường Khuê Mỹ và Hòa Hải. Tên phường phụ thuộc vào đoạn đường và số nhà."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại đường Trường Sa, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
+      ],
+      "road": {
+        "oldWard": "Khuê Mỹ và Hòa Hải",
+        "localContext": "Đường Trường Sa dài khoảng 7 km dọc bờ biển, từ nút Võ Nguyên Giáp – Minh Mạng về phía Hội An. Khi chọn căn hộ nghỉ dưỡng, nên kiểm tra lối đi bộ ra biển và tầm nhìn từ đúng tầng."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [],
+      "sections": [
+        {
+          "heading": "Các loại hình căn hộ trên đường Trường Sa",
+          "text": "Khi so căn hộ ven biển, hãy đối chiếu hướng nhìn từ phòng ngủ và ban công. Nếu định khai thác cho thuê, cần tính cả phí vận hành, thời gian trống và các giới hạn sử dụng của dự án."
+        }
       ]
     },
     {
@@ -186,6 +350,30 @@
         "mua căn hộ Dương Lâm Đà Nẵng",
         "chung cư Dương Lâm Đà Nẵng",
         "giá căn hộ Dương Lâm Đà Nẵng"
+      ],
+      "faq": [
+        {
+          "question": "Đường Dương Lâm thuộc phường nào trước đây?",
+          "answer": "Ngay trước ngày 01/07/2025, đường Dương Lâm thuộc phường Nại Hiên Đông."
+        },
+        {
+          "question": "Khi so sánh căn hộ tại đường Dương Lâm, nên tính đơn giá theo diện tích nào?",
+          "answer": "Nên dùng diện tích thông thủy cho cả hai căn. Nếu một tin chỉ ghi diện tích tim tường, hãy xem mặt bằng căn hộ để lấy đúng diện tích trước khi chia giá bán cho số mét vuông."
+        }
+      ],
+      "road": {
+        "oldWard": "Nại Hiên Đông",
+        "localContext": "Đường Dương Lâm dài khoảng 670 m từ Hồ Hán Thương đến Nguyễn Đình Hoàn, trong khu dân cư làng cá Nại Hiên Đông. Khi xem căn hộ, hãy đi thử từ sảnh ra đường chính và kiểm tra lối xuống bãi xe."
+      },
+      "editedOn": "18/12/2026",
+      "nearbyRoads": [
+        "Trần Hưng Đạo"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình căn hộ trên đường Dương Lâm",
+          "text": "Với căn hộ BlueHouse 53,4 m² có hai phòng ngủ và hai WC, nên xem bề rộng phòng khách sau khi đặt bàn ăn, vị trí phơi đồ và đường đi từ thang máy đến căn."
+        }
       ]
     }
   ]

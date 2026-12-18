@@ -1,4 +1,5 @@
 ---
+import ContentExtras from "../../components/ContentExtras.astro";
 import Base from '../../layouts/Base.astro';
 import { categorySeoImage } from '../../utils/seoImage';
 import { collectionSchema } from '../../utils/structuredData';
@@ -72,6 +73,20 @@ const collection = collectionSchema(Astro.url.pathname, [{name:"Dự án",href:"
         ) : (
           <div class="empty-state"><h2>Đang cập nhật dự án</h2><p>Thông tin dự án sẽ được cập nhật từ hệ thống quản trị nội dung.</p></div>
         )}
+      <ContentExtras faq={[
+        {
+          "question": "Làm sao biết một dự án có căn phù hợp với ngân sách?",
+          "answer": "Mở trang dự án để xem các sản phẩm đang đăng. Đối chiếu tổng giá từng căn với lịch thanh toán, số tiền cần đóng ban đầu và các khoản chưa tính vào giá."
+        },
+        {
+          "question": "Nên xem gì trên mặt bằng dự án trước khi chọn căn?",
+          "answer": "Xác định vị trí tòa, hướng ban công, khoảng cách đến tòa đối diện và lối ra vào. Trên mặt bằng tầng, xem thêm vị trí thang máy, phòng rác và hành lang so với cửa căn hộ."
+        },
+        {
+          "question": "Vì sao cùng một dự án lại có hai tên phường trên các tài liệu?",
+          "answer": "Tài liệu phát hành trước và sau khi sắp xếp địa giới có thể ghi tên phường khác nhau. Hãy đối chiếu tên đường, vị trí khu đất và tên phân khu để xác định đúng dự án."
+        }
+      ]} />
       </div>
     </section>
     <section class="project-contact"><div class="project-container contact-inner"><div><h2>Cần tư vấn dự án tại Đà Nẵng?</h2><p>Liên hệ để được hỗ trợ tìm hiểu thông tin và sản phẩm phù hợp.</p></div><a href="tel:0869437415">Gọi 0869 437 415</a></div></section>

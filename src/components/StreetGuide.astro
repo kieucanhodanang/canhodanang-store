@@ -4,8 +4,8 @@ import type {RoadContent} from '../utils/locationSeo';
 import {listingUrl} from '../utils/listingUrl';
 import {roadHtml,matchesAlley,meters} from '../utils/streetGuide.mjs';
 
-interface Props {group:LocationGroup; groups:LocationGroup[]; profile:RoadContent; nearby:LocationGroup[]}
-const {group,groups,profile,nearby}=Astro.props;
+interface Props {group:LocationGroup; groups:LocationGroup[]; profile:RoadContent; nearby:LocationGroup[]; overview?:boolean}
+const {group,groups,profile,nearby,overview=false}=Astro.props;
 const {road={},market={},nearbyRoads=[]}=profile;
 const labels={district:'Quận cũ',ward:'Phường hiện tại',oldWard:'Phường cũ',start:'Điểm đầu',end:'Điểm cuối',length:'Chiều dài',width:'Lòng đường',sidewalk:'Vỉa hè',crossings:'Đường giao nhau'};
 const facts=Object.entries(labels).filter(([key])=>road?.[key]?.trim());
@@ -18,13 +18,12 @@ const roadKey=(name:string)=>placeKey(name).replace(/^duong /,'');
 const selected=new Set([...(nearbyRoads||[]),road?.start,road?.end,...(road?.crossings||'').split(/[,;\n]/)].filter(Boolean).map(roadKey));
 const links=groups.filter(g=>g.dimension==='duong'&&g.category===group.category&&g.slug!==group.slug&&g.items.length&&selected.has(roadKey(g.name))&&!nearby.some(n=>groupUrl(n)===groupUrl(g)));
 ---
-{profile.editedOn?.trim()&&<small>Cập nhật nội dung ngày {profile.editedOn}</small>}
-{(facts.length>0||mapUrl||road?.localContext?.trim())&&<section class="guide">
-  <h2>Tổng quan đường {group.name}</h2>
+{overview ? <section class="guide">
+  <h2>Tổng quan tuyến đường {group.name}, Đà Nẵng</h2>
   {facts.length>0&&<dl>{facts.map(([key,label])=><div><dt>{label}</dt><dd>{['length','width','sidewalk'].includes(key)?meters(road[key]):road[key]}</dd></div>)}</dl>}
   {road?.localContext?.trim()&&<p>{road.localContext}</p>}
   {mapUrl&&<a href={mapUrl} target="_blank" rel="noopener noreferrer">Xem đường {group.name} trên bản đồ ↗</a>}
-</section>}
+</section> : <>
 {prices.length>0&&<section class="guide">
   <h2>{group.category==='cho-thue'?'Giá thuê tham khảo':group.category==='can-ho'?'Giá căn hộ tham khảo':'Giá nhà đất tham khảo'} đường {group.name}</h2>
   <div class="scroll"><table>
@@ -51,6 +50,7 @@ const links=groups.filter(g=>g.dimension==='duong'&&g.category===group.category&
   </article>)}
 </section>}
 {links.length>0&&<section class="guide"><h2>Đường giao nhau và lân cận</h2><div class="links">{links.map(g=><a href={groupUrl(g)}>{g.name} ({g.items.length})</a>)}</div></section>}
+</>}
 <style>
 .guide{margin:24px 0;line-height:1.65;overflow-wrap:anywhere;min-width:0}
 .guide h2,.guide h3{color:#143753;line-height:1.35;margin:1em 0 .5em}
