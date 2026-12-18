@@ -1,62 +1,75 @@
 ---
 title: Bán Nhà 2 Tầng Kiệt 79 Phạm Văn Nghị, Thanh Khê – 87 m², Ngang 4,5 m
 cmsGeneratedSlug: ban-nha-2-tang-kiet-79-pham-van-nghi-87m2-thanh-khe
-description: Nhà 2 tầng trên đất 87 m², ngang 4,5 m, gồm 2 phòng ngủ và 1 WC. Kiệt 79 Phạm Văn Nghị rộng thoáng, gần chợ, trường học và bệnh viện.
+description: Nhà 2 tầng trên đất 87 m², ngang 4,5 m, gồm 2 phòng ngủ và 1 WC.
+  Kiệt 79 Phạm Văn Nghị rộng thoáng, gần chợ, trường học và bệnh viện.
 seoTitle: Bán Nhà Kiệt 79 Phạm Văn Nghị, Thanh Khê | 87 m², 2 Tầng
-seoDescription: Bán nhà 2 tầng kiệt 79 Phạm Văn Nghị, phường Thanh Khê, Đà Nẵng. Đất 87 m², ngang 4,5 m, 2 phòng ngủ, 1 WC, gần chợ và trường học. Giá 6,5 tỷ đồng.
 focusKeyword: bán nhà kiệt 79 Phạm Văn Nghị
-secondaryKeywords: [nhà 2 tầng Thanh Khê, nhà kiệt Phạm Văn Nghị 87 m², nhà Thạc Gián Đà Nẵng]
+secondaryKeywords:
+  - nhà 2 tầng Thanh Khê
+  - nhà kiệt Phạm Văn Nghị 87 m²
+  - nhà Thạc Gián Đà Nẵng
+faq:
+  - question: Kiệt 79 Phạm Văn Nghị hiện thuộc phường nào?
+    answer: Nhà hiện thuộc phường Thanh Khê, Đà Nẵng. Địa chỉ cũ thuộc phường Thạc
+      Gián, quận Thanh Khê.
+  - question: Nhà có mấy phòng ngủ và nhà vệ sinh?
+    answer: Nhà 2 tầng có 2 phòng ngủ và 1 nhà vệ sinh. Diện tích đất là 87 m²,
+      ngang 4,5 m.
+  - question: Ảnh nội thất có thể hiện hiện trạng bàn giao không?
+    answer: Bốn ảnh nội thất là phối cảnh tham khảo. Ảnh đầu tiên chụp thực tế lối
+      đi trong kiệt 79.
+suitableAudience: >-
+  - **Gia đình nhỏ** cần hai phòng ngủ riêng, gần trường học và chợ.
+
+  - **Người mua để ở lâu dài** ưu tiên diện tích đất trên 80 m² trong khu dân cư gần trung tâm Đà Nẵng.
+priceHistory:
+  - date: 2026-12-18
+    price: 6,5 tỷ
+    value: "6500"
+    note: Giá chào bán lần đầu.
+seoDescription: Bán nhà 2 tầng kiệt 79 Phạm Văn Nghị, phường Thanh Khê, Đà Nẵng.
+  Đất 87 m², ngang 4,5 m, 2 phòng ngủ, 1 WC, gần chợ và trường học. Giá 6,5 tỷ
+  đồng.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-status: draft
-showOnHome: true
-featured: false
 district: Thanh Khê
-ward: Thanh Khê
-oldWard: Thạc Gián
 address: Phạm Văn Nghị
 price: 6,5 tỷ
 priceValue: "6500"
 area: "87"
 areaValue: "87"
+ward: Thanh Khê
+oldWard: Thạc Gián
 frontage: "4.5"
+legal: Sổ hồng lâu dài
 floors: 2
 bedrooms: 2
 bathrooms: 1
-legal: Sổ hồng lâu dài
-priceHistory:
-  - date: "2026-12-18"
-    price: 6,5 tỷ
-    value: "6500"
-    note: Giá chào bán lần đầu.
-date: 2026-12-18T15:37:00
-highlightTags: [Kiệt Rộng Thoáng, "Ngang 4,5 m"]
-image: /uploads/nha-kiet-79-pham-van-nghi-loi-vao-thuc-te.webp
-imageAlt: Ảnh thực tế lối đi trong kiệt 79 Phạm Văn Nghị, phường Thanh Khê, Đà Nẵng
-ogImage: /uploads/nha-kiet-79-pham-van-nghi-phoi-canh-ban-lam-viec.webp
-ogImageAlt: Phối cảnh bàn làm việc bên cửa sổ và bếp tại nhà kiệt 79 Phạm Văn Nghị
 galleryItems:
   - image: /uploads/nha-kiet-79-pham-van-nghi-loi-vao-thuc-te.webp
     imageAlt: Ảnh thực tế lối đi trong kiệt 79 Phạm Văn Nghị, phường Thanh Khê, Đà Nẵng
   - image: /uploads/nha-kiet-79-pham-van-nghi-phoi-canh-mat-bang.webp
-    imageAlt: Phối cảnh nhìn từ trên xuống minh họa khu ngủ và WC tại nhà kiệt 79 Phạm Văn Nghị
+    imageAlt: Phối cảnh nhìn từ trên xuống minh họa khu ngủ và WC tại nhà kiệt 79
+      Phạm Văn Nghị
   - image: /uploads/nha-kiet-79-pham-van-nghi-phoi-canh-ban-lam-viec.webp
     imageAlt: Phối cảnh bàn làm việc bên cửa sổ và bếp tại nhà kiệt 79 Phạm Văn Nghị
   - image: /uploads/nha-kiet-79-pham-van-nghi-phoi-canh-bep-goc-giat.webp
     imageAlt: Phối cảnh bếp và góc giặt cạnh cửa kính tại nhà kiệt 79 Phạm Văn Nghị
   - image: /uploads/nha-kiet-79-pham-van-nghi-phoi-canh-tu-ao.webp
     imageAlt: Phối cảnh tủ áo trắng kết hợp kệ mở màu gỗ tại nhà kiệt 79 Phạm Văn Nghị
-faq:
-  - question: Kiệt 79 Phạm Văn Nghị hiện thuộc phường nào?
-    answer: Nhà hiện thuộc phường Thanh Khê, Đà Nẵng. Địa chỉ cũ thuộc phường Thạc Gián, quận Thanh Khê.
-  - question: Nhà có mấy phòng ngủ và nhà vệ sinh?
-    answer: Nhà 2 tầng có 2 phòng ngủ và 1 nhà vệ sinh. Diện tích đất là 87 m², ngang 4,5 m.
-  - question: Ảnh nội thất có thể hiện hiện trạng bàn giao không?
-    answer: Bốn ảnh nội thất là phối cảnh tham khảo. Ảnh đầu tiên chụp thực tế lối đi trong kiệt 79.
-suitableAudience: |-
-  - **Gia đình nhỏ** cần hai phòng ngủ riêng, gần trường học và chợ.
-  - **Người mua để ở lâu dài** ưu tiên diện tích đất trên 80 m² trong khu dân cư gần trung tâm Đà Nẵng.
+ogImage: /uploads/nha-kiet-79-pham-van-nghi-phoi-canh-ban-lam-viec.webp
+ogImageAlt: Phối cảnh bàn làm việc bên cửa sổ và bếp tại nhà kiệt 79 Phạm Văn Nghị
+image: /uploads/nha-kiet-79-pham-van-nghi-loi-vao-thuc-te.webp
+imageAlt: Ảnh thực tế lối đi trong kiệt 79 Phạm Văn Nghị, phường Thanh Khê, Đà Nẵng
+date: 2026-12-18T15:37:00
+status: published
+showOnHome: true
+featured: false
+highlightTags:
+  - Kiệt Rộng Thoáng
+  - Ngang 4,5 m
 ---
 Căn **nhà 2 tầng kiệt 79 Phạm Văn Nghị** có diện tích đất **87 m²**, ngang **4,5 m**, gồm 2 phòng ngủ và 1 WC. Giá chào bán **6,5 tỷ đồng**. Nhà có sổ hồng chính chủ, đã kiểm tra sổ.
 
