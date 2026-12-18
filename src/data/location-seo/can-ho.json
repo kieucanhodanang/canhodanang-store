@@ -254,6 +254,12 @@
         "Ngô Quyền",
         "Hồ Nghinh",
         "Chính Hữu"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình căn hộ trên đường Võ Văn Kiệt",
+          "text": "Với căn hộ trên trục cầu Rồng – Mỹ Khê, nên so căn hướng biển với căn hướng sông ở cùng khoảng tầng. Hãy kiểm tra tầm nhìn thực tế từ phòng khách và tiếng xe khi đóng cửa ban công."
+        }
       ]
     },
     {
@@ -288,6 +294,12 @@
         "Ngô Quyền",
         "Nguyễn Công Trứ",
         "Lương Thế Vinh"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình căn hộ trên đường Trần Hưng Đạo",
+          "text": "Căn hộ ven sông có thể nhìn trực diện sông Hàn hoặc nhìn chéo về các cầu. Nên xem hướng phòng khách, khoảng cách đến tòa đối diện và phí quản lý theo diện tích từng căn."
+        }
       ]
     },
     {
@@ -318,7 +330,13 @@
         "localContext": "Đường Trường Sa dài khoảng 7 km dọc bờ biển, từ nút Võ Nguyên Giáp – Minh Mạng về phía Hội An. Khi chọn căn hộ nghỉ dưỡng, nên kiểm tra lối đi bộ ra biển và tầm nhìn từ đúng tầng."
       },
       "editedOn": "18/12/2026",
-      "nearbyRoads": []
+      "nearbyRoads": [],
+      "sections": [
+        {
+          "heading": "Các loại hình căn hộ trên đường Trường Sa",
+          "text": "Khi so căn hộ ven biển, hãy đối chiếu hướng nhìn từ phòng ngủ và ban công. Nếu định khai thác cho thuê, cần tính cả phí vận hành, thời gian trống và các giới hạn sử dụng của dự án."
+        }
+      ]
     },
     {
       "path": "/can-ho/duong/duong-lam/",
@@ -350,6 +368,12 @@
       "editedOn": "18/12/2026",
       "nearbyRoads": [
         "Trần Hưng Đạo"
+      ],
+      "sections": [
+        {
+          "heading": "Các loại hình căn hộ trên đường Dương Lâm",
+          "text": "Với căn hộ BlueHouse 53,4 m² có hai phòng ngủ và hai WC, nên xem bề rộng phòng khách sau khi đặt bàn ăn, vị trí phơi đồ và đường đi từ thang máy đến căn."
+        }
       ]
     }
   ]

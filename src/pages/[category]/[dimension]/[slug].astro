@@ -34,7 +34,7 @@ const segments=prices.filter(p=>p.count).map(p=>p.label);
 const summary=[...new Set(segments)].join(', ');
 const totals=priceGroups.map(p=>displayPrice(p.values,p.term)).join(', ');
 const meta=street && group.items.length
-  ? group.items.length+' tin '+(rent?'':'bán ')+subject+' trên '+place+', Đà Nẵng.'+(totals?' Giá chào '+totals+'.':'')+' '+segments.slice(0,3).join(', ')+'. Xem diện tích và đơn giá/m².'
+  ? group.items.length+' tin '+(rent?'':'bán ')+subject+' trên '+place+', Đà Nẵng.'+(totals?' Giá chào '+totals+'.':'')+' '+[...new Set(segments)].slice(0,3).join(', ')+'. Xem diện tích và đơn giá/m².'
   : profile?.seoDescription?.trim()||description;
 const districts=street?['Sơn Trà','Hải Châu','Ngũ Hành Sơn','Thanh Khê'].filter(name=>group.districts.some(d=>placeKey(d).replace(/^quan /,'')===placeKey(name))):[];
 const label=land?'Nhà đất thổ cư':rent?'Cho thuê':'Căn hộ';
@@ -76,7 +76,7 @@ const checks=rent?'Đối chiếu người cho thuê với giấy tờ sở hữ
   <div class="location-grid">{group.items.map(({kind,id,data},i)=><article class="property-card-shell" data-location-item data-date={data.date instanceof Date ? data.date.getTime() : ''} data-beds={data.bedrooms ?? ''} data-type={typeName(kind,data.propertyType)} data-price={data.priceValue??''} data-area={data.areaValue??''} data-term={data.transaction} data-floors={data.propertyType === 'dat-tho-cu' ? '' : (data.floors ?? '')}><PropertyCard data={{...data,imageAlt:alts[i]}} kind={kind} href={listingUrl(kind,id,data.transaction)} projectName={kind==='can-ho'?apartmentName(data):undefined}/></article>)}</div>
   {group.dimension!=='duong'&&profile?.intro?.trim()&&<p class="location-intro">{profile.intro}</p>}
   {street&&<StreetGuide overview {group} {groups} {profile} {nearby}/>}
-  {(street||priceGroups.length>0)&&<section class="location-market"><h2>{street?'Mặt bằng giá '+(rent?'thuê':subject)+' tại '+place+' hiện nay':'Giá chào bất động sản tại '+place}</h2>
+  {(street||priceGroups.length>0)&&<section class="location-market"><h2>{street?'Mặt bằng giá '+(rent?'thuê':subject)+' trên '+place+' hiện nay':'Giá chào bất động sản tại '+place}</h2>
     {street&&prices.length>0&&<div class="location-table"><table>
       <thead><tr><th>Phân khúc</th><th>Số tin</th><th>Giá chào</th><th>Đơn giá/m²</th></tr></thead>
       <tbody>{prices.map(r=><tr><th scope="row">{r.label}{r.term==='cho-thue'?' (tháng)':r.term==='cho-thue-ngay'?' (ngày)':''}</th><td>{r.count}</td><td>{r.prices.length?displayPrice(r.prices,r.term):'Chưa có giá'}</td><td>{r.units.length?(r.term==='ban'?ranges(r.units)+' triệu':ranges(r.units.map(v=>v*1000))+' nghìn'+(r.term==='cho-thue'?'/tháng':'/ngày')):'—'}</td></tr>)}</tbody>
@@ -86,14 +86,15 @@ const checks=rent?'Đối chiếu người cho thuê với giấy tờ sở hữ
     {statsGroups.length>0&&<div class="location-table"><table><thead><tr><th>Loại hình</th><th>Số tin</th><th>Giá chào/m²</th><th>Trung vị</th></tr></thead><tbody>{statsGroups.map(s=><tr><td>{s.label}</td><td>{s.count}</td><td>{ranges(s.values)} tr/m²</td><td>{s.count>=3?format.format(s.median)+' tr/m²':'Chưa đủ mẫu'}</td></tr>)}</tbody></table></div>}
     <p class="method">Giá chào của toàn bộ tin đang giao dịch trên trang, trước khi lọc. Giá giao dịch thực tế có thể khác.{statsGroups.length>0&&' Bảng chỉ tính tin có cả giá và diện tích. Trung vị hiển thị khi cùng loại hình có ít nhất 3 tin.'}{group.category==='nha-dat-tho-cu'&&' Đơn giá nhà tính trên diện tích đất và bao gồm giá trị công trình hiện hữu.'}</p>
   </section>}
+  {street&&customSections.map(s=><section class="location-editorial"><h2>{s.heading}</h2><p>{s.text}</p></section>)}
   {street&&!customSections.length&&<>
     <section><h2>Các loại hình {subject} trên {place}</h2>{summary&&<p>Các tin hiện có gồm {summary.toLowerCase()}.</p>}<p>{housingTypes}</p></section>
-    <section><h2>Kinh nghiệm {rent?'thuê':'mua bán'} và kiểm tra pháp lý {subject} trên {place}</h2><p>{checks}</p></section>
   </>}
+  {street&&!customSections.some(s=>s.heading.toLowerCase().includes('pháp lý'))&&<section><h2>Kinh nghiệm {rent?'thuê':'mua bán'} và kiểm tra pháp lý trên {place}</h2><p>{checks}</p></section>}
   {!street&&<OppositeListings {group}/>}
   {alternatives.length>0&&<section><h2>{group.items.length?'Tin cùng quận cũ trong khoảng giá ±20%':'Tin khác cùng quận cũ'}</h2><div class="location-links">{alternatives.map(i=><a href={listingUrl(i.kind,i.id,i.data.transaction)}>{i.data.title}</a>)}</div></section>}
   {group.dimension==='duong'&&<StreetGuide {group} {groups} {profile} {nearby}/>}
-  {(profile?.sections||[]).filter(s=>s.heading?.trim()&&s.text?.trim()).map(s=><section class="location-editorial"><h2>{s.heading}</h2><p>{s.text}</p></section>)}
+  {!street&&customSections.map(s=><section class="location-editorial"><h2>{s.heading}</h2><p>{s.text}</p></section>)}
   {profile?.image&&profile.imageAlt&&<img class="location-editorial-image" src={profile.image} alt={profile.imageAlt} loading="lazy" decoding="async"/>}
   {relatedNews.length>0&&<section class="location-news"><h2>Tin tức bất động sản liên quan</h2><div class="location-news-grid">{relatedNews.map(({a,score})=><article><a href={articleUrl(a)}><img src={a.data.image} alt={a.data.imageAlt||a.data.title} loading="lazy" decoding="async"/><div><h3>{a.data.title}</h3><small>{dateLabel(a.data.date)}{score >= 40 ? '' : ' · Tin khu vực'}</small></div></a></article>)}</div></section>}
   {faq.length>0&&<section class="location-faq"><h2>{street?'Câu hỏi thường gặp về '+subject+' trên '+place+' (FAQ)':'Câu hỏi thường gặp'}</h2>{faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}

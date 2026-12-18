@@ -2,8 +2,8 @@
 function segment({kind,data}) {
   if(kind==='can-ho') return data.bedrooms===0?'Studio':data.bedrooms ? 'Căn hộ '+data.bedrooms+' PN':'Căn hộ';
   const title=data.title.toLowerCase();
-  const notes=[title,data.description,...(data.faq||[]).map(f=>f.answer),...(data.highlightTags||[]).map(t=>typeof t==='string'?t:t?.label)].join(' ').toLowerCase();
-  if(/kiệt|hẻm/.test(title)){
+  const notes=[title,data.description,...(Array.isArray(data.faq)?data.faq:[]).map(f=>f.answer),...(Array.isArray(data.highlightTags)?data.highlightTags:[]).map(t=>typeof t==='string'?t:t?.label)].join(' ').toLowerCase();
+  if(/(?:^|\s)(?:kiệt|hẻm)(?:\s|$)/.test(title.replaceAll('võ văn kiệt',''))){
     if(/(?:kiệt|hẻm) (?:ô tô|oto|thông)|(?:kiệt|hẻm) (?:rộng )?[\d.,]+\s*m[, ]+thông/.test(notes))return 'Kiệt ô tô / kiệt thông';
     if(/(?:kiệt|hẻm) xe máy/.test(notes))return 'Kiệt xe máy';
     return 'Kiệt chưa rõ lối vào';

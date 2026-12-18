@@ -2,7 +2,7 @@
 title: Bán Tòa Căn Hộ 4 Tầng Kiệt 266 Hoàng Diệu, Hải Châu – 160m², 15 Phòng Khép Kín
 customSlug: ban-toa-can-ho-4-tang-kiet-266-hoang-dieu-hai-chau-160m2-15-phong
 cmsGeneratedSlug: ban-toa-can-ho-4-tang-kiet-266-hoang-dieu-hai-chau-160m2-15-phong
-description: Tòa căn hộ 4 tầng kiệt 266 Hoàng Diệu, đất 160m² ngang 6m, sổ nở
+description: Tòa căn hộ 4 tầng kiệt 266 Hoàng Diệu, kiệt thông nhiều hướng, đất 160m² ngang 6m, sổ nở
   hậu, 15 phòng khép kín đầy đủ nội thất, đang vận hành với dòng tiền 90
   triệu/tháng.
 seoTitle: Bán Tòa Căn Hộ Kiệt 266 Hoàng Diệu – 15 Phòng, 160m²
