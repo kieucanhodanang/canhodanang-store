@@ -138,6 +138,15 @@
   {
     "category": "cho-thue",
     "dimension": "phuong",
+    "slug": "hoa-xuan",
+    "name": "Hòa Xuân",
+    "districts": [
+      "Cẩm Lệ"
+    ]
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "phuong",
     "slug": "ngu-hanh-son",
     "name": "Ngũ Hành Sơn",
     "districts": [
