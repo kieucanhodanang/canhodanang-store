@@ -55,3 +55,33 @@ export function createListingSearch(tokens,inventory){
   return rest.every(t=>phrase(title,t));
  };
 }
+
+// Keep street families local to recommendations. Search, URLs and street pages
+// still distinguish numbered roads. Never trim a date such as 30 Tháng 4.
+function family(key) {
+ const base=key.replace(/ \d+[a-z]?$/, '');
+ return /^[a-z]+(?: [a-z]+)+$/.test(base) && !base.endsWith(' thang') ? base : key;
+}
+const signals=new WeakMap();
+function location(entry) {
+ const cached=signals.get(entry);
+ if(cached)return cached;
+ const {data,body}=entry;
+ const street=placeKey(streetName(data,{allowProject:true}));
+ // Ignore cross-selling links, images and web addresses in Markdown.
+ const prose=(body||'').replace(/!?\[[^\]]*\]\([^)]*\)|https?:\/\/\S+|<[^>]+>/gi,' ');
+ const text=[data.title,data.description,prose].map(placeKey).join(' | ');
+ const value={street,group:family(street),text:' '+text+' '};
+ signals.set(entry,value);
+ return value;
+}
+export function relatedLocationTier(a,b) {
+ const x=location(a),y=location(b);
+ if(x.street && x.street===y.street)return 5;
+ if(x.group && x.group===y.group)return 4;
+ if((x.group && y.text.includes(' '+x.group+' ')) ||
+    (y.group && x.text.includes(' '+y.group+' ')))return 3;
+ // Preserve project relevance for apartments without a street match.
+ const fallback=locationTier(a.data,b.data);
+ return fallback===3 ? 2 : fallback===1 ? 1 : 0;
+}

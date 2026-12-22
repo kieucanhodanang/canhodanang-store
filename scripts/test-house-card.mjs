@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import {houseCardSummary} from '../src/utils/houseCard.mjs';
-assert.equal(houseCardSummary({area:'61,7',frontage:'3,8',bedrooms:3,floors:2}),'61,7 m² · Ngang 3,8 m · 3 PN');
-assert.equal(houseCardSummary({areaValue:50,frontage:'6.95 m',bedrooms:3,floors:1.5}),'50 m² · Ngang 6,95 m · 3 PN');
-assert.equal(houseCardSummary({area:'72 m²',frontage:'5,5m',bedrooms:0}),'72 m² · Ngang 5,5 m');
-assert.equal(houseCardSummary({areaValue:88,roadWidth:5}),'88 m² · Ngang —');
+assert.equal(houseCardSummary({area:'61,7',frontage:'3,8',bedrooms:3,floors:2}),'61,7 m² · ↔ 3,8 m · 3 PN');
+assert.equal(houseCardSummary({areaValue:50,frontage:'6.95 m',bedrooms:3,floors:1.5}),'50 m² · ↔ 6,95 m · 3 PN');
+assert.equal(houseCardSummary({area:'72 m²',frontage:'5,5m',bedrooms:0}),'72 m² · ↔ 5,5 m');
+assert.equal(houseCardSummary({areaValue:88,roadWidth:5}),'88 m²');
+assert.equal(houseCardSummary({areaValue:80,transaction:'cho-thue',frontage:4,bedrooms:3,floors:3}),'80 m² · 3 PN · 3 tầng');
+assert.equal(houseCardSummary({area:50,transaction:'cho-thue-ngay',bedrooms:2,frontage:5}),'50 m² · 2 PN');
+assert.equal(houseCardSummary({area:60,transaction:'cho-thue',floors:1.5}),'60 m² · Mê lửng');
+assert.equal(houseCardSummary({area:53,frontage:5,bedrooms:4,floors:3}),'53 m² · ↔ 5 m · 4 PN');
 console.log('House card fields verified');

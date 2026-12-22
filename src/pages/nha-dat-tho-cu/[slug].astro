@@ -26,7 +26,7 @@ const { Content } = await render(entry);
 const project = data.project
   ? (await getCollection('du-an')).find(item => item.id === data.project && item.data.status === 'published')
   : undefined;
-const relatedLand = relatedListings(entry, await getCollection('nha-dat-tho-cu'), 3);
+const relatedLand = relatedListings(entry, await getCollection('nha-dat-tho-cu'));
 const relatedNews = selectListingNews(data, await getNewsCollection());
 const siteUrl = 'https://canhodanang.store';
 const pageUrl = canonicalPath(Astro.url.pathname);
