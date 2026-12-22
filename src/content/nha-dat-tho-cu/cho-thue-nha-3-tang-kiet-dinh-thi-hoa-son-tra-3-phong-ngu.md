@@ -4,17 +4,31 @@ description: Cho thuê nhà nguyên căn 3 tầng kiệt Đinh Thị Hòa, Sơn 
   Diện tích 60m², ngang 5m, 3 phòng ngủ, 3 WC, gần biển Mỹ Khê. Giá 13
   triệu/tháng.
 seoTitle: Cho Thuê Nhà Kiệt Đinh Thị Hòa, Sơn Trà – 3PN, 60m²
+focusKeyword: Cho thuê nhà kiệt Đinh Thị Hòa
+secondaryKeywords:
+  - thuê nhà Đinh Thị Hòa 3PN
+  - thuê nhà 3 tầng Sơn Trà
+suitableAudience: "Nhà có nhiều thế hệ: Nhà nguyên căn 3 phòng ngủ, đầy đủ nội
+  thất cho gia đình cần nhiều phòng phân chia sinh hoạt. "
+seoDescription: Cho thuê nhà nguyên căn 3 tầng kiệt Đinh Thị Hòa, Sơn Trà, Đà
+  Nẵng. Diện tích 60m², ngang 5m, 3 phòng ngủ, 3 WC, gần biển Mỹ Khê. Giá 13
+  triệu/tháng.
 pinOnProject: false
 propertyType: nha-rieng
 transaction: cho-thue
-listingStatus: available
-district: "Sơn Trà"
+listingStatus: paused
+district: Sơn Trà
 address: kiệt Đinh Thị Hòa
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7667.651656210287!2d108.23140154167984!3d16.074525524323164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314218281f52a777%3A0xc340ccc9ef1ddbcb!2zxJBpbmggVGjhu4sgSMOyYSwgQW4gSOG6o2ksIMSQw6AgTuG6tW5nIDU1MDAwMCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1797931059236!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 13 triệu/tháng
 priceValue: 13
 area: "60"
 areaValue: 60
-ward: "An Hải"
+ward: An Hải
+oldWard: An Hải
 frontage: "5"
 roadWidth: 3
 interior: Đầy đủ nội thất ở ngay
@@ -41,9 +55,6 @@ date: 2026-11-22T08:20:00
 status: published
 showOnHome: true
 featured: false
-oldWard: "An Hải"
-focusKeyword: "Cho thuê nhà kiệt Đinh Thị Hòa"
-secondaryKeywords: ["thuê nhà Đinh Thị Hòa 3PN","thuê nhà 3 tầng Sơn Trà"]
 ---
 Cho thuê nhà nguyên căn tại kiệt Đinh Thị Hòa, khu vực Sơn Trà, Đà Nẵng. Ngôi nhà có diện tích đất 60m², mặt ngang rộng 5m, kết cấu 3 tầng với 3 phòng ngủ và 3 nhà vệ sinh, phù hợp cho gia đình hoặc nhóm khách thuê có nhu cầu sinh sống lâu dài.
 
