@@ -1,44 +1,61 @@
 ---
 title: Bán Nhà 3 Tầng Mặt Tiền Phần Lăng 20, Thanh Khê – 53 m², 4 Phòng Ngủ
 cmsGeneratedSlug: ban-nha-3-tang-mat-tien-phan-lang-20-53m2-4-phong-ngu
-description: Nhà ngang 5 m, 3 tầng 3 mê, có 4 phòng ngủ và phòng thờ rộng. Đường trước nhà rộng 5,5 m, vỉa hè 3 m, gần Trần Xuân Lê và Huỳnh Ngọc Huệ.
+description: Nhà ngang 5 m, 3 tầng 3 mê, có 4 phòng ngủ và phòng thờ rộng. Đường
+  trước nhà rộng 5,5 m, vỉa hè 3 m, gần Trần Xuân Lê và Huỳnh Ngọc Huệ.
 seoTitle: Bán Nhà Mặt Tiền Phần Lăng 20, Thanh Khê | 53 m², 3 Tầng
-seoDescription: Bán nhà mặt tiền Phần Lăng 20, Đà Nẵng, đất 53 m², ngang 5 m, 3 tầng, 4 phòng ngủ. Đường 5,5 m, vỉa hè 3 m. Giá giảm 500 triệu còn 5,8 tỷ đồng.
 focusKeyword: bán nhà mặt tiền Phần Lăng 20
-secondaryKeywords: [nhà 3 tầng Thanh Khê, nhà 4 phòng ngủ Phần Lăng, nhà gần Trần Xuân Lê, nhà gần Huỳnh Ngọc Huệ]
+secondaryKeywords:
+  - nhà 3 tầng Thanh Khê
+  - nhà 4 phòng ngủ Phần Lăng
+  - nhà gần Trần Xuân Lê
+  - nhà gần Huỳnh Ngọc Huệ
+faq:
+  - question: Nhà mặt tiền Phần Lăng 20 hiện chào bán bao nhiêu?
+    answer: Chủ nhà đã giảm 500 triệu đồng, từ 6,3 tỷ xuống còn 5,8 tỷ đồng.
+  - question: Diện tích đất là 53 m² hay gần 60 m²?
+    answer: Diện tích chào bán là 53 m². Mốc gần 60 m² tính cả phần đất dư đang sử
+      dụng.
+  - question: Đường trước nhà và vỉa hè rộng bao nhiêu?
+    answer: Lòng đường rộng 5,5 m, vỉa hè rộng 3 m. Chiều ngang nhà là 5 m.
+suitableAudience: >-
+  - **Gia đình nhiều thế hệ** cần 4 phòng ngủ và phòng thờ riêng rộng rãi.
+
+  - **Người tìm nhà mặt tiền dưới 6 tỷ đồng** ưu tiên chiều ngang 5 m và vị trí gần Trần Xuân Lê, Huỳnh Ngọc Huệ.
+priceHistory:
+  - date: 2026-11-21
+    price: 6,3 Tỷ
+    value: "6300"
+    note: Giá chào ban đầu
+  - date: 2026-12-22
+    price: 5,8 Tỷ
+    value: "5800"
+    note: Giảm 500 triệu
+seoDescription: Bán nhà mặt tiền Phần Lăng 20, Đà Nẵng, đất 53 m², ngang 5 m, 3
+  tầng, 4 phòng ngủ. Đường 5,5 m, vỉa hè 3 m. Giá giảm 500 triệu còn 5,8 tỷ
+  đồng.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-status: draft
-showOnHome: true
-featured: false
 district: Thanh Khê
-ward: Thanh Khê
-oldWard: Thanh Khê Đông
 address: Phần Lăng 20
 price: 5,8 tỷ
 priceValue: "5800"
 area: "53"
 areaValue: "53"
+ward: Thanh Khê
+oldWard: Thanh Khê Đông
 frontage: "5"
 roadWidth: 5.5
+interior: Đầy đủ nội thất
+legal: Sổ hồng lâu dài
 floors: 3
 bedrooms: 4
-legal: Sổ hồng lâu dài
-priceHistory:
-  - date: "2026-12-22"
-    price: 5,8 tỷ
-    value: "5800"
-    note: Ghi nhận giá chào bán sau khi giảm 500 triệu đồng từ 6,3 tỷ đồng.
-date: 2026-12-22T12:04:00
-highlightTags: [Giảm 500 Triệu, Ngang 5 m, Đã Hoàn Công]
-image: /uploads/nha-mat-tien-phan-lang-20-phong-khach.webp
-imageAlt: Phòng khách có bàn ghế gỗ và bể cá dưới cầu thang nhà Phần Lăng 20, Thanh Khê
-ogImage: /uploads/nha-mat-tien-phan-lang-20-cau-thang.webp
-ogImageAlt: Góc nhìn từ cầu thang xuống phòng khách và cửa chính nhà Phần Lăng 20
+bathrooms: 3
 galleryItems:
   - image: /uploads/nha-mat-tien-phan-lang-20-phong-khach.webp
-    imageAlt: Phòng khách có bàn ghế gỗ và bể cá dưới cầu thang nhà Phần Lăng 20, Thanh Khê
+    imageAlt: Phòng khách có bàn ghế gỗ và bể cá dưới cầu thang nhà Phần Lăng 20,
+      Thanh Khê
   - image: /uploads/nha-mat-tien-phan-lang-20-cau-thang.webp
     imageAlt: Góc nhìn từ cầu thang xuống phòng khách và cửa chính nhà Phần Lăng 20
   - image: /uploads/nha-mat-tien-phan-lang-20-tu-bep.webp
@@ -47,16 +64,18 @@ galleryItems:
     imageAlt: Bàn ăn gỗ bốn ghế cạnh lối đi nhà mặt tiền Phần Lăng 20
   - image: /uploads/nha-mat-tien-phan-lang-20-phong-ngu.webp
     imageAlt: Phòng ngủ có giường gỗ và bàn trang điểm tại nhà Phần Lăng 20
-faq:
-  - question: Nhà mặt tiền Phần Lăng 20 hiện chào bán bao nhiêu?
-    answer: Chủ nhà đã giảm 500 triệu đồng, từ 6,3 tỷ xuống còn 5,8 tỷ đồng.
-  - question: Diện tích đất là 53 m² hay gần 60 m²?
-    answer: Diện tích chào bán là 53 m². Mốc gần 60 m² tính cả phần đất dư đang sử dụng.
-  - question: Đường trước nhà và vỉa hè rộng bao nhiêu?
-    answer: Lòng đường rộng 5,5 m, vỉa hè rộng 3 m. Chiều ngang nhà là 5 m.
-suitableAudience: |-
-  - **Gia đình nhiều thế hệ** cần 4 phòng ngủ và phòng thờ riêng rộng rãi.
-  - **Người tìm nhà mặt tiền dưới 6 tỷ đồng** ưu tiên chiều ngang 5 m và vị trí gần Trần Xuân Lê, Huỳnh Ngọc Huệ.
+ogImage: /uploads/nha-mat-tien-phan-lang-20-cau-thang.webp
+ogImageAlt: Góc nhìn từ cầu thang xuống phòng khách và cửa chính nhà Phần Lăng 20
+image: /uploads/nha-mat-tien-phan-lang-20-phong-khach.webp
+imageAlt: Phòng khách có bàn ghế gỗ và bể cá dưới cầu thang nhà Phần Lăng 20, Thanh Khê
+date: 2026-12-22T12:04:00
+status: published
+showOnHome: true
+featured: false
+highlightTags:
+  - Giảm 500 Triệu
+  - Ngang 5 m
+  - Đã Hoàn Công
 ---
 Chủ nhà vừa giảm **500 triệu đồng**, đưa giá chào bán căn **nhà 3 tầng mặt tiền Phần Lăng 20** từ 6,3 tỷ xuống **5,8 tỷ đồng**. Nhà ngang 5 m, có 4 phòng ngủ và phòng thờ rộng.
 
