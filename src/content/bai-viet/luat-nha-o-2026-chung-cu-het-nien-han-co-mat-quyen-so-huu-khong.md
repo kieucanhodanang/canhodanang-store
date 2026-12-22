@@ -2,9 +2,10 @@
 articleAuthor: editorial
 title: "Luật Nhà Ở 2026: Chung Cư Hết Niên Hạn Có Mất Quyền Sở Hữu Không?"
 cmsGeneratedSlug: luat-nha-o-2026-chung-cu-het-nien-han-co-mat-quyen-so-huu-khong
-description: "Từ 1/7/2027, Luật Nhà ở 2026 làm rõ sự khác biệt giữa tuổi thọ công trình và quyền tài sản của chủ căn hộ, đồng thời quy định hướng xử lý khi chung cư phải cải tạo, xây dựng lại."
+description: Từ 1/7/2027, Luật Nhà ở 2026 làm rõ sự khác biệt giữa tuổi thọ công
+  trình và quyền tài sản của chủ căn hộ, đồng thời quy định hướng xử lý khi
+  chung cư phải cải tạo, xây dựng lại.
 seoTitle: "Luật Nhà Ở 2026: Chung Cư Hết Niên Hạn Có Mất Sổ Hồng?"
-seoDescription: "Từ 1/7/2027, Luật Nhà ở 2026 làm rõ quyền sở hữu khi chung cư hết niên hạn, cách kiểm định, xây dựng lại và quyền lợi tái định cư của chủ căn hộ."
 focusKeyword: chung cư hết niên hạn có mất quyền sở hữu không
 secondaryKeywords:
   - Luật Nhà ở 2026
@@ -14,33 +15,52 @@ secondaryKeywords:
   - chung cư hết 50 năm
   - cải tạo xây dựng lại nhà chung cư
   - pháp lý chung cư Đà Nẵng
-category: phap-ly
+faq:
+  - question: Luật Nhà ở 2026 có hiệu lực từ khi nào?
+    answer: Luật số 56/2026/QH16 được Quốc hội thông qua ngày 21/11/2026 và có hiệu
+      lực từ ngày 01/07/2027.
+  - question: Chung cư hết 50 năm có tự động mất quyền sở hữu không?
+    answer: Không thể đồng nhất thời hạn sử dụng công trình với thời hạn sở hữu căn
+      hộ. Với căn hộ thuộc quyền sở hữu lâu dài hợp pháp, việc hết niên hạn
+      thiết kế không tự động làm mất quyền tài sản. Cần phân biệt với trường hợp
+      giao dịch hoặc đối tượng sở hữu có thời hạn theo pháp luật.
+  - question: Chung cư hết niên hạn sử dụng có phải phá dỡ ngay không?
+    answer: Không. Theo Điều 106, công trình hết niên hạn thiết kế phải được kiểm
+      định; nếu đáp ứng điều kiện an toàn thì có thể tiếp tục sử dụng theo pháp
+      luật xây dựng.
+  - question: Khi chung cư phải xây dựng lại, chủ căn hộ có được nhận căn mới miễn
+      phí không?
+    answer: Không mặc nhiên. Quyền tái định cư và nghĩa vụ đóng góp kinh phí phụ
+      thuộc trường hợp, quy hoạch và phương án được phê duyệt. Điều 115 quy định
+      cơ chế đóng góp của chủ sở hữu đối với nhà chung cư không phải nhà chung
+      cư cũ, có các ngoại lệ theo luật.
+  - question: Người nước ngoài mua căn hộ có được sở hữu lâu dài không?
+    answer: Cá nhân nước ngoài thuộc diện mua nhà có thời hạn phải thực hiện Điều
+      22, thông thường không quá 50 năm kể từ ngày cấp Giấy chứng nhận và có cơ
+      chế gia hạn trong giới hạn luật định. Một số trường hợp có quy định riêng.
+seoDescription: Từ 1/7/2027, Luật Nhà ở 2026 làm rõ quyền sở hữu khi chung cư
+  hết niên hạn, cách kiểm định, xây dựng lại và quyền lợi tái định cư của chủ
+  căn hộ.
 newsUrlCategory: phap-ly
+category: phap-ly
 relatedProjects:
   - masteri-rivera-danang
+  - m-riverside-da-nang
+  - the-legend-danang
+  - newtown-diamond-da-nang
 relatedLocationCategories:
   - can-ho
-image: /uploads/hinh-anh-thuc-te-cua-du-an-masteri-rivera-danang.jpg
-imageAlt: Hình ảnh thực tế dự án chung cư Masteri Rivera Danang sau bàn giao tại Đà Nẵng, minh họa nhà chung cư hiện đại
 ogImage: /uploads/phoi-canh-du-an-masteri-rivera-danang.jpg
 ogImageAlt: Phối cảnh hai tòa chung cư Masteri Rivera Danang tại phường Hòa Cường, Đà Nẵng
+image: /uploads/hinh-anh-thuc-te-cua-du-an-masteri-rivera-danang.jpg
+imageAlt: Hình ảnh thực tế dự án chung cư Masteri Rivera Danang sau bàn giao tại
+  Đà Nẵng, minh họa nhà chung cư hiện đại
 date: 2026-12-22T16:00:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 newsHubFeatured: false
 contentMode: markdown
-faq:
-  - question: Luật Nhà ở 2026 có hiệu lực từ khi nào?
-    answer: Luật số 56/2026/QH16 được Quốc hội thông qua ngày 21/11/2026 và có hiệu lực từ ngày 01/07/2027.
-  - question: Chung cư hết 50 năm có tự động mất quyền sở hữu không?
-    answer: Không thể đồng nhất thời hạn sử dụng công trình với thời hạn sở hữu căn hộ. Với căn hộ thuộc quyền sở hữu lâu dài hợp pháp, việc hết niên hạn thiết kế không tự động làm mất quyền tài sản. Cần phân biệt với trường hợp giao dịch hoặc đối tượng sở hữu có thời hạn theo pháp luật.
-  - question: Chung cư hết niên hạn sử dụng có phải phá dỡ ngay không?
-    answer: Không. Theo Điều 106, công trình hết niên hạn thiết kế phải được kiểm định; nếu đáp ứng điều kiện an toàn thì có thể tiếp tục sử dụng theo pháp luật xây dựng.
-  - question: Khi chung cư phải xây dựng lại, chủ căn hộ có được nhận căn mới miễn phí không?
-    answer: Không mặc nhiên. Quyền tái định cư và nghĩa vụ đóng góp kinh phí phụ thuộc trường hợp, quy hoạch và phương án được phê duyệt. Điều 115 quy định cơ chế đóng góp của chủ sở hữu đối với nhà chung cư không phải nhà chung cư cũ, có các ngoại lệ theo luật.
-  - question: Người nước ngoài mua căn hộ có được sở hữu lâu dài không?
-    answer: Cá nhân nước ngoài thuộc diện mua nhà có thời hạn phải thực hiện Điều 22, thông thường không quá 50 năm kể từ ngày cấp Giấy chứng nhận và có cơ chế gia hạn trong giới hạn luật định. Một số trường hợp có quy định riêng.
 ---
 Một trong những câu hỏi phổ biến khi mua căn hộ chung cư là: nếu tòa nhà hết thời hạn sử dụng sau vài chục năm, người mua có mất quyền sở hữu tài sản hay không?
 
