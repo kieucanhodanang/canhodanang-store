@@ -97,6 +97,15 @@
   {
     "category": "cho-thue",
     "dimension": "duong",
+    "slug": "quy-my",
+    "name": "Quy Mỹ",
+    "districts": [
+      "Hải Châu"
+    ]
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "duong",
     "slug": "tran-cao-van",
     "name": "Trần Cao Vân",
     "districts": [
