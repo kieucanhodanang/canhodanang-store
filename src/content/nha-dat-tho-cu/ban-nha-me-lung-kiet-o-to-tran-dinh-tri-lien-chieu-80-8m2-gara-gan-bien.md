@@ -51,22 +51,26 @@ priceHistory:
     price: 4,3 Tỷ
     value: "4300"
     note: Chủ giảm 300 triệu
+  - date: 2026-12-22
+    price: 4,2 Tỷ
+    value: "4200"
+    note: Giảm chào 100tr - Bán nhanh trong Tết
 seoDescription: Bán nhà mê lửng kiệt ô tô Trần Đình Tri, Liên Chiểu, 80,8m², 2PN
   2WC, gara ô tô riêng, cách biển Nguyễn Tất Thành 400m. Chủ giảm 300 triệu còn
   4,3 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-priceConfirmedAt: 2026-12-15
-listingConfirmedAt: 2026-12-15
+priceConfirmedAt: 2026-12-22
+listingConfirmedAt: 2026-12-22
 district: Liên Chiểu
 address: Trần Đình Tri
 googleMapsEmbed: <iframe
   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d958.4127246210351!2d108.15723876961232!3d16.083595587649455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314218c4ffa3fec7%3A0xd4dec41790b0c8c3!2zTmd1eeG7hW4gVGjDunkgJiBUcuG6p24gxJDDrG5oIFRyaSwgSMOyYSBLaMOhbmgsIMSQw6AgTuG6tW5nIDU1MDAwMCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1797332775854!5m2!1svi!2s"
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
-price: 4,3 Tỷ
-priceValue: "4300"
+price: 4,2 Tỷ
+priceValue: "4200"
 area: 80,8
 areaValue: "80.8"
 ward: Hòa Khánh
