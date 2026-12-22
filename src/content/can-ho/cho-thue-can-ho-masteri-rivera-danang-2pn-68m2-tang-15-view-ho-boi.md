@@ -89,7 +89,7 @@ image: /uploads/phong-khach-can-ho-masteri-rivera-danang-2pn-68m2-tang-15.webp
 imageAlt: Phòng khách và bàn ăn căn hộ 2PN Masteri Rivera Đà Nẵng tòa A tầng 15,
   nội thất mới với cửa kính ra ban công
 date: 2026-12-22T15:55:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 highlightTags:
