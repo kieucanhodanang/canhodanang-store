@@ -1,14 +1,15 @@
 ---
-title: "Cho Thuê Căn Hộ Masteri Rivera Đà Nẵng 2PN 68m² Tòa A Tầng 15 – View Hồ Bơi, Full Nội Thất"
+title: "Cho Thuê Căn Hộ Masteri Rivera Đà Nẵng 2PN 68m² Tòa A Tầng 15 – View Hồ Bơi, Hướng Sông Cổ Cò"
 cmsGeneratedSlug: cho-thue-can-ho-masteri-rivera-danang-2pn-68m2-tang-15-view-ho-boi
-description: "Căn hộ 2PN Masteri Rivera Đà Nẵng, 68 m², tòa A tầng 15, view hồ bơi nội khu. Nội thất đầy đủ, mới và hiện đại, trống sẵn, miễn phí sử dụng tiện ích nội khu theo chính sách áp dụng."
-seoTitle: "Cho Thuê Masteri Rivera Đà Nẵng 2PN Tòa A View Hồ Bơi"
-seoDescription: "Cho thuê căn hộ Masteri Rivera Đà Nẵng 2PN, 68 m², tòa A tầng 15, view hồ bơi, đầy đủ nội thất mới. Trống sẵn, miễn phí tiện ích nội khu. Giá 25 triệu/tháng."
+description: "Căn hộ 2PN Masteri Rivera Đà Nẵng, 68 m², tòa A tầng 15, view hồ bơi nội khu, hướng nhìn về sông Cổ Cò. Nội thất đầy đủ, mới và hiện đại, trống sẵn, miễn phí sử dụng tiện ích nội khu theo chính sách áp dụng."
+seoTitle: "Cho Thuê Masteri Rivera Đà Nẵng 2PN Tòa A View Hồ Bơi, Hướng Sông Cổ Cò"
+seoDescription: "Cho thuê căn hộ Masteri Rivera Đà Nẵng 2PN, 68 m², tòa A tầng 15, view hồ bơi, hướng sông Cổ Cò, full nội thất mới, trống sẵn. Giá 25 triệu/tháng."
 focusKeyword: cho thuê căn hộ Masteri Rivera Đà Nẵng 2PN
 secondaryKeywords:
   - cho thuê căn hộ Masteri Rivera Danang
   - cho thuê Masteri Rivera tòa A
   - căn hộ Masteri Rivera view hồ bơi
+  - Masteri Rivera Đà Nẵng hướng sông Cổ Cò
   - thuê căn hộ 2 phòng ngủ Hải Châu
   - cho thuê căn hộ cao cấp Hòa Cường
   - thuê căn hộ đường Quy Mỹ
@@ -39,7 +40,7 @@ priceHistory:
     value: "25"
     note: Giá chào thuê ghi nhận lần đầu trên website.
 highlightTags:
-  - View Hồ Bơi
+  - View Hồ Bơi, Hướng Sông Cổ Cò
   - Đủ Nội Thất
   - Nhận Nhà Ngay
 image: /uploads/phong-khach-can-ho-masteri-rivera-danang-2pn-68m2-tang-15.webp
@@ -65,7 +66,7 @@ faq:
   - question: Căn hộ có thể nhận nhà ngay không?
     answer: Có. Căn hộ đang trống sẵn, khách thuê có thể hẹn xem và nhận nhà ngay.
   - question: Căn hộ tầng 15 có view gì?
-    answer: Căn hộ có tầm nhìn trực diện về phía hồ bơi và cảnh quan nội khu Masteri Rivera Danang, kết hợp góc nhìn thành phố.
+    answer: Căn hộ nhìn xuống hồ bơi và cảnh quan nội khu Masteri Rivera Danang, hướng nhìn về phía sông Cổ Cò.
   - question: Khách thuê có được miễn phí tiện ích Masteri Rivera không?
     answer: Căn hộ được giới thiệu kèm quyền sử dụng miễn phí tiện ích nội khu theo chính sách áp dụng của dự án. Phí quản lý, điện nước và các dịch vụ khác được trao đổi riêng khi thuê.
   - question: Masteri Rivera Danang nằm ở đâu?
@@ -75,13 +76,13 @@ suitableAudience: |-
   - **Chuyên gia làm việc tại Đà Nẵng:** ưu tiên căn hộ cao cấp ở trung tâm Hải Châu cũ, thuận tiện di chuyển và tận hưởng tiện ích nội khu.
   - **Khách cần chuyển vào ở ngay:** muốn thuê nhà có sẵn nội thất mới, tiết kiệm thời gian hoàn thiện.
 ---
-**Căn hộ 2 phòng ngủ Masteri Rivera Đà Nẵng** thuộc tòa A, tầng 15, sở hữu diện tích 68 m², tầm nhìn xuống hồ bơi và cảnh quan nội khu. Nội thất được trang bị đầy đủ theo phong cách hiện đại, phối màu trung tính sáng, căn hộ hiện đang trống sẵn.
+**Căn hộ 2 phòng ngủ Masteri Rivera Đà Nẵng** thuộc tòa A, tầng 15, sở hữu diện tích 68 m², tầm nhìn xuống hồ bơi và cảnh quan nội khu, hướng về sông Cổ Cò. Nội thất được trang bị đầy đủ theo phong cách hiện đại, phối màu trung tính sáng, căn hộ hiện đang trống sẵn.
 
 **Giá thuê 25 triệu đồng/tháng**, khách thuê được miễn phí sử dụng tiện ích nội khu theo chính sách áp dụng của dự án.
 
-## Căn hộ 68 m² tòa A tầng 15, view hồ bơi Masteri Rivera Danang
+## Căn hộ 68 m² tòa A tầng 15, view hồ bơi và hướng sông Cổ Cò
 
-Điểm nổi bật của căn hộ là tầm nhìn trực tiếp xuống hồ bơi, các mảng cảnh quan xanh và đô thị xung quanh. Từ tầng 15, không gian phòng khách với hệ cửa kính lớn lấy ánh sáng tự nhiên và mở rộng góc nhìn ra bên ngoài.
+Điểm nổi bật của căn hộ là tầm nhìn trực tiếp xuống hồ bơi, các mảng cảnh quan xanh và đô thị xung quanh, với hướng nhìn về phía sông Cổ Cò. Từ tầng 15, không gian phòng khách với hệ cửa kính lớn lấy ánh sáng tự nhiên và mở rộng góc nhìn ra bên ngoài.
 
 Công năng hai phòng ngủ phù hợp với gia đình nhỏ hoặc khách thuê cần một phòng nghỉ và một không gian làm việc riêng.
 
