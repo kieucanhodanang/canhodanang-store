@@ -5,10 +5,13 @@ export function houseCardFields(data) {
   const width=raw.replace(/(\d)\.(?=\d)/g,'$1,').replace(/\s*(?:m|mét)$/iu,'').trim();
   const valid=width && !/^(?:0+(?:,0+)?|[-—]|null|undefined)$/i.test(width);
   const bedrooms=Number(data.bedrooms);
-  return [
-    {icon:'area',label:area?(Number(data.areaValue)>0?area:area.replace('.',','))+' m²':'Diện tích —',title:'Diện tích'},
-    {icon:'width',label:'Ngang '+(valid?width+(/\d$/.test(width)?' m':''):'—'),title:'Mặt tiền'},
-    ...(Number.isInteger(bedrooms)&&bedrooms>0?[{icon:'bed',label:bedrooms+' PN',title:'Phòng ngủ'}]:[])
-  ];
+  const rental=['cho-thue','cho-thue-ngay'].includes(data.transaction);
+  const floors=Number(String(data.floors??'').replace(',','.'));
+  const fields=[];
+  if(area)fields.push({icon:'area',label:(Number(data.areaValue)>0?area:area.replace('.',','))+' m²',title:'Diện tích'});
+  if(!rental&&valid)fields.push({icon:'width',label:width+(/\d$/.test(width)?' m':''),title:'Chiều ngang'});
+  if(Number.isInteger(bedrooms)&&bedrooms>0)fields.push({icon:'bed',label:bedrooms+' PN',title:'Phòng ngủ'});
+  if(rental&&Number.isFinite(floors)&&floors>0)fields.push({icon:'floor',label:floors===1.5?'Mê lửng':floors.toLocaleString('vi-VN')+' tầng',title:'Số tầng'});
+  return fields;
 }
-export const houseCardSummary=data=>houseCardFields(data).map(f=>f.label).join(' · ');
+export const houseCardSummary=data=>houseCardFields(data).map(f=>(f.icon==='width'?'↔ ':'')+f.label).join(' · ');

@@ -547,8 +547,8 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       };
       const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
       const format = n => Number(n).toLocaleString('vi-VN',{maximumFractionDigits:3});
-      const metaIcons={"area":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\"/><path d=\"M2 6v12M22 6v12M6 2h12M6 22h12\"/>","bed":"<path d=\"M3 19V6m18 13v-7H3m0 4h18M8 12V8h4a3 3 0 0 1 3 3v1\"/>","floor":"<path d=\"M5 21V3h14v18M3 21h18M8 7h8M8 11h8M8 15h8\"/>","width":"<path d=\"M3 8h18v8H3zM7 8v4m5-4v3m5-3v4\"/>"};
-      const metaItem=(icon,label,title)=>label?'<span class="listing-meta-item" title="'+title+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">'+metaIcons[icon]+'</svg><strong>'+escapeHTML(label)+'</strong></span>':'';
+      const metaIcons={"area":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\"/><path d=\"M2 6v12M22 6v12M6 2h12M6 22h12\"/>","bed":"<path d=\"M3 19V6m18 13v-7H3m0 4h18M8 12V8h4a3 3 0 0 1 3 3v1\"/>","floor":"<path d=\"M5 21V3h14v18M3 21h18M8 7h8M8 11h8M8 15h8\"/>","width":"<path d=\"M2 5v14M22 5v14M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4\"/>"};
+      const metaItem=(icon,label,title)=>label?'<span class="listing-meta-item" data-fact="'+icon+'" aria-label="'+title+' '+escapeHTML(label)+'" title="'+title+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">'+metaIcons[icon]+'</svg><strong>'+escapeHTML(label)+'</strong></span>':'';
       const resultMeta=item=>{
         if(item.houseFields)return item.houseFields.map(f=>metaItem(f.icon,f.label,f.title)).join('');
         const a=item.area!=null?format(item.area)+' m²':String(item.areaText||'').trim();
@@ -558,7 +558,7 @@ const seoDescription = 'Khám phá căn hộ Đà Nẵng gần biển, view bi�
       };
       const renderSidebar=(relevant,matched,hasKeyword=false)=>{
         const rank=(a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(a.featuredOrder??999999)-(b.featuredOrder??999999)||(b.publishedAt||0)-(a.publishedAt||0);
-        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong>'+(item.houseFields?'<small>'+escapeHTML(item.houseFields.map(f=>f.label).join(' · '))+'</small>':'')+'<small'+(mode!=='can-ho'?' class="sidebar-listing-price"':'')+'>'+escapeHTML(mode==='can-ho'?(item.place||''):[item.priceText,item.houseFields?'':item.compactArea].filter(Boolean).join(' · '))+'</small></span></a>';
+        const card=(item)=>'<a class="sidebar-project" href="'+escapeHTML(item.url)+'"><span class="sidebar-project-photo">'+(item.image?'<img src="'+escapeHTML(item.image)+'" alt="" loading="lazy" decoding="async">':'⌂')+'</span><span class="sidebar-project-info"><strong>'+escapeHTML(item.title)+'</strong>'+(item.houseFields?'<small class="listing-meta-icons house-meta">'+resultMeta(item)+'</small>':'')+'<small'+(mode!=='can-ho'?' class="sidebar-listing-price"':'')+'>'+escapeHTML(mode==='can-ho'?(item.place||''):[item.priceText,item.houseFields?'':item.compactArea].filter(Boolean).join(' · '))+'</small></span></a>';
         let selected=[],heading='',link='',label='';
         if(mode==='can-ho'){
           const ps=JSON.parse(section.dataset.searchProjects||'[]');

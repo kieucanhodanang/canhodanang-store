@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {locationTier,createListingSearch} from '../src/utils/listingLocationMatch.mjs';
+import {relatedLocationTier,locationTier,createListingSearch} from '../src/utils/listingLocationMatch.mjs';
 const a={title:'Bán nhà kiệt 266 Hoàng Diệu',address:'Kiệt 266 Hoàng Diệu',ward:'Hòa Cường',district:'Hải Châu'};
 const b={title:'Bán nhà Hoàng Diệu',address:'Hoàng Diệu',ward:'Hòa Cường',district:'Hải Châu'};
 const c={title:'Nhà Núi Thành',address:'Núi Thành',ward:'Hòa Cường',district:'Hải Châu'};
@@ -20,3 +20,16 @@ console.log('Listing location matching checks passed');
 
 assert.deepEqual([d,e].filter(createListingSearch(['hoang','dieu'],all)),[]);
 assert.deepEqual(all.filter(createListingSearch(['duong','khong','ton','tai'],all)),[]);
+
+const home={data:{address:'Phần Lăng 20',ward:'Thanh Khê'},body:'Gần Huỳnh Ngọc Huệ.'};
+const rank=(address,body='',ward='An Khê')=>relatedLocationTier(home,{data:{address,ward},body});
+assert.equal(rank('Kiệt 5 Phần Lăng 20'),5);
+assert.equal(rank('Phan Lang 8'),4);
+assert.equal(rank('Phần Lăng'),4);
+assert.equal(rank('Huỳnh Ngọc Huệ'),3);
+assert.equal(rank('Trần Phú','Gần Phần Lăng 9'),3);
+assert.equal(rank('Trần Phú','','Thanh Khê'),1);
+assert.equal(rank('Trần Phú','[Phần Lăng 20](/tin/)'),0);
+assert.equal(rank('Lăng'),0);
+assert.equal(relatedLocationTier({data:{address:'30 Tháng 4'}},{data:{address:'30 Tháng 9'}}),0);
+assert.equal(relatedLocationTier({data:a},{data:d}),3);

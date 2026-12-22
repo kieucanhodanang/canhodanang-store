@@ -147,7 +147,7 @@ const linkedProject = !region && data.project
   ? (await getCollection('du-an')).find(item => item.id === data.project && item.data.status === 'published')
   : undefined;
 const projectName = linkedProject?.data.title || (data.project || '');
-const relatedApartments = !region && entry ? relatedListings(entry, await getCollection('can-ho'), 3) : [];
+const relatedApartments = !region && entry ? relatedListings(entry, await getCollection('can-ho')) : [];
 const relatedNews = !region && entry ? selectListingNews(data, await getNewsCollection()) : [];
 
 const saleApartmentsForSidebar = !region ? (await getCollection('can-ho')).filter(item =>

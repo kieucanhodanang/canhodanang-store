@@ -37,16 +37,22 @@
 
 .home-image>.feature-label{top:auto!important;bottom:8px!important;left:8px!important;right:8px!important;max-width:calc(100% - 16px);width:max-content;overflow-wrap:anywhere}
 
-/* Compact the house facts before allowing a second line on narrow cards. */
-.cnd-property-card .cnd-card-body:has(.house-meta){container-type:inline-size}
-@container (max-width:275px){
-  .cnd-property-card .cnd-card-body .listing-meta-icons.house-meta{font-size:12px!important;gap:4px!important}
-  .cnd-property-card .house-meta .listing-meta-item+.listing-meta-item{padding-left:4px!important}
+/* Use the space inside each card, including narrow sidebars on desktop. */
+.cnd-property-card .cnd-card-body,.sidebar-project-info,.product-group .home-info{container-type:inline-size}
+:is(.cnd-property-card .cnd-card-body, .sidebar-project-info, .product-group) .listing-meta-icons{
+  font-size:16px!important;line-height:1.45!important;color:#193b55;
+  gap:4px 10px!important;flex-wrap:wrap;align-items:center;font-variant-numeric:tabular-nums;
 }
-@container (max-width:230px){
-  .cnd-property-card .house-meta .listing-meta-item svg{display:none}
+.listing-meta-icons .listing-meta-item[data-fact] svg{stroke-width:1.8}
+.listing-meta-icons .listing-meta-item[data-fact="width"] svg{color:#875519;stroke-width:2.2;width:1.15em;height:1.15em}
+@container (max-width:295px){
+  :is(.cnd-property-card .cnd-card-body, .sidebar-project-info, .product-group) .listing-meta-icons{
+    font-size:clamp(13px,7.8cqi,15px)!important;gap:4px 7px!important;
+  }
+  .listing-meta-icons .listing-meta-item[data-fact]+.listing-meta-item{padding-left:0!important;border:0!important}
+  .listing-meta-icons .listing-meta-item[data-fact]:not([data-fact="width"]) svg{display:none}
+  .listing-meta-icons .listing-meta-item[data-fact="width"]{gap:2px!important}
 }
-@container (max-width:180px){
-  .cnd-property-card .cnd-card-body .listing-meta-icons.house-meta{font-size:11px!important;gap:3px!important}
-  .cnd-property-card .house-meta .listing-meta-item+.listing-meta-item{padding-left:0!important;border:0!important}
+@container (max-width:155px){
+  .cnd-property-card .cnd-card-body .listing-meta-icons{column-gap:5px!important}
 }
