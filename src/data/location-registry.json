@@ -314,6 +314,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "pho-duc-chinh",
+    "name": "Phó Đức Chính",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "tran-cao-van",
     "name": "Trần Cao Vân",
     "districts": [
