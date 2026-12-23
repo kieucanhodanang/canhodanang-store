@@ -5,6 +5,15 @@ description: Bán nhà gác lửng kiên cố kiệt ô tô Phó Đức Chính, 
   Diện tích 84,3m², ngang 4,5m, công năng 2 phòng ngủ, phòng khách, sân để xe và
   phòng thờ. Cách mặt tiền khoảng 90m, gần chợ Mân Thái và biển Sơn Trà. Giá bán
   4,2 tỷ đồng.
+seoTitle: Bán Nhà Kiệt Ô Tô Phó Đức Chính Sơn Trà 84,3m² – 4,2 Tỷ
+focusKeyword: bán nhà Phó Đức Chính Sơn Trà
+secondaryKeywords:
+  - bán nhà kiệt ô tô Sơn Trà
+  - nhà gác lửng Phó Đức Chính
+  - bán nhà gần biển Đà Nẵng
+  - bán nhà Mân Thái Đà Nẵng
+  - nhà Sơn Trà giá 4 tỷ
+  - bán đất kiệt Phó Đức Chính
 faq:
   - question: Nhà Phó Đức Chính có đường ô tô vào không?
     answer: Có. Nhà nằm trong kiệt ô tô đường Phó Đức Chính, cách mặt tiền khoảng 90m.
