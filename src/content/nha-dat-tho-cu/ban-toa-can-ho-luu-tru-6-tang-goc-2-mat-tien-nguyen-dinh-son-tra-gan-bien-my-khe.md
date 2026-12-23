@@ -1,9 +1,11 @@
 ---
-title: "Bán Tòa Căn Hộ Lưu Trú 6 Tầng Góc 2 Mặt Tiền Nguyễn Đình, Sơn Trà – 13 Phòng, Gần Biển Mỹ Khê"
+title: Bán Tòa Căn Hộ Lưu Trú 6 Tầng Góc 2 Mặt Tiền Nguyễn Đình, Sơn Trà – 13
+  Phòng, Gần Biển Mỹ Khê
 cmsGeneratedSlug: ban-toa-can-ho-luu-tru-6-tang-goc-2-mat-tien-nguyen-dinh-son-tra-gan-bien-my-khe
-description: "Tòa căn hộ lưu trú 6 tầng góc 2 mặt tiền Nguyễn Đình, đất 100 m² ngang 5,8 m, 13 phòng, có thang máy và 2 phòng spa. Vài trăm mét ra biển Mỹ Khê, đang vận hành, doanh thu theo chủ nhà khoảng 250 triệu/tháng."
-seoTitle: "Bán Tòa Căn Hộ Nguyễn Đình 6 Tầng, Góc 2 Mặt Tiền Gần Biển"
-seoDescription: "Bán tòa căn hộ lưu trú Nguyễn Đình, Sơn Trà, Đà Nẵng. Đất 100 m², 6 tầng, góc 2 mặt tiền, 13 phòng, thang máy, gần biển Mỹ Khê. Giá 24,5 tỷ."
+description: Tòa căn hộ lưu trú 6 tầng góc 2 mặt tiền Nguyễn Đình, đất 100 m²
+  ngang 5,8 m, 13 phòng, có thang máy và 2 phòng spa. Vài trăm mét ra biển Mỹ
+  Khê, đang vận hành, doanh thu theo chủ nhà khoảng 250 triệu/tháng.
+seoTitle: Bán Tòa Căn Hộ Nguyễn Đình 6 Tầng, Góc 2 Mặt Tiền Gần Biển
 focusKeyword: bán tòa căn hộ Nguyễn Đình Đà Nẵng
 secondaryKeywords:
   - bán khách sạn Nguyễn Đình Sơn Trà
@@ -13,61 +15,79 @@ secondaryKeywords:
   - bán tòa nhà lưu trú du lịch Đà Nẵng
   - bán nhà gần Vương Thừa Vũ
   - bán nhà mặt tiền phường An Hải
+faq:
+  - question: Tòa căn hộ Nguyễn Đình gần biển Mỹ Khê có giá bao nhiêu?
+    answer: Giá chào bán 24,5 tỷ đồng, diện tích đất 100 m², ngang 5,8 m, kết cấu 6
+      tầng.
+  - question: Tòa nhà Nguyễn Đình bao nhiêu phòng lưu trú?
+    answer: Tòa nhà có 13 phòng gồm 3 phòng riêng và 10 phòng dorm, ngoài ra còn có
+      2 phòng spa và 2 phòng kho.
+  - question: Tòa căn hộ cách biển Mỹ Khê bao xa?
+    answer: Tòa nhà nằm trên đường Nguyễn Đình, cách biển Mỹ Khê vài trăm mét và kết
+      nối nhanh ra Vương Thừa Vũ.
+  - question: Doanh thu đang vận hành của tòa lưu trú là bao nhiêu?
+    answer: Mức doanh thu vận hành do chủ nhà cung cấp khoảng 250 triệu đồng/tháng.
+      Đây là doanh thu, không phải lợi nhuận ròng sau chi phí.
+  - question: Chủ nhà có phương án thuê lại không?
+    answer: Chủ nhà đưa ra phương án thuê lại với mức 100 triệu đồng/tháng. Thời hạn
+      thuê, đặt cọc, cách thanh toán và trách nhiệm vận hành sẽ được thống nhất
+      trong hợp đồng.
+suitableAudience: >-
+  - **Đơn vị kinh doanh lưu trú du lịch:** cần tòa nhà đã có hệ thống phòng
+  riêng và phòng dorm để phục vụ các nhóm khách khác nhau.
+
+  - **Đơn vị vận hành hostel hoặc spa:** cần không gian lưu trú kết hợp hai phòng spa độc lập, ưu tiên vị trí gần biển.
+
+  - **Khách mua bất động sản dòng tiền:** quan tâm mô hình vận hành hiện hữu hoặc phương án cho thuê lại nguyên tòa.
+priceHistory:
+  - date: 2026-12-22
+    price: 24,5 Tỷ
+    value: "24500"
+    note: Giá chào bán ghi nhận lần đầu trên website.
+seoDescription: Bán tòa căn hộ lưu trú Nguyễn Đình, Sơn Trà, Đà Nẵng. Đất 100
+  m², 6 tầng, góc 2 mặt tiền, 13 phòng, thang máy, gần biển Mỹ Khê. Giá 24,5 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-status: draft
-showOnHome: true
-featured: false
 district: Sơn Trà
-ward: An Hải
-oldWard: Phước Mỹ
 address: Nguyễn Đình
 price: 24,5 Tỷ
 priceValue: "24500"
 area: "100"
 areaValue: "100"
-frontage: "5,8 m"
-floors: 6
-bedrooms: 13
+ward: An Hải
+oldWard: Phước Mỹ
+frontage: 5,8 m
+roadWidth: 10.5
 interior: Có nội thất phục vụ lưu trú
 legal: Sổ hồng lâu dài
-date: 2026-12-22T16:43:00
-priceHistory:
-  - date: "2026-12-22"
-    price: 24,5 Tỷ
-    value: "24500"
-    note: Giá chào bán ghi nhận lần đầu trên website.
+floors: 6
+bedrooms: 13
+bathrooms: 14
+galleryItems:
+  - image: /uploads/toa-can-ho-luu-tru-goc-hai-mat-tien-nguyen-dinh-son-tra-100m2.webp
+    imageAlt: Ngoại thất tòa nhà lưu trú góc 2 mặt tiền Nguyễn Đình, Sơn Trà, có
+      nhiều cửa kính và ban công
+  - image: /uploads/phong-ngu-giuong-doi-nguyen-dinh-son-tra-100m2.webp
+    imageAlt: Phòng giường đôi với giường, bàn trang điểm, nội thất gỗ và cửa sổ tại
+      tòa lưu trú Nguyễn Đình
+  - image: /uploads/phong-dorm-giuong-tang-nguyen-dinh-son-tra-100m2.webp
+    imageAlt: Phòng dorm có giường tầng và cửa kính lớn tại tòa căn hộ lưu trú gần
+      biển Mỹ Khê
+ogImage: /uploads/phong-ngu-giuong-doi-nguyen-dinh-son-tra-100m2.webp
+ogImageAlt: Phòng lưu trú giường đôi có nội thất gỗ tại tòa căn hộ Nguyễn Đình
+  gần biển Mỹ Khê
+image: /uploads/toa-can-ho-luu-tru-goc-hai-mat-tien-nguyen-dinh-son-tra-100m2.webp
+imageAlt: Tòa căn hộ lưu trú 6 tầng góc hai mặt tiền đường Nguyễn Đình, phường
+  An Hải, Đà Nẵng, kiến trúc màu trắng
+date: 2026-12-23T07:56:00
+status: published
+showOnHome: true
+featured: false
 highlightTags:
   - Góc 2 Mặt Tiền
   - Dòng Tiền
   - Gần Biển Mỹ Khê
-image: /uploads/toa-can-ho-luu-tru-goc-hai-mat-tien-nguyen-dinh-son-tra-100m2.webp
-imageAlt: Tòa căn hộ lưu trú 6 tầng góc hai mặt tiền đường Nguyễn Đình, phường An Hải, Đà Nẵng, kiến trúc màu trắng
-ogImage: /uploads/phong-ngu-giuong-doi-nguyen-dinh-son-tra-100m2.webp
-ogImageAlt: Phòng lưu trú giường đôi có nội thất gỗ tại tòa căn hộ Nguyễn Đình gần biển Mỹ Khê
-galleryItems:
-  - image: /uploads/toa-can-ho-luu-tru-goc-hai-mat-tien-nguyen-dinh-son-tra-100m2.webp
-    imageAlt: Ngoại thất tòa nhà lưu trú góc 2 mặt tiền Nguyễn Đình, Sơn Trà, có nhiều cửa kính và ban công
-  - image: /uploads/phong-ngu-giuong-doi-nguyen-dinh-son-tra-100m2.webp
-    imageAlt: Phòng giường đôi với giường, bàn trang điểm, nội thất gỗ và cửa sổ tại tòa lưu trú Nguyễn Đình
-  - image: /uploads/phong-dorm-giuong-tang-nguyen-dinh-son-tra-100m2.webp
-    imageAlt: Phòng dorm có giường tầng và cửa kính lớn tại tòa căn hộ lưu trú gần biển Mỹ Khê
-faq:
-  - question: Tòa căn hộ Nguyễn Đình gần biển Mỹ Khê có giá bao nhiêu?
-    answer: Giá chào bán 24,5 tỷ đồng, diện tích đất 100 m², ngang 5,8 m, kết cấu 6 tầng.
-  - question: Tòa nhà Nguyễn Đình bao nhiêu phòng lưu trú?
-    answer: Tòa nhà có 13 phòng gồm 3 phòng riêng và 10 phòng dorm, ngoài ra còn có 2 phòng spa và 2 phòng kho.
-  - question: Tòa căn hộ cách biển Mỹ Khê bao xa?
-    answer: Tòa nhà nằm trên đường Nguyễn Đình, cách biển Mỹ Khê vài trăm mét và kết nối nhanh ra Vương Thừa Vũ.
-  - question: Doanh thu đang vận hành của tòa lưu trú là bao nhiêu?
-    answer: Mức doanh thu vận hành do chủ nhà cung cấp khoảng 250 triệu đồng/tháng. Đây là doanh thu, không phải lợi nhuận ròng sau chi phí.
-  - question: Chủ nhà có phương án thuê lại không?
-    answer: Chủ nhà đưa ra phương án thuê lại với mức 100 triệu đồng/tháng. Thời hạn thuê, đặt cọc, cách thanh toán và trách nhiệm vận hành sẽ được thống nhất trong hợp đồng.
-suitableAudience: |-
-  - **Đơn vị kinh doanh lưu trú du lịch:** cần tòa nhà đã có hệ thống phòng riêng và phòng dorm để phục vụ các nhóm khách khác nhau.
-  - **Đơn vị vận hành hostel hoặc spa:** cần không gian lưu trú kết hợp hai phòng spa độc lập, ưu tiên vị trí gần biển.
-  - **Khách mua bất động sản dòng tiền:** quan tâm mô hình vận hành hiện hữu hoặc phương án cho thuê lại nguyên tòa.
 ---
 **Tòa căn hộ kết hợp lưu trú du lịch trên đường Nguyễn Đình** sở hữu vị trí góc hai mặt tiền, chỉ cách biển Mỹ Khê vài trăm mét, kết nối nhanh ra Vương Thừa Vũ. Công trình 6 tầng trên diện tích đất 100 m², có thang máy, 13 phòng lưu trú và hai phòng spa độc lập, hiện đang vận hành.
 
