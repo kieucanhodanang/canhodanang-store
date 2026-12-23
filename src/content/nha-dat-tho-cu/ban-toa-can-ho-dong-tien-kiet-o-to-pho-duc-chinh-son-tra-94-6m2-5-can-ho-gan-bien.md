@@ -2,6 +2,11 @@
 title: Bán Tòa Căn Hộ Dòng Tiền Kiệt Ô Tô Phó Đức Chính Sơn Trà – 94,6m², 5 Căn
   Hộ, Gần Biển
 cmsGeneratedSlug: ban-toa-can-ho-dong-tien-kiet-o-to-pho-duc-chinh-son-tra-94-6m2-5-can-ho-gan-bien
+description: Căn hộ dòng tiền nằm trong kiệt ô tô đường Phó Đức Chính, thông
+  Trần Duy Chiến, cách biển khoảng 300m. Diện tích 94,6m², ngang 5,2m, kết cấu 3
+  tầng với 5 căn hộ khép kín gồm 3 căn 1 phòng ngủ và 2 căn studio. Nhà trang bị
+  nội thất mới, bếp rộng, phù hợp khai thác lưu trú và cho thuê dài hạn. Giá bán
+  9,15 tỷ đồng.
 seoTitle: Bán Tòa Căn Hộ Dòng Tiền Phó Đức Chính Sơn Trà – 5 Căn, Gần Biển
 focusKeyword: Căn hộ dòng tiền Phó Đức Chính
 secondaryKeywords:
