@@ -1,6 +1,7 @@
 ---
 articleAuthor: specialist
-title: "BẢN ĐỒ GIÁ CĂN HỘ ĐÀ NẴNG: VEN SÔNG HÀN, BIỂN MỸ KHÊ VÀ TRUNG TÂM THÀNH PHỐ"
+title: "Bản Đồ Giá Căn Hộ Đà Nẵng: Dự Án Ven Sông Hàn, Biển Mỹ Khê Và Trung Tâm
+  Thành Phố"
 cmsGeneratedSlug: ban-do-gia-can-ho-da-nang-ven-song-han-bien-my-khe-va-trung-tam-thanh-pho
 description: Thị trường căn hộ Đà Nẵng đang bước vào giai đoạn phân hóa rõ nét
   theo vị trí, chất lượng dự án và khả năng khai thác. Nếu khu vực trung tâm Hải
