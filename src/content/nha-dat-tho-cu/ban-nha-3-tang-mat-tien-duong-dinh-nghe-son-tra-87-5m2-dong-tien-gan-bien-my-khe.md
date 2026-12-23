@@ -1,9 +1,11 @@
 ---
-title: "Bán Nhà 3 Tầng Mặt Tiền Dương Đình Nghệ, Sơn Trà – Gần Biển Mỹ Khê, Dòng Tiền Gần 45 Triệu/Tháng"
+title: Bán Nhà 3 Tầng Mặt Tiền Dương Đình Nghệ, Sơn Trà – Gần Biển Mỹ Khê, Dòng
+  Tiền Gần 45 Triệu/Tháng
 cmsGeneratedSlug: ban-nha-3-tang-mat-tien-duong-dinh-nghe-son-tra-87-5m2-dong-tien-gan-bien-my-khe
-description: "Nhà 3 tầng mặt tiền Dương Đình Nghệ, Sơn Trà, diện tích 87,5 m² ngang 5 m, 4 phòng và 5 WC. Ngay lõi du lịch ven biển Mỹ Khê, đang cho đơn vị kinh doanh karaoke thuê, tiền thuê thực nhận gần 45 triệu/tháng. Giá 18,9 tỷ."
-seoTitle: "Bán Nhà Mặt Tiền Dương Đình Nghệ, 3 Tầng, Gần Biển Mỹ Khê"
-seoDescription: "Bán nhà mặt tiền Dương Đình Nghệ, Sơn Trà, Đà Nẵng, 87,5 m² ngang 5 m, 3 tầng, đang cho thuê gần 45 triệu/tháng. Gần biển Mỹ Khê. Giá 18,9 tỷ."
+description: Nhà 3 tầng mặt tiền Dương Đình Nghệ, Sơn Trà, diện tích 87,5 m²
+  ngang 5 m, 4 phòng và 5 WC. Ngay lõi du lịch ven biển Mỹ Khê, đang cho đơn vị
+  kinh doanh karaoke thuê, tiền thuê thực nhận gần 45 triệu/tháng. Giá 18,9 tỷ.
+seoTitle: Bán Nhà Mặt Tiền Dương Đình Nghệ, 3 Tầng, Gần Biển Mỹ Khê
 focusKeyword: bán nhà mặt tiền Dương Đình Nghệ
 secondaryKeywords:
   - bán nhà Dương Đình Nghệ Đà Nẵng
@@ -13,63 +15,78 @@ secondaryKeywords:
   - bán nhà có dòng tiền Sơn Trà
   - bán nhà kinh doanh gần Hồ Nghinh
   - bán nhà mặt tiền phường An Hải
+faq:
+  - question: Nhà mặt tiền Dương Đình Nghệ 87,5 m² có giá bao nhiêu?
+    answer: Giá chào bán 18,9 tỷ đồng, tương đương khoảng 216 triệu đồng/m² đất, đã
+      bao gồm công trình hiện hữu.
+  - question: Nhà Dương Đình Nghệ đang cho thuê bao nhiêu mỗi tháng?
+    answer: Nhà đang được đơn vị thứ ba thuê để khai thác karaoke, tiền thuê chủ nhà
+      thực nhận gần 45 triệu đồng/tháng theo thông tin sản phẩm.
+  - question: Nhà có bao nhiêu tầng và phòng?
+    answer: Nhà 3 tầng, gồm 4 phòng rộng và 5 WC, hiện được bố trí phục vụ hoạt động
+      kinh doanh.
+  - question: Nhà Dương Đình Nghệ có gần biển Mỹ Khê không?
+    answer: Nhà nằm trên tuyến phố du lịch Dương Đình Nghệ, gần biển Mỹ Khê, Công
+      viên Biển Đông và các trục Hồ Nghinh, Phạm Văn Đồng, Hà Bổng.
+  - question: Người mua có thể tiếp tục cho thuê nhà không?
+    answer: Có thể trao đổi phương án tiếp tục khai thác với bên thuê hiện tại; thời
+      hạn, điều kiện và việc chuyển giao hợp đồng thuê được thống nhất giữa các
+      bên.
+suitableAudience: >-
+  - **Khách mua bất động sản mặt tiền ven biển:** Ưu tiên vị trí thương mại
+  trong lõi du lịch Sơn Trà, gần biển Mỹ Khê.
+
+  - **Nhà đầu tư cần dòng tiền hiện hữu:** Quan tâm tài sản đang cho thuê thay vì phải tìm khách thuê ngay sau khi mua.
+
+  - **Chủ cơ sở dịch vụ:** Muốn sở hữu mặt bằng kinh doanh trên tuyến phố du lịch, có thể nghiên cứu phương án khai thác phù hợp trong tương lai.
+priceHistory: []
+seoDescription: Bán nhà mặt tiền Dương Đình Nghệ, Sơn Trà, Đà Nẵng, 87,5 m²
+  ngang 5 m, 3 tầng, đang cho thuê gần 45 triệu/tháng. Gần biển Mỹ Khê. Giá 18,9
+  tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-status: draft
-showOnHome: true
-featured: false
 district: Sơn Trà
-ward: An Hải
-oldWard: Phước Mỹ
 address: Dương Đình Nghệ
 price: 18,9 Tỷ
 priceValue: "18900"
-area: "87,5"
+area: 87,5
 areaValue: "87.5"
-frontage: "5 m"
-floors: 3
-bathrooms: 5
+ward: An Hải
+oldWard: Phước Mỹ
+frontage: 5 m
+roadWidth: 7.5
 interior: Có nội thất phục vụ kinh doanh
 legal: Sổ hồng lâu dài
-date: 2026-12-22T16:50:00
-priceHistory:
-  - date: "2026-12-22"
-    price: 18,9 Tỷ
-    value: "18900"
-    note: Giá chào bán ghi nhận lần đầu trên website.
+floors: 3
+bedrooms: 4
+bathrooms: 5
+galleryItems:
+  - image: /uploads/quay-bar-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
+    imageAlt: Quầy bar, ghế cao và cầu thang trong nhà 3 tầng mặt tiền Dương Đình
+      Nghệ, Đà Nẵng
+  - image: /uploads/phong-karaoke-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
+    imageAlt: Phòng karaoke có sofa xanh, màn hình và điều hòa tại nhà Dương Đình
+      Nghệ, Sơn Trà
+  - image: /uploads/khu-tiep-khach-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
+    imageAlt: Không gian tiếp khách với sofa da nâu và bàn tại nhà kinh doanh mặt
+      tiền Dương Đình Nghệ
+  - image: /uploads/phong-ve-sinh-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
+    imageAlt: Phòng vệ sinh có bồn tắm và lavabo tại nhà 3 tầng mặt tiền Dương Đình Nghệ
+ogImage: /uploads/phong-karaoke-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
+ogImageAlt: Phòng karaoke có sofa xanh và hệ thống âm thanh tại nhà mặt tiền
+  Dương Đình Nghệ gần biển Mỹ Khê
+image: /uploads/quay-bar-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
+imageAlt: Quầy bar và không gian kinh doanh tầng trệt nhà mặt tiền Dương Đình
+  Nghệ 87,5 m², Sơn Trà
+date: 2026-12-23T07:59:00
+status: published
+showOnHome: true
+featured: false
 highlightTags:
   - Mặt Tiền Kinh Doanh
   - Dòng Tiền Gần 45tr/th
   - Gần Biển Mỹ Khê
-image: /uploads/quay-bar-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
-imageAlt: Quầy bar và không gian kinh doanh tầng trệt nhà mặt tiền Dương Đình Nghệ 87,5 m², Sơn Trà
-ogImage: /uploads/phong-karaoke-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
-ogImageAlt: Phòng karaoke có sofa xanh và hệ thống âm thanh tại nhà mặt tiền Dương Đình Nghệ gần biển Mỹ Khê
-galleryItems:
-  - image: /uploads/quay-bar-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
-    imageAlt: Quầy bar, ghế cao và cầu thang trong nhà 3 tầng mặt tiền Dương Đình Nghệ, Đà Nẵng
-  - image: /uploads/phong-karaoke-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
-    imageAlt: Phòng karaoke có sofa xanh, màn hình và điều hòa tại nhà Dương Đình Nghệ, Sơn Trà
-  - image: /uploads/khu-tiep-khach-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
-    imageAlt: Không gian tiếp khách với sofa da nâu và bàn tại nhà kinh doanh mặt tiền Dương Đình Nghệ
-  - image: /uploads/phong-ve-sinh-nha-mat-tien-duong-dinh-nghe-87-5m2.webp
-    imageAlt: Phòng vệ sinh có bồn tắm và lavabo tại nhà 3 tầng mặt tiền Dương Đình Nghệ
-faq:
-  - question: Nhà mặt tiền Dương Đình Nghệ 87,5 m² có giá bao nhiêu?
-    answer: Giá chào bán 18,9 tỷ đồng, tương đương khoảng 216 triệu đồng/m² đất, đã bao gồm công trình hiện hữu.
-  - question: Nhà Dương Đình Nghệ đang cho thuê bao nhiêu mỗi tháng?
-    answer: Nhà đang được đơn vị thứ ba thuê để khai thác karaoke, tiền thuê chủ nhà thực nhận gần 45 triệu đồng/tháng theo thông tin sản phẩm.
-  - question: Nhà có bao nhiêu tầng và phòng?
-    answer: Nhà 3 tầng, gồm 4 phòng rộng và 5 WC, hiện được bố trí phục vụ hoạt động kinh doanh.
-  - question: Nhà Dương Đình Nghệ có gần biển Mỹ Khê không?
-    answer: Nhà nằm trên tuyến phố du lịch Dương Đình Nghệ, gần biển Mỹ Khê, Công viên Biển Đông và các trục Hồ Nghinh, Phạm Văn Đồng, Hà Bổng.
-  - question: Người mua có thể tiếp tục cho thuê nhà không?
-    answer: Có thể trao đổi phương án tiếp tục khai thác với bên thuê hiện tại; thời hạn, điều kiện và việc chuyển giao hợp đồng thuê được thống nhất giữa các bên.
-suitableAudience: |-
-  - **Khách mua bất động sản mặt tiền ven biển:** Ưu tiên vị trí thương mại trong lõi du lịch Sơn Trà, gần biển Mỹ Khê.
-  - **Nhà đầu tư cần dòng tiền hiện hữu:** Quan tâm tài sản đang cho thuê thay vì phải tìm khách thuê ngay sau khi mua.
-  - **Chủ cơ sở dịch vụ:** Muốn sở hữu mặt bằng kinh doanh trên tuyến phố du lịch, có thể nghiên cứu phương án khai thác phù hợp trong tương lai.
 ---
 Căn **nhà 3 tầng mặt tiền Dương Đình Nghệ, Sơn Trà, Đà Nẵng** nằm ngay lõi phố du lịch ven biển Mỹ Khê. Diện tích đất 87,5 m², ngang 5 m, dài 17,5 m, thửa đất vuông vắn. Nhà đang cho một đơn vị kinh doanh karaoke thuê với tiền thuê thực nhận gần **45 triệu đồng/tháng**, phù hợp với khách tìm bất động sản thương mại có sẵn dòng tiền. Giá chào bán **18,9 tỷ đồng**.
 
