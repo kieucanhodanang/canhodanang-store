@@ -66,7 +66,10 @@ imageAlt: Đường Phó Đức Chính Sơn Trà Đà Nẵng với căn nhà mê
 date: 2026-12-23T09:45:00
 status: published
 showOnHome: true
-featured: false
+featured: true
+highlightTags:
+  - Kiệt Ô Tô
+  - Giá Tốt
 ---
 Nhà nằm trong kiệt ô tô đường Phó Đức Chính, khu dân cư hiện hữu thuộc Sơn Trà, Đà Nẵng. Vị trí cách mặt tiền đường khoảng 90m, thuận tiện di chuyển đến chợ Mân Thái, trường học, ngân hàng và khu vực biển Sơn Trà.
 
