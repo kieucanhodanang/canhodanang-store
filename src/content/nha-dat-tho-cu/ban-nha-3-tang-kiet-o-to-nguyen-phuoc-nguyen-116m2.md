@@ -8,7 +8,7 @@ description: Bán nhà 3 tầng đường Nguyễn Phước Nguyên, diện tíc
   tiếp, kẹp kiệt phía sau thông thoáng, kết cấu tường 30cm, chống thấm toàn bộ.
   Nội thất gỗ Kiền Kiền cao cấp, công năng 3 phòng ngủ, phòng sinh hoạt chung,
   phòng thờ và sân phơi rộng. Sổ hồng chính chủ, hoàn công đầy đủ.
-seoTitle: Bán Nhà 3 Tầng Kiệt Ô Tô Nguyễn Phước Nguyên 116m²
+seoTitle: Bán Nhà 3 Tầng Kiệt Ô Tô Nguyễn Phước Nguyên 116m² Nội Thất Cao Cấp
 focusKeyword: bán nhà kiệt Nguyễn Phước Nguyên Đà Nẵng
 secondaryKeywords:
   - bán nhà kiệt ô tô Nguyễn Phước Nguyên
