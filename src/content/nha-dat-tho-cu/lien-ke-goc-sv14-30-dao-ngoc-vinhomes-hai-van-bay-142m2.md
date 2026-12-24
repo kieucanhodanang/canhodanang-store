@@ -24,7 +24,7 @@ suitableAudience: >-
 
   - **Nhà đầu tư ưu tiên sản phẩm vị trí nổi bật** có thể xem xét quỹ đất 142m², tổng diện tích xây dựng 343,4m² và khả năng tiếp cận từ hai mặt đường.
 priceHistory: []
-seoDescription: Bán liền kề góc SV14-30 Đảo Ngọc, Vinhomes Hải Vân Bay: hai mặt tiền Minh Châu – Sóng Vịnh 14, đất 142m², xây dựng 343,4m², 4 tầng.
+seoDescription: "Bán liền kề góc SV14-30 Đảo Ngọc, Vinhomes Hải Vân Bay: hai mặt tiền Minh Châu – Sóng Vịnh 14, đất 142m², xây dựng 343,4m², 4 tầng."
 project: vinhomes-hai-van-bay
 pinOnProject: false
 subdivision: dao-ngoc
