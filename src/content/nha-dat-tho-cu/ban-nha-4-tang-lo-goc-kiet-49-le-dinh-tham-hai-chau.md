@@ -7,7 +7,7 @@ description: Nhà 4 tầng lô góc tại kiệt 49 Lê Đình Thám, thông ki�
   vị trí sát cầu Trần Thị Lý, gần Quân khu 5. Nhà có lợi thế 2 mặt kiệt thông
   thoáng, cách khu vực đậu đỗ ô tô khoảng 30m. Công năng 4 phòng ngủ, hiện khai
   thác dòng tiền khoảng 12 triệu/tháng. Giá bán mới 3,4 tỷ, đã giảm 200 triệu.
-seoTitle: Bán Nhà 4 Tầng Lô Góc Lê Đình Thám Hải Châu Giá 3,4 Tỷ
+seoTitle: Bán Nhà 4 Tầng Lô Góc Kiệt 49 Lê Đình Thám Hải Châu Giá 3,4 Tỷ
 focusKeyword: bán nhà kiệt Lê Đình Thám
 secondaryKeywords:
   - bán nhà Lê Đình Thám Đà Nẵng
