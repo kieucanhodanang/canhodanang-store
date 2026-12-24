@@ -3,6 +3,10 @@ articleAuthor: specialist
 title: Có 2 Tỷ Đồng, Nên Mua Nhà Đà Nẵng Cuối Năm 2026 Hay Chờ Qua Tết 2027?
 customSlug: co-2-ty-dong-nen-mua-nha-da-nang-cuoi-nam-hay-cho-qua-tet-2027
 cmsGeneratedSlug: co-2-ty-dong-nen-mua-nha-da-nang-cuoi-nam-hay-cho-qua-tet-2027
+description: Có 2 tỷ đồng nên mua nhà Đà Nẵng cuối năm 2026 hay chờ qua Tết
+  2027? Cùng phân tích giá bất động sản, lãi suất ngân hàng, khả năng khai thác
+  cho thuê và chiến lược xuống tiền an toàn để lựa chọn thời điểm đầu tư phù
+  hợp.
 seoTitle: Nên Mua Nhà Đà Nẵng Dịp Cuối Năm Hay Qua Tết 2027 Nếu Có 2 Tỷ?
 focusKeyword: có 2 tỷ nên mua nhà Đà Nẵng
 secondaryKeywords:
