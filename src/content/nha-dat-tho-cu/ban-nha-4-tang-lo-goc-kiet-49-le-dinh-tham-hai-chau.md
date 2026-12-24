@@ -94,6 +94,7 @@ highlightTags:
   - Lô Góc
   - Dòng Tiền 12tr/th
 ---
+Trên sổ 25 m² (ngang 3,25 m, tương đương ~136 triệu/m² đất), điểm ăn tiền của căn này nằm ở thế lô góc 2 mặt kiệt thông sang kiệt 60 Duy Tân nên đỡ bí hơn nhà ống một mặt. Với kết cấu 4 tầng, 4 PN, 3 WC và nội thất sẵn, mức thuê 12 triệu/tháng phù hợp chia phòng/ở nhóm nhỏ hoặc gia đình cần chỗ ở sát cầu Trần Thị Lý
 ## Vị trí kết nối thuận tiện khu vực trung tâm
 
 Căn nhà nằm tại kiệt 49 Lê Đình Thám, tuyến kiệt thông thẳng ra kiệt 60 Duy Tân, tạo lợi thế kết nối giao thông linh hoạt. Khu vực gần Quân khu 5, sát cầu Trần Thị Lý và thuận tiện di chuyển về phía sông Hàn.
