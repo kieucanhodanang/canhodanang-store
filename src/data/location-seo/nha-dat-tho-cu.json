@@ -2,11 +2,18 @@
   "category": "nha-dat-tho-cu",
   "quan": [
     {
-      "heading": "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng",
       "path": "/nha-dat-tho-cu/son-tra/",
       "slug": "son-tra",
+      "seoTitle": "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng | Nhà Kiệt, Đất Thổ Cư",
+      "heading": "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng",
       "intro": "Tìm nhà kiệt, nhà phố mặt tiền và đất thổ cư tại Sơn Trà cũ, từ các khu dân cư gần biển đến tuyến đường ven sông Hàn. Đối chiếu giá chào bán, chiều ngang, lối đi, diện tích trên giấy chứng nhận và quy hoạch từng thửa trước khi đặt cọc.",
+      "seoDescription": "Tìm mua nhà kiệt, nhà mặt tiền và đất thổ cư Sơn Trà, Đà Nẵng. Lọc theo phường, tuyến đường, giá chào và diện tích; xem tin đang bán và tham khảo giá.",
       "focusKeyword": "bán nhà Sơn Trà Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Sơn Trà Đà Nẵng",
+        "mua bán nhà đất quận cũ Sơn Trà Đà Nẵng",
+        "giá nhà đất Sơn Trà Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Quận Sơn Trà cũ nay thuộc những phường nào?",
@@ -16,21 +23,21 @@
           "question": "So sánh giá nhà trong kiệt tại quận Sơn Trà cũ thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua Bán Nhà Đất Sơn Trà, Đà Nẵng | Nhà Kiệt, Đất Thổ Cư",
-      "secondaryKeywords": [
-        "bán đất Sơn Trà Đà Nẵng",
-        "mua bán nhà đất quận cũ Sơn Trà Đà Nẵng",
-        "giá nhà đất Sơn Trà Đà Nẵng"
-      ],
-      "seoDescription": "Tìm mua nhà kiệt, nhà mặt tiền và đất thổ cư Sơn Trà, Đà Nẵng. Lọc theo phường, tuyến đường, giá chào và diện tích; xem tin đang bán và tham khảo giá."
+      ]
     },
     {
-      "heading": "Nhà đất thổ cư Hải Châu, Đà Nẵng",
       "path": "/nha-dat-tho-cu/hai-chau/",
       "slug": "hai-chau",
+      "seoTitle": "Mua Bán Nhà Đất Hải Châu, Đà Nẵng | Giá Mới Nhất",
+      "heading": "Nhà đất thổ cư Hải Châu, Đà Nẵng",
       "intro": "Khảo sát nhà phố, nhà kiệt và đất thổ cư tại khu vực Hải Châu cũ theo nhu cầu ở hoặc kinh doanh. Ưu tiên kiểm tra lối tiếp cận, chỗ đỗ xe, hiện trạng công trình, giấy chứng nhận, quy hoạch tuyến đường và giá chào của những bất động sản có đặc điểm tương đương.",
+      "seoDescription": "Mua bán nhà đất thổ cư Hải Châu, Đà Nẵng. Xem giá, diện tích, vị trí và pháp lý nhà đất đang bán. Liên hệ 0869 437 415 để tư vấn.",
       "focusKeyword": "bán nhà Hải Châu Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hải Châu Đà Nẵng",
+        "mua bán nhà đất quận cũ Hải Châu Đà Nẵng",
+        "giá nhà đất Hải Châu Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Quận Hải Châu cũ nay thuộc những phường nào?",
@@ -40,21 +47,21 @@
           "question": "So sánh giá nhà trong kiệt tại quận Hải Châu cũ thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua Bán Nhà Đất Hải Châu, Đà Nẵng | Giá Mới Nhất",
-      "secondaryKeywords": [
-        "bán đất Hải Châu Đà Nẵng",
-        "mua bán nhà đất quận cũ Hải Châu Đà Nẵng",
-        "giá nhà đất Hải Châu Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất thổ cư Hải Châu, Đà Nẵng. Xem giá, diện tích, vị trí và pháp lý nhà đất đang bán. Liên hệ 0869 437 415 để tư vấn."
+      ]
     },
     {
-      "heading": "Nhà đất thổ cư Thanh Khê, Đà Nẵng",
       "path": "/nha-dat-tho-cu/thanh-khe/",
       "slug": "thanh-khe",
+      "seoTitle": "Mua Bán Nhà Đất Thanh Khê, Đà Nẵng | Giá Mới Nhất",
+      "heading": "Nhà đất thổ cư Thanh Khê, Đà Nẵng",
       "intro": "Tìm mua nhà đất Thanh Khê cũ tại các khu dân cư kết nối trung tâm, phía tây và tuyến ven biển Nguyễn Tất Thành. So sánh nhà kiệt, nhà phố và đất theo diện tích, chiều ngang, lối đi thực tế, hiện trạng xây dựng và giấy chứng nhận; kiểm tra thoát nước, quy hoạch và chi phí cải tạo.",
+      "seoDescription": "Mua bán nhà đất thổ cư Thanh Khê, Đà Nẵng. Xem giá, diện tích, vị trí và pháp lý nhà đất đang bán. Liên hệ 0869 437 415 để tư vấn.",
       "focusKeyword": "bán nhà Thanh Khê Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Thanh Khê Đà Nẵng",
+        "mua bán nhà đất quận cũ Thanh Khê Đà Nẵng",
+        "giá nhà đất Thanh Khê Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Quận Thanh Khê cũ nay thuộc những phường nào?",
@@ -64,21 +71,21 @@
           "question": "So sánh giá nhà trong kiệt tại quận Thanh Khê cũ thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua Bán Nhà Đất Thanh Khê, Đà Nẵng | Giá Mới Nhất",
-      "secondaryKeywords": [
-        "bán đất Thanh Khê Đà Nẵng",
-        "mua bán nhà đất quận cũ Thanh Khê Đà Nẵng",
-        "giá nhà đất Thanh Khê Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất thổ cư Thanh Khê, Đà Nẵng. Xem giá, diện tích, vị trí và pháp lý nhà đất đang bán. Liên hệ 0869 437 415 để tư vấn."
+      ]
     },
     {
-      "heading": "Nhà đất thổ cư Ngũ Hành Sơn, Đà Nẵng",
       "path": "/nha-dat-tho-cu/ngu-hanh-son/",
       "slug": "ngu-hanh-son",
+      "seoTitle": "Mua Bán Nhà Đất Ngũ Hành Sơn, Đà Nẵng | Giá Mới Nhất",
+      "heading": "Nhà đất thổ cư Ngũ Hành Sơn, Đà Nẵng",
       "intro": "Tìm nhà phố, nhà kiệt và đất thổ cư tại khu vực Ngũ Hành Sơn cũ, chú ý trục ven biển, khu dân cư và các tuyến kết nối về phía nam. So sánh diện tích, chiều ngang, đường tiếp cận, tình trạng xây dựng và giá chào; đối chiếu quy hoạch, mục đích sử dụng đất trước khi giao dịch.",
+      "seoDescription": "Mua bán nhà đất thổ cư Ngũ Hành Sơn, Đà Nẵng. Xem giá, diện tích, vị trí và pháp lý nhà đất đang bán. Liên hệ 0869 437 415 để tư vấn.",
       "focusKeyword": "bán nhà Ngũ Hành Sơn Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Ngũ Hành Sơn Đà Nẵng",
+        "mua bán nhà đất quận cũ Ngũ Hành Sơn Đà Nẵng",
+        "giá nhà đất Ngũ Hành Sơn Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Quận Ngũ Hành Sơn cũ nay thuộc phường nào?",
@@ -88,23 +95,23 @@
           "question": "So sánh giá nhà trong kiệt tại quận Ngũ Hành Sơn cũ thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua Bán Nhà Đất Ngũ Hành Sơn, Đà Nẵng | Giá Mới Nhất",
-      "secondaryKeywords": [
-        "bán đất Ngũ Hành Sơn Đà Nẵng",
-        "mua bán nhà đất quận cũ Ngũ Hành Sơn Đà Nẵng",
-        "giá nhà đất Ngũ Hành Sơn Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất thổ cư Ngũ Hành Sơn, Đà Nẵng. Xem giá, diện tích, vị trí và pháp lý nhà đất đang bán. Liên hệ 0869 437 415 để tư vấn."
+      ]
     }
   ],
   "phuong": [
     {
-      "heading": "Mua bán nhà đất phường An Hải, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/an-hai/",
       "slug": "an-hai",
+      "seoTitle": "Mua bán nhà đất phường An Hải, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường An Hải, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường An Hải, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường An Hải, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà An Hải Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất An Hải Đà Nẵng",
+        "mua bán nhà đất phường An Hải Đà Nẵng",
+        "giá nhà đất An Hải Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường An Hải gồm những phường nào trước đây?",
@@ -114,21 +121,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường An Hải thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường An Hải, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất An Hải Đà Nẵng",
-        "mua bán nhà đất phường An Hải Đà Nẵng",
-        "giá nhà đất An Hải Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường An Hải, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường An Khê, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/an-khe/",
       "slug": "an-khe",
+      "seoTitle": "Mua bán nhà đất phường An Khê, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường An Khê, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường An Khê, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường An Khê, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà An Khê Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất An Khê Đà Nẵng",
+        "mua bán nhà đất phường An Khê Đà Nẵng",
+        "giá nhà đất An Khê Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường An Khê gồm những phường nào trước đây?",
@@ -138,21 +145,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường An Khê thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường An Khê, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất An Khê Đà Nẵng",
-        "mua bán nhà đất phường An Khê Đà Nẵng",
-        "giá nhà đất An Khê Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường An Khê, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường Hải Châu, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/hai-chau/",
       "slug": "hai-chau",
+      "seoTitle": "Mua bán nhà đất phường Hải Châu, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Hải Châu, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường Hải Châu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Hải Châu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Hải Châu Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hải Châu Đà Nẵng",
+        "mua bán nhà đất phường Hải Châu Đà Nẵng",
+        "giá nhà đất Hải Châu Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường Hải Châu gồm những phường nào trước đây?",
@@ -162,21 +169,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường Hải Châu thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường Hải Châu, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Hải Châu Đà Nẵng",
-        "mua bán nhà đất phường Hải Châu Đà Nẵng",
-        "giá nhà đất Hải Châu Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường Hải Châu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/ngu-hanh-son/",
       "slug": "ngu-hanh-son",
+      "seoTitle": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường Ngũ Hành Sơn, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Ngũ Hành Sơn Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Ngũ Hành Sơn Đà Nẵng",
+        "mua bán nhà đất phường Ngũ Hành Sơn Đà Nẵng",
+        "giá nhà đất Ngũ Hành Sơn Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường Ngũ Hành Sơn gồm những phường nào trước đây?",
@@ -186,21 +193,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường Ngũ Hành Sơn thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Ngũ Hành Sơn Đà Nẵng",
-        "mua bán nhà đất phường Ngũ Hành Sơn Đà Nẵng",
-        "giá nhà đất Ngũ Hành Sơn Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường Ngũ Hành Sơn, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/son-tra/",
       "slug": "son-tra",
+      "seoTitle": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường Sơn Trà, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Sơn Trà Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Sơn Trà Đà Nẵng",
+        "mua bán nhà đất phường Sơn Trà Đà Nẵng",
+        "giá nhà đất Sơn Trà Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường Sơn Trà gồm những phường nào trước đây?",
@@ -210,21 +217,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường Sơn Trà thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Sơn Trà Đà Nẵng",
-        "mua bán nhà đất phường Sơn Trà Đà Nẵng",
-        "giá nhà đất Sơn Trà Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường Sơn Trà, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/thanh-khe/",
       "slug": "thanh-khe",
+      "seoTitle": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường Thanh Khê, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Thanh Khê Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Thanh Khê Đà Nẵng",
+        "mua bán nhà đất phường Thanh Khê Đà Nẵng",
+        "giá nhà đất Thanh Khê Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường Thanh Khê gồm những phường nào trước đây?",
@@ -234,21 +241,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường Thanh Khê thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Thanh Khê Đà Nẵng",
-        "mua bán nhà đất phường Thanh Khê Đà Nẵng",
-        "giá nhà đất Thanh Khê Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường Thanh Khê, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường Hải Vân, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/hai-van/",
       "slug": "hai-van",
+      "seoTitle": "Mua bán nhà đất phường Hải Vân, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Hải Vân, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường Hải Vân, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Hải Vân, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Hải Vân Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hải Vân Đà Nẵng",
+        "mua bán nhà đất phường Hải Vân Đà Nẵng",
+        "giá nhà đất Hải Vân Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường Hải Vân gồm những phường nào trước đây?",
@@ -258,21 +265,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường Hải Vân thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường Hải Vân, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Hải Vân Đà Nẵng",
-        "mua bán nhà đất phường Hải Vân Đà Nẵng",
-        "giá nhà đất Hải Vân Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường Hải Vân, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/hoa-cuong/",
       "slug": "hoa-cuong",
+      "seoTitle": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường Hòa Cường, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Hòa Cường Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hòa Cường Đà Nẵng",
+        "mua bán nhà đất phường Hòa Cường Đà Nẵng",
+        "giá nhà đất Hòa Cường Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường Hòa Cường gồm những phường nào trước đây?",
@@ -282,21 +289,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường Hòa Cường thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Hòa Cường Đà Nẵng",
-        "mua bán nhà đất phường Hòa Cường Đà Nẵng",
-        "giá nhà đất Hòa Cường Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường Hòa Cường, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường Hòa Khánh, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/hoa-khanh/",
       "slug": "hoa-khanh",
+      "seoTitle": "Mua bán nhà đất phường Hòa Khánh, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Hòa Khánh, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường Hòa Khánh, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Hòa Khánh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Hòa Khánh Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hòa Khánh Đà Nẵng",
+        "mua bán nhà đất phường Hòa Khánh Đà Nẵng",
+        "giá nhà đất Hòa Khánh Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường Hòa Khánh gồm những phường nào trước đây?",
@@ -306,21 +313,21 @@
           "question": "So sánh giá nhà trong kiệt tại phường Hòa Khánh thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường Hòa Khánh, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Hòa Khánh Đà Nẵng",
-        "mua bán nhà đất phường Hòa Khánh Đà Nẵng",
-        "giá nhà đất Hòa Khánh Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường Hòa Khánh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
-      "heading": "Mua bán nhà đất phường Liên Chiểu, Đà Nẵng",
       "path": "/nha-dat-tho-cu/phuong/lien-chieu/",
       "slug": "lien-chieu",
+      "seoTitle": "Mua bán nhà đất phường Liên Chiểu, Đà Nẵng",
+      "heading": "Mua bán nhà đất phường Liên Chiểu, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại phường Liên Chiểu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất phường Liên Chiểu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
       "focusKeyword": "bán nhà Liên Chiểu Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Liên Chiểu Đà Nẵng",
+        "mua bán nhà đất phường Liên Chiểu Đà Nẵng",
+        "giá nhà đất Liên Chiểu Đà Nẵng"
+      ],
       "faq": [
         {
           "question": "Phường Liên Chiểu gồm những phường nào trước đây?",
@@ -330,34 +337,36 @@
           "question": "So sánh giá nhà trong kiệt tại phường Liên Chiểu thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất phường Liên Chiểu, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Liên Chiểu Đà Nẵng",
-        "mua bán nhà đất phường Liên Chiểu Đà Nẵng",
-        "giá nhà đất Liên Chiểu Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất phường Liên Chiểu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     }
   ],
   "duong": [
     {
+      "path": "/nha-dat-tho-cu/duong/ha-huy-tap/",
+      "slug": "ha-huy-tap",
+      "seoTitle": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hà Huy Tập, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Hà Huy Tập Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hà Huy Tập Đà Nẵng",
+        "mua bán nhà đất đường Hà Huy Tập Đà Nẵng",
+        "giá nhà đất Hà Huy Tập Đà Nẵng",
+        "bán nhà kiệt Hà Huy Tập Đà Nẵng",
+        "bán nhà mặt tiền Hà Huy Tập Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Xuân Hà, Thanh Khê Đông, Chính Gián và An Khê",
         "localContext": "Đường Hà Huy Tập dài khoảng 2,4 km nối Trần Cao Vân với Trường Chinh và cắt qua đường sắt Bắc – Nam. Nên so sánh thời gian đi làm từ hai phía đường sắt."
       },
-      "heading": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/ha-huy-tap/",
       "editedOn": "18/12/2026",
-      "slug": "ha-huy-tap",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hà Huy Tập, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Hà Huy Tập",
           "text": "Lô đất 53 m² tại kiệt 457 phù hợp để tính phương án xây mới. Khi so với nhà ba tầng trên đất 55 m², hãy cộng cả tiền xây dựng và tiền thuê chỗ ở trong thời gian thi công."
         }
       ],
-      "focusKeyword": "bán nhà Hà Huy Tập Đà Nẵng",
       "nearbyRoads": [
         "Trần Cao Vân",
         "Nguyễn Phước Nguyên"
@@ -371,18 +380,23 @@
           "question": "So sánh giá nhà trong kiệt tại đường Hà Huy Tập thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Hà Huy Tập Đà Nẵng",
-        "mua bán nhà đất đường Hà Huy Tập Đà Nẵng",
-        "giá nhà đất Hà Huy Tập Đà Nẵng",
-        "bán nhà kiệt Hà Huy Tập Đà Nẵng",
-        "bán nhà mặt tiền Hà Huy Tập Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Hà Huy Tập, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/hoang-dieu/",
+      "slug": "hoang-dieu",
+      "seoTitle": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
+      "intro": "Tìm nhà gần chợ Mới, nhà kiệt sát Nguyễn Văn Linh và tòa căn hộ cho thuê trên đường Hoàng Diệu.",
+      "seoDescription": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Hoàng Diệu Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hoàng Diệu Đà Nẵng",
+        "mua bán nhà đất đường Hoàng Diệu Đà Nẵng",
+        "giá nhà đất Hoàng Diệu Đà Nẵng",
+        "bán nhà kiệt Hoàng Diệu Đà Nẵng",
+        "bán nhà mặt tiền Hoàng Diệu Đà Nẵng"
+      ],
       "road": {
         "sidewalk": "3",
         "start": "Ngã 5 Phan Châu Trinh",
@@ -396,11 +410,7 @@
         "map": "https://maps.app.goo.gl/zeZxN4XAqdAp7VyW8",
         "ward": "Hải Châu, Hòa Cường"
       },
-      "heading": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/hoang-dieu/",
       "editedOn": "18/12/2026",
-      "slug": "hoang-dieu",
-      "intro": "Tìm nhà gần chợ Mới, nhà kiệt sát Nguyễn Văn Linh và tòa căn hộ cho thuê trên đường Hoàng Diệu.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất phổ biến trên đường Hoàng Diệu",
@@ -412,7 +422,6 @@
         }
       ],
       "imageAlt": "Đường Hoàng Diệu Hải Châu Đà Nẵng với lòng đường rộng từ 7,5m đến 10,5m",
-      "focusKeyword": "bán nhà Hoàng Diệu Đà Nẵng",
       "nearbyRoads": [
         "Ông Ích Khiêm",
         "Trưng Nữ Vương",
@@ -440,7 +449,6 @@
         }
       ],
       "image": "/uploads/duong-hoang-dieu-hai-chau-da-nang.webp",
-      "seoTitle": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng",
       "autoPriceFaq": true,
       "alleys": [
         {
@@ -459,33 +467,34 @@
           "imageAlt": "Kiệt 356 Hoàng Diệu Hải Châu Đà Nẵng với độ rộng khoảng 3,5m đến 5m",
           "caption": "Kiệt 356 Hoàng Diệu đoạn lộ giới 3,5m"
         }
-      ],
-      "secondaryKeywords": [
-        "bán đất Hoàng Diệu Đà Nẵng",
-        "mua bán nhà đất đường Hoàng Diệu Đà Nẵng",
-        "giá nhà đất Hoàng Diệu Đà Nẵng",
-        "bán nhà kiệt Hoàng Diệu Đà Nẵng",
-        "bán nhà mặt tiền Hoàng Diệu Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Hoàng Diệu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/le-huu-trac/",
+      "slug": "le-huu-trac",
+      "seoTitle": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Lê Hữu Trác, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Lê Hữu Trác Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Lê Hữu Trác Đà Nẵng",
+        "mua bán nhà đất đường Lê Hữu Trác Đà Nẵng",
+        "giá nhà đất Lê Hữu Trác Đà Nẵng",
+        "bán nhà kiệt Lê Hữu Trác Đà Nẵng",
+        "bán nhà mặt tiền Lê Hữu Trác Đà Nẵng"
+      ],
       "road": {
         "oldWard": "An Hải Nam và Phước Mỹ",
         "localContext": "Đường Lê Hữu Trác dài khoảng 900 m từ Ngô Quyền đến Lâm Hoành. Bề rộng lòng đường thay đổi theo đoạn nên cần xem chỗ dừng xe ngay trước nhà nếu dự định kinh doanh."
       },
-      "heading": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/le-huu-trac/",
       "editedOn": "18/12/2026",
-      "slug": "le-huu-trac",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Lê Hữu Trác, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Lê Hữu Trác",
           "text": "Ở các kiệt rộng 5–6 m có cả đất góc và nhà hai tầng. Nếu mua để ở ngay, hãy dự tính chi phí sửa nhà. Nếu mua đất xây mới, cần xem lối xe chở vật liệu vào công trình."
         }
       ],
-      "focusKeyword": "bán nhà Lê Hữu Trác Đà Nẵng",
       "nearbyRoads": [
         "Ngô Quyền",
         "Lương Thế Vinh",
@@ -500,18 +509,23 @@
           "question": "So sánh giá nhà trong kiệt tại đường Lê Hữu Trác thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Lê Hữu Trác Đà Nẵng",
-        "mua bán nhà đất đường Lê Hữu Trác Đà Nẵng",
-        "giá nhà đất Lê Hữu Trác Đà Nẵng",
-        "bán nhà kiệt Lê Hữu Trác Đà Nẵng",
-        "bán nhà mặt tiền Lê Hữu Trác Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Lê Hữu Trác, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/luong-the-vinh/",
+      "slug": "luong-the-vinh",
+      "seoTitle": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
+      "intro": "Tìm nhà đất đường Lương Thế Vinh, phường An Hải, quận Sơn Trà cũ. Anh chị có thể lọc theo ngân sách, diện tích và so sánh nhà kiệt với đất có sẵn nhà cấp 4.",
+      "seoDescription": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Lương Thế Vinh Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Lương Thế Vinh Đà Nẵng",
+        "mua bán nhà đất đường Lương Thế Vinh Đà Nẵng",
+        "giá nhà đất Lương Thế Vinh Đà Nẵng",
+        "bán nhà kiệt Lương Thế Vinh Đà Nẵng",
+        "bán nhà mặt tiền Lương Thế Vinh Đà Nẵng"
+      ],
       "road": {
         "sidewalk": "3",
         "start": "Ngô Quyền",
@@ -525,8 +539,6 @@
         "map": "https://maps.app.goo.gl/nzkRtaSD6voCYe757",
         "ward": "An Hải"
       },
-      "heading": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/luong-the-vinh/",
       "roadBlocks": [
         {
           "layout": "normal",
@@ -546,8 +558,6 @@
         }
       ],
       "editedOn": "18/12/2026",
-      "slug": "luong-the-vinh",
-      "intro": "Tìm nhà đất đường Lương Thế Vinh, phường An Hải, quận Sơn Trà cũ. Anh chị có thể lọc theo ngân sách, diện tích và so sánh nhà kiệt với đất có sẵn nhà cấp 4.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Lương Thế Vinh",
@@ -555,7 +565,6 @@
         }
       ],
       "imageAlt": "Đường Lương Thế Vinh An Hải Đà Nẵng ngay trung tâm du lịch cầu Rồng",
-      "focusKeyword": "bán nhà Lương Thế Vinh Đà Nẵng",
       "nearbyRoads": [
         "Mỹ Khê 7",
         "Ngô Quyền",
@@ -580,7 +589,6 @@
         }
       ],
       "image": "/uploads/duong-luong-the-vinh-an-hai-son-tra-da-nang.jpg",
-      "seoTitle": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng",
       "alleys": [
         {
           "number": "37",
@@ -591,33 +599,34 @@
           "width": "5 m",
           "text": "Kiệt ô tô thông ra Mỹ Khê 7."
         }
-      ],
-      "secondaryKeywords": [
-        "bán đất Lương Thế Vinh Đà Nẵng",
-        "mua bán nhà đất đường Lương Thế Vinh Đà Nẵng",
-        "giá nhà đất Lương Thế Vinh Đà Nẵng",
-        "bán nhà kiệt Lương Thế Vinh Đà Nẵng",
-        "bán nhà mặt tiền Lương Thế Vinh Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Lương Thế Vinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/nguyen-cong-tru/",
+      "slug": "nguyen-cong-tru",
+      "seoTitle": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Nguyễn Công Trứ, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Nguyễn Công Trứ Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Nguyễn Công Trứ Đà Nẵng",
+        "mua bán nhà đất đường Nguyễn Công Trứ Đà Nẵng",
+        "giá nhà đất Nguyễn Công Trứ Đà Nẵng",
+        "bán nhà kiệt Nguyễn Công Trứ Đà Nẵng",
+        "bán nhà mặt tiền Nguyễn Công Trứ Đà Nẵng"
+      ],
       "road": {
         "oldWard": "An Hải Nam, An Hải Bắc và Phước Mỹ",
         "localContext": "Đường Nguyễn Công Trứ dài khoảng 1,6 km nối Trần Hưng Đạo bên sông Hàn với Hồ Nghinh ở phía biển. Nên so thời gian ra cầu sông Hàn và biển từ từng nhánh kiệt."
       },
-      "heading": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/nguyen-cong-tru/",
       "editedOn": "18/12/2026",
-      "slug": "nguyen-cong-tru",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Nguyễn Công Trứ, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Nguyễn Công Trứ",
           "text": "Nhà hai tầng kiệt 250 phù hợp để đối chiếu với nhà ba tầng có phòng cho thuê. Nếu chọn đất mặt tiền phía biển để kinh doanh, hãy đếm lượng khách qua lại theo từng khung giờ."
         }
       ],
-      "focusKeyword": "bán nhà Nguyễn Công Trứ Đà Nẵng",
       "nearbyRoads": [
         "Trần Hưng Đạo",
         "Hồ Nghinh",
@@ -633,34 +642,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Công Trứ thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Nguyễn Công Trứ Đà Nẵng",
-        "mua bán nhà đất đường Nguyễn Công Trứ Đà Nẵng",
-        "giá nhà đất Nguyễn Công Trứ Đà Nẵng",
-        "bán nhà kiệt Nguyễn Công Trứ Đà Nẵng",
-        "bán nhà mặt tiền Nguyễn Công Trứ Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Nguyễn Công Trứ, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/nguyen-phuoc-nguyen/",
+      "slug": "nguyen-phuoc-nguyen",
+      "seoTitle": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Nguyễn Phước Nguyên, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Nguyễn Phước Nguyên Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Nguyễn Phước Nguyên Đà Nẵng",
+        "mua bán nhà đất đường Nguyễn Phước Nguyên Đà Nẵng",
+        "giá nhà đất Nguyễn Phước Nguyên Đà Nẵng",
+        "bán nhà kiệt Nguyễn Phước Nguyên Đà Nẵng",
+        "bán nhà mặt tiền Nguyễn Phước Nguyên Đà Nẵng"
+      ],
       "road": {
         "oldWard": "An Khê",
         "localContext": "Đường Nguyễn Phước Nguyên dài khoảng 2,15 km từ Điện Biên Phủ gần cầu vượt Ngã Ba Huế đến Trường Chinh. Với nhà trong kiệt, nên đo khoảng cách từ cửa nhà đến nơi ô tô có thể dừng."
       },
-      "heading": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/nguyen-phuoc-nguyen/",
       "editedOn": "18/12/2026",
-      "slug": "nguyen-phuoc-nguyen",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Nguyễn Phước Nguyên, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Nguyễn Phước Nguyên",
           "text": "Nhà hai tầng ở kiệt 62 có diện tích đất 47 m², còn nhà cấp 4 ở kiệt 375 có 89 m². Nếu cần sân và phòng ngủ tầng một, nên so phần diện tích sử dụng được ngay trên mặt đất."
         }
       ],
-      "focusKeyword": "bán nhà Nguyễn Phước Nguyên Đà Nẵng",
       "nearbyRoads": [
         "Hà Huy Tập"
       ],
@@ -673,34 +682,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Phước Nguyên thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Nguyễn Phước Nguyên Đà Nẵng",
-        "mua bán nhà đất đường Nguyễn Phước Nguyên Đà Nẵng",
-        "giá nhà đất Nguyễn Phước Nguyên Đà Nẵng",
-        "bán nhà kiệt Nguyễn Phước Nguyên Đà Nẵng",
-        "bán nhà mặt tiền Nguyễn Phước Nguyên Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Nguyễn Phước Nguyên, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/ong-ich-khiem/",
+      "slug": "ong-ich-khiem",
+      "seoTitle": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Ông Ích Khiêm, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Ông Ích Khiêm Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Ông Ích Khiêm Đà Nẵng",
+        "mua bán nhà đất đường Ông Ích Khiêm Đà Nẵng",
+        "giá nhà đất Ông Ích Khiêm Đà Nẵng",
+        "bán nhà kiệt Ông Ích Khiêm Đà Nẵng",
+        "bán nhà mặt tiền Ông Ích Khiêm Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Thanh Bình, Thạch Thang, Hải Châu và Phước Ninh",
         "localContext": "Đường Ông Ích Khiêm dài khoảng 2,3 km từ Nguyễn Tất Thành phía biển Thanh Bình đến nút giao Hoàng Diệu. Nên so chỗ để xe giữa đoạn gần chợ và các nhánh kiệt dân cư."
       },
-      "heading": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/ong-ich-khiem/",
       "editedOn": "18/12/2026",
-      "slug": "ong-ich-khiem",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Ông Ích Khiêm, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Ông Ích Khiêm",
           "text": "Khi chọn đất trong kiệt, nên xem đồng thời lối ô tô 4 m và bề ngang thửa đất. Đất rộng ngang nhưng nằm sau góc cua hẹp vẫn có thể khó đưa xe vào sân."
         }
       ],
-      "focusKeyword": "bán nhà Ông Ích Khiêm Đà Nẵng",
       "nearbyRoads": [
         "Hoàng Diệu",
         "Trần Cao Vân",
@@ -715,18 +724,23 @@
           "question": "So sánh giá nhà trong kiệt tại đường Ông Ích Khiêm thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Ông Ích Khiêm Đà Nẵng",
-        "mua bán nhà đất đường Ông Ích Khiêm Đà Nẵng",
-        "giá nhà đất Ông Ích Khiêm Đà Nẵng",
-        "bán nhà kiệt Ông Ích Khiêm Đà Nẵng",
-        "bán nhà mặt tiền Ông Ích Khiêm Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Ông Ích Khiêm, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/trung-nu-vuong/",
+      "slug": "trung-nu-vuong",
+      "seoTitle": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Trưng Nữ Vương, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Trưng Nữ Vương Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Trưng Nữ Vương Đà Nẵng",
+        "mua bán nhà đất đường Trưng Nữ Vương Đà Nẵng",
+        "giá nhà đất Trưng Nữ Vương Đà Nẵng",
+        "bán nhà kiệt Trưng Nữ Vương Đà Nẵng",
+        "bán nhà mặt tiền Trưng Nữ Vương Đà Nẵng"
+      ],
       "road": {
         "sidewalk": "4",
         "start": "Nguyễn Văn Linh",
@@ -740,12 +754,8 @@
         "map": "https://maps.app.goo.gl/vkrUiZxGiNy59uwH7",
         "ward": "Hải Châu, Hòa Cường"
       },
-      "heading": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/trung-nu-vuong/",
       "roadBlocks": [],
       "editedOn": "24/12/2026",
-      "slug": "trung-nu-vuong",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Trưng Nữ Vương, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Trưng Nữ Vương",
@@ -753,7 +763,6 @@
         }
       ],
       "imageAlt": "Đường Trưng Nữ Vương với chiều rộng lòng đường 10,5m lề 4m",
-      "focusKeyword": "bán nhà Trưng Nữ Vương Đà Nẵng",
       "nearbyRoads": [
         "Hoàng Diệu",
         "Núi Thành",
@@ -773,34 +782,34 @@
         }
       ],
       "image": "/uploads/mat-duong-trung-nu-vuong-via-he-rong.webp",
-      "seoTitle": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng",
-      "autoPriceFaq": true,
-      "secondaryKeywords": [
-        "bán đất Trưng Nữ Vương Đà Nẵng",
-        "mua bán nhà đất đường Trưng Nữ Vương Đà Nẵng",
-        "giá nhà đất Trưng Nữ Vương Đà Nẵng",
-        "bán nhà kiệt Trưng Nữ Vương Đà Nẵng",
-        "bán nhà mặt tiền Trưng Nữ Vương Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Trưng Nữ Vương, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      "autoPriceFaq": true
     },
     {
+      "path": "/nha-dat-tho-cu/duong/tran-cao-van/",
+      "slug": "tran-cao-van",
+      "seoTitle": "Mua bán nhà đất đường Trần Cao Vân, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Trần Cao Vân, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Trần Cao Vân, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Trần Cao Vân, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Trần Cao Vân Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Trần Cao Vân Đà Nẵng",
+        "mua bán nhà đất đường Trần Cao Vân Đà Nẵng",
+        "giá nhà đất Trần Cao Vân Đà Nẵng",
+        "bán nhà kiệt Trần Cao Vân Đà Nẵng",
+        "bán nhà mặt tiền Trần Cao Vân Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Thanh Khê Đông và Xuân Hà",
         "localContext": "Đường Trần Cao Vân dài khoảng 3,97 km từ Điện Biên Phủ qua phía sau ga Đà Nẵng tới Ông Ích Khiêm. Với nhà gần đường sắt, nên ghé vào giờ tàu qua để đánh giá tiếng ồn."
       },
-      "heading": "Mua bán nhà đất đường Trần Cao Vân, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/tran-cao-van/",
       "editedOn": "18/12/2026",
-      "slug": "tran-cao-van",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Trần Cao Vân, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Trần Cao Vân",
           "text": "Nhà hai mặt kiệt và nhà trong kiệt thông ra Nguyễn Tất Thành có lợi thế khác nhau. Với nhà hai mặt kiệt, kiểm tra cửa phụ và độ riêng tư. Với kiệt thông, nên thử đi vào cả hai đầu."
         }
       ],
-      "focusKeyword": "bán nhà Trần Cao Vân Đà Nẵng",
       "nearbyRoads": [
         "Hà Huy Tập",
         "Ông Ích Khiêm"
@@ -814,34 +823,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Trần Cao Vân thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Trần Cao Vân, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Trần Cao Vân Đà Nẵng",
-        "mua bán nhà đất đường Trần Cao Vân Đà Nẵng",
-        "giá nhà đất Trần Cao Vân Đà Nẵng",
-        "bán nhà kiệt Trần Cao Vân Đà Nẵng",
-        "bán nhà mặt tiền Trần Cao Vân Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Trần Cao Vân, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/vo-duy-ninh/",
+      "slug": "vo-duy-ninh",
+      "seoTitle": "Mua bán nhà đất đường Võ Duy Ninh, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Võ Duy Ninh, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Võ Duy Ninh, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Võ Duy Ninh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Võ Duy Ninh Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Võ Duy Ninh Đà Nẵng",
+        "mua bán nhà đất đường Võ Duy Ninh Đà Nẵng",
+        "giá nhà đất Võ Duy Ninh Đà Nẵng",
+        "bán nhà kiệt Võ Duy Ninh Đà Nẵng",
+        "bán nhà mặt tiền Võ Duy Ninh Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Thọ Quang và Mân Thái",
         "localContext": "Đường Võ Duy Ninh dài khoảng 470 m trong khu dân cư Bắc – Nam Phan Bá Phiến, kết nối với Đinh Công Trứ. Nên khảo sát các lối ra trục chính khi chọn nhà cho gia đình có ô tô."
       },
-      "heading": "Mua bán nhà đất đường Võ Duy Ninh, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/vo-duy-ninh/",
       "editedOn": "18/12/2026",
-      "slug": "vo-duy-ninh",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Võ Duy Ninh, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Võ Duy Ninh",
           "text": "Có thể so đất mặt tiền đoạn nối dài với nhà cấp 4 trong kiệt gần biển Mân Thái. Với nhà góc nở hậu, cần đo cả chiều ngang phía trước và phía sau để dự tính mặt bằng xây mới."
         }
       ],
-      "focusKeyword": "bán nhà Võ Duy Ninh Đà Nẵng",
       "nearbyRoads": [
         "Lê Tấn Trung",
         "Ngô Quyền"
@@ -855,34 +864,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Võ Duy Ninh thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Võ Duy Ninh, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Võ Duy Ninh Đà Nẵng",
-        "mua bán nhà đất đường Võ Duy Ninh Đà Nẵng",
-        "giá nhà đất Võ Duy Ninh Đà Nẵng",
-        "bán nhà kiệt Võ Duy Ninh Đà Nẵng",
-        "bán nhà mặt tiền Võ Duy Ninh Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Võ Duy Ninh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/nui-thanh/",
+      "slug": "nui-thanh",
+      "seoTitle": "Mua bán nhà đất đường Núi Thành, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Núi Thành, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Núi Thành, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Núi Thành, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Núi Thành Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Núi Thành Đà Nẵng",
+        "mua bán nhà đất đường Núi Thành Đà Nẵng",
+        "giá nhà đất Núi Thành Đà Nẵng",
+        "bán nhà kiệt Núi Thành Đà Nẵng",
+        "bán nhà mặt tiền Núi Thành Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Bình Thuận, Hòa Cường Bắc và Hòa Cường Nam",
         "localContext": "Đường Núi Thành dài khoảng 3,2 km từ ngã ba Núi Thành đến Cách Mạng Tháng Tám. Nếu ưu tiên ở lâu dài, nên xem cả lối ô tô tránh nhau và đường đi học vào buổi sáng."
       },
-      "heading": "Mua bán nhà đất đường Núi Thành, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/nui-thanh/",
       "editedOn": "18/12/2026",
-      "slug": "nui-thanh",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Núi Thành, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Núi Thành",
           "text": "Nhà ba tầng trong kiệt 374 có lối ô tô rộng 5 m. Với gia đình cần nhiều chỗ đỗ xe, có thể đối chiếu với Villa ngang 9 m và kiểm tra khoảng sân sau khi mở cổng."
         }
       ],
-      "focusKeyword": "bán nhà Núi Thành Đà Nẵng",
       "nearbyRoads": [
         "Trưng Nữ Vương",
         "Hoàng Diệu"
@@ -896,34 +905,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Núi Thành thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Núi Thành, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Núi Thành Đà Nẵng",
-        "mua bán nhà đất đường Núi Thành Đà Nẵng",
-        "giá nhà đất Núi Thành Đà Nẵng",
-        "bán nhà kiệt Núi Thành Đà Nẵng",
-        "bán nhà mặt tiền Núi Thành Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Núi Thành, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/tran-hung-dao/",
+      "slug": "tran-hung-dao",
+      "seoTitle": "Mua bán nhà đất đường Trần Hưng Đạo, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Trần Hưng Đạo, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Trần Hưng Đạo, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Trần Hưng Đạo, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Trần Hưng Đạo Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Trần Hưng Đạo Đà Nẵng",
+        "mua bán nhà đất đường Trần Hưng Đạo Đà Nẵng",
+        "giá nhà đất Trần Hưng Đạo Đà Nẵng",
+        "bán nhà kiệt Trần Hưng Đạo Đà Nẵng",
+        "bán nhà mặt tiền Trần Hưng Đạo Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Nại Hiên Đông, An Hải Bắc và An Hải Nam",
         "localContext": "Đường Trần Hưng Đạo dài khoảng 4,4 km dọc bờ đông sông Hàn, từ nút Vân Đồn – Lê Văn Duyệt đến chân cầu Nguyễn Văn Trỗi. Vị trí so với cầu gần nhất ảnh hưởng đáng kể đến thời gian qua trung tâm."
       },
-      "heading": "Mua bán nhà đất đường Trần Hưng Đạo, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/tran-hung-dao/",
       "editedOn": "18/12/2026",
-      "slug": "tran-hung-dao",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Trần Hưng Đạo, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Trần Hưng Đạo",
           "text": "Lô mặt tiền 118 m² nở hậu phù hợp để nghiên cứu phương án kết hợp ở và kinh doanh. Với nhu cầu ở riêng, có thể so lô đất kiệt ô tô 62 m² với nhà kiệt ngang 8 m theo tổng chi phí sau xây sửa."
         }
       ],
-      "focusKeyword": "bán nhà Trần Hưng Đạo Đà Nẵng",
       "nearbyRoads": [
         "Ngô Quyền",
         "Nguyễn Công Trứ",
@@ -938,34 +947,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Trần Hưng Đạo thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Trần Hưng Đạo, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Trần Hưng Đạo Đà Nẵng",
-        "mua bán nhà đất đường Trần Hưng Đạo Đà Nẵng",
-        "giá nhà đất Trần Hưng Đạo Đà Nẵng",
-        "bán nhà kiệt Trần Hưng Đạo Đà Nẵng",
-        "bán nhà mặt tiền Trần Hưng Đạo Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Trần Hưng Đạo, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/ngo-quyen/",
+      "slug": "ngo-quyen",
+      "seoTitle": "Mua bán nhà đất đường Ngô Quyền, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Ngô Quyền, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Ngô Quyền, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Ngô Quyền, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Ngô Quyền Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Ngô Quyền Đà Nẵng",
+        "mua bán nhà đất đường Ngô Quyền Đà Nẵng",
+        "giá nhà đất Ngô Quyền Đà Nẵng",
+        "bán nhà kiệt Ngô Quyền Đà Nẵng",
+        "bán nhà mặt tiền Ngô Quyền Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Thọ Quang, Mân Thái, An Hải Bắc và An Hải Nam",
         "localContext": "Đường Ngô Quyền dài khoảng 6,2 km từ Yết Kiêu tới nút Nguyễn Văn Thoại – Ngũ Hành Sơn. Với nhà mặt tiền, hướng lưu thông và vị trí quay đầu xe ảnh hưởng trực tiếp đến khả năng tiếp cận cửa hàng."
       },
-      "heading": "Mua bán nhà đất đường Ngô Quyền, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/ngo-quyen/",
       "editedOn": "18/12/2026",
-      "slug": "ngo-quyen",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Ngô Quyền, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Ngô Quyền",
           "text": "Với nhà kiệt 847 thông Phan Bôi, có thể thử cả hai đường tiếp cận. Nếu chọn nhà mặt tiền làm cửa hàng, nên đứng ở phía khách thường đi tới để kiểm tra tầm nhìn và điểm dừng xe."
         }
       ],
-      "focusKeyword": "bán nhà Ngô Quyền Đà Nẵng",
       "nearbyRoads": [
         "Lê Hữu Trác",
         "Lương Thế Vinh",
@@ -981,34 +990,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Ngô Quyền thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Ngô Quyền, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Ngô Quyền Đà Nẵng",
-        "mua bán nhà đất đường Ngô Quyền Đà Nẵng",
-        "giá nhà đất Ngô Quyền Đà Nẵng",
-        "bán nhà kiệt Ngô Quyền Đà Nẵng",
-        "bán nhà mặt tiền Ngô Quyền Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Ngô Quyền, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/ho-nghinh/",
+      "slug": "ho-nghinh",
+      "seoTitle": "Mua bán nhà đất đường Hồ Nghinh, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Hồ Nghinh, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hồ Nghinh, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Hồ Nghinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Hồ Nghinh Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Hồ Nghinh Đà Nẵng",
+        "mua bán nhà đất đường Hồ Nghinh Đà Nẵng",
+        "giá nhà đất Hồ Nghinh Đà Nẵng",
+        "bán nhà kiệt Hồ Nghinh Đà Nẵng",
+        "bán nhà mặt tiền Hồ Nghinh Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Phước Mỹ",
         "localContext": "Đường Hồ Nghinh dài khoảng 2,2 km song song với Võ Nguyên Giáp, từ phía Vương Thừa Vũ qua khu vực biển Phước Mỹ. Với nhà làm lưu trú, nên đo quãng đường đi bộ thực tế đến bãi tắm."
       },
-      "heading": "Mua bán nhà đất đường Hồ Nghinh, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/ho-nghinh/",
       "editedOn": "18/12/2026",
-      "slug": "ho-nghinh",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Hồ Nghinh, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Hồ Nghinh",
           "text": "Đất hai mặt trước sau có thể tách lối giao hàng khỏi lối đón khách. Với lô góc gần Ngô Quang Huy, nên kiểm tra phần vát góc và diện tích xây dựng còn lại trước khi so đơn giá."
         }
       ],
-      "focusKeyword": "bán nhà Hồ Nghinh Đà Nẵng",
       "nearbyRoads": [
         "Chính Hữu",
         "Nguyễn Công Trứ",
@@ -1023,34 +1032,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Hồ Nghinh thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Hồ Nghinh, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Hồ Nghinh Đà Nẵng",
-        "mua bán nhà đất đường Hồ Nghinh Đà Nẵng",
-        "giá nhà đất Hồ Nghinh Đà Nẵng",
-        "bán nhà kiệt Hồ Nghinh Đà Nẵng",
-        "bán nhà mặt tiền Hồ Nghinh Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Hồ Nghinh, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/le-tan-trung/",
+      "slug": "le-tan-trung",
+      "seoTitle": "Mua bán nhà đất đường Lê Tấn Trung, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Lê Tấn Trung, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Lê Tấn Trung, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Lê Tấn Trung, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Lê Tấn Trung Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Lê Tấn Trung Đà Nẵng",
+        "mua bán nhà đất đường Lê Tấn Trung Đà Nẵng",
+        "giá nhà đất Lê Tấn Trung Đà Nẵng",
+        "bán nhà kiệt Lê Tấn Trung Đà Nẵng",
+        "bán nhà mặt tiền Lê Tấn Trung Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Thọ Quang và Mân Thái",
         "localContext": "Tuyến đường đi qua khu dân cư Thọ Quang và Mân Thái, có các đoạn gần Phan Bá Phiến và Đinh Công Trứ. Với nhà trong kiệt, hãy khảo sát lối ra chợ và bãi biển Mân Thái."
       },
-      "heading": "Mua bán nhà đất đường Lê Tấn Trung, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/le-tan-trung/",
       "editedOn": "18/12/2026",
-      "slug": "le-tan-trung",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Lê Tấn Trung, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Lê Tấn Trung",
           "text": "Các căn ba phòng ngủ ở kiệt 45 có diện tích đất khác nhau. Khi so nhà 50 m² với nhà 88 m², hãy đối chiếu sân để xe, độ thoáng và chiều ngang sử dụng thực tế."
         }
       ],
-      "focusKeyword": "bán nhà Lê Tấn Trung Đà Nẵng",
       "nearbyRoads": [
         "Võ Duy Ninh",
         "Ngô Quyền"
@@ -1064,34 +1073,34 @@
           "question": "So sánh giá nhà trong kiệt tại đường Lê Tấn Trung thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Lê Tấn Trung, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Lê Tấn Trung Đà Nẵng",
-        "mua bán nhà đất đường Lê Tấn Trung Đà Nẵng",
-        "giá nhà đất Lê Tấn Trung Đà Nẵng",
-        "bán nhà kiệt Lê Tấn Trung Đà Nẵng",
-        "bán nhà mặt tiền Lê Tấn Trung Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Lê Tấn Trung, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/my-khe-7/",
+      "slug": "my-khe-7",
+      "seoTitle": "Mua bán nhà đất đường Mỹ Khê 7, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Mỹ Khê 7, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Mỹ Khê 7, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Mỹ Khê 7, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Mỹ Khê 7 Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Mỹ Khê 7 Đà Nẵng",
+        "mua bán nhà đất đường Mỹ Khê 7 Đà Nẵng",
+        "giá nhà đất Mỹ Khê 7 Đà Nẵng",
+        "bán nhà kiệt Mỹ Khê 7 Đà Nẵng",
+        "bán nhà mặt tiền Mỹ Khê 7 Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Phước Mỹ",
         "localContext": "Tuyến đường nằm trong khu dân cư gần Võ Văn Kiệt, có lối kết nối Mỹ Khê 2. Khi so sánh đất ở và đất xây căn hộ, cần xem chiều ngang, góc tiếp cận và chỗ đỗ xe."
       },
-      "heading": "Mua bán nhà đất đường Mỹ Khê 7, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/my-khe-7/",
       "editedOn": "18/12/2026",
-      "slug": "my-khe-7",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Mỹ Khê 7, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Mỹ Khê 7",
           "text": "Đất mặt tiền 72 m² và 196 m² phù hợp với hai quy mô xây dựng khác nhau. Trước khi so với nhà ba tầng có sẵn, nên trừ phần diện tích cần dành cho thang, lối đi và chỗ để xe."
         }
       ],
-      "focusKeyword": "bán nhà Mỹ Khê 7 Đà Nẵng",
       "nearbyRoads": [
         "Lương Thế Vinh",
         "Hồ Nghinh",
@@ -1106,18 +1115,23 @@
           "question": "So sánh giá nhà trong kiệt tại đường Mỹ Khê 7 thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Mỹ Khê 7, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Mỹ Khê 7 Đà Nẵng",
-        "mua bán nhà đất đường Mỹ Khê 7 Đà Nẵng",
-        "giá nhà đất Mỹ Khê 7 Đà Nẵng",
-        "bán nhà kiệt Mỹ Khê 7 Đà Nẵng",
-        "bán nhà mặt tiền Mỹ Khê 7 Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Mỹ Khê 7, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/chinh-huu/",
+      "slug": "chinh-huu",
+      "seoTitle": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Chính Hữu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Chính Hữu Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Chính Hữu Đà Nẵng",
+        "mua bán nhà đất đường Chính Hữu Đà Nẵng",
+        "giá nhà đất Chính Hữu Đà Nẵng",
+        "bán nhà kiệt Chính Hữu Đà Nẵng",
+        "bán nhà mặt tiền Chính Hữu Đà Nẵng"
+      ],
       "road": {
         "sidewalk": "5",
         "start": "Vương Thừa Vũ",
@@ -1131,11 +1145,7 @@
         "map": "https://maps.app.goo.gl/J6fQF3aRJbKs2Xs76",
         "ward": "An Hải"
       },
-      "heading": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/chinh-huu/",
       "editedOn": "18/12/2026",
-      "slug": "chinh-huu",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Chính Hữu, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Chính Hữu",
@@ -1143,7 +1153,6 @@
         }
       ],
       "imageAlt": "Đường Chính Hữu An Hải Đà Nẵng",
-      "focusKeyword": "bán nhà Chính Hữu Đà Nẵng",
       "nearbyRoads": [
         "Mỹ Khê 7",
         "Đặng Vũ Hỷ",
@@ -1169,34 +1178,34 @@
           "answer": "Tin bán ghi nhận tổng tiền thuê 15 triệu đồng/tháng. Nếu duy trì đủ 12 tháng, doanh thu là 180 triệu đồng/năm trước chi phí sửa chữa, quản lý và thời gian trống phòng. Khi xem nhà, nên đối chiếu tiền thuê thực thu và thời hạn hợp đồng của từng phòng."
         }
       ],
-      "image": "/uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp",
-      "seoTitle": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Chính Hữu Đà Nẵng",
-        "mua bán nhà đất đường Chính Hữu Đà Nẵng",
-        "giá nhà đất Chính Hữu Đà Nẵng",
-        "bán nhà kiệt Chính Hữu Đà Nẵng",
-        "bán nhà mặt tiền Chính Hữu Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Chính Hữu, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      "image": "/uploads/nha-cap-4-chinh-huu-103-3m2-duong-lon.webp"
     },
     {
+      "path": "/nha-dat-tho-cu/duong/nguyen-luong-bang/",
+      "slug": "nguyen-luong-bang",
+      "seoTitle": "Mua bán nhà đất đường Nguyễn Lương Bằng, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Nguyễn Lương Bằng, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Nguyễn Lương Bằng, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Nguyễn Lương Bằng, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Nguyễn Lương Bằng Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Nguyễn Lương Bằng Đà Nẵng",
+        "mua bán nhà đất đường Nguyễn Lương Bằng Đà Nẵng",
+        "giá nhà đất Nguyễn Lương Bằng Đà Nẵng",
+        "bán nhà kiệt Nguyễn Lương Bằng Đà Nẵng",
+        "bán nhà mặt tiền Nguyễn Lương Bằng Đà Nẵng"
+      ],
       "road": {
         "oldWard": "Hòa Khánh Bắc và Hòa Hiệp Nam",
         "localContext": "Đường Nguyễn Lương Bằng dài khoảng 6,35 km từ nút Tôn Đức Thắng – Âu Cơ gần chợ Hòa Khánh đến cầu Nam Ô, tiếp nối Nguyễn Văn Cừ. Khi chọn nhà, cần đối chiếu số kiệt vì hai đầu tuyến cách nhau khá xa."
       },
-      "heading": "Mua bán nhà đất đường Nguyễn Lương Bằng, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/nguyen-luong-bang/",
       "editedOn": "18/12/2026",
-      "slug": "nguyen-luong-bang",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Nguyễn Lương Bằng, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "sections": [
         {
           "heading": "Các loại hình nhà đất trên đường Nguyễn Lương Bằng",
           "text": "Có thể so đất kèm nhà ở kiệt 455, nhà cấp 4 tại kiệt 829 và nhà mê lửng ở kiệt 166. Lối vào kiệt 455 rộng 3 m. Khi tính ngân sách, cần tách chi phí cải tạo khỏi giá mua đất."
         }
       ],
-      "focusKeyword": "bán nhà Nguyễn Lương Bằng Đà Nẵng",
       "nearbyRoads": [],
       "faq": [
         {
@@ -1207,16 +1216,7 @@
           "question": "So sánh giá nhà trong kiệt tại đường Nguyễn Lương Bằng thế nào cho sát?",
           "answer": "Nên chọn các căn có chiều ngang và diện tích đất tương tự, rồi so độ rộng đoạn hẹp nhất, khoảng cách ra đường chính và chỗ quay xe. Với nhà đã xây, cần tính riêng chi phí sửa chữa."
         }
-      ],
-      "seoTitle": "Mua bán nhà đất đường Nguyễn Lương Bằng, Đà Nẵng",
-      "secondaryKeywords": [
-        "bán đất Nguyễn Lương Bằng Đà Nẵng",
-        "mua bán nhà đất đường Nguyễn Lương Bằng Đà Nẵng",
-        "giá nhà đất Nguyễn Lương Bằng Đà Nẵng",
-        "bán nhà kiệt Nguyễn Lương Bằng Đà Nẵng",
-        "bán nhà mặt tiền Nguyễn Lương Bằng Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Nguyễn Lương Bằng, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      ]
     },
     {
       "path": "/nha-dat-tho-cu/duong/pham-van-nghi/",
@@ -1235,6 +1235,20 @@
       ]
     },
     {
+      "path": "/nha-dat-tho-cu/duong/pho-duc-chinh/",
+      "slug": "pho-duc-chinh",
+      "seoTitle": "Mua bán nhà đất đường Phó Đức Chính, Đà Nẵng",
+      "heading": "Mua bán nhà đất đường Phó Đức Chính, Đà Nẵng",
+      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Phó Đức Chính, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
+      "seoDescription": "Mua bán nhà đất đường Phó Đức Chính, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "focusKeyword": "bán nhà Phó Đức Chính Đà Nẵng",
+      "secondaryKeywords": [
+        "bán đất Phó Đức Chính Đà Nẵng",
+        "mua bán nhà đất đường Phó Đức Chính Đà Nẵng",
+        "giá nhà đất Phó Đức Chính Đà Nẵng",
+        "bán nhà kiệt Phó Đức Chính Đà Nẵng",
+        "bán nhà mặt tiền Phó Đức Chính Đà Nẵng"
+      ],
       "road": {
         "sidewalk": "4",
         "start": "Ngô Quyền",
@@ -1248,13 +1262,8 @@
         "map": "https://maps.app.goo.gl/Xp38ViguqbUzT7x3A",
         "ward": "Sơn Trà"
       },
-      "heading": "Mua bán nhà đất đường Phó Đức Chính, Đà Nẵng",
-      "path": "/nha-dat-tho-cu/duong/pho-duc-chinh/",
       "editedOn": "24/12/2026",
-      "slug": "pho-duc-chinh",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Phó Đức Chính, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
       "imageAlt": "Đường Phó Đức Chính Sơn Trà Đà Nẵng với chiều rộng lòng đường 7,5m lề 4m",
-      "focusKeyword": "bán nhà Phó Đức Chính Đà Nẵng",
       "nearbyRoads": [
         "Trần Duy Chiến",
         "Trần Nhân Tông",
@@ -1271,17 +1280,8 @@
         }
       ],
       "image": "/uploads/duong-pho-duc-chinh-son-tra.webp",
-      "seoTitle": "Mua bán nhà đất đường Phó Đức Chính, Đà Nẵng",
       "autoPriceFaq": true,
-      "alleys": [],
-      "secondaryKeywords": [
-        "bán đất Phó Đức Chính Đà Nẵng",
-        "mua bán nhà đất đường Phó Đức Chính Đà Nẵng",
-        "giá nhà đất Phó Đức Chính Đà Nẵng",
-        "bán nhà kiệt Phó Đức Chính Đà Nẵng",
-        "bán nhà mặt tiền Phó Đức Chính Đà Nẵng"
-      ],
-      "seoDescription": "Mua bán nhà đất đường Phó Đức Chính, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
+      "alleys": []
     }
   ]
 }
