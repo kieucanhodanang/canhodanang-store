@@ -49,7 +49,7 @@ marketPrices:
     area: Trần Duy Chiến
     min: "121"
     note: Các lô tiêu chuẩn 80–106m² dễ thanh khoản hơn nên giữ đơn giá cao hơn (135
-      – 142 triệu/m²)
+      – 142 triệu/m²). Giá chào, không phải giá giao dịch.
     kind: land
     source: Facebook Group
     group: Mặt Tiền Diện Tích Vừa
