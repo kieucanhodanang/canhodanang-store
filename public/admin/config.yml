@@ -22,6 +22,7 @@ collections:
   create: true
   extension: md
   format: frontmatter
+  slug: '{{slug}}'
   identifier_field: title
   view_filters: &listingTransactionFilters
   - { label: Mua bán, field: transaction, pattern: '^ban$' }
@@ -1026,6 +1027,7 @@ collections:
   create: true
   extension: md
   format: frontmatter
+  slug: '{{slug}}'
   identifier_field: title
   view_filters: *listingTransactionFilters
   view_groups: *listingTransactionGroups
@@ -1211,6 +1213,7 @@ collections:
   create: true
   extension: md
   format: frontmatter
+  slug: '{{slug}}'
   identifier_field: title
   fields:
   - *loanCalculator
