@@ -183,7 +183,7 @@ console.log('Real-file gallery selection and insertion regression passed.');
   const old=entry('nha-dat-tho-cu',{title:'Tiêu đề cũ'},false,'duong-dan-da-luu');
   assert.equal(policy.prepareEntry(old),old.get('data'));
   assert.equal(policy.prepareEntry(entry('bai-viet',{title:'Đất nở hậu là gì',category:'phong-thuy'})).get('newsUrlCategory'),'phong-thuy');
-  assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Bài mới'})),/chưa hợp lệ/);
+  assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Bài mới'})),/Chọn danh mục/);
   assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Đất nở hậu là gì'})),/Chọn danh mục/);
   assert.equal(policy.prepareEntry(entry('du-an',{title:'Capital Square Đà Nẵng',slug:'capital-square'})).get('slug'),'capital-square');
   assert.throws(()=>policy.prepareEntry(entry('du-an',{slug:'url-khac'},false,'capital-square')),/cố định/);
