@@ -341,6 +341,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "tran-quang-khai",
+    "name": "Trần Quang Khải",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "trung-nu-vuong",
     "name": "Trưng Nữ Vương",
     "districts": [
