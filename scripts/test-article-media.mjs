@@ -186,7 +186,7 @@ console.log('Real-file gallery selection and insertion regression passed.');
   assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Bài mới'})),/Chọn danh mục/);
   assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Đất nở hậu là gì'})),/Chọn danh mục/);
   assert.equal(policy.prepareEntry(entry('du-an',{title:'Capital Square Đà Nẵng',slug:'capital-square'})).get('slug'),'capital-square');
-  assert.throws(()=>policy.prepareEntry(entry('du-an',{slug:'url-khac'},false,'capital-square')),/cố định/);
+  assert.throws(()=>policy.prepareEntry(entry('du-an',{slug:'url-khac'},false,'capital-square')),/Giữ nguyên slug dự án đã lưu/);
   for(const check of [publicationProblems,browserProblems]){
     const input={...data,title:'Tin thử rất dài với nhiều thông tin bổ sung'};
     assert.deepEqual(Array.from(check('bai-viet',input,'tin-thu')),[]);
