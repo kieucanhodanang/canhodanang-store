@@ -39,7 +39,7 @@ area: "61"
 areaValue: "61"
 ward: Sơn Trà
 oldWard: Thọ Quang
-frontage: 6
+frontage: "6"
 floors: 3
 bedrooms: 3
 bathrooms: 3
