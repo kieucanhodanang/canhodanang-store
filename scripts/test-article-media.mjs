@@ -170,29 +170,40 @@ console.log('Article media, optional FAQ and CMS default field tests passed.');
 console.log('Real-file gallery selection and insertion regression passed.');
 
 
-// Listings and articles use Decap's title-derived slug; custom slug policy is absent.
+// New URL policy must never regenerate a previously saved filename.
 {
   const slugCtx={window:{}};
   vm.runInNewContext(await readFile('public/admin/slug-policy.js','utf8'),slugCtx);
   const policy=slugCtx.window.CNDSlugPolicy;
   const map=values=>({get:key=>values[key],set:(key,value)=>map({...values,[key]:value})});
   const entry=(collection,values,newRecord=true,slug='')=>map({collection,data:map(values),newRecord,slug});
-  assert.equal(typeof policy.autoSlug,'undefined');
-  assert.equal(policy.prepareEntry(entry('nha-dat-tho-cu',{title:'Bán nhà kiệt Hoàng Diệu'})).get('cmsGeneratedSlug'),undefined);
-  assert.equal(policy.prepareEntry(entry('can-ho',{title:'Cho thuê căn hộ Masteri Rivera Danang'})).get('customSlug'),undefined);
-  const old=entry('nha-dat-tho-cu',{title:'Tiêu đề cũ'},false,'duong-dan-da-luu');
+  const rental={title:'Cho thuê nhà 2 tầng mặt tiền Ngô Quyền Sơn Trà 100m² 4PN giá 15 triệu/tháng',transaction:'cho-thue'};
+  assert.equal(policy.autoSlug('nha-dat-tho-cu',rental),'mat-tien-ngo-quyen-son-tra-100m2-4pn');
+  assert.equal(policy.autoSlug('can-ho',{title:'Cho thuê căn hộ Masteri Rivera Danang 2PN tầng 15',transaction:'cho-thue'}),'masteri-rivera-danang-2pn-tang-15');
+  assert.equal(policy.autoSlug('nha-dat-tho-cu',{title:'Bán nhà kiệt Hoàng Diệu 3 tầng giá 6,4 tỷ',transaction:'ban'}),'ban-nha-kiet-hoang-dieu-3-tang');
+  assert.equal(policy.autoSlug('du-an',{title:'Dự án Capital Square Đà Nẵng'}),'capital-square');
+  assert.equal(policy.autoSlug('bai-viet',{title:'Metro Đà Nẵng Hội An Chu Lai'}),'metro-da-nang-hoi-an-chu-lai');
+  assert.equal(policy.prepareEntry(entry('nha-dat-tho-cu',rental)).get('cmsGeneratedSlug'),'mat-tien-ngo-quyen-son-tra-100m2-4pn');
+  assert.equal(policy.prepareEntry(entry('nha-dat-tho-cu',{...rental,customSlug:'ngo-quyen-4pn'})).get('cmsGeneratedSlug'),'ngo-quyen-4pn');
+  assert.equal(policy.prepareEntry(entry('du-an',{title:'Capital Square Đà Nẵng'})).get('slug'),'capital-square');
+  const old=entry('nha-dat-tho-cu',{...rental,title:'Tiêu đề mới'},false,'cho-thue-nha-ngo-quyen');
   assert.equal(policy.prepareEntry(old),old.get('data'));
-  assert.equal(policy.prepareEntry(entry('bai-viet',{title:'Đất nở hậu là gì',category:'phong-thuy'})).get('newsUrlCategory'),'phong-thuy');
-  assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Bài mới'})),/Chọn danh mục/);
+  assert.throws(()=>policy.prepareEntry(entry('nha-dat-tho-cu',{...rental,customSlug:'url-khac'},false,'cho-thue-nha-ngo-quyen')),/cố định/);
+  assert.throws(()=>policy.prepareEntry(entry('du-an',{slug:'url-khac'},false,'capital-square')),/cố định/);
+  assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Bài mới'})),/chưa hợp lệ/);
   assert.throws(()=>policy.prepareEntry(entry('bai-viet',{title:'Đất nở hậu là gì'})),/Chọn danh mục/);
-  assert.equal(policy.prepareEntry(entry('du-an',{title:'Capital Square Đà Nẵng',slug:'capital-square'})).get('slug'),'capital-square');
-  assert.throws(()=>policy.prepareEntry(entry('du-an',{slug:'url-khac'},false,'capital-square')),/Giữ nguyên slug dự án đã lưu/);
+  const newsNew=policy.prepareEntry(entry('bai-viet',{title:'Đất nở hậu là gì',category:'phong-thuy'}));
+  assert.equal(newsNew.get('newsUrlCategory'),'phong-thuy');
+  assert.equal(newsNew.get('cmsGeneratedSlug'),'dat-no-hau-la-gi');
+  const oldNews=entry('bai-viet',{title:'Bài cũ',category:'du-an'},false,'bai-cu');
+  assert.equal(policy.prepareEntry(oldNews),oldNews.get('data'));
+  const editedNews=entry('bai-viet',{title:'Đất nở hậu',category:'kinh-nghiem',newsUrlCategory:'phong-thuy'},false,'dat-no-hau-la-gi');
+  assert.equal(policy.prepareEntry(editedNews).get('newsUrlCategory'),'phong-thuy');
   for(const check of [publicationProblems,browserProblems]){
-    const input={...data,title:'Tin thử rất dài với nhiều thông tin bổ sung'};
+    const input={...data,title:'Tin thử rất dài với nhiều thông tin bổ sung',cmsGeneratedSlug:'tin-thu'};
     assert.deepEqual(Array.from(check('bai-viet',input,'tin-thu')),[]);
     assert.deepEqual(Array.from(check('bai-viet',input,'tin-thu-1')),[]);
-    assert.deepEqual(Array.from(check('bai-viet',input,'url-khac')),[]);
-    assert.deepEqual(Array.from(check('nha-dat-tho-cu',input,'tieu-de-tu-sinh')),[]);
+    assert.ok(check('bai-viet',input,'url-khac').some(s=>s.includes('slug hệ thống')));
   }
 }
 console.log('CMS new slug and existing URL regression tests passed.');
