@@ -34,7 +34,7 @@ price: "23 tỷ"
 priceValue: 23000
 area: "102"
 areaValue: 102
-frontage: 9
+frontage: "9"
 floors: 2
 bedrooms: 4
 bathrooms: 3
