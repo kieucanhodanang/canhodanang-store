@@ -1,6 +1,7 @@
 ---
 title: Bán Đất Kiệt 32 Thanh Tân, Thanh Khê – 64m², Ngang 4,6m
-cmsGeneratedSlug: ban-dat-kiet-32-thanh-tan-thanh-khe-64m2
+customSlug: dat-kiet-32-thanh-tan-thanh-khe-64m2
+cmsGeneratedSlug: dat-kiet-32-thanh-tan-thanh-khe-64m2
 description: Đất kiệt 32 Thanh Tân, Thanh Khê, diện tích 64m², ngang 4,6m. Đất sạch, mặt bằng phẳng, sẵn sàng xây dựng; kiệt trước đất 3m, ô tô đỗ cách 50m, chỉ 70m ra đường lớn. Giá 2,75 tỷ.
 seoTitle: Bán Đất Thanh Tân Thanh Khê 64m² Gần Biển Nguyễn Tất Thành
 focusKeyword: bán đất Thanh Tân Thanh Khê
