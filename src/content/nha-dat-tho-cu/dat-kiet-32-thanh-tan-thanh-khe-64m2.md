@@ -58,7 +58,7 @@ galleryItems:
     imageAlt: Góc cua đường Thanh Tân trước kiệt 32 Thanh Khê Đông Đà Nẵng
 image: /uploads/kiet-32-thanh-tan-da-nang.webp
 imageAlt: khu vực đỗ ô tô trước kiệt 32 Thanh Tân có đất 64m2
-date: 2026-12-28T11:46:00
+date: 2026-12-28T15:40:00
 status: published
 showOnHome: true
 featured: false
