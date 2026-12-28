@@ -59,11 +59,28 @@ legal: Sổ hồng lâu dài
 floors: 2
 bedrooms: 4
 bathrooms: 3
-galleryItems: []
-date: 2026-12-28
-status: draft
+galleryItems:
+  - image: /uploads/quay-pha-che-quan-cafe-nha-lo-goc-mat-tien-thanh-tan-thanh-khe.webp
+    imageAlt: quầy pha chế quán cafe mặt tiền Thanh Tân Đà Nẵng
+  - image: /uploads/phong-bep-voi-khu-nau-an-va-ban-an-lien-thong-phong-khach-nha-thanh-tan.webp
+    imageAlt: phòng ăn gồm bếp và bàn ăn liên thông phòng khách tầng 2 nhà lô góc
+      mặt tiền Thanh Tân Đà Nẵng
+  - image: /uploads/phong-ngu-nha-2-tang-thanh-tan-thanh-khe.webp
+    imageAlt: Phòng ngủ tầng 2 với giường đệm bàn làm việc cửa sổ có rèm kèm Piano
+      tại nhà Thanh Tân
+  - image: /uploads/nha-ve-sinh-nha-2-tang-lo-goc-mat-tien-thanh-tan-da-nang.webp
+    imageAlt: Nhà vệ sinh với tường màu vàng và các thiết bị vệ sinh trong nhà 2
+      tầng Thanh Tân Thanh Khê
+image: /uploads/phong-bep-voi-khu-nau-an-va-ban-an-lien-thong-phong-khach-nha-thanh-tan.webp
+imageAlt: phòng ăn gồm bếp tủ lạnh bàn ăn liên thông phòng khách nhà Thanh Tân 102m2
+date: 2026-12-28T16:21:00
+status: published
 showOnHome: true
 featured: false
+highlightTags:
+  - 3 Mặt Tiền
+  - Ngang 9m
+  - Sẵn Dòng Tiền
 ---
 # Bán Nhà Góc 3 Mặt Tiền Thanh Tân, Thanh Khê – 102m², Nhà 2 Tầng
 
