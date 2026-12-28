@@ -22,7 +22,6 @@ collections:
   create: true
   extension: md
   format: frontmatter
-  slug: '{{fields.cmsGeneratedSlug}}'
   identifier_field: title
   view_filters: &listingTransactionFilters
   - { label: Mua bán, field: transaction, pattern: '^ban$' }
@@ -38,14 +37,6 @@ collections:
     label: Tiêu đề bài đăng
     name: title
     widget: string
-  - &customSlugV1
-    label: Slug tùy chỉnh (không bắt buộc)
-    name: customSlug
-    widget: string
-    required: false
-    pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Chỉ dùng chữ thường không dấu, số và gạch ngang.']
-    hint: 'Để trống để tự tạo từ tiêu đề, bỏ phần danh mục đã có và giá bán/thuê. Chỉ đặt trước lần lưu đầu tiên; URL bài đã lưu không thay đổi.'
-  - &generatedSlugV1 { label: Slug hệ thống, name: cmsGeneratedSlug, widget: hidden, required: false }
   - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - &id003
     label: Mô tả ngắn hiển thị trên website
@@ -1035,15 +1026,12 @@ collections:
   create: true
   extension: md
   format: frontmatter
-  slug: '{{fields.cmsGeneratedSlug}}'
   identifier_field: title
   view_filters: *listingTransactionFilters
   view_groups: *listingTransactionGroups
   fields:
   - *loanCalculator
   - *id002
-  - *customSlugV1
-  - *generatedSlugV1
   - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - *id003
   - *id004
@@ -1223,7 +1211,6 @@ collections:
   create: true
   extension: md
   format: frontmatter
-  slug: '{{fields.cmsGeneratedSlug}}'
   identifier_field: title
   fields:
   - *loanCalculator
@@ -1236,8 +1223,6 @@ collections:
     - {label: Chuyên viên trong hồ sơ thương hiệu, value: specialist}
     hint: Chỉ chọn chuyên viên nếu thực sự là tác giả. Để trống nếu chưa xác định.
   - *id002
-  - *customSlugV1
-  - *generatedSlugV1
   - { label: Chức năng bổ sung, name: cmsOptionalSections, widget: cnd-optional-sections, required: false }
   - *id003
   - *id004
