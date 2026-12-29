@@ -27,8 +27,6 @@ faq:
       Điểm, THCS Phan Đình Phùng, THPT Thái Phiên và Trường Cao đẳng Giao thông
       Vận tải.
 suitableAudience: >
-  **Ai phù hợp**
-
   - Người cần nhà ở kết hợp khai thác kinh doanh hoặc tạo dòng tiền.
 
   - Chủ kinh doanh cà phê, dịch vụ ăn uống hoặc mô hình cần không gian sân vườn.
@@ -82,8 +80,6 @@ highlightTags:
   - Ngang 9m
   - Sẵn Dòng Tiền
 ---
-# Bán Nhà Góc 3 Mặt Tiền Thanh Tân, Thanh Khê – 102m², Nhà 2 Tầng
-
 Sở hữu vị trí góc mặt tiền đường **Thanh Tân**, căn nhà có lợi thế **3 mặt tiền**, nằm kẹp giữa hai kiệt, tạo độ thoáng và khả năng khai thác kinh doanh linh hoạt.
 
 Với diện tích **102m²**, kích thước **ngang 9m, dài 12m**, kết cấu 2 tầng, căn nhà đang có mô hình kinh doanh cà phê ở tầng 1 và không gian sinh hoạt đầy đủ ở tầng 2.
