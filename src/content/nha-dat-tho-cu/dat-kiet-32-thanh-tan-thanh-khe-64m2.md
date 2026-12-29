@@ -36,7 +36,7 @@ frontage: "4,6"
 roadWidth: 3
 legal: Sổ hồng lâu dài
 date: 2026-12-28T11:46:00
-status: draft
+status: published
 showOnHome: true
 featured: false
 ---
