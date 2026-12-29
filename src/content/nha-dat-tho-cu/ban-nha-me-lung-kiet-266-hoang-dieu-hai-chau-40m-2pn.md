@@ -36,12 +36,29 @@ suitableAudience: >-
   - **Phụ huynh mua nhà cho con:** Cần nơi ở ổn định tại trung tâm Đà Nẵng.
 
   - **Nhà đầu tư tích sản:** Muốn sở hữu nhà đất trung tâm, có thể nghiên cứu khai thác thuê nguyên căn.
+marketPrices:
+  - month: 2026-12
+    max: "120"
+    samples: 4
+    area: Hoàng Diệu
+    min: "45"
+    note: >-
+      • Vị trí đoạn đường: Đoạn từ ngã 5 Phan Châu Trinh – Nguyễn Văn Linh về
+      phía Cầu Rồng (khu vực Phước Ninh / Bình Hiên cũ) có giá cao hơn đoạn cuối
+      đường phía giáp Duy Tân / Hòa Cường nhờ mật độ văn phòng và dịch vụ dày
+      đặc.
+
+      • Kiệt thông bàn cờ: Các kiệt lớn như K266, K338, K356 Hoàng Diệu thông sang Nguyễn Hoàng, Ông Ích Khiêm hoặc Trưng Nữ Vương có thanh khoản rất cao và dễ khai thác kinh doanh nhỏ (spa, tiệm tóc, cà phê).
+    kind: house
+    source: Website
+    group: Kiệt 3m
 seoDescription: Bán nhà kiệt 266 Hoàng Diệu Đà Nẵng, kiệt 3m, đất 40m², mê lửng
   đúc, 2PN, 2WC, gần ngã 6 Nguyễn Văn Linh. Sổ đã hoàn công, giá 2,35 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
 priceConfirmedAt: 2026-12-11
+listingConfirmedAt: 2026-12-29
 district: Hải Châu
 address: Hoàng Diệu
 price: 2,35 Tỷ
@@ -68,6 +85,7 @@ galleryItems:
 image: /uploads/phong-khach-cau-thang-hoang-dieu.webp
 imageAlt: Phòng khách và cầu thang dẫn lên gác lửng nhà kiệt 266 Hoàng Diệu Hải Châu
 date: 2026-12-11T12:45:00
+updatedAt: 2026-12-29T14:54:00
 status: published
 showOnHome: true
 featured: false
