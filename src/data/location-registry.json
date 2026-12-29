@@ -341,6 +341,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "tran-duy-chien",
+    "name": "Trần Duy Chiến",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "tran-hung-dao",
     "name": "Trần Hưng Đạo",
     "districts": [
