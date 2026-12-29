@@ -233,6 +233,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "le-van-thu",
+    "name": "Lê Văn Thứ",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "luong-the-vinh",
     "name": "Lương Thế Vinh",
     "districts": [
