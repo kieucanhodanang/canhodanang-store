@@ -52,7 +52,7 @@ area: "102"
 areaValue: 102
 ward: Thanh Khê
 oldWard: Thanh Khê Đông
-frontage: 9
+frontage: "9"
 roadWidth: 7.5
 interior: Tầng 2 full nội thất
 legal: Sổ hồng lâu dài
