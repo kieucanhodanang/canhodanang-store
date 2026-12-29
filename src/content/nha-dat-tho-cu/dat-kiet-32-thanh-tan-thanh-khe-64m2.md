@@ -37,6 +37,13 @@ roadWidth: 3
 legal: Sổ hồng lâu dài
 date: 2026-12-28T11:46:00
 status: published
+galleryItems:
+  - image: /uploads/duong-thanh-tan-thanh-khe-dong-da-nang.webp
+    imageAlt: Đường Thanh Tân, Thanh Khê Đông, Đà Nẵng – ảnh khu vực gần lô đất kiệt 32 Thanh Tân.
+  - image: /uploads/duong-thanh-tan-thanh-khe-da-nang.webp
+    imageAlt: Đường Thanh Tân, Thanh Khê, Đà Nẵng – ảnh tuyến đường kết nối từ kiệt 32.
+image: /uploads/duong-thanh-tan-thanh-khe-dong-da-nang.webp
+imageAlt: Đường Thanh Tân, Thanh Khê Đông, Đà Nẵng – khu vực gần lô đất kiệt 32 Thanh Tân.
 showOnHome: true
 featured: false
 ---
