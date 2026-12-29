@@ -2,9 +2,9 @@
 title: Bán Tòa Căn Hộ 4 Tầng Kiệt 266 Hoàng Diệu, Hải Châu – 160m², 15 Phòng Khép Kín
 customSlug: ban-toa-can-ho-4-tang-kiet-266-hoang-dieu-hai-chau-160m2-15-phong
 cmsGeneratedSlug: ban-toa-can-ho-4-tang-kiet-266-hoang-dieu-hai-chau-160m2-15-phong
-description: Tòa căn hộ 4 tầng kiệt 266 Hoàng Diệu, kiệt thông nhiều hướng, đất 160m² ngang 6m, sổ nở
-  hậu, 15 phòng khép kín đầy đủ nội thất, đang vận hành với dòng tiền 90
-  triệu/tháng.
+description: Tòa căn hộ 4 tầng kiệt 266 Hoàng Diệu, kiệt thông nhiều hướng, đất
+  160m² ngang 6m, sổ nở hậu, 15 phòng khép kín đầy đủ nội thất, đang vận hành
+  với dòng tiền 90 triệu/tháng.
 seoTitle: Bán Tòa Căn Hộ Kiệt 266 Hoàng Diệu – 15 Phòng, 160m²
 focusKeyword: bán tòa căn hộ Hoàng Diệu Đà Nẵng
 secondaryKeywords:
@@ -46,20 +46,31 @@ suitableAudience: >-
   - **Đơn vị kinh doanh căn hộ cho thuê:** Có kinh nghiệm quản lý khách thuê, nội thất, chi phí vận hành và bảo trì.
 
   - **Khách mua sử dụng vốn tự có:** Mong muốn kết hợp sở hữu nhà đất với nguồn doanh thu định kỳ.
+priceHistory:
+  - date: 2026-12-14
+    price: 13,3 Tỷ
+    value: "13300"
+    note: Giá chào lần đầu
+  - date: 2026-12-29
+    price: 13,2 Tỷ
+    value: "13200"
+    note: Giảm chào 100tr
 seoDescription: Bán tòa căn hộ kiệt 266 Hoàng Diệu, Hải Châu, Đà Nẵng. Đất 160m²
   ngang 6m, 4 tầng, 15 phòng khép kín, sổ nở hậu, dòng tiền 90 triệu/tháng. Giá
-  13,3 tỷ.
+  13,2 tỷ.
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
+priceConfirmedAt: 2026-12-29
+listingConfirmedAt: 2026-12-29
 district: Hải Châu
 address: Hoàng Diệu
 googleMapsEmbed: <iframe
   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.1232783977766!2d108.21273797575982!3d16.059091339707756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219ca1e76b7fb%3A0x7279056b9831d4a2!2zS2nhu4d0IDI2NiBIb8OgbmcgRGnhu4d1LCBI4bqjaSBDaMOidSwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1797231911429!5m2!1svi!2s"
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
-price: 13,3 Tỷ
-priceValue: "13300"
+price: 13,2 Tỷ
+priceValue: "13200"
 area: "160"
 areaValue: "160"
 ward: Hải Châu
@@ -93,6 +104,7 @@ ogImageAlt: Giếng trời và hành lang tòa căn hộ 15 phòng kiệt 266 Ho
 image: https://canhodanang.store/uploads/02-can-ho-studio-full-noi-that-kiet-266-hoang-dieu.webp
 imageAlt: Căn hộ studio đầy đủ nội thất trong tòa nhà 4 tầng kiệt 266 Hoàng Diệu Hải Châu
 date: 2026-12-14T13:56:00
+updatedAt: 2026-12-29T14:49:00
 status: published
 showOnHome: true
 featured: true
@@ -131,11 +143,11 @@ Với mức chào bán 13,3 tỷ đồng và doanh thu cho thuê hiện tại 90
 
 | Chỉ tiêu | Giá trị |
 |---|---:|
-| Giá chào bán | 13,3 tỷ đồng |
+| Giá chào bán | 13,2 tỷ đồng |
 | Doanh thu mỗi tháng | 90 triệu đồng |
 | Doanh thu quy đổi 12 tháng | 1,08 tỷ đồng |
 | Doanh thu bình quân quy đổi mỗi phòng | 6 triệu đồng/tháng |
-| Tỷ suất doanh thu gộp | 8,12%/năm |
+| Tỷ suất doanh thu gộp | 8,18%/năm |
 
 Mức bình quân mỗi phòng là phép chia tổng doanh thu cho 15 phòng, không phải giá thuê thực tế của từng phòng. Tỷ suất trên tính theo giả định duy trì doanh thu hiện tại trong 12 tháng, chưa trừ chi phí quản lý, bảo trì, thuế, thời gian trống phòng và lãi vay.
 
@@ -147,7 +159,7 @@ Bên cạnh dòng tiền, giá trị đáng quan tâm là diện tích đất 16
 
 **Pháp lý: Sổ hồng chính chủ, đã kiểm tra sổ chính chủ.**
 
-**Giá chào bán: 13,3 tỷ đồng.**
+**Giá chào bán: 13,3 tỷ đồng ngày 29/12 giảm 100 triệu.**
 
 Quý khách quan tâm tòa căn hộ Hoàng Diệu hoặc muốn tìm hiểu các bất động sản đang khai thác cho thuê tại trung tâm Đà Nẵng có thể liên hệ để trao đổi chi tiết và xem nhà.
 
