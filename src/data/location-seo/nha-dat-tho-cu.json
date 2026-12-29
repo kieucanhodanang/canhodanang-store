@@ -1284,20 +1284,72 @@
       "seoDescription": "Mua bán nhà đất đường Phó Đức Chính, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
     },
     {
+      "road": {
+        "sidewalk": "4,5",
+        "start": "Lê Tấn Trung",
+        "oldWard": "Thọ Quang",
+        "localContext": "Cư dân tại đây phần lớn là người dân địa phương gốc biển Thọ Quang sống lâu năm, thân thiện và có tính gắn kết cao, đan xen với một bộ phận người lao động, chuyên gia làm việc tại cảng và các khu công nghiệp lân cận.",
+        "width": "10,5",
+        "length": "635",
+        "district": "Sơn Trà",
+        "crossings": "Nguyễn Phan Vinh, Lê Đức Thọ, Lê Tấn Trung",
+        "end": "Lê Đức Thọ",
+        "map": "https://maps.app.goo.gl/z6aQbmW9QAaj9kMe6",
+        "ward": "Sơn Trà"
+      },
+      "heading": "Mua bán nhà đất đường Trần Quang Khải, Đà Nẵng",
       "path": "/nha-dat-tho-cu/duong/tran-quang-khai/",
       "slug": "tran-quang-khai",
-      "seoTitle": "Mua bán nhà đất đường Trần Quang Khải, Đà Nẵng",
-      "heading": "Mua bán nhà đất đường Trần Quang Khải, Đà Nẵng",
       "intro": "Tham khảo danh sách mua bán nhà đất tại đường Trần Quang Khải, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
-      "seoDescription": "Mua bán nhà đất đường Trần Quang Khải, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "imageAlt": "Đường Trần Quang Khải Sơn Trà Đà Nẵng rộng 10,5m lề 4,5m",
       "focusKeyword": "bán nhà Trần Quang Khải Đà Nẵng",
+      "nearbyRoads": [
+        "Nguyễn Phan Vinh",
+        "Trần Nhật Duật",
+        "Lê Tấn Trung",
+        "Thành Vinh 1",
+        "Thành Vinh 3",
+        "Thành Vinh 4",
+        "Thành Vinh 5"
+      ],
+      "faq": [
+        {
+          "question": "Đường Trần Quang Khải rộng mấy mét?",
+          "answer": "Đường Trần Quang Khải có lòng đường rộng 10,5m và tổng mặt cắt ngang (lộ giới) là 19,5m."
+        },
+        {
+          "question": "đường Trần Quang Khải thuộc địa giới hành chính nào?",
+          "answer": "Đường Trần Quang Khải (thuộc phường Sơn Trà, trước đây là phường Thọ Quang, quận Sơn Trà, Đà Nẵng)"
+        }
+      ],
+      "image": "/uploads/duong-tran-quang-khai-da-nang.webp",
+      "seoTitle": "Mua bán nhà đất đường Trần Quang Khải, Đà Nẵng",
+      "alleys": [
+        {
+          "number": "43",
+          "width": "5",
+          "text": "Kiệt 43 Trần Quang Khải là kiệt ô tô trải nhựa rộng khoảng 5m với mạng lưới nhiều ngách nhỏ bên trong, giao nhau với Kiệt 139.",
+          "image": "/uploads/kiet-43-tran-quang-khai-tho-quang-son-tra-da-nang.webp",
+          "imageAlt": "Kiệt 43 Trần Quang Khải Sơn Trà với chiều rộng 5m và ô tô đậu đỗ trước nhà.",
+          "caption": "Kiệt 43 Trần Quang Khải rộng 5m"
+        },
+        {
+          "number": "139",
+          "width": "5",
+          "text": "Kiệt 139 Trần Quang Khải là kiệt ô tô lớn có trục chính rộng khoảng 4m – 5,5m (hai ô tô có thể lách nhau ở đoạn đầu), kéo dài sâu vào khu dân cư và chia thành nhiều ngách nhỏ bên trong.",
+          "image": "/uploads/kiet-139-tran-quang-khai-son-tra-truoc-nha-2-tang-48-1m2.webp",
+          "imageAlt": "Kiệt 139 Trần Quang Khải đoạn đầu rộng 5,5m ô tô đậu bên đường.",
+          "caption": "Đoạn đầu kiệt 139 Trần Quang Khải rộng 5,5m."
+        }
+      ],
       "secondaryKeywords": [
         "bán đất Trần Quang Khải Đà Nẵng",
         "mua bán nhà đất đường Trần Quang Khải Đà Nẵng",
         "giá nhà đất Trần Quang Khải Đà Nẵng",
         "bán nhà kiệt Trần Quang Khải Đà Nẵng",
         "bán nhà mặt tiền Trần Quang Khải Đà Nẵng"
-      ]
+      ],
+      "seoDescription": "Mua bán nhà đất đường Trần Quang Khải, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp."
     },
     {
       "path": "/nha-dat-tho-cu/duong/thanh-tan/",
@@ -1342,6 +1394,16 @@
         "Ngô Quyền",
         "Phó Đức Chính",
         "Trương Định"
+      ],
+      "faq": [
+        {
+          "question": "Đường Trần Duy Chiến rộng mấy mét?",
+          "answer": "Đường Trần Duy Chiến (Sơn Trà, Đà Nẵng) là tuyến đường có lòng đường rộng 10,5m lề mỗi bên 5m."
+        },
+        {
+          "question": "Đường Trần Duy Chiến địa giới hành chính nào?",
+          "answer": "Đường Trần Duy Chiến trước đây thuộc phường Mân Thái, quận Sơn Trà, nay thuộc phường Sơn Trà sau sát nhập."
+        }
       ],
       "image": "/uploads/duong-tran-duy-chien-giao-voi-duong-nguyen-huy-chuong.webp",
       "seoTitle": "Mua bán nhà đất đường Trần Duy Chiến, Đà Nẵng",
