@@ -5,6 +5,12 @@ description: "Chính chủ hạ chào 1 tỷ đón năm mới: bán nhà mặt t
   Thanh Khê, Đà Nẵng. Diện tích 55m², ngang 3m nở hậu 4m, nhà 3 tầng hướng Nam,
   cách cầu Sông Hàn 300m. Giá cũ 14.8 tỷ nay giảm còn 13.8 tỷ!"
 seoTitle: Bán Nhà Mặt Tiền Lê Duẩn, Nhà 3 Tầng Nở Hậu, Hướng Nam
+focusKeyword: Bán nhà mặt tiền Lê Duẩn Đà Nẵng
+secondaryKeywords:
+  - mua bán nhà phố Lê Duẩn Thanh Khê
+  - nhà mặt tiền kinh doanh Đà Nẵng
+  - bán nhà trung tâm Đà Nẵng nở hậu
+  - nhà mặt tiền gần cầu Sông Hàn
 faq:
   - question: đường Lê Duẩn đi qua phường nào?
     answer: Sau sắp xếp đơn vị hành chính mới, đường Lê Duẩn đi qua hai phường là
