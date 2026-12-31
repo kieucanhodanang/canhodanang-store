@@ -50,6 +50,7 @@ interface Property {
   interior?: string | null;
   address?: string | null;
   googleMapsEmbed?: string | null;
+  secondaryKeywords?: string[] | null;
   oldWard?: string | null;
   district?: string | null;
   ward?: string | null;
@@ -346,6 +347,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
     {mapQuery && <p class="property-map-address">{mapQuery}</p>}
     <iframe src={mapEmbedSrc} title="Google Maps – Vị trí bất động sản" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     <p class="property-map-note">Vị trí trên bản đồ chỉ mang tính tham khảo, không xác nhận vị trí chính xác của bất động sản.</p>
+    {property.secondaryKeywords?.some(keyword => keyword?.trim()) && <p class="property-map-keywords" aria-label="Từ khóa liên quan đến vị trí">{property.secondaryKeywords.filter(keyword => keyword?.trim()).join(' · ')}</p>}
     {mapSearchUrl && <a class="property-map-link" href={mapSearchUrl} target="_blank" rel="noopener noreferrer">Xem trên Google Maps</a>}
   </section>}
 
