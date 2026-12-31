@@ -8,8 +8,8 @@ description: Sở hữu ngay căn nhà 3 tầng thiết kế hiện đại, full
   Diện tích 70m² (ngang 4m), công năng 3 phòng ngủ Master, sân để xe có tiểu
   cảnh, cách mặt tiền chỉ 90m và cực gần sông Hàn, cầu Rồng. Giá bán chỉ 6,5 tỷ
   đồng.
-seoTitle: Bán Nhà 3 Tầng Kiệt Trưng Nữ Vương Hải Châu (70m², 3PN Master) - Full
-  Nội Thất Sang
+seoTitle: Bán Nhà 3 Tầng Kiệt 408 Trưng Nữ Vương Hải Châu (70m², 3PN Master) -
+  Full Nội Thất Sang
 focusKeyword: Bán nhà kiệt 3m Trưng Nữ Vương
 secondaryKeywords:
   - Bán nhà kiệt Trưng Nữ Vương
