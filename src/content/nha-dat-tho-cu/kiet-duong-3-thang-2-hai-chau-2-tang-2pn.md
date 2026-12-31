@@ -51,6 +51,8 @@ priceConfirmedAt: 2026-12-30
 listingConfirmedAt: 2026-12-30
 district: Hải Châu
 address: 3 Tháng 2
+locationDescription: Tọa lạc tại kiệt đường 3 Tháng 2, từ nhà di chuyển các trục
+  đường Bạch Đằng, Nguyễn Tất Thành, Đống Đa nhanh chóng.
 googleMapsEmbed: <iframe
   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5421.557020533965!2d108.21609731094892!3d16.0852109467881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142183c4b8ba379%3A0xd2e2a354c0196c07!2zxJAuIDMgVGjDoW5nIDIsIEjhuqNpIENow6J1LCDEkMOgIE7hurVuZyA1NTAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1798615947315!5m2!1svi!2s"
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
@@ -92,11 +94,11 @@ highlightTags:
   - Gần Sông Hàn
   - Gần Biển
 ---
-Nhà nguyên căn nằm trong kiệt đường 3 Tháng 2, khu vực Hải Châu, Đà Nẵng. Với thiết kế 2 tầng, diện tích sử dụng 86m², có 2 phòng ngủ và nội thất cơ bản, căn nhà phù hợp cho gia đình nhỏ hoặc nhóm người đi làm đang tìm nơi ở riêng tư, thuận tiện di chuyển với ngân sách **dưới 8 triệu đồng/tháng**.
+Nhà nguyên căn nằm trong kiệt đường 3 Tháng 2, khu vực [Hải Châu](https://canhodanang.store/cho-thue/phuong/hai-chau/), Đà Nẵng. Với thiết kế 2 tầng, diện tích sử dụng 86m², có 2 phòng ngủ và nội thất cơ bản, căn nhà phù hợp cho gia đình nhỏ hoặc nhóm người đi làm đang tìm nơi ở riêng tư, thuận tiện di chuyển với ngân sách **dưới 8 triệu đồng/tháng**.
 
 Đặc biệt, vị trí **gần sông Hàn**, **cầu Thuận Phước** và các công viên trung tâm giúp cư dân dễ dàng tận hưởng không gian sống thoáng đãng, gần gũi thiên nhiên.
 
-## Vị trí nhà cho thuê trong kiệt đường 3 Tháng 2
+### Nhà cho thuê trong kiệt đường 3 Tháng 2
 
 Nhà nằm trong kiệt đường 3 Tháng 2, thuộc khu vực Hải Châu cũ. Đây là vị trí thuận tiện kết nối khu vực trung tâm thành phố và bán đảo Sơn Trà.
 
@@ -110,7 +112,7 @@ Nhà nằm trong kiệt đường 3 Tháng 2, thuộc khu vực Hải Châu cũ.
 
 Dễ dàng tiếp cận các tiện ích sinh hoạt, ăn uống và mua sắm trong khu vực.
 
-## Thông tin chi tiết căn nhà
+### Thông số chi tiết căn nhà
 
 **Loại hình**: Nhà nguyên căn cho thuê trong kiệt.
 
