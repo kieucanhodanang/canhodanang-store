@@ -305,6 +305,15 @@
   {
     "category": "nha-dat-tho-cu",
     "dimension": "duong",
+    "slug": "nguyen-van-thoai",
+    "name": "Nguyễn Văn Thoại",
+    "districts": [
+      "Sơn Trà"
+    ]
+  },
+  {
+    "category": "nha-dat-tho-cu",
+    "dimension": "duong",
     "slug": "nui-thanh",
     "name": "Núi Thành",
     "districts": [
