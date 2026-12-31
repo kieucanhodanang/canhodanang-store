@@ -10,7 +10,7 @@ description: Sở hữu ngay căn nhà 3 tầng thiết kế hiện đại, full
   đồng.
 seoTitle: Bán Nhà 3 Tầng Kiệt 408 Trưng Nữ Vương Hải Châu (70m², 3PN Master) -
   Full Nội Thất Sang
-focusKeyword: Bán nhà kiệt 3m Trưng Nữ Vương
+focusKeyword: Bán nhà kiệt 408 Trưng Nữ Vương
 secondaryKeywords:
   - Bán nhà kiệt Trưng Nữ Vương
   - bán nhà Hải Châu Đà Nẵng
