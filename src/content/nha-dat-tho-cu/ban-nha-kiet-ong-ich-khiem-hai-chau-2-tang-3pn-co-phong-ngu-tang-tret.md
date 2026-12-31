@@ -88,7 +88,7 @@ featured: false
 ---
 Vị trí nhà cách đường chính Ông Ích Khiêm khoảng 40m, gần chợ và thuận tiện di chuyển ra biển Nguyễn Tất Thành. Mức giá 4,5 tỷ là lựa chọn đáng cân nhắc cho khách hàng muốn sở hữu nhà riêng tại khu vực trung tâm thành phố.
 
-## Vị trí nhà kiệt Ông Ích Khiêm
+### Tọa lạc tại kiệt Ông Ích Khiêm
 
 Nhà nằm trong kiệt đường Ông Ích Khiêm, thuộc phường Hải Châu, Đà Nẵng. Từ nhà ra đường chính khoảng 40m, thuận tiện kết nối các tuyến đường và tiện ích khu vực.
 
@@ -99,8 +99,6 @@ Gần khu vực chợ dân sinh, thuận tiện mua sắm hàng ngày.
 Dễ dàng di chuyển đến biển Nguyễn Tất Thành.
 
 Kết nối thuận tiện với các tuyến đường Đống Đa, Quang Trung và khu vực trung tâm Hải Châu.
-
-## Thông tin chi tiết căn nhà hai tầng
 
 ### Loại hình: Nhà kiệt, nhà ở riêng lẻ.
 
