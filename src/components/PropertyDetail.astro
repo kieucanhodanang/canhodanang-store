@@ -51,6 +51,7 @@ interface Property {
   address?: string | null;
   googleMapsEmbed?: string | null;
   secondaryKeywords?: string[] | null;
+  locationDescription?: string | null;
   oldWard?: string | null;
   district?: string | null;
   ward?: string | null;
@@ -344,6 +345,7 @@ const uniqueId = `property-${Math.random().toString(36).slice(2, 10)}`;
 
   {mapEmbedSrc && <section class="property-map" aria-label="Vị trí bất động sản">
     <h2>Vị trí bất động sản</h2>
+    {property.locationDescription?.trim() && <div class="property-map-description"><AudienceContent content={property.locationDescription} /></div>}
     {mapQuery && <p class="property-map-address">{mapQuery}</p>}
     <iframe src={mapEmbedSrc} title="Google Maps – Vị trí bất động sản" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     <p class="property-map-note">Vị trí trên bản đồ chỉ mang tính tham khảo, không xác nhận vị trí chính xác của bất động sản.</p>
