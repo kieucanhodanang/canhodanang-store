@@ -34,6 +34,7 @@ const seoFields = {
   seoTitle: optionalText,
   focusKeyword: optionalText,
   secondaryKeywords: z.array(z.string()).nullish(),
+  locationDescription: optionalText,
   faq: z.array(z.object({ question: z.string(), answer: z.string() })).nullish(),
   contentVideoUrl: optionalText,
   seoDescription: optionalText,
