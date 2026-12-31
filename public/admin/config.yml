@@ -335,6 +335,12 @@ collections:
     name: address
     widget: string
     required: false
+  - &propertyLocationDescription
+    label: Mô tả vị trí & tiện ích xung quanh
+    name: locationDescription
+    widget: markdown-gfm
+    required: false
+    hint: 'Mô tả tự nhiên các tiện ích, tuyến đường và địa điểm lân cận. Nội dung hiển thị dưới H2 Vị trí bất động sản, phía trên bản đồ.'
   - label: HTML nhúng Google Maps
     name: googleMapsEmbed
     widget: text
@@ -1153,6 +1159,7 @@ collections:
     name: address
     widget: string
     required: false
+  - *propertyLocationDescription
   - label: HTML nhúng Google Maps
     name: googleMapsEmbed
     widget: text
