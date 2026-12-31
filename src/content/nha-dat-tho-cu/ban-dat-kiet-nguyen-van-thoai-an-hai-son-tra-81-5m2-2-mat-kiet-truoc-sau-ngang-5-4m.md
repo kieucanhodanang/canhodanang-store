@@ -114,7 +114,7 @@ highlightTags:
   - Chủ Gấp Bán
   - Kiệt 5m Thông
 ---
-Lô đất 81.5m² mặt tiền kiệt đ[ường Nguyễn Văn Thoại](https://canhodanang.store/nha-dat-tho-cu/duong/nguyen-van-thoai/), [phường An Hải (mới)](https://canhodanang.store/nha-dat-tho-cu/phuong/an-hai/), [quận Sơn Trà](https://canhodanang.store/nha-dat-tho-cu/son-tra/), Đà Nẵng là quỹ đất vàng cực kỳ hiếm trong phân khúc đất xây căn hộ dịch vụ (CHDV) hoặc villa nghỉ dưỡng ven biển. Với lợi thế 2 mặt kiệt trước sau thông thoáng và chủ đang cực kỳ gấp bán, chỉ cần khách thiện chí trả giá là có thể vào việc ngay.
+Lô đất 81.5m² mặt tiền kiệt [đường Nguyễn Văn Thoại](https://canhodanang.store/nha-dat-tho-cu/duong/nguyen-van-thoai/), [phường An Hải (mới)](https://canhodanang.store/nha-dat-tho-cu/phuong/an-hai/), [quận Sơn Trà](https://canhodanang.store/nha-dat-tho-cu/son-tra/), Đà Nẵng là quỹ đất vàng cực kỳ hiếm trong phân khúc đất xây căn hộ dịch vụ (CHDV) hoặc villa nghỉ dưỡng ven biển. Với lợi thế 2 mặt kiệt trước sau thông thoáng và chủ đang cực kỳ gấp bán, chỉ cần khách thiện chí trả giá là có thể vào việc ngay.
 
 ### Thông số đẹp và lợi thế 2 mặt kiệt hiếm có
 
