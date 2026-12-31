@@ -1,12 +1,13 @@
 ---
-title: Nhà 3 Tầng Kiệt Trưng Nữ Vương Hòa Cường Hải Châu Có 3PN Master Nội Thất
-  Siêu Sang
+title: Nhà 3 Tầng Kiệt 408 Trưng Nữ Vương Hòa Cường Hải Châu Có 3PN Master Nội
+  Thất Siêu Sang
 customSlug: ban-nha-3-tang-kiet-trung-nu-vuong-hai-chau-70m2
 cmsGeneratedSlug: ban-nha-3-tang-kiet-trung-nu-vuong-hai-chau-70m2
 description: Sở hữu ngay căn nhà 3 tầng thiết kế hiện đại, full nội thất siêu
-  sang tại kiệt thoáng 3m đường Trưng Nữ Vương, trung tâm quận Hải Châu. Diện
-  tích 70m² (ngang 4m), công năng 3 phòng ngủ Master, sân để xe có tiểu cảnh,
-  cách mặt tiền chỉ 90m và cực gần sông Hàn, cầu Rồng. Giá bán chỉ 6,5 tỷ đồng.
+  sang tại kiệt 408 thoáng 3m đường Trưng Nữ Vương, trung tâm quận Hải Châu.
+  Diện tích 70m² (ngang 4m), công năng 3 phòng ngủ Master, sân để xe có tiểu
+  cảnh, cách mặt tiền chỉ 90m và cực gần sông Hàn, cầu Rồng. Giá bán chỉ 6,5 tỷ
+  đồng.
 seoTitle: Bán Nhà 3 Tầng Kiệt Trưng Nữ Vương Hải Châu (70m², 3PN Master) - Full
   Nội Thất Sang
 focusKeyword: Bán nhà kiệt 3m Trưng Nữ Vương
@@ -50,7 +51,7 @@ marketPrices:
       Nhà 2 – 3 tầng kiên cố (Vào ở ngay, kiệt 3m gần mặt tiền): 71 - 95 triệu/m².
     kind: house
     source: Website, Facebook
-    group: Kiệt 3m
+    group: Kiệt 408
 seoDescription: Bán nhà 3 tầng mới đẹp kiệt thoáng 3m Trưng Nữ Vương, Hải Châu,
   Đà Nẵng. DT 70m² (ngang 4m), 3PN Master, full nội thất sang trọng, gần cầu
   Rồng, sông Hàn. Giá 6.5 tỷ!
@@ -61,11 +62,11 @@ listingStatus: available
 priceConfirmedAt: 2026-12-31
 listingConfirmedAt: 2026-12-31
 district: Hải Châu
-address: Trưng Nữ Vương
+address: K408 Trưng Nữ Vương
 locationDescription: "**Tiện ích kết nối**: Kết nối nhanh ra đường Duy Tân,
   Nguyễn Hữu Thọ; gần sông Hàn, cầu Rồng."
 googleMapsEmbed: <iframe
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9119.541979282729!2d108.21074928468975!3d16.050170288599556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219c77ad6ee51%3A0x44a4b9969857b8ad!2zVHLGsG5nIE7hu68gVsawxqFuZyAmIE5ndXnhu4VuIFRyaSBQaMawxqFuZywgSMOyYSBDxrDhu51uZywgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1798708337932!5m2!1svi!2s"
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6448.419279692754!2d108.21588040774864!3d16.052353500669124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219c80c977d77%3A0x4eaadb7f4f9794b8!2zS2nhu4d0IDQwOCBUcsawbmcgTuG7ryBWxrDGoW5nLCBIw7JhIEPGsOG7nW5nLCDEkMOgIE7hurVuZyA1NTAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1798711842695!5m2!1svi!2s"
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 6,5 Tỷ
@@ -73,7 +74,7 @@ priceValue: "6500"
 area: "70"
 areaValue: "70"
 ward: Hòa Cường
-oldWard: Bình Thuận
+oldWard: Hòa Thuận Đông
 frontage: "4"
 roadWidth: 3
 interior: Đầy đủ nội thất cao cấp
@@ -114,12 +115,12 @@ highlightTags:
   - Nội Thất Sang Trọng
   - Kiệt 3m Thông
 ---
-Căn nhà 3 tầng tọa lạc ngay lõi trung tâm quận Hải Châu, tại kiệt thoáng 3m đường Trưng Nữ Vương, cách mặt tiền đường chính chỉ 90m. Vị trí kiệt thông thoáng, khu dân cư đông đúc, văn minh, kết nối nhanh chóng ra các trục đường huyết mạch như Duy Tân và Nguyễn Hữu Thọ.
+Căn nhà 3 tầng tọa lạc ngay lõi trung tâm quận Hải Châu, tại kiệt 408 thoáng 3m đường Trưng Nữ Vương, cách mặt tiền đường chính chỉ 90m. Vị trí kiệt thông thoáng, khu dân cư đông đúc, văn minh, kết nối nhanh chóng ra các trục đường huyết mạch như Duy Tân và Nguyễn Hữu Thọ.
 
 Điểm nhấn của căn nhà là thiết kế tối ưu không gian sống với 3 phòng ngủ Master, 3 WC, kết hợp sân để xe rộng rãi có tiểu cảnh xanh mát. Hiện tại căn nhà đang hoàn thiện thêm một số hạng mục nội thất cuối cùng để bàn giao full nội thất mới siêu sang, giúp gia chủ dọn vào ở ngay mà không tốn thêm thời gian và chi phí decor. Từ nhà dễ dàng di chuyển ra sông Hàn và cầu Rồng chỉ trong vài phút.
 
 ### Thông số chi tiết nhà 3 tầng
-**Vị trí**: Kiệt 3m đường Trưng Nữ Vương, quận Hải Châu, Đà Nẵng (cách đường chính 90m).
+**Vị trí**: Kiệt 408 rộng 3m đường Trưng Nữ Vương, quận Hải Châu, Đà Nẵng (cách đường chính 90m).
 
 **Diện tích**: 70m² (Ngang 4m x Dài 15m).
 
