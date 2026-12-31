@@ -5,7 +5,7 @@ backend:
   branch: main
   base_url: https://canhodanang.store
   auth_endpoint: auth
-publish_mode: editorial_workflow
+publish_mode: simple
 # The title-only search dialog replaces the fuzzy global search.
 search: false
 media_folder: public/uploads
@@ -462,7 +462,7 @@ collections:
       value: published
     - label: Bản nháp / Ẩn
       value: draft
-    default: published
+    default: draft
   - &id012
     label: Hiển thị trên trang chủ
     name: showOnHome
