@@ -156,6 +156,15 @@
   {
     "category": "cho-thue",
     "dimension": "phuong",
+    "slug": "lien-chieu",
+    "name": "Liên Chiểu",
+    "districts": [
+      "Liên Chiểu"
+    ]
+  },
+  {
+    "category": "cho-thue",
+    "dimension": "phuong",
     "slug": "ngu-hanh-son",
     "name": "Ngũ Hành Sơn",
     "districts": [
