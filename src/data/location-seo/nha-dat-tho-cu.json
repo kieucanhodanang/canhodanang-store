@@ -1529,20 +1529,94 @@
       "seoDescription": "Mua bán nhà đất đường Lê Văn Thứ, Đà Nẵng mới nhất 2027. Cập nhật giá nhà mặt tiền, đất kiệt, quy hoạch phường cũ - mới, pháp lý sổ hồng rõ ràng, vị trí gần biển Mỹ Khê."
     },
     {
+      "road": {
+        "sidewalk": "5",
+        "start": "Cầu Sông Hàn",
+        "oldWard": "Hải Châu 1, Thạc Gián, Chính Gián, Thạch Quang",
+        "localContext": "Đa số cư dân sinh sống tại đây (đặc biệt trong các tuyến kiệt từ Hải Châu 1, Thạch Thang cũ kéo dài sang Tân Chính, Thạc Gián cũ) là người Đà Nẵng gốc hoặc các gia đình tiểu thương, công chức đã định cư qua nhiều thế hệ.\n\nTỷ lệ mua đi bán lại ở khu dân cư bên trong không quá ồ ạt như các khu đô thị mới; hàng xóm biết nhau rõ, nếp sống sinh hoạt ổn định.",
+        "width": "15",
+        "length": "2400",
+        "district": "Hải Châu, Thanh Khê",
+        "crossings": "Bạch Đằng, Trần Phú, Yên Bái, Nguyễn Chí Thanh, Phan Châu Trinh, Lê Lợi, Ngô Gia Tự, Hải Phòng, Ông Ích Khiêm, Hoàng Hoa Thám, Lý Thái Tổ, Nguyễn Tri Phương, Điện Biên Phủ",
+        "end": "Ngã ba Điện Biên Phủ, Nguyễn Tri Phương",
+        "map": "https://maps.app.goo.gl/BcHMgcqMG5bD9nkV6",
+        "ward": "Hải Châu, Thanh Khê"
+      },
+      "heading": "Mua bán nhà đất đường Lê Duẩn, Đà Nẵng năm 2027 mới nhất",
       "path": "/nha-dat-tho-cu/duong/le-duan/",
+      "editedOn": "02/01/2027",
       "slug": "le-duan",
-      "seoTitle": "Mua bán nhà đất đường Lê Duẩn, Đà Nẵng",
-      "heading": "Mua bán nhà đất đường Lê Duẩn, Đà Nẵng",
-      "intro": "Tham khảo danh sách mua bán nhà đất tại đường Lê Duẩn, Đà Nẵng. Xem giá chào, diện tích và thông tin từng bất động sản.",
-      "seoDescription": "Mua bán nhà đất đường Lê Duẩn, Đà Nẵng. Xem tin đăng, giá chào, diện tích và thông tin chi tiết để lựa chọn bất động sản phù hợp.",
+      "intro": "Bảng giá nhà đất đường Lê Duẩn Đà Nẵng 2027: nhà mặt tiền kinh doanh, nhà kiệt ô tô trung tâm. Xem ngay thông số lộ giới, tiện ích và quỹ hàng giá tốt chính chủ.",
+      "sections": [
+        {
+          "text": "Đường Lê Duẩn là một trong những trục phố thương mại sầm uất và lâu đời nhất trung tâm thành phố Đà Nẵng. Tuyến đường nối liền từ khu vực cầu Sông Hàn chạy thẳng đến nút giao Điện Biên Phủ – Nguyễn Tri Phương, tập trung dày đặc các cửa hàng thời trang, showroom, ngân hàng, trung tâm điện máy và cơ sở giáo dục lớn.\n\nChiều dài toàn tuyến: Khoảng 2,4 km.\n\n- Chiều ngang (lộ giới): Lòng đường rộng khoảng 10,5 m – 15 m tùy đoạn, vỉa hè rộng rãi từ 3 m – 5 m rất thuận lợi cho hoạt động kinh doanh bán lẻ, đón khách vãng lai.\n\n- Điểm đầu: Chân cầu Sông Hàn (giao với đường Bạch Đằng / Trần Phú).\n\n- Điểm cuối: Ngã ba giao với Nguyễn Tri Phương – Điện Biên Phủ (cạnh công viên 29/3).",
+          "heading": "Tổng quan quy hoạch và thông số tuyến đường Lê Duẩn, Đà Nẵng"
+        }
+      ],
+      "imageAlt": "đường Lê Duẩn Đà Nẵng đoạn rộng 15m với ô tô đậu đỗ hai bên đường và người lưu thông",
       "focusKeyword": "bán nhà Lê Duẩn Đà Nẵng",
+      "nearbyRoads": [
+        "Nguyễn Văn Linh",
+        "Hùng Vương",
+        "Trần Cao Vân",
+        "Hải Phòng",
+        "Bạch Đằng",
+        "Hoàng Hoa Thám"
+      ],
+      "faq": [
+        {
+          "question": "Đường Lê Duẩn rộng mấy mét?",
+          "answer": "Lòng đường Lê Duẩn rộng khoảng 10,5 m – 15 m tùy đoạn, vỉa hè rộng rãi từ 3 m – 5 m rất thuận lợi cho hoạt động kinh doanh bán lẻ, đón khách vãng lai."
+        },
+        {
+          "question": "Đường Lê Duẩn kết nối cầu gì sông Hàn?",
+          "answer": "Đường Lê Duẩn kết nối cầu Sông Hàn vào trung tâm thành phố Đà Nẵng."
+        }
+      ],
+      "image": "/uploads/duong-le-duan-thanh-pho-da-nang.jpg",
+      "seoTitle": "Mua bán nhà đất đường Lê Duẩn, Đà Nẵng năm 2027",
+      "market": {
+        "source": "Giá Nhà Bán",
+        "date": "02/01/2027",
+        "rows": [
+          {
+            "label": "Nhà Mặt Tiền",
+            "low": "25 Tỷ",
+            "high": "70 Tỷ",
+            "unit": "300 Triệu"
+          },
+          {
+            "label": "Nhà Kiệt Ô Tô",
+            "low": "6 Tỷ",
+            "high": "15 Tỷ",
+            "unit": "150 Triệu"
+          },
+          {
+            "label": "Nhà Kiệt 3m",
+            "low": "3 Tỷ",
+            "high": "6,5 Tỷ",
+            "unit": "80 Triệu"
+          }
+        ]
+      },
+      "alleys": [
+        {
+          "number": "280",
+          "text": "Khu vực đối diện Đại học Đà Nẵng / chợ Mới: Tập trung nhiều nhà dân, phòng trọ sinh viên và cơ sở kinh doanh ăn uống nhỏ lẻ, tính thanh khoản tốt.",
+          "width": "3,5 m",
+          "image": "/uploads/kiet-280-le-duan.jfif",
+          "imageAlt": "Kiệt 280 Lê Duẩn đoạn rộng 3m có xe máy đậu đỗ",
+          "caption": "Kiệt 280 Lê Duẩn đoạn rộng 3m"
+        }
+      ],
       "secondaryKeywords": [
         "bán đất Lê Duẩn Đà Nẵng",
         "mua bán nhà đất đường Lê Duẩn Đà Nẵng",
         "giá nhà đất Lê Duẩn Đà Nẵng",
         "bán nhà kiệt Lê Duẩn Đà Nẵng",
         "bán nhà mặt tiền Lê Duẩn Đà Nẵng"
-      ]
+      ],
+      "seoDescription": "Mua bán nhà đất đường Lê Duẩn, Đà Nẵng mới nhất 2027. Cập nhật giá nhà mặt tiền, đất kiệt, quy hoạch phường cũ - mới, pháp lý sổ hồng chuẩn ngay trung tâm thành phố."
     },
     {
       "road": {
