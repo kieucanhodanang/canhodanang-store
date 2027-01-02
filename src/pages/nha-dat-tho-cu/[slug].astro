@@ -57,7 +57,6 @@ const schemaType = !isLand && isHouse ? 'House' : 'Place';
 const area = data.areaValue != null && Number(data.areaValue) > 0 ? Number(data.areaValue) : null;
 const offerSchema = listingOffer(data, pageUrl, pageUrl + '#property');
 const propertySchema = {
-  '@context': 'https://schema.org',
   '@type': schemaType,
   '@id': `${pageUrl}#property`,
   name: data.title,
