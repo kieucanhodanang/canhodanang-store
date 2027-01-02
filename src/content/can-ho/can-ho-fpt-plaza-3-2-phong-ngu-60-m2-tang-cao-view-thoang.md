@@ -69,7 +69,7 @@ transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: 2027-01-02
 listingConfirmedAt: 2027-01-02
-price: "19"
+price: 19 triệu/tháng
 priceValue: "19"
 area: "60"
 areaValue: "60"
