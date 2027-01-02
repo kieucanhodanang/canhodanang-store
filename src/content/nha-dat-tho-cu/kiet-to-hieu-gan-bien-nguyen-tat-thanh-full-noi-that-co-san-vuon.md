@@ -68,7 +68,7 @@ googleMapsEmbed: <iframe
   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2279.6982753788484!2d108.16660387811848!3d16.066516442411857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142191f9975368b%3A0x1826c9a146855648!2zS2nhu4d0IDI0MiBUw7QgSGnhu4d1LCBIw7JhIEtow6FuaCwgxJDDoCBO4bq1bmcgNTUwMDAwLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1798867979454!5m2!1svi!2s"
   width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
-price: "20"
+price: 20 triệu/tháng
 priceValue: "20"
 area: "60"
 areaValue: "60"
