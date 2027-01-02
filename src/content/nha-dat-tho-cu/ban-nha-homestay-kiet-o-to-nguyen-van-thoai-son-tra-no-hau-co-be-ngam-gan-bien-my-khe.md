@@ -1,23 +1,24 @@
 ---
-title: Bán Nhà Homestay Kiệt Ô Tô Nguyễn Văn Thoại, Sơn Trà – Nở Hậu, Có Bể
-  Ngâm, Gần Biển Mỹ Khê
-description: Bán nhà thiết kế homestay kiệt ô tô Nguyễn Văn Thoại, phường An
-  Hải, Đà Nẵng. Diện tích đất khoảng 108m², nở hậu, kết cấu mê lửng, 3PN, 2WC,
-  có bể ngâm riêng. Vị trí gần biển Mỹ Khê, tiềm năng khai thác cho thuê 35
-  triệu đồng/tháng. Giá chào bán 9,7 tỷ.
-seoTitle: Bán Nhà Homestay Kiệt Ô Tô Nguyễn Văn Thoại, Gần Biển Mỹ Khê
-focusKeyword: bán nhà kiệt Nguyễn Văn Thoại Đà Nẵng
+title: Bán Nhà Homestay Kiệt 18 Ô Tô Nguyễn Văn Thoại, Ngũ Hành Sơn – Nở Hậu, Có
+  Bể Ngâm, Gần Biển Mỹ Khê
+description: Bán nhà thiết kế homestay kiệt 18, kiệt ô tô Nguyễn Văn Thoại,
+  phường Ngũ Hành Sơn, Đà Nẵng. Diện tích đất khoảng 108m², nở hậu, kết cấu mê
+  lửng, 3PN, 2WC, có bể ngâm riêng. Vị trí gần biển Mỹ Khê, cầu Trần Thị Lý,
+  tiềm năng khai thác cho thuê 35 triệu đồng/tháng. Giá chào bán 9,7 tỷ.
+seoTitle: Bán Nhà Homestay Kiệt 18 Ô Tô Nguyễn Văn Thoại, Gần Biển Mỹ Khê
+focusKeyword: bán nhà kiệt 18 Nguyễn Văn Thoại Đà Nẵng
 secondaryKeywords:
-  - bán nhà Nguyễn Văn Thoại Đà Nẵng
+  - bán nhà kiệt Nguyễn Văn Thoại Đà Nẵng
   - bán nhà kiệt ô tô Nguyễn Văn Thoại
   - bán nhà An Hải Đông Đà Nẵng
-  - bán nhà phường An Hải
+  - nhà Ngũ Hành Sơn
+  - bán nhà phường Mỹ An
   - bán homestay gần biển Mỹ Khê
   - bán nhà gần biển Mỹ Khê Đà Nẵng
-  - bán nhà nở hậu Sơn Trà
-  - bán nhà đầu tư cho thuê Sơn Trà
+  - bán nhà nở hậu Ngũ Hành Sơn
+  - bán nhà đầu tư cho thuê Ngũ Hành Sơn
   - mua homestay Đà Nẵng
-  - bán nhà Sơn Trà dưới 10 tỷ
+  - bán nhà Ngũ Hành Sơn dưới 10 tỷ
 faq:
   - question: Nhà homestay kiệt Nguyễn Văn Thoại có giá bán bao nhiêu?
     answer: Giá chào bán hiện tại là 9,7 tỷ đồng. Giá này là giá chào, không phải
@@ -61,16 +62,28 @@ pinOnProject: false
 propertyType: nha-rieng
 transaction: ban
 listingStatus: available
-priceConfirmedAt: ""
-listingConfirmedAt: ""
-district: Sơn Trà
-address: Nguyễn Văn Thoại
+priceConfirmedAt: 2027-01-02
+listingConfirmedAt: 2027-01-02
+district: Ngũ Hành Sơn
+address: K18 Nguyễn Văn Thoại
+locationDescription: K18 Nguyễn Văn Thoại tọa lạc tại **phường Mỹ An**, **quận
+  Ngũ Hành Sơn** (nay thuộc **phường Ngũ Hành Sơn sau sáp nhập**), thành phố Đà
+  Nẵng. Con kiệt nằm ngay đoạn đầu tuyến đường du lịch sầm uất **Nguyễn Văn
+  Thoại**, kề cận khu **phố Tây An Thượng** sôi động và chỉ cách bãi tắm Mỹ Khê
+  khoảng 1 km. Nhờ vị trí kết nối thuận tiện với các trục đường lớn như Võ
+  Nguyên Giáp và Ngô Quyền, khu vực này sở hữu không gian sống vừa yên tĩnh, an
+  ninh, vừa dễ dàng tiếp cận chuỗi nhà hàng, quán cà phê và các tiện ích du lịch
+  biển.
+googleMapsEmbed: <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7668.500960488424!2d108.23532800617136!3d16.05248664386691!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142177d68dfbf33%3A0xa57322b69a7bd8df!2zSzE4IE5ndXnhu4VuIFbEg24gVGhv4bqhaSwgTmfFqSBIw6BuaCBTxqFuLCDEkMOgIE7hurVuZyA1NTAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1798875597724!5m2!1svi!2s"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"></iframe>
 price: 9,7 Tỷ
 priceValue: "9700"
 area: "108"
 areaValue: "108"
-ward: An Hải
-oldWard: An Hải Đông
+ward: Ngũ Hành Sơn
+oldWard: Mỹ An
 frontage: 4,6 m
 roadWidth: 3
 interior: Bàn giao nội thất theo thiết kế thỏa thuận
@@ -83,13 +96,14 @@ galleryItems:
     imageAlt: Bể ngâm riêng kết hợp tường đá và cây xanh tại homestay Nguyễn Văn
       Thoại gần biển Mỹ Khê
   - image: /uploads/phong-khach-homestay-nguyen-van-thoai.jpg
-    imageAlt: Phòng khách trần cao kết hợp bếp và gác lửng nhà homestay kiệt Nguyễn
-      Văn Thoại Sơn Trà
+    imageAlt: Phòng khách trần cao kết hợp bếp và gác lửng nhà homestay kiệt 18
+      Nguyễn Văn Thoại Ngũ Hành Sơn
   - image: /uploads/phoi-canh-3d-phong-ngu-homestay-nguyen-van-thoai.jpg
     imageAlt: Phối cảnh 3D phòng ngủ phong cách nghỉ dưỡng với nội thất gỗ và mây
       đan homestay Nguyễn Văn Thoại
   - image: /uploads/noi-that-phong-ngu-homestay-nguyen-van-thoai.jpg
-    imageAlt: Phòng ngủ có giường gỗ và tủ mây đan tại nhà homestay kiệt Nguyễn Văn Thoại
+    imageAlt: Phòng ngủ có giường gỗ và tủ mây đan tại nhà homestay kiệt 18 Nguyễn
+      Văn Thoại
   - image: /uploads/phong-ve-sinh-homestay-nguyen-van-thoai.jpg
     imageAlt: Phòng vệ sinh ốp gạch vân đá tại nhà homestay 3 phòng ngủ Nguyễn Văn
       Thoại Đà Nẵng
@@ -97,21 +111,23 @@ galleryItems:
     imageAlt: Bản vẽ mặt cắt 3D bố trí phòng khách bếp gác lửng và bể ngâm homestay
       Nguyễn Văn Thoại
 image: /uploads/be-ngam-rieng-homestay-nguyen-van-thoai.jpg
-imageAlt: Bể ngâm riêng tại nhà homestay kiệt ô tô Nguyễn Văn Thoại Sơn Trà gần
-  biển Mỹ Khê
+imageAlt: Bể ngâm riêng tại nhà homestay kiệt 18 ô tô Nguyễn Văn Thoại Ngũ Hành
+  Sơn gần biển Mỹ Khê
 date: 2026-12-08T18:13:00
+updatedAt: 2027-01-02T14:42:00
 status: published
 showOnHome: true
 featured: true
 highlightTags:
   - Phố Tây Mỹ Khê
   - Homestay
+  - Sát Cầu Trần Thị Lý
 ---
-Bán nhà thiết kế homestay tại **kiệt ô tô Nguyễn Văn Thoại, phường An Hải, Đà Nẵng**, thuộc khu vực An Hải Đông, quận Sơn Trà trước đây. Vị trí gần biển Mỹ Khê, kết nối thuận tiện với các tuyến phố thương mại, nhà hàng và dịch vụ du lịch.
+Bán nhà thiết kế homestay tại **kiệt 18 ô tô Nguyễn Văn Thoại, phường Ngũ Hành Sơn, Đà Nẵng**, thuộc khu vực Mỹ An, quận Ngũ Hành Sơn trước đây. Vị trí sát cầu Trần Thị Lý, gần biển Mỹ Khê, kết nối thuận tiện với các tuyến phố thương mại, nhà hàng và dịch vụ du lịch.
 
 Với diện tích đất khoảng 108m², thế đất nở hậu, thiết kế 3 phòng ngủ và bể ngâm riêng, căn nhà mang đến lựa chọn kết hợp giữa nhu cầu nghỉ dưỡng, sở hữu bất động sản gần biển và khai thác lưu trú.
 
-## Homestay Thiết Kế Mang Phong Cách Nghỉ Dưỡng
+### Homestay Thiết Kế Mang Phong Cách Nghỉ Dưỡng
 
 Khác với những căn nhà phố thông thường, bất động sản được thiết kế hướng đến trải nghiệm lưu trú, sử dụng các chất liệu và tông màu gợi cảm giác gần gũi với thiên nhiên.
 
@@ -142,12 +158,6 @@ Phong cách thiết kế này phù hợp với định hướng phát triển ho
 Một trong những điểm khác biệt đáng chú ý là khu vực bể ngâm riêng, được kết hợp với tường đá, cây xanh, đèn trang trí và vật liệu mang phong cách tự nhiên.
 
 Không gian này có thể trở thành điểm nhấn nhận diện của homestay, phục vụ nhu cầu thư giãn, nghỉ ngơi và chụp ảnh của khách lưu trú.
-
-## Vị Trí Kiệt Ô Tô Nguyễn Văn Thoại Gần Biển Mỹ Khê
-
-Nguyễn Văn Thoại là tuyến đường kết nối khu vực ven biển với các tuyến giao thông hướng về trung tâm Đà Nẵng.
-
-Bất động sản nằm tại khu vực phường An Hải Đông trước đây, hiện thuộc phường An Hải. Kiệt trước nhà có khả năng tiếp cận bằng ô tô theo thông tin nguồn hàng, thuận tiện hơn cho nhu cầu đưa đón khách và vận chuyển hành lý.
 
 ### Lợi Thế Từ Hệ Sinh Thái Du Lịch Ven Biển
 
