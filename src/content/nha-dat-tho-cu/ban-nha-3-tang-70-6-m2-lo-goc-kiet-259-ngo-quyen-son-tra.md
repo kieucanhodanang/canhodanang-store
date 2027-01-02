@@ -87,7 +87,7 @@ interior: Đầy đủ nội thất
 legal: Sổ hồng lâu dài
 floors: 3
 bedrooms: 5
-bathrooms: 4
+bathrooms: 5
 direction: Tây Nam
 galleryItems:
   - image: /uploads/phong-ngu-master-co-2-giuong-nha-k259-ngo-quyen.webp
@@ -96,13 +96,11 @@ galleryItems:
   - image: /uploads/kiet-259-ngo-quyen.webp
     imageAlt: Kiệt 259 Ngô Quyền rộng 5m có ô tô đậu đỗ bên đường
   - image: /uploads/phong-ngu-khep-kin-nha-3-tang-ngo-quyen.webp
-    imageAlt: Phòng ngủ khép kín có máy chiếu và rèm cửa, tủ đồ trong nhà 3 tầng
-      kiệt 259 Ngô Quyền
+    imageAlt: Phòng ngủ khép kín có máy chiếu và rèm cửa, tủ đồ trong nhà
   - image: /uploads/khu-vuc-thu-gian-nha-3-tang-kiet-ngo-quyen.webp
-    imageAlt: Khu vực thư giãn có cửa kính thông ra ban công đón ánh sáng nhà 3 tầng
-      Ngô Quyền
+    imageAlt: Khu vực thư giãn có cửa kính thông ra ban công đón ánh sáng nhà Ngô Quyền
   - image: /uploads/phong-ve-sinh-nha-3-tang-ngo-quyen.webp
-    imageAlt: Nhà vệ sinh có lavabo và bồn cầu, tường gạch men xám nhà 3 tầng Ngô Quyền
+    imageAlt: Nhà vệ sinh có lavabo và bồn cầu, tường gạch men xám
 image: /uploads/phong-ngu-master-co-2-giuong-nha-k259-ngo-quyen.webp
 imageAlt: Phòng ngủ Master tầng 1 có 2 giường và Led âm trần trong nhà 3 tầng
   70,6m² K259 Ngô Quyền Sơn Trà
