@@ -65,7 +65,7 @@ seoDescription: Cho thuê căn hộ FPT Plaza 3 2PN (60m²) mới 100%, tầng c
   triệu/tháng. Liên hệ xem nhà!
 manualProjectName: FPT Plaza
 pinOnProject: false
-transaction: ban
+transaction: cho-thue
 listingStatus: available
 priceConfirmedAt: 2027-01-02
 listingConfirmedAt: 2027-01-02
