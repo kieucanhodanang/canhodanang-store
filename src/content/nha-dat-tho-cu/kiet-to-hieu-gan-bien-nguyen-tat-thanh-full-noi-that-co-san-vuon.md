@@ -1,5 +1,5 @@
 ---
-title: Cho Thuê Nhà 3 Tầng Kiệt Tô Hiệu Gần Biển Nguyễn Tất Thành, Full Nội
+title: Cho Thuê Nhà 3 Tầng 3PN Kiệt Tô Hiệu Gần Biển Nguyễn Tất Thành, Full Nội
   Thất, Có Sân Vườn
 cmsGeneratedSlug: kiet-to-hieu-gan-bien-nguyen-tat-thanh-full-noi-that-co-san-vuon
 description: Cho thuê nhà nguyên căn 3 tầng mới xây tại kiệt đường Tô Hiệu, diện
@@ -7,6 +7,7 @@ description: Cho thuê nhà nguyên căn 3 tầng mới xây tại kiệt đư�
   trọng, nhiều cây xanh, có sân vườn, sân thượng uống trà và chỗ đậu ô tô. Được
   nuôi thú cưng, nhận khách nước ngoài. Gần biển Nguyễn Tất Thành, hồ Bồ Đề và
   đường Hoàng Thị Loan. Giá thuê 20 triệu/tháng.
+seoTitle: Cho Thuê Nhà 3 Tầng 3PN Kiệt Tô Hiệu Gần Biển Nguyễn Tất Thành Nội Thất Cao Cấp
 focusKeyword: cho thuê nhà 3 tầng kiệt Tô Hiệu
 secondaryKeywords:
   - cho thuê nhà nguyên căn gần biển Nguyễn Tất Thành
